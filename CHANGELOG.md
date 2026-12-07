@@ -58,3 +58,7 @@ Enlarged fork-mounted Meridian telescope with independent rotation/elevation, ea
 ## 2.8.1 — Linked telescope direction
 
 Owner correction: telescope rotation drives the linked livestream screen. Previous/next controls slew the telescope to the relevant virtual direction; manual rotation selects the camera for the settled azimuth sector. Previous feed remains during motion, and unchanged sectors avoid reloading. All four sky and three spacecraft configurations retained. Nine focused simulated checks passed; actual playback/rendering pending. This supersedes 2.8 independent sky-camera selection.
+
+## 2.8.2 — Direct telescope turns (owner clarification)
+
+The physical TURN LEFT and TURN RIGHT buttons now rotate the instrument one full camera station per activation, exactly like PREV/NEXT AIM. The screen stays on the previous feed until the telescope reaches its new heading. Fine azimuth adjustments remain in the simulated eyepiece; same-station fine aiming, tilt and magnification do not reload the feed. Quick travel settles selection without unnecessarily starting playback. Original four sky sources, all wildlife/museum data, model registry and all spacecraft sources preserved. Eleven focused simulated tests passed; syntax checked. Commit `92cf9715d979bd3791652fbd7dd220158d30086b`. Actual rendering and stream playback unverified. Priority 6 photography not started.
