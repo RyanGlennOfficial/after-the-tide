@@ -19,3 +19,7 @@ All existing missions, stamps, quizzes and keeper encounters preserved. Reset re
 ## 2.5 wildlife pass
 
 No guest encounters, reward logic, secret content or missions added/removed. Bounded wildlife rest/walk decisions and idle motions are ambient simulation, not yet random encounters or photograph objectives. Existing keeper, lost-doll, food, journal and telescope regression checks passed in simulated runtime.
+
+## 2.6 arrival-triggered presentations
+
+IDs `presentation-0`–`presentation-4`: Farmyard rabbit introduction; Canopy parrot talk; Sea star touch-tank talk; Snake ambassador talk; Evening keeper encounter. Each begins preparing when the visitor enters a 13 m radius in the appropriate district. Preparation counts 8 seconds of nearby unmodal exploration; leaving pauses the countdown. Ready events never expire and can be joined or repeated via existing keeper interactions. Attendance flag saved in journey state. Existing keeper first-completion rewards remain unchanged; no duplicate rewards or new random-event claims. Night journey completion is a progression milestone, not a new show. Simulated preparation, pause, ready and attendance checks passed; actual playthrough pending.
