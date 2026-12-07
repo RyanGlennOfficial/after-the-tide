@@ -384,3 +384,14 @@ The four existing sky feeds are assigned successive virtual azimuth sectors, in 
 ## 2.9 photographic identity
 
 Existing W-001–W-064 model instance IDs used for wildlife photography. Named farmyard animals, visible keeper ambassador models, enclosure plaques, museum groups and photo labs registered as recognizable entities. Source data unchanged. Ray-based visibility checks implemented; accurate real-browser recognition and further categories pending.
+
+## 3.3 new habitats (provider-published sources, playback unverified)
+
+| ID | Exhibit | Provider | YouTube ID | Models |
+|---|---|---|---|---|
+| W-065 | Bison prairie overlook | Parks Canada / explore.org | WjxG5mHc3kg | 2 bison |
+| W-066 | Red-tailed hawk observation perch | Cornell Lab | afsaYKQ3vac | 2 hawks |
+| W-067 | Giant Pacific octopus grotto | Oregon Sea Grant | mWBiD577YHQ | 1 octopus |
+| W-068 | Honeybee observation hive | BeeStream | CIYS0wDuqEs | 4 bees |
+
+Provider links in game. Original 64 entries and sky/space source definitions unchanged. OctoCam availability uncertain; hive source is entrance camera. Actual playback and species fidelity unverified.
