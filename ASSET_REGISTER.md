@@ -12,3 +12,7 @@
 | Sky and spacecraft video | See EXHIBIT_REGISTER.md | External source rights and attribution audit pending | Existing |
 
 No paid APIs or new external dependencies introduced in setup. Future assets must record exact source URL, creator, license, attribution, modifications, file location, species/attraction, and date verified. Do not import copyrighted game assets.
+
+## 2.4 stability pass
+
+No external dependencies or media assets added. Existing procedural telescope button caps and signs added; noise loop gain reduced to 70% of original; existing calls/crowd effects preserved. Actual audio mix and source-license audit remain outstanding.
