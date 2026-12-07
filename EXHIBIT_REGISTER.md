@@ -368,3 +368,7 @@ No provider ID replaced; these source references support selected model choices,
 ## 2.6 preservation / map registration
 
 Exact prior exhibit JSON, wildlifeRegistry, sky and ISS source definitions retained. Public map indexes existing exhibits/museum installations by actual world coordinates, with accessible approach-point selection; no additional animal or astronomy stream introduced. All 64 wildlife entries and 130 virtual foreground models retained. Individual source verification and visual inspection remain outstanding.
+
+## 2.7 preservation check
+
+Exact embedded wildlife/museum/sky data, wildlifeRegistry and ISS configuration match 2.6 backup. No added or removed wildlife or astronomy stream. Five outfit mirrors are visitor amenities, not exhibits. The WebGL planar mirror does not capture the separate CSS3D video layer. Real playback and source verification remain outstanding.
