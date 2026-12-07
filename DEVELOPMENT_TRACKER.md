@@ -9,7 +9,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | § | Requirement | Status | Evidence / remaining work |
 |---|---|---|---|
 | 1 | DEVELOPMENT DIRECTIVE | Implemented but untested | Master directive stored; phase-by-phase approval and documentation established. |
-| 2 | ABSOLUTE FEATURE PRESERVATION REQUIREMENT | Partially implemented | 2.6 preserves exact wildlife/museum/sky, runtime animal registry and ISS configuration data; backup branch created from pre-change main. Mock regressions passed; browser acceptance pending. |
+| 2 | ABSOLUTE FEATURE PRESERVATION REQUIREMENT | Partially implemented | 2.7 backup of 2.6 retained; exact source and registry parity verified; mock checks passed on mirror commit, subsequent small optimization syntax-checked. Browser acceptance pending. |
 | 3 | OVERALL GAME VISION | Partially implemented | Five districts, live viewing, shops, farmyard, NPCs, astronomy; substantial expansion pending. |
 | 4 | Livestreams Are a Foundational Feature | Partially implemented | All existing stream configurations preserved. 63 wildlife player configurations plus seasonal RattleCam research entry; current playback and permissions not individually verified. |
 | 5 | Every New Animal or Astronomical Exhibit Requires a New Stream | Not started | No new exhibits authorized; require verified relevant live source before future additions. |
@@ -19,11 +19,11 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 9 | Livestream Reliability | Partially implemented | 2.4 retry, enlarged player and errors retained. 2.5 source-aware simulated foreground; provider-specific live/replay status and alternatives remain pending. |
 | 10 | Absolute Mouse and Control Requirements | Partially implemented | 2.4 central modal state, clears drag/keys, automatic mouse release and restore request, browser-policy resume fallback, keyboard focus and closure. Simulated checks passed; actual pointer-lock verification pending. |
 | 11 | Physical Buttons Must Directly Operate Objects | Partially implemented | 2.4 previous/next physical telescope buttons depress and directly switch camera; no redundant menu. Other controls and browser visual verification pending. |
-| 12 | Universal Interaction Prompts | Partially implemented | 2.4 contextual direct-button targeting and proximity/facing selection; no new universal object audit. |
-| 13 | Third-Person Camera Overhaul | Implemented but untested | V cycles 3 modes; collision and actual appearance unverified. |
-| 14 | Player Character Animation | Partially implemented | Procedural avatar and basic gait, seating, holding and consumption; broader animations pending. |
-| 15 | Player Reflections | Not started | No verified reflection system. |
-| 16 | Physical First-Person Interactions | Partially implemented | 2.4 fixes held-food reset/interruption and journal closure; physical map/camera/flowers/penny mechanisms remain pending. |
+| 12 | Universal Interaction Prompts | Partially implemented | 2.7 mirror interaction prompt and searchable destination added; existing E and physical control interactions retained. Full prompt audit pending. |
+| 13 | Third-Person Camera Overhaul | Partially implemented | 2.7 rear/front/first-person cycle and configurable V/B/C/T shortcut, longer framing, sampled terrain/collider/bench obstruction avoidance with contraction and first-person fallback. Mock tests passed; full real-browser clipping coverage pending. |
+| 14 | Player Character Animation | Partially implemented | 2.7 independent articulated avatar, moving upper/lower arms and legs, elbows/knees, shoes, head, customizable skin/hair/clothes, wave and hands-on-hips poses, motion-driven gait, seating, holding, eating and reaching. Camera and ride actions await their features. Stylized model and contact/animation quality require visual testing. |
+| 15 | Player Reflections | Partially implemented | 2.7 five dedicated planar outfit mirrors use same avatar, equipped cosmetics and held props, including first person. One nearby 512×768 target active at a time. Three.js Reflector addon pinned to current version. Real reflection rendering/performance unverified; window, glass, water and metal reflections pending. |
+| 16 | Physical First-Person Interactions | Partially implemented | 2.7 physical first-person bouquet and red panda/rabbit plush, coordinated world hand poses, world-space food, map and book, supervised animal carry, feed/pet/equipment reach. Existing eating/page turn/folding retained. Camera and penny machine animations await relevant systems. Actual grip/contact visual testing pending. |
 | 17 | Audio Balancing | Partially implemented | 2.4 reduces continuous noise gain by 30%; adds saved master, environment/crowds, animal calls, interface and live audio sliders. No separate music/weather/attraction channels yet; actual listening test pending. |
 | 18 | Critical Animal Audit | Partially implemented | 2.5 every registered wildlife exhibit instantiates foreground models in simulation; 130 model instances across 50 procedural types; actual visual inspection and rendering failures still outstanding. |
 | 19 | Species-Accurate Animal Models | Partially implemented | 50 procedural types with articulated bodies, textures, distinct silhouettes and markings. No imported rigs. Stylized anatomy, relative scale and visual quality need in-browser review. |
@@ -82,7 +82,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 72 | Functional Pressed Penny Machines | Not started | Pressed pennies pending. |
 | 73 | Unique Penny Designs | Not started | Penny designs pending. |
 | 74 | Pressed Penny Album | Not started | Penny album pending. |
-| 75 | Functional Shops | Partially implemented | 2.4 guards stale purchase callbacks, validates shop stock catalog, preserves partial snack in save, clears held state on reset. Purchase/consume simulated tests passed; desktop shop UI and cosmetic rendering pending. |
+| 75 | Functional Shops | Partially implemented | 2.7 adds bouquet ($6, existing Curiosity Shop) and canvas daypack ($12, existing Outfitters); 22 catalog items, all earlier items retained. Physical equip/carry checked in simulation; broader merchandise display pending. |
 | 76 | Animal Feeding Experiences | Partially implemented | Farmyard approved feed, keeper encounters, reach animation; expanded feeding pending. |
 | 77 | Symbolic Animal Adoption | Not started | Symbolic adoption pending. |
 | 78 | Underwater Observation Tunnel | Not started | Underwater observation tunnel pending. |
@@ -94,7 +94,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 84 | Park Transportation | Not started | Park transportation pending. |
 | 85 | Carnival Games | Partially implemented | Five discovery quizzes; physical carnival games pending. |
 | 86 | Paint-Your-Own Pottery | Not started | Pottery pending. |
-| 87 | Flower Shop | Not started | Flower shop pending. |
+| 87 | Flower Shop | Partially implemented | 2.7 bouquet is available through existing gift shop, with first/third-person carry and reflection. Dedicated flower shop, selection and gift mechanics remain pending. |
 | 88 | Wishing Fountain | Not started | Wishing fountain pending. |
 | 89 | Personalized Admission Tickets | Not started | Personalized tickets pending. |
 | 90 | Souvenir Photo Booths | Not started | Souvenir photo booths pending. |
@@ -135,13 +135,13 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 125 | Relaxation and Scenic Exploration | Partially implemented | Benches, picnic tables and viewing; expanded relaxation pending. |
 | 126 | Weather and Environmental Changes | Not started | Weather pending. |
 | 127 | Balanced Gameplay Loop | Partially implemented | Purchases, quests, stamps and quiz rewards; integrated economy pending. |
-| 128 | Save System | Partially implemented | 2.6 extends original save key with route high-water, night completion, attended presentations, navigation preferences and spoken-to flags. Existing save fields preserved; browser reload and migration verification pending. |
-| 129 | Performance Optimization | Partially implemented | 2.5 shared textured material cache, region-scoped model animation; browser performance and draw-call profiling pending. |
-| 130 | Interface and Accessibility | Partially implemented | 2.6 saved navigation settings, N/H shortcuts, searchable map, map zoom and navigation hints. Broader accessibility/graphics remapping pending. |
-| 131 | Mandatory Functional Standards | Partially implemented | 2.6 exact source/registry parity and 27 simulated runtime checks; PDF structure check. Real browser acceptance remains outstanding. |
-| 132 | Mandatory Gameplay Testing | Partially implemented | 2.6 final lightweight DOM/Three.js simulation passed 27 checks across day, map, navigation, arrival events, finale, all five districts and existing interactions. No actual WebGL browser or individual stream verification available. |
-| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priority 1 and 2 implementation passes committed, browser acceptance pending. Priority 3 authorized: 2.6 geography/progression implementation pass committed; larger geography, remaining scheduled events and real-world acceptance pending. Priority 4 not started. |
-| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 2.6 all source configurations and prior attractions retained, documented backup and regression evidence. No new wildlife or streams, no new dependencies. Remaining features tracked. |
+| 128 | Save System | Partially implemented | 2.7 optional appearance settings saved in original localStorage schema; existing inventory, progression, completed and audio/navigation retained. Full browser reload testing pending. |
+| 129 | Performance Optimization | Partially implemented | 2.7 activates at most one mirror render pass, cached bench positions and avoids redundant world book/map material updates. Real GPU profiling and mirror performance outstanding. |
+| 130 | Interface and Accessibility | Partially implemented | 2.7 appearance menu and camera shortcut choice (V/B/C/T), P poses. Broad input remapping/accessibility pending. |
+| 131 | Mandatory Functional Standards | Partially implemented | 2.7 24 simulated checks passed on 9e41c36a; final optimization fc4fb797 syntax-checked. Actual rendering required. |
+| 132 | Mandatory Gameplay Testing | Partially implemented | 2.7 mock startup and all 5 districts, camera cycle and boundary contraction, reflection wrapper, customization, purchases and held props, map/journal, keepers, seating, telescope, progression passed. Actual desktop mirror rendering, frame rate, playback and full collision audit outstanding. |
+| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priorities 1–3 implementation passes committed, acceptance pending. Priority 4 authorized: 2.7 avatar/physical interaction implementation pass committed, remaining reflection surfaces and features pending. Priority 5 not started. |
+| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 2.7 source/registry preservation verified, backup retained, additional products and five mirrors only; no wildlife/stream changes. Existing Three.js version retained with official Reflector addon. Companion documents updated; remaining limitations recorded. |
 
 ## Preservation and regression gate
 
@@ -152,7 +152,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 - [ ] Individual exhibit, species/model, sound and livestream availability/authorization audit.
 - [ ] Actual interface, camera, purchase, animal, quest, PDF and save/reload regression checks.
 
-Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 authorized; Park Life 2.5 animal overhaul implementation pass complete, actual visual and source acceptance pending. Priority 3 authorized; Park Life 2.6 geography/progression implementation pass complete, acceptance pending. Priority 4 awaits authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
+Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 authorized; Park Life 2.5 animal overhaul implementation pass complete, actual visual and source acceptance pending. Priority 3 authorized; Park Life 2.6 geography/progression implementation pass complete, acceptance pending. Priority 4 authorized; 2.7 player/physical interaction implementation pass complete, acceptance pending. Priority 5 awaits authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
 
 ## Priority 1 — 2.4 regression results (2026-12-07)
 
@@ -176,3 +176,9 @@ Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 s
 - 165 public searchable map entries, 23 directory signs including ten mounted static location maps, four added rest courts and existing hilltop arrival terrace, 44 benches total, five arrival-triggered keeper experiences.
 - 27 final mock-runtime checks passed: startup at 8am, 64/130 counts, mounted maps, idle/forward/backtrack and saved progression, physical map opening/folding/closing, destination and route selection, navigation modes, cinematic independence, event preparation/paused departure/ready/attendance, finale and backtracking, food, journal, keeper, quest and telescope. All five district stream budgets exercised in mock runtime. Brochure PDF six-object header/xref structure passed using a stub JPEG. Actual JPEG appearance/download, real rendering, source playback, performance and controls remain unverified.
 - Implemented time by forward-only longitudinal route progress, not a real-time clock; quick travel can advance this mark. Existing layout retained rather than wholesale relocation. Keeper events reuse existing interactive encounters; not new live animal feedings or entertainment shows. The night finale is a progression state, not fireworks. Future attraction categories have no current stations; map is a stylized coordinate-derived schematic, not a fully illustrated geographic brochure with all future features. No new dependencies or streams.
+
+## Priority 4 — Park Life 2.7 regression results
+
+- Backup branch `backup/park-life-2.6-before-player-overhaul`; original blob `1acbbf2751e4138505b429eff8e6bf07376c9b9b`. Exact embedded exhibit/museum/sky data, wildlife registry and ISS configurations match backup. No prior source removed. Final commit `fc4fb797ae06e35a47abfd142c6e9a54c283239f`.
+- 24 mock runtime checks on `9e41c36a71855e9758d1fddd9132a0ce7565044f` passed: startup, preserved model/NPC counts, rear/front/first-person views, wave pose, boundary contraction, five mirrors/single active, first-person visibility restore, skin/hand consistency and saved appearance, bouquet/plush/daypack, food priority and restore, world book and page turn, map body prop, keeper carry and return, seating, telescope and progression. Final follow-up caches static bench positions, avoids repeated texture updates and resets gait on jump; syntax-checked only.
+- Five mirrors at safe candidate locations, one per region: Wildlands (-11,17), Aviary (-11,237), Ocean (-11,391), Hidden Kingdom (-11,601), Observatory (-11,809); interactive approach. Map has 170 entries, catalog 22 items, 76 NPCs and 130 foreground wildlife models retained. Reflection test used a stub callback, not actual pixel output. The CSS3D livestream layer will not be captured by WebGL Reflector; no claims of window/water reflections. No photography capture, rides or penny machines in this phase. Public deployment and actual desktop graphics unverified.
