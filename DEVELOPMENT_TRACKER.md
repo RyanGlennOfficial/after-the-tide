@@ -28,9 +28,9 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 18 | Critical Animal Audit | Partially implemented | 2.5 every registered wildlife exhibit instantiates foreground models in simulation; 130 model instances across 50 procedural types; actual visual inspection and rendering failures still outstanding. |
 | 19 | Species-Accurate Animal Models | Partially implemented | 50 procedural types with articulated bodies, textures, distinct silhouettes and markings. No imported rigs. Stylized anatomy, relative scale and visual quality need in-browser review. |
 | 20 | Ground Contact and Habitat Boundaries | Partially implemented | 3.0 targeted z-fighting fix: habitat pocket top surfaces previously exactly coplanar with main pavilion floor. Raised solid substrates 0.045 m and moved associated model origins with them; adjusted water depth bound. Real WebGL visual inspection and broader mesh audit pending. |
-| 21 | Animal Animation | Partially implemented | 2.5 individual rest/walk timing, gait, head/tail/ear/trunk motion, fin strokes, jelly pulsing, hovering, bat roost motion and reptile motion. Full behavioral animation set remains pending. |
-| 22 | Species-Specific Behavior | Partially implemented | 2.5 species-specific locomotion and idle variants; climbing, social play, grooming, nesting, feeding and other deeper behaviors not complete. |
-| 23 | Wildlife Intelligence and Individual Personalities | Partially implemented | 2.5 independent seeded rest/walk decisions and timing for walking animals. Named personalities, age/size/social decisions pending. |
+| 21 | Animal Animation | Partially implemented | 3.2 adds intermittent head exploration, browsing posture and trunk movement without changing habitat travel bounds. Existing gait/swim animations retained; real visual check pending. |
+| 22 | Species-Specific Behavior | Partially implemented | 3.2 adds modeled idle behavior variations and corresponding photographic behavior tags; not a full enrichment/feeding simulation. |
+| 23 | Wildlife Intelligence and Individual Personalities | Partially implemented | 3.2 deterministic individual variation in idle behavior timing; richer wildlife intelligence pending. |
 | 24 | Naturalistic Habitats | Partially implemented | 2.5 dedicated foreground model pockets, perches/roosts, dry penguin shelves, selective reef/kelp decoration, shallow simulated alligator pool, browse vegetation and polar rock details. Full naturalistic habitat redesign pending. |
 | 25 | Animal Audio | Partially implemented | 2.5 adds low-volume, intermittent synthetic local wolf/elephant/penguin and other appropriate cues while retaining district audio. Field recordings, full species coverage and listening tests pending. |
 | 26 | Realistic Park Geography | Partially implemented | 2.6 retains five districts and all attractions; adds four landscaped rest courts (8 seats/benches), scenic Willow Bridge crossing, linked existing side promenades, directory signs and mounted maps. Full nonlinear geography, lakes, service roads, hills and shortcuts still pending. |
@@ -74,8 +74,8 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 64 | Subtle Spoken-To NPC Indicators | Partially implemented | Owner preference 2.9.1 retained: no overhead speech or ordinary NPC indicators; 3.0 tracks conversations and disposition in journal instead. Existing quest symbols only. |
 | 65 | Rewards for Natural Social Interaction | Partially implemented | 3.1 eligible visitors can offer a one-time region-specific item after positive interactions and affinity threshold; gift ledger prevents repeated payout. Wider encounter library pending. |
 | 66 | Dialogue-Triggered World Discoveries | Not started | No conversation-unlocked attractions. |
-| 67 | Independent Discovery Must Remain Important | Partially implemented | Free exploration and discovery stamps; unadvertised secrets pending. |
-| 68 | Dialogue-Triggered Encounter Library | Not started | Dialogue encounter library pending. |
+| 67 | Independent Discovery Must Remain Important | Partially implemented | 3.2 five physical hidden rubber ducks, independently discoverable or hinted at in friendly conversation; persistent discoveries and one-time $3 reward. |
+| 68 | Dialogue-Triggered Encounter Library | Partially implemented | 3.2 friendly guests can reveal directions to actual hidden duck props; local staff explain their current tasks. Wider encounter library pending. |
 | 69 | NPC Information Networks | Not started | NPC information networks pending. |
 | 70 | Consequences Without Excessive Punishment | Not started | Social consequence system pending. |
 | 71 | Technical Dialogue Implementation | Partially implemented | Scripted dialogue functions; modular branching/state architecture pending. |
@@ -101,23 +101,23 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 91 | Hidden Personal Messages | Not started | Host preparation/personal messages pending. |
 | 92 | Jukeboxes and Music | Not started | Jukebox/music pending. |
 | 93 | Hanukkah Celebration | Not started | Configurable Hanukkah celebration pending. |
-| 94 | Scheduled Entertainment | Not started | Scheduled entertainment pending. |
+| 94 | Scheduled Entertainment | Partially implemented | 3.2 five physical daily schedule boards list actual arrival-triggered keeper presentations and recurring aquarium diver event with map destinations. Additional entertainment not implemented. |
 | 95 | Keeper Talks and Animal Presentations | Partially implemented | Five supervised keeper encounters; scheduled presentations pending. |
 | 96 | Live Music | Not started | Live music pending. |
 | 97 | Illuminated Fountain Shows | Not started | Fountain shows pending. |
 | 98 | Evening Fireworks | Not started | Fireworks pending. |
-| 99 | Employee Routines | Partially implemented | Wandering guests, staffed counters and court hosts; independent routines pending. |
-| 100 | Keeper Vehicles | Not started | Keeper vehicles pending. |
-| 101 | Aquarium Divers | Not started | Aquarium divers pending. |
+| 99 | Employee Routines | Partially implemented | 3.2 five new groundskeepers have collision-checked local routines between display approaches, sweeping/inspection gestures and props. Tasks alternate without player input and pause for conversation. More staff roles and service jobs pending. |
+| 100 | Keeper Vehicles | Partially implemented | 3.2 one compact driven maintenance cart in Wildlands on checked 14 m route, waits at endpoints and yields to nearby visitors. Delivery/unloading/boarding and broader service routes pending. |
+| 101 | Aquarium Divers | Partially implemented | 3.2 one recurring virtual diver in Kelp forest, 5 s arrival preparation, 32 s animated swim and tool motion, bubbles, exit and 45 s cooldown; photo recognition registered. Real visual inspection and more tank tasks pending. |
 | 102 | Ambassador Animal Encounters | Partially implemented | Five modeled keeper encounters and return thresholds; expanded ambassador encounters pending. |
-| 103 | Guests as Living Characters | Partially implemented | Walking, sitting, pausing to talk; independent behavior pending. |
-| 104 | Encounter System | Not started | Random encounter framework pending. |
+| 103 | Guests as Living Characters | Partially implemented | 3.2 17 existing non-quest visitors receive activity routes, camera/refreshment props and task poses; 30 quest patrols unchanged. More family, group, seating and cross-district behavior pending. |
+| 104 | Encounter System | Partially implemented | 3.2 arrival-based diver cycle and persistent hidden-detail discoveries added; wider random encounter engine pending. |
 | 105 | Cute Animal Encounters | Not started | Random cute encounters pending. |
 | 106 | Funny and Heartwarming Guest Encounters | Not started | Random guest encounters pending. |
 | 107 | Employee and Zookeeper Encounters | Not started | Random employee encounters pending. |
-| 108 | Secret Rooms and Unexpected Locations | Not started | Secret rooms pending. |
-| 109 | Interactive Environmental Quirks | Not started | Environmental quirks pending. |
-| 110 | Running Jokes and Recurring Characters | Not started | Running jokes pending. |
+| 108 | Secret Rooms and Unexpected Locations | Partially implemented | 3.2 five hidden rubber duck details; actual secret rooms pending. |
+| 109 | Interactive Environmental Quirks | Partially implemented | 3.2 inspectable duck props, schedule boards and animated cart; no new floating labels. |
+| 110 | Running Jokes and Recurring Characters | Partially implemented | 3.2 recurring rubber-duck gag with five named variants; more recurring characters pending. |
 | 111 | Romantic and Wholesome Encounters | Not started | Romantic encounters pending. |
 | 112 | Rare and Unexpected Events | Not started | Rare events pending. |
 | 113 | Fundamental PDF Redesign | Partially implemented | Three simple PDF souvenirs, structural test only; authentic redesign pending. |
@@ -130,18 +130,18 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 120 | Additional Authentic Artifacts | Not started | Additional documents pending. |
 | 121 | Comprehensive Digital Scrapbook | Not started | Scrapbook pending. |
 | 122 | Authentic Scrapbook Design | Not started | Scrapbook design pending. |
-| 123 | Beautiful Nighttime Environment | Partially implemented | Night observatory lighting; park-wide nighttime environment pending. |
+| 123 | Beautiful Nighttime Environment | Partially implemented | 3.2 gradual increase in existing lamp emissive intensity at dusk; broader nighttime lighting pending. |
 | 124 | Distinct Environmental Identities | Partially implemented | Five district themes and audio; visual refinements pending. |
 | 125 | Relaxation and Scenic Exploration | Partially implemented | Benches, picnic tables and viewing; expanded relaxation pending. |
 | 126 | Weather and Environmental Changes | Not started | Weather pending. |
 | 127 | Balanced Gameplay Loop | Partially implemented | 3.1 adds inexpensive collectible purchases, one-time regional/full collection completion bonuses, adoption purchases and one-time social gifts. Prices chosen to fit current park economy; balancing pending. |
-| 128 | Save System | Partially implemented | 3.1 save includes pennies, machine discoveries, collection awards, adoption records and gifts in existing save payload, including photo payout writes. Mock serialization passed; real reload pending. |
+| 128 | Save System | Partially implemented | 3.2 saved hidden discoveries included in ordinary and photography transaction save payload. Real browser reload pending. |
 | 129 | Performance Optimization | Partially implemented | 2.9 JPEG width up to 1280px, 120 photos/24 MB cap, five-card gallery pagination and shutter-only recognition. Actual raycast/render latency and memory profiling pending. |
 | 130 | Interface and Accessibility | Partially implemented | 2.7 appearance menu and camera shortcut choice (V/B/C/T), P poses. Broad input remapping/accessibility pending. |
-| 131 | Mandatory Functional Standards | Partially implemented | 3.1 27 simulated checks passed covering startup, placement, map, quest preservation, pressing/cancel/dedup, regional payout, album/export paths, adoption, carry props, gifts and saved data. Source parity and syntax verified. |
-| 132 | Mandatory Gameplay Testing | Partially implemented | 3.1 actual browser rendering, animation, export image quality, persistent reload and full collection completion playthrough pending. |
-| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priority 8 first collecting/economy implementation committed (3.1); additional feeding, hidden/seasonal designs, physical album and broader economy features pending. Priority 9 living world not started. |
-| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 3.1 pre-change backup, preserved exact wildlife/museum/sky, wildlife registry and spacecraft configurations; no added dependencies or streams. |
+| 131 | Mandatory Functional Standards | Partially implemented | 3.2 20 full mock runtime checks plus 7 focused refinement checks passed; exact prior source definitions preserved. Browser rendering remains unverified. |
+| 132 | Mandatory Gameplay Testing | Partially implemented | 3.2 simulated startup, district transitions, routines, cart, diver, discovery rewards and journal/save; actual real-browser visual, audio, collision and performance acceptance pending. |
+| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priority 9 first living-world pass committed (3.2). Broader routines, shows, random events and secrets pending. Priority 10 expanded exhibits not started. |
+| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 3.2 preserved exact original wildlife/museum/sky, wildlife registry and spacecraft source definitions, prior attractions and save fields. Backup branch and documentation. |
 
 ## Preservation and regression gate
 
@@ -223,3 +223,9 @@ All ten existing quest guests receive collision-checked local patrol loops withi
 - Backup branch `backup/park-life-3.0-before-collecting`; final game commit `12fde649582f33b97dd2fb3736d4c38e1d109bcb`. Ten physical penny machines, two in each district, 40 unique numbered designs. Standard designs $1, commemorative $2. Select design, animated insertion, three crank turns, mechanical cue, elongated coin appears, single purchase on completion. Cancellation and out-of-range guard. Collection completion awards $25 per district and $100 for all designs, once each. Album opens with L, inventory or journal; includes regional filters, empty slots, dates, discovery locations, map marking and downloadable PNG collection pages.
 - Four new carried souvenirs in existing shops: otter plush $14, owl figurine $9, copper moon ornament $10, ceramic mug $8. Symbolic animal adoption desk in Wildlands, 136 individual virtual residents (6 farmyard at $30, 130 exhibit models at $50), existing exhibit information and available player photos, personalized PNG certificates, saved journal records. One-time region-specific gifts from eligible friendly NPCs. No real donations or expanded feeding claims.
 - 27 final mock checks passed: startup, ten machines, 40 unique designs, valid approaches, ten map entries, all 30 quest routes, discovery, insertion, early completion guard, crank readiness, three turns, duplicate prevention, cancellation, regional bonus, album, export path, adoption desk, purchase availability, recorded adoption, certificate path, four carry props, one-time gift, save payload and existing content. Exact wildlife/museum/sky data, registry and spacecraft source parity verified. Mock renderer/canvas only; actual images, animations, sound, browser reload and performance unverified. Physical hands-held album, actual embossed designs, seasonal/secret machines, wider feeding, full adoption profiles and economy balance remain incomplete. Priority 9 awaits authorization.
+
+## Priority 9 — Park Life 3.2 / A Living Day
+
+- Backup `backup/park-life-3.1-before-living-world`; final game commit `32404b42d794ef7c2ed75d8275028f51b50d9ec1`. 101 NPCs total; 22 local routine participants (five groundskeepers and 17 existing ordinary visitors), 30 quest patrols retained. Route to existing exhibit approaches and refreshment areas, alternate travel with task poses/props; staff sweep/check displays, guests photograph or drink. Conversations interrupt routines. One Wildlands maintenance cart on a checked 14 m route at x=-3.7, z=58–72, yields near player or pedestrians; no boarding, unloading, or hard dynamic collision yet.
+- Five actual physical schedule boards link keeper presentations and recurring Kelp forest virtual diver. Diver prepares for five seconds nearby, swims with bubbles and a cleaning tool for 32 seconds, then exits for 45 s cooldown. Diver is a recognizable photo attraction, not a new livestream. Five independently discoverable named rubber ducks, friendly dialogue hints and $3 one-time rewards; saved journal discoveries. Lamps brighten at dusk; intermittent modeled browsing/head/trunk behaviors and corresponding photo tags. No new overhead labels.
+- 20 full mock runtime checks passed on initial implementation: startup, preserved counts, routines, quest patrols, five secrets, five boards, cart/diver, staff route/task/continuation, cart motion/yield, diver prepare/appear/exit, reward dedup, journal/save, all districts. Seven focused checks passed after refinements: elephant trunk behavior, movement tag, stale-tag clearing, diver world approach, tool entry/exit and nighttime lamps. Exact original source/registry parity and syntax checked. Actual WebGL visual quality, cart and guest path interactions, audio, photo recognition, persistence and deployment unverified. Additional staff behaviors, group and cross-district routines, vehicle delivery, broader secret encounters, scheduled music/fountain/fireworks and full mesh audit pending. Priority 10 awaits authorization.
