@@ -281,3 +281,86 @@ Source: `index.html` at `88b999b03468c0f10da2974a63380c3dd5b1771e`. IDs below ar
 ## 2.4 preservation check
 
 All 64 wildlife entries, 30 museum entries, four sky entries and two ISS configurations match the 2.3 backup data exactly. New enlarged viewing mode, retry and player error handling apply to configured camera entries. Current playback, authorization, model match, fallback content and individual provider validation remain outstanding. No stream or exhibit added or removed.
+
+## 2.5 runtime wildlife registry
+
+Each model ID is a procedural type, not an external GLTF asset or precise taxonomic identification. Mixed-species sites are representative of a habitat/provider; virtual animals do not prove a species is currently on camera. Names and sources remain those of the preserved catalogue. Actual visual and live source-ID validation pending.
+
+| Runtime ID | Exhibit | Primary model | Secondary model | Placement | Instances | Live configuration |
+|---|---|---|---|---|---:|---|
+| W-001 | African elephants | elephant | — | land | 2 | `0P_LBKqVbfs` — unverified playback |
+| W-002 | Masai Mara crossing | wildebeest | — | land | 2 | `BaEFc79IMCA` — unverified playback |
+| W-003 | Giraffes | giraffe | — | land | 2 | `hNexlUkTTuc` — unverified playback |
+| W-004 | Gray wolves | wolf | — | land | 2 | `5e4lsEe4Vew` — unverified playback |
+| W-005 | Tiger sanctuary | tiger | — | land | 1 | `5vvWqjygRtI` — unverified playback |
+| W-006 | Polar bear habitat | polarBear | — | land | 1 | `hWbt2eVCEe8` — unverified playback |
+| W-007 | Giant pandas | panda | — | land | 1 | `BsZEOvS3qTM` — unverified playback |
+| W-008 | Rhino country | rhino | — | land | 1 | `5dhmXmUD1ZE` — unverified playback |
+| W-009 | Etosha waterhole | zebra | — | land | 2 | `AeMUdOPFcXI` — unverified playback |
+| W-010 | Bonobos | bonobo | — | primate | 2 | `gqP5nBCRbHA` — unverified playback |
+| W-011 | Bonobo nursery | bonobo | — | primate | 2 | `mquay4ouPHU` — unverified playback |
+| W-012 | Grauer’s gorillas | gorilla | — | primate | 2 | `672cUSe69J0` — unverified playback |
+| W-013 | Gorilla forest corridor | gorilla | — | primate | 2 | `YaDkA5CkFXk` — unverified playback |
+| W-014 | Namib Desert waterhole | oryx | — | land | 2 | `ydYDqZQpim8` — unverified playback |
+| W-015 | Alpaca meadow | alpaca | — | land | 2 | `a_WjWhIsVVU` — unverified playback |
+| W-016 | Rescued sheep | sheep | — | land | 2 | `SnHke968zAA` — unverified playback |
+| W-017 | Rescued cattle | cow | — | land | 2 | `dKFwk3MDu74` — unverified playback |
+| W-018 | Tropical fruit feeders | toucan | — | perch | 2 | `WtoxxHADnGk` — unverified playback |
+| W-019 | Royal albatross | albatross | — | land | 2 | `Mm_zVDDUeNA` — unverified playback |
+| W-020 | Cloud forest hummingbirds | hummingbird | — | hover | 3 | `c3KfiiBTIvA` — unverified playback |
+| W-021 | Bald eagle nest | eagle | — | perch | 1 | `IVmL3diwJuw` — unverified playback |
+| W-022 | Pacific Flyway | duck | — | land | 2 | `1aPhtRjjzb0` — unverified playback |
+| W-023 | Osprey nest | osprey | — | perch | 1 | `_gIf6CYeDG8` — unverified playback |
+| W-024 | Sapsucker Woods | woodpecker | — | perch | 2 | `x10vL6_47Dw` — unverified playback |
+| W-025 | Boreal forest feeders | chickadee | — | perch | 3 | `wTVDrtShk7Y` — unverified playback |
+| W-026 | Burrowing owl nest | burrowingOwl | — | land | 2 | `ZGAf77sGw6Q` — unverified playback |
+| W-027 | Eurasian eagle-owl | eagleOwl | — | perch | 1 | `fMHC46EXp90` — unverified playback |
+| W-028 | White stork rescue | stork | — | land | 2 | `S46DdA8Mc4I` — unverified playback |
+| W-029 | White stork migration | stork | — | land | 2 | `S0oEvktgur4` — unverified playback |
+| W-030 | Little blue penguins | littlePenguin | — | land | 2 | `7V_7mzwjZaE` — unverified playback |
+| W-031 | Sea nettles | nettle | — | water | 3 | `eQ_foBERmzA` — unverified playback |
+| W-032 | Kelp forest | rockfish | — | water | 3 | `w3LjpFhySTg` — unverified playback |
+| W-033 | Sea otters | otter | — | water | 2 | `abbR-Ttd-cA` — unverified playback |
+| W-034 | Shark habitat | shark | — | water | 2 | `tEtg5Kg3voQ` — unverified playback |
+| W-035 | Open sea | tuna | — | water | 3 | `n_GpVsz4nHU` — unverified playback |
+| W-036 | Caribbean reef | butterflyfish | — | water | 3 | `IQH9o1FVz48` — unverified playback |
+| W-037 | Philippine coral reef | clownfish | — | water | 3 | `99aULx3GORo` — unverified playback |
+| W-038 | Penguin point | penguin | — | land | 2 | `HHp4rjhJsWI` — unverified playback |
+| W-039 | Tropical Pacific reef | tang | — | water | 3 | `DHUnz4dyb54` — unverified playback |
+| W-040 | American manatee | manatee | — | water | 1 | `06eWQscOHdo` — unverified playback |
+| W-041 | Wild Caribbean reef | butterflyfish | — | water | 3 | `Kf-x20Yq0_A` — unverified playback |
+| W-042 | Coral City | reefFish | — | water | 3 | `7i8ARjIeM2k` — unverified playback |
+| W-043 | Japanese sea otters | otter | — | water | 2 | `YonXVFE9C3g` — unverified playback |
+| W-044 | Pacific sea otters | otter | — | water | 2 | `9mg9PoFEX2U` — unverified playback |
+| W-045 | Northern fur seals & otters | furSeal | otter | water | 2 | `NqOmHpwMUxs` — unverified playback |
+| W-046 | Homosassa manatees | manatee | — | water | 1 | `Fz6sl9YJZE0` — unverified playback |
+| W-047 | Silver Springs manatees | manatee | — | water | 1 | `uWiJ9qCYxoo` — unverified playback |
+| W-048 | African penguin colony | africanPenguin | — | land | 2 | `NiwrvhQIHIo` — unverified playback |
+| W-049 | Underwater penguins | penguin | — | water | 2 | `KlVMg-8SIlw` — unverified playback |
+| W-050 | Harbour seals | seal | — | water | 2 | `T0xCKL_IXgk` — unverified playback |
+| W-051 | Underwater seal rehabilitation | seal | — | water | 2 | `DF3jShJmE2g` — unverified playback |
+| W-052 | Curaçao reef | tang | — | water | 3 | `P9gFih_9T6k` — unverified playback |
+| W-053 | Wahoo Bay reef | reefFish | — | water | 3 | `oBTGY6Ax870` — unverified playback |
+| W-054 | Mesoamerican reef wall | butterflyfish | — | water | 3 | `1zcIUk66HX4` — unverified playback |
+| W-055 | Flying foxes | flyingFox | — | roost | 2 | `EXSoa7sQTzQ` — unverified playback |
+| W-056 | Alligator wetland | alligator | — | land | 1 | `LHtzZf4T7xw` — unverified playback |
+| W-057 | Reptile house | snake | skink | land | 2 | `snakediscovery` — unverified playback |
+| W-058 | Ambassador animals | skink | serval | land | 2 | `XELu3xr35aY` — unverified playback |
+| W-059 | Rattlesnake research den | rattlesnake | — | land | 2 | Seasonal research; official site link retained |
+| W-060 | Giant flying foxes | flyingFox | — | roost | 2 | `Zahk-Cm0gqk` — unverified playback |
+| W-061 | Bracken Cave | freeTailedBat | — | roost | 3 | `jrIrspc_5RI` — unverified playback |
+| W-062 | Nocturnal woodland | badger | barnOwl | land | 2 | `bnQloTGd3OY` — unverified playback |
+| W-063 | Barn owl hide | barnOwl | — | perch | 1 | `q28Q9_qzqyg` — unverified playback |
+| W-064 | Blue-tongued skinks & sanctuary wildlife | skink | — | land | 2 | `kdsd6Z6PMy8` — unverified playback |
+
+### Representative provider subject references (2026-12-07)
+
+- [Monterey Bay Aquarium jelly cam](https://www.montereybayaquarium.org/cams-videos/live-cams/jelly-cam): sea nettles; provider explicitly labels off-hours recorded content.
+- [Monterey Bay Aquarium kelp forest](https://www.montereybayaquarium.org/visit/exhibits/kelp-forest): rockfish, leopard sharks and giant sea bass.
+- [Monterey Bay Aquarium open sea camera](https://www.montereybayaquarium.org/cams-videos/live-cams/open-sea-cam): tuna and other open-water species.
+- [Cornell Lab Panama Fruit Feeders](https://www.allaboutbirds.org/cams/panama-fruit-feeders): keel-billed toucans and other fruit-feeding birds.
+- [Cornell Lab FeederWatch](https://www.allaboutbirds.org/cams/cornell-lab-feederwatch/): woodpeckers and chickadees among other visitors.
+- [Alveus ambassadors](https://www.alveussanctuary.org/ambassadors): blue-tongued skink and serval representatives; rotating sanctuary camera may show other species.
+- [Project RattleCam](https://rattlecam.org/): research camera retained with seasonal-display designation; do not claim current live playback. 
+
+No provider ID replaced; these source references support selected model choices, not individual embedded stream verification. Full source and embedding authorization audit remains outstanding.
