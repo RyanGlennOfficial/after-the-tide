@@ -44,3 +44,7 @@ Original procedural digital camera body/lens/strap, five lab kiosk structures, v
 ## 3.0 targeted mesh repair
 
 Existing procedural habitat substrate boxes had exactly coplanar top faces with the underlying pavilion floor. Raised substrate/model pocket origin 45 mm, retained model ground offsets, adjusted aquatic upper bounds. Added NPC eyebrow meshes and expression parameters. No external assets or dependency changes. In-browser visual confirmation and broader overlap/mesh audit pending.
+
+## 3.1 collectible assets
+
+Procedural penny press housing, coin, crank and output meshes; copper-gradient canvas designs with names/emblems; album and certificate PNG export; four original carried souvenir models. Actual browser visual quality, export and animation acceptance pending. No external assets introduced.
