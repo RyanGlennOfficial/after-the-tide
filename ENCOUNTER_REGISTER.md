@@ -47,3 +47,7 @@ One-time regional penny completion $25, complete 40-design album $100. Positive 
 ## 3.2 recurring and hidden encounters
 
 `diver-reef`: Kelp forest, five-second nearby preparation, 32-second virtual swim, 45-second cooldown; recognizable photography subject. `duck-0`–`duck-4`: one independently discoverable physical rubber duck per district, optional friendly NPC hints, first discovery $3 and saved journal record. No additional livestream or promised unbuilt event.
+
+## 3.3 expansion activities
+
+`expedition-W-065` through `expedition-W-068`: photograph relevant simulated animal, return to roaming guest, $15 plus postcard each. New Horizons submitted-photo challenge: four species, $200. P41–P44: $2 each, $20 once for the complete expansion set. Original collection requirements unchanged.
