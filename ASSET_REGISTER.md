@@ -48,3 +48,7 @@ Existing procedural habitat substrate boxes had exactly coplanar top faces with 
 ## 3.1 collectible assets
 
 Procedural penny press housing, coin, crank and output meshes; copper-gradient canvas designs with names/emblems; album and certificate PNG export; four original carried souvenir models. Actual browser visual quality, export and animation acceptance pending. No external assets introduced.
+
+## 3.2 living-world assets
+
+Procedural staff task props, camera/cup props, compact utility cart with driver, virtual diver with fins/bubbles/cleaning tool, five duck variants, physical schedule boards. Existing lamp emission varies with visit time. No imported assets or new dependencies. Actual visual acceptance pending.
