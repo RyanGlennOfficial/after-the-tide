@@ -34,3 +34,7 @@ Existing 64 wildlife exhibit entries retain their names, geography and sources. 
 ## 2.6 — Day journey and public geography
 
 The day starts at 08:00 and advances by forward route high-water mark, not elapsed time. Morning Wildlands; noon-to-afternoon Aviary; afternoon World Ocean; dusk Hidden Kingdom; night Celestial Observatory. 21:00 completes the journey, with all regions still accessible. Quick travel forward advances the mark; revisits do not. New public resting places: Willow Garden (Wildlands), Canopy Rest Terrace (Aviary), Ocean Rest Court (World Ocean), Lantern Alcove (Hidden Kingdom), existing hilltop arrival terrace (Observatory). Willow Bridge connects Wildlands and Aviary over a scenic water feature. Added 23 physical directory signs, ten with location-specific maps. Map depicts actual coordinates and public attractions, not secret/unbuilt sites. Five repeatable keeper presentations coordinate with arrival, using existing ambassador experiences. No major district relocation or additional attraction claims.
+
+## 2.7 player and outfit inspection
+
+Five public outfit mirrors, one near the entrance of each district, all listed in the visitor map. A bouquet ($6) is sold by the existing Curiosity Shop; a canvas daypack ($12) by the existing Outfitters. No new shop building or wildlife attraction. Players can customize skin tone, hair color/style, shirt and trousers, cycle camera modes and pose; current clothing and carried items appear in the same avatar rig. No new lore.
