@@ -43,3 +43,7 @@ Nine permanent objectives: five bird types ($300), swimming penguin ($150), five
 ## 3.1 collecting rewards
 
 One-time regional penny completion $25, complete 40-design album $100. Positive social choices may yield one region-specific gift once per eligible NPC after affinity threshold. Symbolic adoption costs $30 farmyard/$50 exhibit animal and creates personalized record. Existing quests and feed restrictions unchanged.
+
+## 3.2 recurring and hidden encounters
+
+`diver-reef`: Kelp forest, five-second nearby preparation, 32-second virtual swim, 45-second cooldown; recognizable photography subject. `duck-0`–`duck-4`: one independently discoverable physical rubber duck per district, optional friendly NPC hints, first discovery $3 and saved journal record. No additional livestream or promised unbuilt event.
