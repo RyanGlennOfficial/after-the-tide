@@ -26,3 +26,7 @@ Current district lighting is not yet the forward-only morning-to-night clock. No
 ## 2.4 stability pass
 
 Existing geography, people, shops and encounter identities preserved. Observatory has two direct physical sky camera selector buttons; telescope rotates while dome remains stationary. No new lore or attractions introduced.
+
+## 2.5 wildlife pass
+
+Existing 64 wildlife exhibit entries retain their names, geography and sources. Foreground animals now have explicit primary/secondary types and local habitat pockets: land substrate, perches, roosts, dry penguin areas or aquatic depth limits. 30 / 25 / 56 / 19 model instances in Wildlands / Aviary / World Ocean / Hidden Kingdom. Existing six named farmyard animals and keeper encounters retained. Deeper personalities, animal names beyond existing farmyard, climbing, social interactions and full habitat redesign remain pending.
