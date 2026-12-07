@@ -66,3 +66,7 @@ Groundskeepers Morgan, Ellis, Sam, Casey and Avery make local public-area rounds
 ## 3.3 new horizons
 
 Four additional habitats occupy unused last-court sites in Wildlands, Great Aviary, World Ocean and Hidden Kingdom. New educational displays cover prairie restoration, feathers, cephalopods and pollination. Daisy, Robin, Nerissa and Pollen offer new habitat photo quests. Four commemorative pennies and a new field challenge extend the collection without changing the original reward thresholds.
+
+## 3.4 Moments Together
+
+The Lantern Wheel stands on the west side of the Wildlands near the far court. Visit for a panoramic ride, or return after nightfall. Moonlight Garden is on the observatory terrace, with benches, flowers, lamps and a tiered wishing fountain. Nearby Petals & Lanterns sells garden bouquets. Wishes are local private journal entries; no new animal habitats or sky sources.
