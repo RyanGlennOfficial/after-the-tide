@@ -9,7 +9,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | § | Requirement | Status | Evidence / remaining work |
 |---|---|---|---|
 | 1 | DEVELOPMENT DIRECTIVE | Implemented but untested | Master directive stored; phase-by-phase approval and documentation established. |
-| 2 | ABSOLUTE FEATURE PRESERVATION REQUIREMENT | Partially implemented | 2.4 backup preserved on backup/park-life-2.4-before-animal-overhaul; 2.5 exact wildlife/museum/sky and ISS data parity verified. Mock regression passed; desktop acceptance pending. |
+| 2 | ABSOLUTE FEATURE PRESERVATION REQUIREMENT | Partially implemented | 2.6 preserves exact wildlife/museum/sky, runtime animal registry and ISS configuration data; backup branch created from pre-change main. Mock regressions passed; browser acceptance pending. |
 | 3 | OVERALL GAME VISION | Partially implemented | Five districts, live viewing, shops, farmyard, NPCs, astronomy; substantial expansion pending. |
 | 4 | Livestreams Are a Foundational Feature | Partially implemented | All existing stream configurations preserved. 63 wildlife player configurations plus seasonal RattleCam research entry; current playback and permissions not individually verified. |
 | 5 | Every New Animal or Astronomical Exhibit Requires a New Stream | Not started | No new exhibits authorized; require verified relevant live source before future additions. |
@@ -33,16 +33,16 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 23 | Wildlife Intelligence and Individual Personalities | Partially implemented | 2.5 independent seeded rest/walk decisions and timing for walking animals. Named personalities, age/size/social decisions pending. |
 | 24 | Naturalistic Habitats | Partially implemented | 2.5 dedicated foreground model pockets, perches/roosts, dry penguin shelves, selective reef/kelp decoration, shallow simulated alligator pool, browse vegetation and polar rock details. Full naturalistic habitat redesign pending. |
 | 25 | Animal Audio | Partially implemented | 2.5 adds low-volume, intermittent synthetic local wolf/elephant/penguin and other appropriate cues while retaining district audio. Field recordings, full species coverage and listening tests pending. |
-| 26 | Realistic Park Geography | Partially implemented | Five connected districts, courts and paths; major geographic redesign pending. |
-| 27 | Progression-Based Time System | Not started | District lighting exists, but no persistent forward-only day progression. |
-| 28 | Suggested Daily Journey | Not started | Morning-to-night journey milestones pending. |
-| 29 | Arrival-Coordinated Scheduled Events | Not started | Arrival-scheduled events pending. |
-| 30 | Post-Finale Nighttime Exploration | Partially implemented | Free backtracking exists; finale/night persistence pending. |
-| 31 | Complete Park Map Redesign | Partially implemented | Schematic map and district jumps, not geographic brochure. |
-| 32 | Physical Handheld Map | Not started | Physical map and downloadable brochure pending. |
-| 33 | Physical Navigation and Signage | Partially implemented | Mounted signs and court hosts; comprehensive physical wayfinding pending. |
-| 34 | Toggleable Floating Labels | Partially implemented | Floating labels exist; category settings, presets and persistence pending. |
-| 35 | Cinematic Mode | Not started | Cinematic HUD mode pending. |
+| 26 | Realistic Park Geography | Partially implemented | 2.6 retains five districts and all attractions; adds four landscaped rest courts (8 seats/benches), scenic Willow Bridge crossing, linked existing side promenades, directory signs and mounted maps. Full nonlinear geography, lakes, service roads, hills and shortcuts still pending. |
+| 27 | Progression-Based Time System | Partially implemented | 2.6 persistent forward-only z-route high-water mark, 08:00–21:00, gradual clock and lighting interpolation, no idle or repeat progress; quick travel explicitly advances only forward; pagehide save. Simulated behavior checked; real-browser reload and visuals pending. |
+| 28 | Suggested Daily Journey | Partially implemented | 2.6 adapts existing order to morning Wildlands, midday Aviary, afternoon Ocean, dusk Hidden Kingdom and nighttime Observatory. Future attractions not built or scheduled. |
+| 29 | Arrival-Coordinated Scheduled Events | Partially implemented | 2.6 five arrival-triggered keeper presentations wrap existing animal encounters; 8 seconds of preparation only while nearby and exploring, repeatable on demand, no expiration. Full scheduled entertainment, feeding, diving and show systems pending. |
+| 30 | Post-Finale Nighttime Exploration | Partially implemented | 2.6 final route milestone sets night exploration without closing park; earlier regions remain accessible and clock never reverses. Simulated backtracking checked; planned fireworks/finale attractions pending. |
+| 31 | Complete Park Map Redesign | Partially implemented | 2.6 coordinate-derived illustrated map, actual exhibit locations, 165 searchable public entries, player and destination marker, optional obstacle-aware local route guidance, quick travel, schedule and zoom. Map labels/layout and route coverage require actual desktop review. |
+| 32 | Physical Handheld Map | Partially implemented | 2.6 first-person map held in modeled hands with unfolding animation, interactive map panel, PDF brochure download. Six-object PDF/xref structure checked with stub JPEG, actual print/browser appearance pending. |
+| 33 | Physical Navigation and Signage | Partially implemented | 2.6 23 public directory signs/boards including 10 mounted location-specific maps, plus existing signs and guides. Physical navigation and accessibility audit pending. |
+| 34 | Toggleable Floating Labels | Partially implemented | 2.6 Full/Minimal/Immersive presets (N), saved category settings for existing content; future photo/penny/transport controls reserved; NPC new-conversation marker and destination/distance settings. Visual and category coverage pending. |
+| 35 | Cinematic Mode | Partially implemented | 2.6 H cinematic toggle independently hides exploration HUD and restores previous preset. Photo system not yet implemented; modal interfaces remain usable. |
 | 36 | Greatly Expand the Zoo | Partially implemented | 64 existing wildlife exhibits; further expansion not yet authorized. |
 | 37 | Creative Exhibit Catalog | Not started | Catalog of 60 future creative exhibits; do not treat current similar scenery as completion. |
 | 38 | Observatory Preservation | Partially implemented | Existing observatory, telescope, sky screen and spacecraft terminal preserved; playback unverified. |
@@ -135,13 +135,13 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 125 | Relaxation and Scenic Exploration | Partially implemented | Benches, picnic tables and viewing; expanded relaxation pending. |
 | 126 | Weather and Environmental Changes | Not started | Weather pending. |
 | 127 | Balanced Gameplay Loop | Partially implemented | Purchases, quests, stamps and quiz rewards; integrated economy pending. |
-| 128 | Save System | Partially implemented | 2.4 keeps original save key and adds optional partial food, audio settings and mute state; preserves valid legacy unknown inventory IDs. Old-save compatibility, full browser reload and active quest persistence still require further testing. |
+| 128 | Save System | Partially implemented | 2.6 extends original save key with route high-water, night completion, attended presentations, navigation preferences and spoken-to flags. Existing save fields preserved; browser reload and migration verification pending. |
 | 129 | Performance Optimization | Partially implemented | 2.5 shared textured material cache, region-scoped model animation; browser performance and draw-call profiling pending. |
-| 130 | Interface and Accessibility | Partially implemented | 2.4 improves modal keyboard navigation, focus, close/relock behavior and adds 5 audio sliders; broader settings pending. |
-| 131 | Mandatory Functional Standards | Partially implemented | 2.5 final mock startup, 64 entries, 130 instances, 50 model types, primary/secondary coverage, placement/depth, animation and earlier interaction regressions passed. Real browser checks required. |
-| 132 | Mandatory Gameplay Testing | Partially implemented | 2.5 final 13 mock checks passed. Individual enclosure visual inspection, live playback, source authorization, sound quality, and real desktop testing still outstanding. |
-| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priority 1 implementation pass committed, browser acceptance outstanding. Priority 2 authorized: first animal overhaul implementation pass committed and simulated checks passed; full visual/species-source/behavior verification pending. Priority 3 not started. |
-| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 2.5 preservation verified; all configured source IDs and previous experiences retained, no new species exhibits or sources added. Six companion documents updated; limitations recorded. |
+| 130 | Interface and Accessibility | Partially implemented | 2.6 saved navigation settings, N/H shortcuts, searchable map, map zoom and navigation hints. Broader accessibility/graphics remapping pending. |
+| 131 | Mandatory Functional Standards | Partially implemented | 2.6 exact source/registry parity and 27 simulated runtime checks; PDF structure check. Real browser acceptance remains outstanding. |
+| 132 | Mandatory Gameplay Testing | Partially implemented | 2.6 final lightweight DOM/Three.js simulation passed 27 checks across day, map, navigation, arrival events, finale, all five districts and existing interactions. No actual WebGL browser or individual stream verification available. |
+| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priority 1 and 2 implementation passes committed, browser acceptance pending. Priority 3 authorized: 2.6 geography/progression implementation pass committed; larger geography, remaining scheduled events and real-world acceptance pending. Priority 4 not started. |
+| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 2.6 all source configurations and prior attractions retained, documented backup and regression evidence. No new wildlife or streams, no new dependencies. Remaining features tracked. |
 
 ## Preservation and regression gate
 
@@ -152,7 +152,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 - [ ] Individual exhibit, species/model, sound and livestream availability/authorization audit.
 - [ ] Actual interface, camera, purchase, animal, quest, PDF and save/reload regression checks.
 
-Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 authorized; Park Life 2.5 animal overhaul implementation pass complete, actual visual and source acceptance pending. Priority 3 awaits authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
+Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 authorized; Park Life 2.5 animal overhaul implementation pass complete, actual visual and source acceptance pending. Priority 3 authorized; Park Life 2.6 geography/progression implementation pass complete, acceptance pending. Priority 4 awaits authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
 
 ## Priority 1 — 2.4 regression results (2026-12-07)
 
@@ -169,3 +169,10 @@ Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 s
 - Identified and repaired a mixed-species count bug that duplicated secondary animals instead of instantiating primary fur seals, snakes and badgers. Verified primary and secondary model coverage after correction.
 - Representative provider subject cross-checks: Monterey Bay Aquarium, Cornell Lab, Alveus Sanctuary, Project RattleCam. These confirm habitat/subject compatibility for selected entries, not current embedded playback or permission of every ID.
 - Outstanding: real WebGL rendering and frame rate, animated mesh collision/ground contact, individual camera playback/source accuracy/authorization, deeper animal behavior and audio realism. No paid API, new external dependency, or new exhibit stream. Do not mark complete. Public deployment not independently verified.
+
+## Priority 3 — Park Life 2.6 regression results (2026-12-07)
+
+- Backup branch `backup/park-life-2.5-before-geography`; backup blob `cccd134dfc1727337ac7821e384a881d7ea3302d`; final game commit `61e6cc7550351d43eca5a8237b001ae5753d1e5c`. Exact preserved embedded wildlife/museum/sky data, animal registry and spacecraft sources. Existing 64 exhibit entries, 130 wildlife models, 50 model types, 30 museum installations, 76 NPCs, 8 shops, 10 missions, 14 stamps and original feed configurations retained.
+- 165 public searchable map entries, 23 directory signs including ten mounted static location maps, four added rest courts and existing hilltop arrival terrace, 44 benches total, five arrival-triggered keeper experiences.
+- 27 final mock-runtime checks passed: startup at 8am, 64/130 counts, mounted maps, idle/forward/backtrack and saved progression, physical map opening/folding/closing, destination and route selection, navigation modes, cinematic independence, event preparation/paused departure/ready/attendance, finale and backtracking, food, journal, keeper, quest and telescope. All five district stream budgets exercised in mock runtime. Brochure PDF six-object header/xref structure passed using a stub JPEG. Actual JPEG appearance/download, real rendering, source playback, performance and controls remain unverified.
+- Implemented time by forward-only longitudinal route progress, not a real-time clock; quick travel can advance this mark. Existing layout retained rather than wholesale relocation. Keeper events reuse existing interactive encounters; not new live animal feedings or entertainment shows. The night finale is a progression state, not fireworks. Future attraction categories have no current stations; map is a stylized coordinate-derived schematic, not a fully illustrated geographic brochure with all future features. No new dependencies or streams.
