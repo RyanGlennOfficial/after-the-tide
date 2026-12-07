@@ -15,3 +15,7 @@ Current code has ambient wandering and randomized call timing; no verified rare 
 ## 2.4 stability pass
 
 All existing missions, stamps, quizzes and keeper encounters preserved. Reset repairs and held-item interruption guards improve existing encounter state. No new random encounters, quest types, rewards or probabilities added.
+
+## 2.5 wildlife pass
+
+No guest encounters, reward logic, secret content or missions added/removed. Bounded wildlife rest/walk decisions and idle motions are ambient simulation, not yet random encounters or photograph objectives. Existing keeper, lost-doll, food, journal and telescope regression checks passed in simulated runtime.
