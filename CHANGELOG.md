@@ -54,3 +54,7 @@ Historical entries summarize previous work and are not blanket confirmations of 
 ## Park Life 2.8 — Under the Stars / Priority 5
 
 Enlarged fork-mounted Meridian telescope with independent rotation/elevation, eased motion and motor cue; stationary dome. Twelve direct controls and a simulated eyepiece with projected sky, 12–180x nominal magnification, eight training targets and saved observation log. Remote camera selection no longer forces player movement or telescope movement. Red path accents and evening signage. Added Sen SpaceTV-1 as a third spacecraft source; retained four original sky and two NASA feeds, all exhibits and interactions. Final game commit `880696e2c5b61c6d5a6f4bac908d43a2b13b00c6`; 27 simulated checks passed on d3e9c9cf; final syntax and source parity checked. Real rendering, control targeting, playback and permissions pending. No new library. Priority 6 not started.
+
+## 2.8.1 — Linked telescope direction
+
+Owner correction: telescope rotation drives the linked livestream screen. Previous/next controls slew the telescope to the relevant virtual direction; manual rotation selects the camera for the settled azimuth sector. Previous feed remains during motion, and unchanged sectors avoid reloading. All four sky and three spacecraft configurations retained. Nine focused simulated checks passed; actual playback/rendering pending. This supersedes 2.8 independent sky-camera selection.
