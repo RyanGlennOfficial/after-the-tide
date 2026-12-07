@@ -62,3 +62,7 @@ Ten copper-and-wood souvenir presses across five districts, four unique designs 
 ## 3.2 daily life
 
 Groundskeepers Morgan, Ellis, Sam, Casey and Avery make local public-area rounds. Ordinary visitors photograph exhibits and take refreshment breaks. One Wildlands utility cart shuttles along its short maintenance route. Aquarium visitors may see the recurring virtual diver in Kelp forest. Five schedule boards describe only existing activities. Captain Quack, Professor Quack, Scuba Quack, Count Quackula and Cosmic Quack are small hidden props with optional dialogue hints and journal records.
+
+## 3.3 new horizons
+
+Four additional habitats occupy unused last-court sites in Wildlands, Great Aviary, World Ocean and Hidden Kingdom. New educational displays cover prairie restoration, feathers, cephalopods and pollination. Daisy, Robin, Nerissa and Pollen offer new habitat photo quests. Four commemorative pennies and a new field challenge extend the collection without changing the original reward thresholds.
