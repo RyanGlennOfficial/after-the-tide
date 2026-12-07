@@ -40,3 +40,7 @@ During physical telescope rotation/tilt, the linked screen displays an opaque si
 ## 2.9 photography assets
 
 Original procedural digital camera body/lens/strap, five lab kiosk structures, viewfinder and synthesized shutter cue. JPEG files use actual rendered game geometry; no external animal photos or unlicensed video frames imported. IndexedDB is a built-in browser API, no new libraries. Remote iframe contents are excluded from JPEGs; existing exhibit display is rendered instead. Actual desktop capture and performance pending.
+
+## 3.0 targeted mesh repair
+
+Existing procedural habitat substrate boxes had exactly coplanar top faces with the underlying pavilion floor. Raised substrate/model pocket origin 45 mm, retained model ground offsets, adjusted aquatic upper bounds. Added NPC eyebrow meshes and expression parameters. No external assets or dependency changes. In-browser visual confirmation and broader overlap/mesh audit pending.
