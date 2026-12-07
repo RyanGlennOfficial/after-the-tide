@@ -56,3 +56,7 @@ Procedural staff task props, camera/cup props, compact utility cart with driver,
 ## 3.3 new procedural wildlife
 
 Bison shoulder hump, horns and beard; red-tailed hawk with russet tail and mottled breast; octopus with eight animated arms and suckers; four hovering bee models with translucent wings. Prairie plants, branch platform, rock grotto and educational honeycomb structure. Four new museum text displays. No imported models, libraries or media files; four provider-published remote YouTube sources. Actual rendering, proportions and mesh inspection pending.
+
+## 3.4 date-night assets
+
+Original procedural Ferris wheel with steel supports, 12 gondolas, illuminated rim, deck and steps; small terrace garden, fountain basin/water/drops, animated brass wishing coin; striped flower kiosk and flower props. Existing bouquet model reused. No external assets, new dependencies or external data transmission for wishes. In-browser rendering/visual acceptance pending.
