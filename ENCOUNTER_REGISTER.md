@@ -31,3 +31,7 @@ Existing keeper handoff, return and reward logic retained; actual held animal re
 ## 2.8 training observations
 
 Eight deterministic discovery IDs: moon, saturn, jupiter, orion, pleiades, albireo, andromeda, cassiopeia. Aim/track, center, settle and record. One saved record per target with virtual time and zoom; no payout or new quest. Existing encounters retained; no new random or social encounters.
+
+## 2.9 photography challenges
+
+Nine permanent objectives: five bird types ($300), swimming penguin ($150), five ocean types ($250), three Hidden Kingdom types ($200), five museum installations ($150), and four district species collections ($1,000 each). Submit at any Field Photo Lab; globally unique discovery ledger. No new random encounters or behavior claims. Existing quests unchanged.
