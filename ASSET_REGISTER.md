@@ -24,3 +24,7 @@ Original in-code geometry and material generation only: 50 distinct model types 
 ## 2.6 map and geography assets
 
 Original canvas-generated visitor map, ten mounted map textures, physical folding paper/hands, PDF brochure generated in browser from JPEG, existing procedural material palette for four rest courts, bridge/water, benches, signs, and lighting interpolation. No imported assets or external dependencies introduced. PDF header/xref structure verified with stub JPEG; actual browser canvas encoding, printed readability, graphics and performance pending.
+
+## 2.7 player assets and reflection dependency
+
+Original procedural articulated avatar, modeled skin/clothes/head/hair, wearable cap/scarf/jacket/necklace/binoculars/pins/backpack, red panda plush and bouquet, physical world-space journal/map/food/carry meshes. Existing camera-hand rig now uses appearance materials. Added official `three/addons/objects/Reflector.js` from existing pinned Three.js 0.170.0 import map, same MIT project licensing; 5 allocated 512×768 targets, at most one visible near player. No new external library version or paid API. Rendering, reflection appearance, CSS3D limitations and GPU profiling outstanding.
