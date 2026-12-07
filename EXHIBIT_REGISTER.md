@@ -380,3 +380,7 @@ SPACE-3: Sen SpaceTV-1 Earth in 4K from the ISS; YouTube ID `fO9e9jnhYK8`, provi
 ## 2.8.1 sky screen behavior
 
 The four existing sky feeds are assigned successive virtual azimuth sectors, in their original catalogue order. The physical telescope selects the feed by its settled direction. No source added or removed; these virtual directions do not represent precise real camera bearings. Actual playback remains unverified.
+
+## 2.9 photographic identity
+
+Existing W-001–W-064 model instance IDs used for wildlife photography. Named farmyard animals, visible keeper ambassador models, enclosure plaques, museum groups and photo labs registered as recognizable entities. Source data unchanged. Ray-based visibility checks implemented; accurate real-browser recognition and further categories pending.
