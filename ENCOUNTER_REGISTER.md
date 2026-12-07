@@ -51,3 +51,7 @@ One-time regional penny completion $25, complete 40-design album $100. Positive 
 ## 3.3 expansion activities
 
 `expedition-W-065` through `expedition-W-068`: photograph relevant simulated animal, return to roaming guest, $15 plus postcard each. New Horizons submitted-photo challenge: four species, $200. P41–P44: $2 each, $20 once for the complete expansion set. Original collection requirements unchanged.
+
+## 3.4 date-night activities
+
+`lantern-wheel`: $5 paid 50-second ride, E/Esc early return, photo mode available, completed ride count saved. `wishing-fountain`: $1 private wish, animated coin, journal entry, last 30 saved. Petals & Lanterns sells $6 carryable bouquets. Activities optional, available without quests or overhead markers, and no change to progression clock except normal walking. No new random encounter rewards.
