@@ -50,3 +50,7 @@ The Meridian Instrument physically points toward one of four local camera sector
 ## 2.9 photography
 
 Every visitor receives a free digital camera. Field Photo Labs in each district process discoveries and sell optional equipment; photos can become illustrated entries in the physical field journal. Existing wildlife, geography, characters and astronomy remain. No additional wildlife exhibit or livestream introduced.
+
+## 3.0 recurring visitor additions
+
+Wildlands: Rowan (curious), Beatrice (thoughtful), Hugo (cheerful), Wren (reserved). Aviary: Lark, Sylvia, Owen, Fern. Ocean: Marina, Felix, Pearl, Kai. Hidden Kingdom: Hazel, Silas, Opal, Rory. Observatory: Vega, Clara, Atlas, Celeste. Each group follows the same four personality archetypes by position. Guests roam bounded patrols near their assigned courts. Existing characters retained. Hidden quiz requests and evening Moon observation become discoverable through conversation/progression. Saved district/name relationship keys retain visits and affinity. Further distinctive character histories pending.
