@@ -42,3 +42,7 @@ Five public outfit mirrors, one near the entrance of each district, all listed i
 ## 2.8 observatory
 
 The existing Celestial Observatory houses the enlarged Meridian Instrument, physical control station, simulated eyepiece and independent remote sky screen. The spacecraft terminal retains both NASA configurations and adds Sen Earth views. Twilight red path accents and evening wayfinding complement the journey. Eight recordable training targets use illustrative fixed directions, not real astronomical positions. Existing characters and attractions retained.
+
+## 2.8.1 telescope linkage
+
+The Meridian Instrument physically points toward one of four local camera sectors, with its screen changing to the associated remote sky feed once the telescope settles. Local simulated orientation does not operate the providers' real instruments. Spacecraft terminal remains separate. Dome does not rotate.
