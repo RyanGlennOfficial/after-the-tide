@@ -277,3 +277,7 @@ Source: `index.html` at `88b999b03468c0f10da2974a63380c3dd5b1771e`. IDs below ar
 ## Inventory totals
 
 64 wildlife entries, 30 museum entries, four sky entries, two configured spacecraft camera sources. Six modeled farmyard animals and five ambassador encounters are gameplay experiences; related live-source coverage must be reviewed before calling them complete under the master directive.
+
+## 2.4 preservation check
+
+All 64 wildlife entries, 30 museum entries, four sky entries and two ISS configurations match the 2.3 backup data exactly. New enlarged viewing mode, retry and player error handling apply to configured camera entries. Current playback, authorization, model match, fallback content and individual provider validation remain outstanding. No stream or exhibit added or removed.
