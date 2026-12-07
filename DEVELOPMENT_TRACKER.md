@@ -45,14 +45,14 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 35 | Cinematic Mode | Partially implemented | 2.6 H cinematic toggle independently hides exploration HUD and restores previous preset. Photo system not yet implemented; modal interfaces remain usable. |
 | 36 | Greatly Expand the Zoo | Partially implemented | 64 existing wildlife exhibits; further expansion not yet authorized. |
 | 37 | Creative Exhibit Catalog | Not started | Catalog of 60 future creative exhibits; do not treat current similar scenery as completion. |
-| 38 | Observatory Preservation | Partially implemented | Existing observatory, telescope, sky screen and spacecraft terminal preserved; playback unverified. |
-| 39 | Nighttime Observatory Progression | Partially implemented | Night-themed district; arrival-coordinated opening pending. |
-| 40 | Giant Physically Moving Telescope | Partially implemented | 2.4 stops dome rotation per master §40; telescope still physically rotates. Tilt, magnification, motor sounds and mechanics pending. |
-| 41 | Physical Telescope Controls | Partially implemented | 2.4 physical previous/next sky-camera buttons directly rotate telescope; tilt, zoom, reset and continuous movement pending. |
-| 42 | Telescope-Linked Livestream Screen | Partially implemented | Four sky sources plus two configured ISS sources; playback and expanded source research pending. |
-| 43 | Functional Simulated Astronomical Viewing | Not started | No functional simulated eyepiece. |
-| 44 | Astronomical Discoveries | Partially implemented | Sky camera souvenir; astronomy discovery records pending. |
-| 45 | Observatory Atmosphere and Encounters | Partially implemented | Observatory environment, guests, benches and keeper; special encounters pending. |
+| 38 | Observatory Preservation | Partially implemented | 2.8 dome, linked screen, education, spacecraft terminal and previous sources retained. |
+| 39 | Nighttime Observatory Progression | Partially implemented | 2.8 dusk lighting and evening signage; staff routines pending. |
+| 40 | Giant Physically Moving Telescope | Partially implemented | 2.8 larger fork-mounted telescope with eased azimuth/elevation movement, motor cue and eyepiece zoom. |
+| 41 | Physical Telescope Controls | Partially implemented | 2.8 twelve direct physical buttons; continuous hold and actual targeting tests pending. |
+| 42 | Telescope-Linked Livestream Screen | Partially implemented | 2.8 retains four sky and two NASA feeds; adds Sen Earth views to spacecraft terminal; actual playback pending. |
+| 43 | Functional Simulated Astronomical Viewing | Partially implemented | 2.8 projected simulated eyepiece synchronized with actual telescope azimuth, elevation and zoom; illustrative fixed directions, not ephemeris. |
+| 44 | Astronomical Discoveries | Partially implemented | 2.8 eight training targets and saved deduplicated observation journal; photography and rewards pending. |
+| 45 | Observatory Atmosphere and Encounters | Partially implemented | 2.8 red path accents and mechanical status display; special encounters pending. |
 | 46 | Default Player Camera | Not started | No gameplay photography camera. |
 | 47 | Persistent Photo Gallery | Not started | No persistent photo gallery. |
 | 48 | Wildlife Photograph Recognition | Not started | No entity-based photo recognition. |
@@ -135,13 +135,13 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 125 | Relaxation and Scenic Exploration | Partially implemented | Benches, picnic tables and viewing; expanded relaxation pending. |
 | 126 | Weather and Environmental Changes | Not started | Weather pending. |
 | 127 | Balanced Gameplay Loop | Partially implemented | Purchases, quests, stamps and quiz rewards; integrated economy pending. |
-| 128 | Save System | Partially implemented | 2.7 optional appearance settings saved in original localStorage schema; existing inventory, progression, completed and audio/navigation retained. Full browser reload testing pending. |
+| 128 | Save System | Partially implemented | 2.8 astronomy observation records added to original save schema. |
 | 129 | Performance Optimization | Partially implemented | 2.7 activates at most one mirror render pass, cached bench positions and avoids redundant world book/map material updates. Real GPU profiling and mirror performance outstanding. |
 | 130 | Interface and Accessibility | Partially implemented | 2.7 appearance menu and camera shortcut choice (V/B/C/T), P poses. Broad input remapping/accessibility pending. |
-| 131 | Mandatory Functional Standards | Partially implemented | 2.7 24 simulated checks passed on 9e41c36a; final optimization fc4fb797 syntax-checked. Actual rendering required. |
-| 132 | Mandatory Gameplay Testing | Partially implemented | 2.7 mock startup and all 5 districts, camera cycle and boundary contraction, reflection wrapper, customization, purchases and held props, map/journal, keepers, seating, telescope, progression passed. Actual desktop mirror rendering, frame rate, playback and full collision audit outstanding. |
-| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priorities 1–3 implementation passes committed, acceptance pending. Priority 4 authorized: 2.7 avatar/physical interaction implementation pass committed, remaining reflection surfaces and features pending. Priority 5 not started. |
-| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 2.7 source/registry preservation verified, backup retained, additional products and five mirrors only; no wildlife/stream changes. Existing Three.js version retained with official Reflector addon. Companion documents updated; remaining limitations recorded. |
+| 131 | Mandatory Functional Standards | Partially implemented | 27 mock runtime checks passed; actual desktop testing remains required. |
+| 132 | Mandatory Gameplay Testing | Partially implemented | 2.8 simulated telescope, projection, source selector, observation log and previous gameplay regression checks passed; final follow-up syntax checked. |
+| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priority 5 implementation pass committed; actual browser acceptance and remaining astronomy features pending. Priority 6 not started. |
+| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | Original exhibit and source definitions retained; one new spacecraft source; no new library. |
 
 ## Preservation and regression gate
 
@@ -152,7 +152,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 - [ ] Individual exhibit, species/model, sound and livestream availability/authorization audit.
 - [ ] Actual interface, camera, purchase, animal, quest, PDF and save/reload regression checks.
 
-Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 authorized; Park Life 2.5 animal overhaul implementation pass complete, actual visual and source acceptance pending. Priority 3 authorized; Park Life 2.6 geography/progression implementation pass complete, acceptance pending. Priority 4 authorized; 2.7 player/physical interaction implementation pass complete, acceptance pending. Priority 5 awaits authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
+Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 authorized; Park Life 2.5 animal overhaul implementation pass complete, actual visual and source acceptance pending. Priority 3 authorized; Park Life 2.6 geography/progression implementation pass complete, acceptance pending. Priority 4 authorized; 2.7 player/physical interaction implementation pass complete, acceptance pending. Priority 5 authorized; 2.8 observatory implementation pass committed, acceptance pending. Priority 6 awaits authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
 
 ## Priority 1 — 2.4 regression results (2026-12-07)
 
@@ -182,3 +182,7 @@ Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 s
 - Backup branch `backup/park-life-2.6-before-player-overhaul`; original blob `1acbbf2751e4138505b429eff8e6bf07376c9b9b`. Exact embedded exhibit/museum/sky data, wildlife registry and ISS configurations match backup. No prior source removed. Final commit `fc4fb797ae06e35a47abfd142c6e9a54c283239f`.
 - 24 mock runtime checks on `9e41c36a71855e9758d1fddd9132a0ce7565044f` passed: startup, preserved model/NPC counts, rear/front/first-person views, wave pose, boundary contraction, five mirrors/single active, first-person visibility restore, skin/hand consistency and saved appearance, bouquet/plush/daypack, food priority and restore, world book and page turn, map body prop, keeper carry and return, seating, telescope and progression. Final follow-up caches static bench positions, avoids repeated texture updates and resets gait on jump; syntax-checked only.
 - Five mirrors at safe candidate locations, one per region: Wildlands (-11,17), Aviary (-11,237), Ocean (-11,391), Hidden Kingdom (-11,601), Observatory (-11,809); interactive approach. Map has 170 entries, catalog 22 items, 76 NPCs and 130 foreground wildlife models retained. Reflection test used a stub callback, not actual pixel output. The CSS3D livestream layer will not be captured by WebGL Reflector; no claims of window/water reflections. No photography capture, rides or penny machines in this phase. Public deployment and actual desktop graphics unverified.
+
+## Priority 5 — 2.8 regression results
+
+Backup: `backup/park-life-2.7-before-observatory`. Final game commit `880696e2c5b61c6d5a6f4bac908d43a2b13b00c6`. Exact original wildlife/museum/sky JSON, wildlife registry and original NASA spacecraft definitions preserved. 27 simulated checks passed on d3e9c9cf, including startup, counts, 12 controls, smooth rotation, elevation, zoom, fixed-coordinate projection, independent feed selection, log deduplication and saving, and previous food, journal, map, keeper and lost-doll interactions. Final follow-up synchronized background stars and updated plaques/signage; syntax and source parity checked. Real browser rendering, source playback and permissions, continuous hold controls, actual astronomy ephemeris, extra lunar/solar sources, staff routines, photography and special encounters remain outstanding.
