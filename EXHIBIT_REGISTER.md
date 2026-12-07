@@ -372,3 +372,7 @@ Exact prior exhibit JSON, wildlifeRegistry, sky and ISS source definitions retai
 ## 2.7 preservation check
 
 Exact embedded wildlife/museum/sky data, wildlifeRegistry and ISS configuration match 2.6 backup. No added or removed wildlife or astronomy stream. Five outfit mirrors are visitor amenities, not exhibits. The WebGL planar mirror does not capture the separate CSS3D video layer. Real playback and source verification remain outstanding.
+
+## 2.8 source addition
+
+SPACE-3: Sen SpaceTV-1 Earth in 4K from the ISS; YouTube ID `fO9e9jnhYK8`, provider https://www.sen.com/ and https://www.youtube.com/watch?v=fO9e9jnhYK8. Provider identifies a public livestream; actual embedding availability and authorization remain unverified. Selectable on existing spacecraft screen. Original 64 wildlife, 30 museum, four sky and two NASA configurations unchanged. Local simulated eyepiece complements existing sky screen and is explicitly labeled simulation.
