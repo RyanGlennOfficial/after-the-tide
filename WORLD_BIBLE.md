@@ -58,3 +58,7 @@ Wildlands: Rowan (curious), Beatrice (thoughtful), Hugo (cheerful), Wren (reserv
 ## 3.1 collecting
 
 Ten copper-and-wood souvenir presses across five districts, four unique designs per machine. Wildlands adoption desk offers symbolic adoption of existing individual virtual residents. Distinct district merchandise includes a sea otter plush, wooden owl, copper moon and ceramic mug. Existing guest interactions may yield a one-time small gift. No new animal habitats or external services.
+
+## 3.2 daily life
+
+Groundskeepers Morgan, Ellis, Sam, Casey and Avery make local public-area rounds. Ordinary visitors photograph exhibits and take refreshment breaks. One Wildlands utility cart shuttles along its short maintenance route. Aquarium visitors may see the recurring virtual diver in Kelp forest. Five schedule boards describe only existing activities. Captain Quack, Professor Quack, Scuba Quack, Count Quackula and Cosmic Quack are small hidden props with optional dialogue hints and journal records.
