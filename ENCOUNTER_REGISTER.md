@@ -39,3 +39,7 @@ Nine permanent objectives: five bird types ($300), swimming penguin ($150), five
 ## 3.0 social requests
 
 `social-<district>-<index>`: four new requests per district, based on existing animal photos, museum displays, court stamps, discovery quiz or Moon training observation. Quiz requests hidden until conversation; Moon request available from 19:00. Existing `visit-*` and `lost-*` retained, now concurrent. New rewards: photo $12 + postcard, museum $8 + guide, stamp $8 + pin, quiz $10 + badge, Moon $15 + star. Original $6 plus badge/doll retained. Quest completion ledger prevents repeated payout. Journal pinning limited to three HUD objectives, not active requests. Full real-browser route and reload testing pending.
+
+## 3.1 collecting rewards
+
+One-time regional penny completion $25, complete 40-design album $100. Positive social choices may yield one region-specific gift once per eligible NPC after affinity threshold. Symbolic adoption costs $30 farmyard/$50 exhibit animal and creates personalized record. Existing quests and feed restrictions unchanged.
