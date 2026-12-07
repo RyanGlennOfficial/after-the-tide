@@ -364,3 +364,7 @@ Each model ID is a procedural type, not an external GLTF asset or precise taxono
 - [Project RattleCam](https://rattlecam.org/): research camera retained with seasonal-display designation; do not claim current live playback. 
 
 No provider ID replaced; these source references support selected model choices, not individual embedded stream verification. Full source and embedding authorization audit remains outstanding.
+
+## 2.6 preservation / map registration
+
+Exact prior exhibit JSON, wildlifeRegistry, sky and ISS source definitions retained. Public map indexes existing exhibits/museum installations by actual world coordinates, with accessible approach-point selection; no additional animal or astronomy stream introduced. All 64 wildlife entries and 130 virtual foreground models retained. Individual source verification and visual inspection remain outstanding.
