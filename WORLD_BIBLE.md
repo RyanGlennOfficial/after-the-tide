@@ -38,3 +38,7 @@ The day starts at 08:00 and advances by forward route high-water mark, not elaps
 ## 2.7 player and outfit inspection
 
 Five public outfit mirrors, one near the entrance of each district, all listed in the visitor map. A bouquet ($6) is sold by the existing Curiosity Shop; a canvas daypack ($12) by the existing Outfitters. No new shop building or wildlife attraction. Players can customize skin tone, hair color/style, shirt and trousers, cycle camera modes and pose; current clothing and carried items appear in the same avatar rig. No new lore.
+
+## 2.8 observatory
+
+The existing Celestial Observatory houses the enlarged Meridian Instrument, physical control station, simulated eyepiece and independent remote sky screen. The spacecraft terminal retains both NASA configurations and adds Sen Earth views. Twilight red path accents and evening wayfinding complement the journey. Eight recordable training targets use illustrative fixed directions, not real astronomical positions. Existing characters and attractions retained.
