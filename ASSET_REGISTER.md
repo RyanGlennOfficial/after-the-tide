@@ -36,3 +36,7 @@ Original procedural telescope, mount, gears, buttons, red path accents, canvas s
 ## 2.8.3 — Telescope acquisition animation
 
 During physical telescope rotation/tilt, the linked screen displays an opaque simulated moving sky with dense translucent analog grain and scanlines. Stars and haze are projected from the instrument's actual changing azimuth/elevation. After a new camera sector is reached, the new player loads behind the acquisition layer; the layer fades over 260 ms when ready (minimum 500 ms, maximum 2.6 seconds of acquisition wait) or on reported error. Provider readiness is not proof of video playback. Same-sector adjustments retain the existing iframe, and the original stream audio is suppressed during the effect. One reusable canvas is used; leaving the observatory clears the effect. All existing camera configurations preserved; no new media dependencies. Twelve focused simulated transition checks passed, syntax and source parity verified. Game commit `af0ff941439606da7420f57678e09599580dfce5`. Real browser visual quality, performance and playback remain unverified.
+
+## 2.9 photography assets
+
+Original procedural digital camera body/lens/strap, five lab kiosk structures, viewfinder and synthesized shutter cue. JPEG files use actual rendered game geometry; no external animal photos or unlicensed video frames imported. IndexedDB is a built-in browser API, no new libraries. Remote iframe contents are excluded from JPEGs; existing exhibit display is rendered instead. Actual desktop capture and performance pending.
