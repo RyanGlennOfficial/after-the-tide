@@ -1,0 +1,24 @@
+# World Bible — After the Tide
+
+Baseline 2.3; existing fictional park, not a claim about real zoo facilities. Master vision: a destination, not a checklist. New lore and identities require implementation; do not advertise unbuilt attractions.
+
+## Geography
+
+- 01 • The Wildlands: 17 wildlife entries, 8 museum entries. Arrival plaza, The Curiosity Shop, Ice Cream Garden, Outfitters, Little Farmyard, picnic seating; Arrival plaza, Savannah overlook, Forest refuge.
+- 02 • The Great Aviary: 13 wildlife entries, 7 museum entries. Canopy Outfitters; Conservatory entrance, Canopy garden, Quiet bird court.
+- 03 • The World Ocean: 24 wildlife entries, 8 museum entries. Reef & Curios; Jellyfish gallery, Great ocean hall, Reef passage, Coastal life.
+- 04 • The Hidden Kingdom: 10 wildlife entries, 6 museum entries. Nocturne Café; Descent & research, Reptile gallery, Bat cavern.
+- 05 • The Celestial Observatory: 0 wildlife entries, 1 museum entries. Starlight Souvenirs; hilltop dome, telescope, sky display, spacecraft computer, benches.
+
+## Recurring characters and animals
+
+- Farmyard: Maple and Biscuit (goats), Clover and Marshmallow (sheep), Pip and Hazel (rabbits); Keeper Mara.
+- Encounter staff: Finn (rabbit), Ada (parrot), Coral (sea star), Rae (snake), Sol (rabbit). Current build models each holding its animal before transfer; distance/time return rules exist.
+- Shop attendants: Robin (gift shop), Jamie (ice cream).
+- Welcome guide, district guides, court hosts, resting and wandering guests. Current visitor names and scripts derive from arrays in index.html; stable individual identities and continuity require later overhaul.
+- Guest missions: escort a visitor to a favorite exhibit and recover a lost rabbit doll, one of each per district. Existing gold indicators and rewards retained.
+- Fourteen court stamps, five discovery quizzes, five keeper encounters.
+
+## Time, history and lore
+
+Current district lighting is not yet the forward-only morning-to-night clock. No established park historical chronology, secret rooms, running jokes or authored rare encounters verified in this baseline. See GAME_DESIGN.md for planned features. Keep private player-entered messages in local saves, not public repository.
