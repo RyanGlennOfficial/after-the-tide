@@ -23,3 +23,7 @@ No guest encounters, reward logic, secret content or missions added/removed. Bou
 ## 2.6 arrival-triggered presentations
 
 IDs `presentation-0`–`presentation-4`: Farmyard rabbit introduction; Canopy parrot talk; Sea star touch-tank talk; Snake ambassador talk; Evening keeper encounter. Each begins preparing when the visitor enters a 13 m radius in the appropriate district. Preparation counts 8 seconds of nearby unmodal exploration; leaving pauses the countdown. Ready events never expire and can be joined or repeated via existing keeper interactions. Attendance flag saved in journey state. Existing keeper first-completion rewards remain unchanged; no duplicate rewards or new random-event claims. Night journey completion is a progression milestone, not a new show. Simulated preparation, pause, ready and attendance checks passed; actual playthrough pending.
+
+## 2.7 player interactions
+
+Existing keeper handoff, return and reward logic retained; actual held animal represented on player body and first-person hands, with souvenir restored after return. Food, journal, map and sitting interactions preserved and checked in mock runtime. Outfit mirrors are deterministic public amenities (no reward), flowers and daypack are merchandise, poses are free player actions. No new quests, random events or probabilities.
