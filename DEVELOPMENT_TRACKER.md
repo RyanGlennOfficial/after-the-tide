@@ -9,22 +9,22 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | § | Requirement | Status | Evidence / remaining work |
 |---|---|---|---|
 | 1 | DEVELOPMENT DIRECTIVE | Implemented but untested | Master directive stored; phase-by-phase approval and documentation established. |
-| 2 | ABSOLUTE FEATURE PRESERVATION REQUIREMENT | Partially implemented | Backup branch and code inventory established; full actual-game regression remains pending. |
+| 2 | ABSOLUTE FEATURE PRESERVATION REQUIREMENT | Partially implemented | 2.3 backup blob verified; 2.4 preserves exact wildlife/museum/sky and ISS source data. Full desktop regression outstanding. |
 | 3 | OVERALL GAME VISION | Partially implemented | Five districts, live viewing, shops, farmyard, NPCs, astronomy; substantial expansion pending. |
 | 4 | Livestreams Are a Foundational Feature | Partially implemented | Existing configured sources retained; individual current playback unverified. |
 | 5 | Every New Animal or Astronomical Exhibit Requires a New Stream | Not started | No new exhibits authorized; require verified relevant live source before future additions. |
 | 6 | Mandatory Exhibit and Livestream Consistency | Partially implemented | Current procedural templates can mismatch species; audit and repair required. |
 | 7 | Central Exhibit Registry | Partially implemented | Baseline exhibit register derived from code; runtime IDs, model IDs and verification pending. |
 | 8 | Creative Livestream Integration | Partially implemented | Recessed windows and booths; unconventional integrations pending. |
-| 9 | Livestream Reliability | Partially implemented | Proximity loading, attribution, volume; availability, fallbacks and playback checks pending. |
-| 10 | Absolute Mouse and Control Requirements | Partially implemented | Panel auto release and attempted reacquire; actual browser controls not verified. |
-| 11 | Physical Buttons Must Directly Operate Objects | Partially implemented | Physical telescope console opens menu; direct physical controls outstanding. |
-| 12 | Universal Interaction Prompts | Partially implemented | Crosshair prompts, nearby guide and labels; universal object coverage unverified. |
+| 9 | Livestream Reliability | Partially implemented | 2.4 adds enlarged player, retry and provider-error message; all existing stream IDs preserved; actual playback, authorization, alternatives and Twitch audio still pending. |
+| 10 | Absolute Mouse and Control Requirements | Partially implemented | 2.4 central modal state, clears drag/keys, automatic mouse release and restore request, browser-policy resume fallback, keyboard focus and closure. Simulated checks passed; actual pointer-lock verification pending. |
+| 11 | Physical Buttons Must Directly Operate Objects | Partially implemented | 2.4 previous/next physical telescope buttons depress and directly switch camera; no redundant menu. Other controls and browser visual verification pending. |
+| 12 | Universal Interaction Prompts | Partially implemented | 2.4 contextual direct-button targeting and proximity/facing selection; no new universal object audit. |
 | 13 | Third-Person Camera Overhaul | Implemented but untested | V cycles 3 modes; collision and actual appearance unverified. |
 | 14 | Player Character Animation | Partially implemented | Procedural avatar and basic gait, seating, holding and consumption; broader animations pending. |
 | 15 | Player Reflections | Not started | No verified reflection system. |
-| 16 | Physical First-Person Interactions | Partially implemented | Food, animals, journal and feeding props; physical map/camera/flowers/penny mechanisms pending. |
-| 17 | Audio Balancing | Partially implemented | Synthetic district ambience, proximity audio and mute; gain balancing and independent sliders pending. |
+| 16 | Physical First-Person Interactions | Partially implemented | 2.4 fixes held-food reset/interruption and journal closure; physical map/camera/flowers/penny mechanisms remain pending. |
+| 17 | Audio Balancing | Partially implemented | 2.4 reduces continuous noise gain by 30%; adds saved master, environment/crowds, animal calls, interface and live audio sliders. No separate music/weather/attraction channels yet; actual listening test pending. |
 | 18 | Critical Animal Audit | Partially implemented | Procedural models present; visible species-level audit pending. |
 | 19 | Species-Accurate Animal Models | Partially implemented | Generic procedural animal models; species-accurate assets pending. |
 | 20 | Ground Contact and Habitat Boundaries | Partially implemented | Enclosure geometry and constrained farmyard; contact and aquatic boundaries unverified. |
@@ -47,8 +47,8 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 37 | Creative Exhibit Catalog | Not started | Catalog of 60 future creative exhibits; do not treat current similar scenery as completion. |
 | 38 | Observatory Preservation | Partially implemented | Existing observatory, telescope, sky screen and spacecraft terminal preserved; playback unverified. |
 | 39 | Nighttime Observatory Progression | Partially implemented | Night-themed district; arrival-coordinated opening pending. |
-| 40 | Giant Physically Moving Telescope | Partially implemented | Telescope and dome rotate; independent tilt, magnification, mechanics pending. |
-| 41 | Physical Telescope Controls | Partially implemented | Console/menu switches sky source; direct buttons pending. |
+| 40 | Giant Physically Moving Telescope | Partially implemented | 2.4 stops dome rotation per master §40; telescope still physically rotates. Tilt, magnification, motor sounds and mechanics pending. |
+| 41 | Physical Telescope Controls | Partially implemented | 2.4 physical previous/next sky-camera buttons directly rotate telescope; tilt, zoom, reset and continuous movement pending. |
 | 42 | Telescope-Linked Livestream Screen | Partially implemented | Four sky sources plus two configured ISS sources; playback and expanded source research pending. |
 | 43 | Functional Simulated Astronomical Viewing | Not started | No functional simulated eyepiece. |
 | 44 | Astronomical Discoveries | Partially implemented | Sky camera souvenir; astronomy discovery records pending. |
@@ -82,7 +82,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 72 | Functional Pressed Penny Machines | Not started | Pressed pennies pending. |
 | 73 | Unique Penny Designs | Not started | Penny designs pending. |
 | 74 | Pressed Penny Album | Not started | Penny album pending. |
-| 75 | Functional Shops | Partially implemented | Eight shops/counters and 20 items, basic use/equip/download; physical displays and verification pending. |
+| 75 | Functional Shops | Partially implemented | 2.4 guards stale purchase callbacks, validates shop stock catalog, preserves partial snack in save, clears held state on reset. Purchase/consume simulated tests passed; desktop shop UI and cosmetic rendering pending. |
 | 76 | Animal Feeding Experiences | Partially implemented | Farmyard approved feed, keeper encounters, reach animation; expanded feeding pending. |
 | 77 | Symbolic Animal Adoption | Not started | Symbolic adoption pending. |
 | 78 | Underwater Observation Tunnel | Not started | Underwater observation tunnel pending. |
@@ -135,13 +135,13 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 125 | Relaxation and Scenic Exploration | Partially implemented | Benches, picnic tables and viewing; expanded relaxation pending. |
 | 126 | Weather and Environmental Changes | Not started | Weather pending. |
 | 127 | Balanced Gameplay Loop | Partially implemented | Purchases, quests, stamps and quiz rewards; integrated economy pending. |
-| 128 | Save System | Partially implemented | Existing localStorage wallet, bag, equipped, completion and pet/feed counters; broader data and compatibility tests pending. |
+| 128 | Save System | Partially implemented | 2.4 keeps original save key and adds optional partial food, audio settings and mute state; preserves valid legacy unknown inventory IDs. Old-save compatibility, full browser reload and active quest persistence still require further testing. |
 | 129 | Performance Optimization | Partially implemented | Region visibility and feed limits; real browser profiling pending. |
-| 130 | Interface and Accessibility | Partially implemented | Basic interfaces and shortcuts; graphics/audio/accessibility settings pending. |
-| 131 | Mandatory Functional Standards | Partially implemented | Functional standards established; per-feature verification required. |
-| 132 | Mandatory Gameplay Testing | Partially implemented | Previous mock-runtime checks only; actual desktop playthrough outstanding. |
-| 133 | DEVELOPMENT PRIORITY ORDER | Implemented but untested | Priority order recorded; no gameplay phase individually authorized yet. |
-| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | Documentation baseline and preserved source; ongoing execution gates apply. |
+| 130 | Interface and Accessibility | Partially implemented | 2.4 improves modal keyboard navigation, focus, close/relock behavior and adds 5 audio sliders; broader settings pending. |
+| 131 | Mandatory Functional Standards | Partially implemented | 2.4 validated static source preservation and simulated 18 regression checks; actual gameplay tests remain required. |
+| 132 | Mandatory Gameplay Testing | Partially implemented | 2.4 mock runtime tested all 5 districts, menus, purchases, partial food, cosmetics, journal, keeper, lost quest, enlarged feed, telescope, audio UI and reset. Real desktop WebGL/playback test not available. |
+| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priority 1 authorized and in development; implementation pass 2.4 committed, browser verification and full livestream audit remain outstanding. Priority 2 not started. |
+| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 2.4 changes recorded; no existing source IDs, exhibits, quests or items intentionally removed; outstanding verification tracked. |
 
 ## Preservation and regression gate
 
@@ -152,4 +152,11 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 - [ ] Individual exhibit, species/model, sound and livestream availability/authorization audit.
 - [ ] Actual interface, camera, purchase, animal, quest, PDF and save/reload regression checks.
 
-Priorities 1–13: follow §133 in order; first authorized gameplay pass should address Priority 1 (preservation/stability), not broad feature additions. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
+Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 awaits the owner's next authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
+
+## Priority 1 — 2.4 regression results (2026-12-07)
+
+- Source parity: identical embedded wildlife/museum/sky JSON and ISS source definitions compared with backup; 64 wildlife entries, 30 museum entries, 4 sky and 2 ISS sources; 76 NPCs, 8 shops/counters, 20 items, 10 guest missions, 14 stamps in mock startup.
+- 18 checks passed in lightweight DOM/Three.js simulation on first 2.4 commit: startup, automatic pointer request, modal input clearing, stale purchase rejection, held food, partial bite saved, exactly-once consumption, journal turn cancellation, cosmetic ownership, E close, animal transfer, keeper return, lost mission, enlarged camera frame, frame cleanup, direct sky button, stationary dome, audio controls, reset cleanup. Follow-up interrupt/legacy inventory guards passed syntax validation only.
+- The real browser could not be accessed through the available unmetered route. Pointer lock, actual video playback/audio, 3D button targeting/appearance, rendering and performance remain unverified. Do not mark these as Tested and functioning based on simulation.
+- Remaining Phase I audit: source identity, current availability, authorization, model/species alignment, fallback alternatives, actual autoplay and audio in browser. No new exhibit or stream added.
