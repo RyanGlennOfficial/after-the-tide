@@ -27,3 +27,7 @@ IDs `presentation-0`–`presentation-4`: Farmyard rabbit introduction; Canopy pa
 ## 2.7 player interactions
 
 Existing keeper handoff, return and reward logic retained; actual held animal represented on player body and first-person hands, with souvenir restored after return. Food, journal, map and sitting interactions preserved and checked in mock runtime. Outfit mirrors are deterministic public amenities (no reward), flowers and daypack are merchandise, poses are free player actions. No new quests, random events or probabilities.
+
+## 2.8 training observations
+
+Eight deterministic discovery IDs: moon, saturn, jupiter, orion, pleiades, albireo, andromeda, cassiopeia. Aim/track, center, settle and record. One saved record per target with virtual time and zoom; no payout or new quest. Existing encounters retained; no new random or social encounters.
