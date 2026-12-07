@@ -49,7 +49,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 39 | Nighttime Observatory Progression | Partially implemented | 2.8 dusk lighting and evening signage; staff routines pending. |
 | 40 | Giant Physically Moving Telescope | Partially implemented | 2.8 larger fork-mounted telescope with eased azimuth/elevation movement, motor cue and eyepiece zoom. |
 | 41 | Physical Telescope Controls | Partially implemented | 2.8 twelve direct physical buttons; continuous hold and actual targeting tests pending. |
-| 42 | Telescope-Linked Livestream Screen | Partially implemented | 2.8 retains four sky and two NASA feeds; adds Sen Earth views to spacecraft terminal; actual playback pending. |
+| 42 | Telescope-Linked Livestream Screen | Partially implemented | 2.8.1 links settled telescope azimuth to four retained sky feeds; two NASA and one Sen spacecraft sources remain separate. Actual playback pending. |
 | 43 | Functional Simulated Astronomical Viewing | Partially implemented | 2.8 projected simulated eyepiece synchronized with actual telescope azimuth, elevation and zoom; illustrative fixed directions, not ephemeris. |
 | 44 | Astronomical Discoveries | Partially implemented | 2.8 eight training targets and saved deduplicated observation journal; photography and rewards pending. |
 | 45 | Observatory Atmosphere and Encounters | Partially implemented | 2.8 red path accents and mechanical status display; special encounters pending. |
@@ -186,3 +186,7 @@ Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 s
 ## Priority 5 — 2.8 regression results
 
 Backup: `backup/park-life-2.7-before-observatory`. Final game commit `880696e2c5b61c6d5a6f4bac908d43a2b13b00c6`. Exact original wildlife/museum/sky JSON, wildlife registry and original NASA spacecraft definitions preserved. 27 simulated checks passed on d3e9c9cf, including startup, counts, 12 controls, smooth rotation, elevation, zoom, fixed-coordinate projection, independent feed selection, log deduplication and saving, and previous food, journal, map, keeper and lost-doll interactions. Final follow-up synchronized background stars and updated plaques/signage; syntax and source parity checked. Real browser rendering, source playback and permissions, continuous hold controls, actual astronomy ephemeris, extra lunar/solar sources, staff routines, photography and special encounters remain outstanding.
+
+## Priority 5 owner correction — 2.8.1
+
+The telescope's actual horizontal movement determines which remote sky feed appears on its linked screen. Four virtual azimuth sectors correspond to the four preserved sky cameras. Previous/next target controls physically slew the instrument; manual rotation also changes the selected source when it settles in a different sector. Elevation and magnification refine the simulated eyepiece. The screen keeps its previous camera during movement and switches once on arrival, avoiding needless reloads. Dome/player remain stationary relative to telescope commands; spacecraft terminal independent. Commit `e9cf9049a1f5511eb790ffc44d46443ccd0682b1`; nine focused simulated tests passed, source parity and syntax checked. Actual deployed visual and playback testing pending. This supersedes any previous statement that sky camera selection is independent of telescope aim.
