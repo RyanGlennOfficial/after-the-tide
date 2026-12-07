@@ -11,3 +11,7 @@ Existing deterministic interactive experiences (not a random-event system):
 | stamp-* | Discovery trail | Interact with station | $2 | First collection only |
 
 Current code has ambient wandering and randomized call timing; no verified rare event framework, secrets, Easter eggs, probabilities or scheduled presentations. Maintain this register as encounters are implemented: stable ID, region, prerequisites, trigger, probability/cooldown, outcomes, reward, persistence, repeatability, asset dependencies and actual playtest evidence. No unbuilt encounter should be described to guests as accessible.
+
+## 2.4 stability pass
+
+All existing missions, stamps, quizzes and keeper encounters preserved. Reset repairs and held-item interruption guards improve existing encounter state. No new random encounters, quest types, rewards or probabilities added.
