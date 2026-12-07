@@ -134,7 +134,14 @@ if(index!==data[i].items.length)throw Error('Habitat plan mismatch '+i+': '+inde
 data[i].museum.forEach((it,j)=>{let c=courtPlans[i][j%courtPlans[i].length],side=Math.floor(j/courtPlans[i].length)%2?1:-1,xx=side*(v.w-10),zz=c.center+(Math.floor(j/(courtPlans[i].length*2))?5.3:-5.3);picture(p,xx,v.y,zz,side===1?-Math.PI/2:Math.PI/2,it,i)});
 }else{data[i].museum.forEach((it,j)=>picture(p,16,v.y,v.a+10+j*5,-Math.PI/2,it,i));}}
 
-function ramp(i){let a=zones[i],b=zones[i+1],p=new THREE.Group();scene.add(p);let len=b.a-a.b,dy=b.y-a.y,mid=(a.b+b.a)/2;let ramp=box(p,mats.path,0,(a.y+b.y)/2-.2,mid,12,.35,Math.hypot(len,dy));ramp.rotation.x=-Math.atan2(dy,len);for(let s of [-1,1]){beam(p,mats.wood,[s*6,a.y+1,a.b],[s*6,b.y+1,b.a],.12);for(let j=0;j<=5;j++){let t=j/5;box(p,mats.dark,s*6,a.y+dy*t+.5,a.b+len*t,.14,1,.14)}}}
+function ramp(i){let a=zones[i],b=zones[i+1],p=new THREE.Group();scene.add(p);let len=b.a-a.b,dy=b.y-a.y,mid=(a.b+b.a)/2,slope=Math.atan2(dy,len),y=(a.y+b.y)/2;
+let floor=box(p,i===1||i===2?mats.slate:mats.path,0,y-.2,mid,12,.35,Math.hypot(len,dy));floor.rotation.x=-slope;
+let underground=i===1||i===2;
+for(let s of [-1,1]){let wall=box(p,underground?(i===1?mats.aqua:mats.rock[1]):mats.limestone,s*6.05,y+(underground?3.9:1.3),mid,.7,underground?8:2.6,Math.hypot(len,dy)+.25);wall.rotation.x=-slope;
+beam(p,mats.coping,[s*6.05,a.y+(underground?7.8:2.62),a.b],[s*6.05,b.y+(underground?7.8:2.62),b.a],.17);
+for(let j=1;j<7;j++){let t=j/7,zz=a.b+len*t,yy=a.y+dy*t;if(underground){box(p,i===1?mats.tankGlow:mats.amber,s*5.57,yy+2.9,zz,.11,.24,.85)}else lamp(p,s*5.5,yy,zz)}}
+if(underground){let roof=box(p,i===1?mats.dark:mats.rock[2],0,y+8,mid,12.8,.6,Math.hypot(len,dy)+.5);roof.rotation.x=-slope;for(let j=1;j<7;j++){let t=j/7,zz=a.b+len*t,yy=a.y+dy*t;beam(p,mats.dark,[-5.8,yy+7.6,zz],[5.8,yy+7.6,zz],.22)}}
+}
 for(let i=0;i<4;i++)ramp(i);
 // The observatory has actual sightlines down the length of the modeled park.
 const ov=zones[4],op=groups[4],mid=(ov.a+ov.b)/2;const astro={...stars[0],museum:false};pavilion(op,astro,-17,ov.y,mid+5,Math.PI/2,4,0);obsScreen=exhibits.pop();obsScreen.zone=4;exhibits.push(obsScreen);telescope=group(op,0,ov.y+2.4,mid-3,0);cyl(op,mats.dark,0,ov.y+.8,mid-3,.65,1.6);let barrel=group(telescope,0,0,0);barrel.rotation.x=-.55;let tube=mesh(new THREE.CylinderGeometry(.54,.74,5,20),mats.cream,barrel,0,0,0);tube.rotation.x=Math.PI/2;let lens=cyl(barrel,mats.aqua,0,0,2.53,.5,.08);lens.rotation.x=Math.PI/2;collide(4,0,mid-3,2.5,3);
