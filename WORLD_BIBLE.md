@@ -22,3 +22,7 @@ Baseline 2.3; existing fictional park, not a claim about real zoo facilities. Ma
 ## Time, history and lore
 
 Current district lighting is not yet the forward-only morning-to-night clock. No established park historical chronology, secret rooms, running jokes or authored rare encounters verified in this baseline. See GAME_DESIGN.md for planned features. Keep private player-entered messages in local saves, not public repository.
+
+## 2.4 stability pass
+
+Existing geography, people, shops and encounter identities preserved. Observatory has two direct physical sky camera selector buttons; telescope rotates while dome remains stationary. No new lore or attractions introduced.
