@@ -32,3 +32,7 @@ Original procedural articulated avatar, modeled skin/clothes/head/hair, wearable
 ## 2.8 astronomy assets
 
 Original procedural telescope, mount, gears, buttons, red path accents, canvas status display and training eyepiece. Deterministic background directions, illustrated astronomical objects and synthetic motor sound. No imported asset or external library. Sen public YouTube source fO9e9jnhYK8 added via normal player; actual embedding permission and playback pending.
+
+## 2.8.3 — Telescope acquisition animation
+
+During physical telescope rotation/tilt, the linked screen displays an opaque simulated moving sky with dense translucent analog grain and scanlines. Stars and haze are projected from the instrument's actual changing azimuth/elevation. After a new camera sector is reached, the new player loads behind the acquisition layer; the layer fades over 260 ms when ready (minimum 500 ms, maximum 2.6 seconds of acquisition wait) or on reported error. Provider readiness is not proof of video playback. Same-sector adjustments retain the existing iframe, and the original stream audio is suppressed during the effect. One reusable canvas is used; leaving the observatory clears the effect. All existing camera configurations preserved; no new media dependencies. Twelve focused simulated transition checks passed, syntax and source parity verified. Game commit `af0ff941439606da7420f57678e09599580dfce5`. Real browser visual quality, performance and playback remain unverified.
