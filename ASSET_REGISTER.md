@@ -52,3 +52,7 @@ Procedural penny press housing, coin, crank and output meshes; copper-gradient c
 ## 3.2 living-world assets
 
 Procedural staff task props, camera/cup props, compact utility cart with driver, virtual diver with fins/bubbles/cleaning tool, five duck variants, physical schedule boards. Existing lamp emission varies with visit time. No imported assets or new dependencies. Actual visual acceptance pending.
+
+## 3.3 new procedural wildlife
+
+Bison shoulder hump, horns and beard; red-tailed hawk with russet tail and mottled breast; octopus with eight animated arms and suckers; four hovering bee models with translucent wings. Prairie plants, branch platform, rock grotto and educational honeycomb structure. Four new museum text displays. No imported models, libraries or media files; four provider-published remote YouTube sources. Actual rendering, proportions and mesh inspection pending.
