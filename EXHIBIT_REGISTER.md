@@ -376,3 +376,7 @@ Exact embedded wildlife/museum/sky data, wildlifeRegistry and ISS configuration 
 ## 2.8 source addition
 
 SPACE-3: Sen SpaceTV-1 Earth in 4K from the ISS; YouTube ID `fO9e9jnhYK8`, provider https://www.sen.com/ and https://www.youtube.com/watch?v=fO9e9jnhYK8. Provider identifies a public livestream; actual embedding availability and authorization remain unverified. Selectable on existing spacecraft screen. Original 64 wildlife, 30 museum, four sky and two NASA configurations unchanged. Local simulated eyepiece complements existing sky screen and is explicitly labeled simulation.
+
+## 2.8.1 sky screen behavior
+
+The four existing sky feeds are assigned successive virtual azimuth sectors, in their original catalogue order. The physical telescope selects the feed by its settled direction. No source added or removed; these virtual directions do not represent precise real camera bearings. Actual playback remains unverified.
