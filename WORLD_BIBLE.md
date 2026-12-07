@@ -46,3 +46,7 @@ The existing Celestial Observatory houses the enlarged Meridian Instrument, phys
 ## 2.8.1 telescope linkage
 
 The Meridian Instrument physically points toward one of four local camera sectors, with its screen changing to the associated remote sky feed once the telescope settles. Local simulated orientation does not operate the providers' real instruments. Spacecraft terminal remains separate. Dome does not rotate.
+
+## 2.9 photography
+
+Every visitor receives a free digital camera. Field Photo Labs in each district process discoveries and sell optional equipment; photos can become illustrated entries in the physical field journal. Existing wildlife, geography, characters and astronomy remain. No additional wildlife exhibit or livestream introduced.
