@@ -9,14 +9,14 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | § | Requirement | Status | Evidence / remaining work |
 |---|---|---|---|
 | 1 | DEVELOPMENT DIRECTIVE | Implemented but untested | Master directive stored; phase-by-phase approval and documentation established. |
-| 2 | ABSOLUTE FEATURE PRESERVATION REQUIREMENT | Partially implemented | 2.3 backup blob verified; 2.4 preserves exact wildlife/museum/sky and ISS source data. Full desktop regression outstanding. |
+| 2 | ABSOLUTE FEATURE PRESERVATION REQUIREMENT | Partially implemented | 2.4 backup preserved on backup/park-life-2.4-before-animal-overhaul; 2.5 exact wildlife/museum/sky and ISS data parity verified. Mock regression passed; desktop acceptance pending. |
 | 3 | OVERALL GAME VISION | Partially implemented | Five districts, live viewing, shops, farmyard, NPCs, astronomy; substantial expansion pending. |
-| 4 | Livestreams Are a Foundational Feature | Partially implemented | Existing configured sources retained; individual current playback unverified. |
+| 4 | Livestreams Are a Foundational Feature | Partially implemented | All existing stream configurations preserved. 63 wildlife player configurations plus seasonal RattleCam research entry; current playback and permissions not individually verified. |
 | 5 | Every New Animal or Astronomical Exhibit Requires a New Stream | Not started | No new exhibits authorized; require verified relevant live source before future additions. |
-| 6 | Mandatory Exhibit and Livestream Consistency | Partially implemented | Current procedural templates can mismatch species; audit and repair required. |
-| 7 | Central Exhibit Registry | Partially implemented | Baseline exhibit register derived from code; runtime IDs, model IDs and verification pending. |
+| 6 | Mandatory Exhibit and Livestream Consistency | Partially implemented | 2.5 replaces generic templates with named assignments for all 64 entries, including penguins, seals, manatees, otters, bats and reptiles. Mixed-camera subjects representative, not asserted exact live presence. Actual source-ID and visual verification pending. |
+| 7 | Central Exhibit Registry | Partially implemented | 2.5 name-keyed runtime registry W-001 through W-064 records primary/secondary model IDs, habitat modes, counts, provider/source and unverified status. More metadata, photography, merchandise and asset IDs pending. |
 | 8 | Creative Livestream Integration | Partially implemented | Recessed windows and booths; unconventional integrations pending. |
-| 9 | Livestream Reliability | Partially implemented | 2.4 adds enlarged player, retry and provider-error message; all existing stream IDs preserved; actual playback, authorization, alternatives and Twitch audio still pending. |
+| 9 | Livestream Reliability | Partially implemented | 2.4 retry, enlarged player and errors retained. 2.5 source-aware simulated foreground; provider-specific live/replay status and alternatives remain pending. |
 | 10 | Absolute Mouse and Control Requirements | Partially implemented | 2.4 central modal state, clears drag/keys, automatic mouse release and restore request, browser-policy resume fallback, keyboard focus and closure. Simulated checks passed; actual pointer-lock verification pending. |
 | 11 | Physical Buttons Must Directly Operate Objects | Partially implemented | 2.4 previous/next physical telescope buttons depress and directly switch camera; no redundant menu. Other controls and browser visual verification pending. |
 | 12 | Universal Interaction Prompts | Partially implemented | 2.4 contextual direct-button targeting and proximity/facing selection; no new universal object audit. |
@@ -25,14 +25,14 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 15 | Player Reflections | Not started | No verified reflection system. |
 | 16 | Physical First-Person Interactions | Partially implemented | 2.4 fixes held-food reset/interruption and journal closure; physical map/camera/flowers/penny mechanisms remain pending. |
 | 17 | Audio Balancing | Partially implemented | 2.4 reduces continuous noise gain by 30%; adds saved master, environment/crowds, animal calls, interface and live audio sliders. No separate music/weather/attraction channels yet; actual listening test pending. |
-| 18 | Critical Animal Audit | Partially implemented | Procedural models present; visible species-level audit pending. |
-| 19 | Species-Accurate Animal Models | Partially implemented | Generic procedural animal models; species-accurate assets pending. |
-| 20 | Ground Contact and Habitat Boundaries | Partially implemented | Enclosure geometry and constrained farmyard; contact and aquatic boundaries unverified. |
-| 21 | Animal Animation | Partially implemented | Simple idle/swim/gait animations; comprehensive behavior animations pending. |
-| 22 | Species-Specific Behavior | Partially implemented | Limited procedural behavior; species-specific repertoire pending. |
-| 23 | Wildlife Intelligence and Individual Personalities | Partially implemented | Named farmyard animals, basic wandering; full personalities and decision-making pending. |
-| 24 | Naturalistic Habitats | Partially implemented | Recessed habitat geometry and plants; richer species-appropriate habitat design pending. |
-| 25 | Animal Audio | Partially implemented | Synthesized district calls; species-specific recordings/spatial mapping pending. |
+| 18 | Critical Animal Audit | Partially implemented | 2.5 every registered wildlife exhibit instantiates foreground models in simulation; 130 model instances across 50 procedural types; actual visual inspection and rendering failures still outstanding. |
+| 19 | Species-Accurate Animal Models | Partially implemented | 50 procedural types with articulated bodies, textures, distinct silhouettes and markings. No imported rigs. Stylized anatomy, relative scale and visual quality need in-browser review. |
+| 20 | Ground Contact and Habitat Boundaries | Partially implemented | 2.5 uses Three.js Box3 origin correction, yaw-conservative footprint sizing, bounded horizontal travel and water depth limits. Approximate mock bounds pass, actual animated mesh collisions/grounding not fully verified. |
+| 21 | Animal Animation | Partially implemented | 2.5 individual rest/walk timing, gait, head/tail/ear/trunk motion, fin strokes, jelly pulsing, hovering, bat roost motion and reptile motion. Full behavioral animation set remains pending. |
+| 22 | Species-Specific Behavior | Partially implemented | 2.5 species-specific locomotion and idle variants; climbing, social play, grooming, nesting, feeding and other deeper behaviors not complete. |
+| 23 | Wildlife Intelligence and Individual Personalities | Partially implemented | 2.5 independent seeded rest/walk decisions and timing for walking animals. Named personalities, age/size/social decisions pending. |
+| 24 | Naturalistic Habitats | Partially implemented | 2.5 dedicated foreground model pockets, perches/roosts, dry penguin shelves, selective reef/kelp decoration, shallow simulated alligator pool, browse vegetation and polar rock details. Full naturalistic habitat redesign pending. |
+| 25 | Animal Audio | Partially implemented | 2.5 adds low-volume, intermittent synthetic local wolf/elephant/penguin and other appropriate cues while retaining district audio. Field recordings, full species coverage and listening tests pending. |
 | 26 | Realistic Park Geography | Partially implemented | Five connected districts, courts and paths; major geographic redesign pending. |
 | 27 | Progression-Based Time System | Not started | District lighting exists, but no persistent forward-only day progression. |
 | 28 | Suggested Daily Journey | Not started | Morning-to-night journey milestones pending. |
@@ -136,12 +136,12 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 126 | Weather and Environmental Changes | Not started | Weather pending. |
 | 127 | Balanced Gameplay Loop | Partially implemented | Purchases, quests, stamps and quiz rewards; integrated economy pending. |
 | 128 | Save System | Partially implemented | 2.4 keeps original save key and adds optional partial food, audio settings and mute state; preserves valid legacy unknown inventory IDs. Old-save compatibility, full browser reload and active quest persistence still require further testing. |
-| 129 | Performance Optimization | Partially implemented | Region visibility and feed limits; real browser profiling pending. |
+| 129 | Performance Optimization | Partially implemented | 2.5 shared textured material cache, region-scoped model animation; browser performance and draw-call profiling pending. |
 | 130 | Interface and Accessibility | Partially implemented | 2.4 improves modal keyboard navigation, focus, close/relock behavior and adds 5 audio sliders; broader settings pending. |
-| 131 | Mandatory Functional Standards | Partially implemented | 2.4 validated static source preservation and simulated 18 regression checks; actual gameplay tests remain required. |
-| 132 | Mandatory Gameplay Testing | Partially implemented | 2.4 mock runtime tested all 5 districts, menus, purchases, partial food, cosmetics, journal, keeper, lost quest, enlarged feed, telescope, audio UI and reset. Real desktop WebGL/playback test not available. |
-| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priority 1 authorized and in development; implementation pass 2.4 committed, browser verification and full livestream audit remain outstanding. Priority 2 not started. |
-| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 2.4 changes recorded; no existing source IDs, exhibits, quests or items intentionally removed; outstanding verification tracked. |
+| 131 | Mandatory Functional Standards | Partially implemented | 2.5 final mock startup, 64 entries, 130 instances, 50 model types, primary/secondary coverage, placement/depth, animation and earlier interaction regressions passed. Real browser checks required. |
+| 132 | Mandatory Gameplay Testing | Partially implemented | 2.5 final 13 mock checks passed. Individual enclosure visual inspection, live playback, source authorization, sound quality, and real desktop testing still outstanding. |
+| 133 | DEVELOPMENT PRIORITY ORDER | In development | Priority 1 implementation pass committed, browser acceptance outstanding. Priority 2 authorized: first animal overhaul implementation pass committed and simulated checks passed; full visual/species-source/behavior verification pending. Priority 3 not started. |
+| 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 2.5 preservation verified; all configured source IDs and previous experiences retained, no new species exhibits or sources added. Six companion documents updated; limitations recorded. |
 
 ## Preservation and regression gate
 
@@ -152,7 +152,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 - [ ] Individual exhibit, species/model, sound and livestream availability/authorization audit.
 - [ ] Actual interface, camera, purchase, animal, quest, PDF and save/reload regression checks.
 
-Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 awaits the owner's next authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
+Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 authorized; Park Life 2.5 animal overhaul implementation pass complete, actual visual and source acceptance pending. Priority 3 awaits authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
 
 ## Priority 1 — 2.4 regression results (2026-12-07)
 
@@ -160,3 +160,12 @@ Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 s
 - 18 checks passed in lightweight DOM/Three.js simulation on first 2.4 commit: startup, automatic pointer request, modal input clearing, stale purchase rejection, held food, partial bite saved, exactly-once consumption, journal turn cancellation, cosmetic ownership, E close, animal transfer, keeper return, lost mission, enlarged camera frame, frame cleanup, direct sky button, stationary dome, audio controls, reset cleanup. Follow-up interrupt/legacy inventory guards passed syntax validation only.
 - The real browser could not be accessed through the available unmetered route. Pointer lock, actual video playback/audio, 3D button targeting/appearance, rendering and performance remain unverified. Do not mark these as Tested and functioning based on simulation.
 - Remaining Phase I audit: source identity, current availability, authorization, model/species alignment, fallback alternatives, actual autoplay and audio in browser. No new exhibit or stream added.
+
+## Priority 2 — Park Life 2.5 regression results (2026-12-07)
+
+- Final game commit `0b8314e7da4452370d5cdc1aa610e3aeb057fe21`. Backup 2.4 blob `7ec4ce4f0e5ad27a18e57153843ada71c4e0fe26` verified. Exact embedded wildlife, museum, sky and spacecraft configuration parity.
+- 64 exhibit entries, 63 configured wildlife stream entries (one seasonal research display without embedded feed), 30 museum entries, four sky and two ISS source definitions unchanged. 130 simulated foreground models across 50 types; district counts 30 / 25 / 56 / 19. Existing 76 NPCs, 8 shops, 10 guest missions and 14 stamps unchanged.
+- 13 mock-runtime checks passed: startup, registry count, model count/types, primary and secondary assignments/approximate static bounds, penguin assignments, sea nettle pulsing, marine mammals, finite animation and bounded water model origins, food, journal, keeper return, lost quest and telescope. These tests use approximate geometry and DOM/Three.js stubs, not a real rendering engine.
+- Identified and repaired a mixed-species count bug that duplicated secondary animals instead of instantiating primary fur seals, snakes and badgers. Verified primary and secondary model coverage after correction.
+- Representative provider subject cross-checks: Monterey Bay Aquarium, Cornell Lab, Alveus Sanctuary, Project RattleCam. These confirm habitat/subject compatibility for selected entries, not current embedded playback or permission of every ID.
+- Outstanding: real WebGL rendering and frame rate, animated mesh collision/ground contact, individual camera playback/source accuracy/authorization, deeper animal behavior and audio realism. No paid API, new external dependency, or new exhibit stream. Do not mark complete. Public deployment not independently verified.
