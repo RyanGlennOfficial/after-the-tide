@@ -20,3 +20,7 @@ No external dependencies or media assets added. Existing procedural telescope bu
 ## 2.5 wildlife assets
 
 Original in-code geometry and material generation only: 50 distinct model types (including broad representative fish/bird types) and 130 instances assigned by wildlifeRegistry. Shared smooth sphere geometry and cached textured materials; procedural tubes, limbs, fins, beaks, horns, ears, tails and species markings. No GLTF/GLB, external model downloads, new libraries or paid APIs. Synthetic local cues extend existing Web Audio engine; no recorded animal sounds claimed. Real desktop rendering, performance, anatomical fidelity and audio review remain pending. See EXHIBIT_REGISTER.md for model assignments and representative provider references.
+
+## 2.6 map and geography assets
+
+Original canvas-generated visitor map, ten mounted map textures, physical folding paper/hands, PDF brochure generated in browser from JPEG, existing procedural material palette for four rest courts, bridge/water, benches, signs, and lighting interpolation. No imported assets or external dependencies introduced. PDF header/xref structure verified with stub JPEG; actual browser canvas encoding, printed readability, graphics and performance pending.
