@@ -54,3 +54,7 @@ Every visitor receives a free digital camera. Field Photo Labs in each district 
 ## 3.0 recurring visitor additions
 
 Wildlands: Rowan (curious), Beatrice (thoughtful), Hugo (cheerful), Wren (reserved). Aviary: Lark, Sylvia, Owen, Fern. Ocean: Marina, Felix, Pearl, Kai. Hidden Kingdom: Hazel, Silas, Opal, Rory. Observatory: Vega, Clara, Atlas, Celeste. Each group follows the same four personality archetypes by position. Guests roam bounded patrols near their assigned courts. Existing characters retained. Hidden quiz requests and evening Moon observation become discoverable through conversation/progression. Saved district/name relationship keys retain visits and affinity. Further distinctive character histories pending.
+
+## 3.1 collecting
+
+Ten copper-and-wood souvenir presses across five districts, four unique designs per machine. Wildlands adoption desk offers symbolic adoption of existing individual virtual residents. Distinct district merchandise includes a sea otter plush, wooden owl, copper moon and ceramic mug. Existing guest interactions may yield a one-time small gift. No new animal habitats or external services.
