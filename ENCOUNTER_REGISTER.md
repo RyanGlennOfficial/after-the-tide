@@ -1,0 +1,13 @@
+# Encounter Register — baseline 2.3
+
+Existing deterministic interactive experiences (not a random-event system):
+
+| ID pattern | Encounter | Trigger / prerequisite | Reward | Probability |
+|---|---|---|---|---|
+| visit-0..4 | Guest escort | Talk to marked guest, accept, accompany to exhibit | $6 + badge | Deterministic availability until completed |
+| lost-0..4 | Lost rabbit doll | Accept, locate prop, return to guest | $6 + doll | Deterministic availability until completed |
+| keeper-0..4 | Ambassador encounter | Talk to keeper, hold animal, return | $3 + badge | First completion only |
+| quiz-0..4 | Discovery challenge | Correct answer | $4 + district item | First completion only |
+| stamp-* | Discovery trail | Interact with station | $2 | First collection only |
+
+Current code has ambient wandering and randomized call timing; no verified rare event framework, secrets, Easter eggs, probabilities or scheduled presentations. Maintain this register as encounters are implemented: stable ID, region, prerequisites, trigger, probability/cooldown, outcomes, reward, persistence, repeatability, asset dependencies and actual playtest evidence. No unbuilt encounter should be described to guests as accessible.
