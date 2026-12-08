@@ -78,3 +78,7 @@ A new boardwalk branches east from Willow Bridge between the Wildlands and Great
 ## 3.6 Playful Memories
 
 Four carnival booths across the first four districts; Painted Paw Studio in Wildlands; Penguin Portraits in World Ocean; Starlight Portraits on the observatory terrace. All are optional public attractions with physical signs, no extra floating markers. Ocean visitors can suggest the penguin booth. These are decorative mascot/ceramic designs, not new animal habitats.
+
+## Ratlaw continuation directive
+
+Official park name Ratlaw Animal Sanctuary. Current five-district arrangement and Willow Lake retained pending physical eight-district remap. Owner's observations of reversed signs, blank views, misplaced mirrors and incomplete habitats override previous simulated acceptance. New parking/admission and cooperative multiplayer not yet built.
