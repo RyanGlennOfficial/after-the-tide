@@ -86,3 +86,7 @@ Official park name Ratlaw Animal Sanctuary. Current five-district arrangement an
 ## Ratlaw 3.8 timed day
 
 Ten scheduled presentation entries in existing five districts: rabbit, parrot, sea star, snake, evening keeper, elephant, giraffe, penguin, aquarium diver, and Lantern Trio jazz on the observatory terrace. Public schedule boards list times and offer directions. Visitors may request encores after scheduled time. Three musicians play original synthesized instrumental arrangements; some existing guests may route toward the stage.
+
+## Ratlaw 3.9.1 arrival forecourt
+
+Parking and admission extend south of the Wildlands; entrance guide and admission attendant, $5 day pass, legacy visitors complimentary. All visitor counters have assigned staff. No freestanding directories; use handheld map and relevant destination signage. Lantern Trio scheduled 8:40 PM with available encores.
