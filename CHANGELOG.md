@@ -187,3 +187,27 @@ Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear ca
 
 - Owner requests: louder jazz, physical instrument set-down and departure after the performance, no inaccessible items/objects behind walls, use open space before expanding. Backup `backup/ratlaw-3.10-before-accessibility-and-jazz`; final game commit `364852238150c37e849db4b9f66217276c10414d`. Jazz synthesis gain increased from 1.5 to 2.8 before attenuation, radius 38 to 48 m, live-feed ducking less aggressive; master/music/mute controls retained. Musicians lower instruments over 1.3 seconds, leave stage instruments behind, descend the stage and follow collision-checked exit/rest paths. Encore resets stage positions and instruments. Stage and daily schedule retain advertised performance time. Actual sound level and visible movement remain unverified.
 - New attraction placement requires a walkable route from a district public path. Counter map destinations favor actual front-side unobstructed approaches; benches use checked forward/side exits and two fountain benches rotated away from the basin. No further expansion in this pass. All 88 amenity locations had a sampled walkable approach in the initial full mock audit (admission/lakeside special geography checked by valid position rather than full route). Six blocked forward bench approaches identified. Final full mock confirms all 52 bench sit/stand cycles and all 39 physical counter fronts have valid unobstructed approaches, 56 staffed amenities, three musicians leaving stage and restoring instruments on encore, module startup, and no directory amenities. Exact wildlife, nine sky, museum and spacecraft source parity verified against 3.10. Individual mesh intersections, every loose item, actual pixels, real audio and entire-world navigation remain unverified; aquarium gap audit and broader remap pending.
+
+
+## Ratlaw 3.11.0 — Evening at Ratlaw
+
+- Added a personalized, branded admission ticket preview and downloadable PNG, saved with the admission record.
+- Added seasonal Hanukkah Festival of Lights gathering plus scheduled Moonlight Garden fountain show and fireworks finale. The events use modeled effects, map/schedule integration, journal attendance and original synthesized cues.
+- Multiplayer/co-op remain postponed under the current single-player scope. Full directive audit is not complete; see `DEVELOPMENT_TRACKER.md` for implemented, partial and outstanding work.
+
+
+### 3.11.1 — Hidden rooms
+
+- Added five walk-in themed rooms, collision enclosures and stable journal/reward discoveries.
+- Added a fictional-monitor camera-room interaction that links to existing configured public wildlife feeds.
+- Added a journal page for recent hidden finds and corrected duck-sighting totals to exclude letters and rooms.
+- Corrected the entry frame so its door leaf does not block the opening.
+- Kept the original single-player scope.
+
+
+### 3.12.0 — Visit keepsakes, gardens and weather
+
+- Added a print-ready downloadable visit scrapbook with saved discoveries, requests, presentations, wishes and selected saved photos.
+- Added saved custom bouquet choices and a matching hand-held 3D arrangement.
+- Added a timed Wildlands rain shower, animated rain, weather HUD, subtle overcast fog, synthesized water cues and a post-shower rainbow.
+- Discovered hidden rooms now appear in map search and map artwork; undiscovered rooms remain hidden.

@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current implementation: Ratlaw 3.12.0 on the 3.10.1 repository base.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -94,18 +94,18 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 84 | Park Transportation | Not started | Park transportation pending. |
 | 85 | Carnival Games | Partially implemented | 3.6 four physical carnival booths (ring toss, basketball, claw and balloon gallery), animated canvas games, three timed skill attempts per $2 entry, claw lateral controls, actual hit/miss, inventory prizes and one-time completion per round; ring and basketball props move in the world. In-world aiming/throwing and real-browser acceptance pending. |
 | 86 | Paint-Your-Own Pottery | Partially implemented | 3.6 Painted Paw Studio: five figurine designs, four individually configurable color regions, dots/stripes/plain pattern, live 2D preview, personalized names, $6 save, 40 persistent creations, downloadable PNG. Direct brush painting, 3D glazed figurines and seasonal designs pending. |
-| 87 | Flower Shop | Partially implemented | 3.4 physical Petals & Lanterns flower kiosk near Moonlight Garden, sells existing $6 carryable bouquet. Display flowers and striped awning; custom arrangement and personalized gift messages pending. |
+| 87 | Flower Shop | Implemented but untested | 3.12.0 Petals & Lanterns and the Curiosity Shop offer a saved custom arrangement: four color palettes, three wraps and three stem counts, physical hand-held bouquet model, $8 purchase, equip and reload persistence. Personalized gift messages and browser acceptance remain pending. |
 | 88 | Wishing Fountain | Partially implemented | 3.4 fountain interaction accepts private local written wish (120 characters), $1 coin toss, animated trajectory/splash cue, journal and persistent save (most recent 30). Scrapbook and real visual verification pending. |
-| 89 | Personalized Admission Tickets | Not started | Personalized tickets pending. |
+| 89 | Personalized Admission Tickets | Implemented but untested | 3.11.0 named day pass produces a branded personalized PNG with issue date and ticket ID; browser download not verified. |
 | 90 | Souvenir Photo Booths | Partially implemented | 3.6 two physical souvenir portrait booths (Ocean penguin and Observatory starlight), clone actual avatar with equipped cosmetics, three poses, three backdrops, three frames, optional caption, free preview and $3 saved JPEG. Existing photo storage and distinct filter, no research payout or multiplayer claim. Actual WebGL crop, visual quality and reload pending. |
-| 91 | Hidden Personal Messages | Not started | Host preparation/personal messages pending. |
-| 92 | Jukeboxes and Music | Not started | Jukebox/music pending. |
-| 93 | Hanukkah Celebration | Not started | Configurable Hanukkah celebration pending. |
-| 94 | Scheduled Entertainment | Partially implemented | 3.2 five physical daily schedule boards list actual arrival-triggered keeper presentations and recurring aquarium diver event with map destinations. Additional entertainment not implemented. |
+| 91 | Hidden Personal Messages | Partially implemented | 3.11.0 places five small handwritten-style notes at quiet, reachable benches. Messages personalize the salutation and save a discovery record; host-uploaded/personalized messages and downloadable letters remain pending. |
+| 92 | Jukeboxes and Music | Implemented but untested | 3.11.0 adds five physical, staffed district jukeboxes, four original synthesized instrumentals per cabinet, proximity-based playback and existing Music/master/mute controls. 3.11.0 also equips binoculars with a B-key magnified first-person wildlife view; actual browser visual acceptance remains outstanding. A T-key flashlight also equips a modeled hand prop and adjustable on/off spot light; browser light falloff remains unverified. Browser sound and placement remain unverified. |
+| 93 | Hanukkah Celebration | Implemented but untested | 3.11.0 seasonal Festival of Lights gathering appears during the Hebrew Hanukkah date window; modeled menorah, host, lighting sequence and synthesized cue. Browser rendering/audio pending. |
+| 94 | Scheduled Entertainment | Partially implemented | 3.2 keeper talks, diver, jazz plus 3.11.0 seasonal Hanukkah, fountain and fireworks events on the nightly schedule. Other events and browser acceptance remain. |
 | 95 | Keeper Talks and Animal Presentations | Partially implemented | Five supervised keeper encounters; scheduled presentations pending. |
-| 96 | Live Music | Not started | Live music pending. |
-| 97 | Illuminated Fountain Shows | Not started | Fountain shows pending. |
-| 98 | Evening Fireworks | Not started | Fireworks pending. |
+| 96 | Live Music | Partially implemented | 3.8 Lantern Trio performs an original scheduled synthesized set; 3.11.0 adds staffed physical jukeboxes with original district music. Actual browser audio remains unverified. |
+| 97 | Illuminated Fountain Shows | Implemented but untested | 3.11.0 evening fountain sequence animates the existing Moonlight Garden wishing fountain at its scheduled event; visual/audio acceptance pending. |
+| 98 | Evening Fireworks | Implemented but untested | 3.11.0 scheduled night finale animates colored sky bursts and synthesized audio; browser visuals/audio pending. |
 | 99 | Employee Routines | Partially implemented | 3.2 five new groundskeepers have collision-checked local routines between display approaches, sweeping/inspection gestures and props. Tasks alternate without player input and pause for conversation. More staff roles and service jobs pending. |
 | 100 | Keeper Vehicles | Partially implemented | 3.2 one compact driven maintenance cart in Wildlands on checked 14 m route, waits at endpoints and yields to nearby visitors. Delivery/unloading/boarding and broader service routes pending. |
 | 101 | Aquarium Divers | Partially implemented | 3.2 one recurring virtual diver in Kelp forest, 5 s arrival preparation, 32 s animated swim and tool motion, bubbles, exit and 45 s cooldown; photo recognition registered. Real visual inspection and more tank tasks pending. |
@@ -133,7 +133,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 123 | Beautiful Nighttime Environment | Partially implemented | 3.2 gradual increase in existing lamp emissive intensity at dusk; broader nighttime lighting pending. |
 | 124 | Distinct Environmental Identities | Partially implemented | Five district themes and audio; visual refinements pending. |
 | 125 | Relaxation and Scenic Exploration | Partially implemented | Benches, picnic tables and viewing; expanded relaxation pending. |
-| 126 | Weather and Environmental Changes | Not started | Weather pending. |
+| 126 | Weather and Environmental Changes | Partially implemented | 3.12.0 adds a progression-timed Wildlands shower, animated camera-relative rain, overcast fog, water cues and a post-shower rainbow with a saved first-sighting flag. Only one short scripted weather cycle; persistence, broader weather and browser visuals/audio remain pending. |
 | 127 | Balanced Gameplay Loop | Partially implemented | 3.1 adds inexpensive collectible purchases, one-time regional/full collection completion bonuses, adoption purchases and one-time social gifts. Prices chosen to fit current park economy; balancing pending. |
 | 128 | Save System | Partially implemented | 3.6 carnival best scores and play counts, pottery recipes and metadata saved in existing local save, portraits stored using existing photo IndexedDB. Simulated persistence paths verified; actual reload pending. |
 | 129 | Performance Optimization | Partially implemented | 2.9 JPEG width up to 1280px, 120 photos/24 MB cap, five-card gallery pagination and shutter-only recognition. Actual raycast/render latency and memory profiling pending. |
@@ -152,7 +152,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 - [ ] Individual exhibit, species/model, sound and livestream availability/authorization audit.
 - [ ] Actual interface, camera, purchase, animal, quest, PDF and save/reload regression checks.
 
-Priorities 1–13: follow §133 in order. Priority 1 authorized; Park Life 2.4 stabilization implementation pass complete, browser acceptance pending. Priority 2 authorized; Park Life 2.5 animal overhaul implementation pass complete, actual visual and source acceptance pending. Priority 3 authorized; Park Life 2.6 geography/progression implementation pass complete, acceptance pending. Priority 4 authorized; 2.7 player/physical interaction implementation pass complete, acceptance pending. Priority 5 authorized; 2.8 observatory implementation pass committed, acceptance pending. Priority 6 awaits authorization. Record changes, tests, blockers and any temporary regressions in CHANGELOG.md.
+The 2026-12-08 owner directive supersedes prior phase gating for this single-player sprint. Multiplayer and cooperative play are postponed indefinitely. Record changes, tests, blockers and temporary regressions in CHANGELOG.md.
 
 ## Priority 1 — 2.4 regression results (2026-12-07)
 
@@ -343,49 +343,49 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R76 | Living Employee Routines | Partially implemented | Five groundskeepers and local routines; more staff tasks and visible supplies pending. |
 | R77 | Aquarium Diver Encounters | Partially implemented | 3.8 diver begins on scheduled park clock and can replay on explicit request; other underwater tasks pending. |
 | R78 | Hidden Driveable Jeep | Missing | No driveable keeper Jeep. |
-| R79 | Secret Monitoring Room | Missing | No secret monitoring room. |
+| R79 | Secret Monitoring Room | Implemented but untested | 3.11.1 adds a walk-in camera room with labeled fictional internal monitors and optional configured wildlife-feed viewing; room placement, feed playback and browser interaction remain unverified. |
 | R80 | Functional Gag Items | Missing | Duck discoveries are not functional inventory gag items. |
 | R81 | Continue Cute and Funny Encounters | Partially implemented | Five hidden duck encounters and some gifts; broad library pending. |
-| R82 | Continue Secret Locations | Partially implemented | Penguin booth and duck secrets exist; other actual hidden rooms pending. |
+| R82 | Continue Secret Locations | Partially implemented | 3.11.1 adds five collision-enclosed, walk-in themed rooms (retired carriage, glasshouse, photo darkroom, sanctuary archives and camera room) with unique interiors and discovery-journal/reward handling. Additional listed spaces and browser access/visual acceptance remain pending. |
 | R83 | Encounter Technical Requirements | Partially implemented | Some stable IDs/cooldowns/discovery rewards; general encounter architecture pending. |
-| R84 | Fundamental Downloadable Document Overhaul | Partially implemented | Simple existing PDFs and PNG/JPEG exports; authentic artifacts not achieved. |
-| R85 | Admission Tickets | Partially implemented | 3.9.1 functional basic admission pass, personalization/download pending. |
+| R84 | Fundamental Downloadable Document Overhaul | Partially implemented | 3.12.0 adds a print-ready HTML visit scrapbook with escaped personalized text, saved discoveries, completed requests, attended shows, wishes and up to six saved images; the user can print it to PDF. Native multipage PDF and the remaining document catalog remain pending. |
+| R85 | Admission Tickets | Implemented but untested | 3.11.0 named day pass, branded PNG preview/download, issue date and ticket identifier; actual download and reload unverified. |
 | R86 | Adoption Certificates | Partially implemented | Personalized adoption PNG exists; actual photo/seal/signatures and realistic format pending. |
 | R87 | Wildlife Field Journals | Partially implemented | Physical journal and simple guide; full downloadable naturalist journal pending. |
 | R88 | Astronomy Documents | Partially implemented | Star keepsake and observation records; authentic astronomy documents pending. |
 | R89 | Pressed Penny Albums | Partially implemented | Numbered collector PNG export; authentic booklet art pending. |
 | R90 | Postcards | Partially implemented | Simple PDF postcard; two-sided personalized photo card pending. |
 | R91 | Other Downloadable Documents | Partially implemented | Some PDF/PNG/JPEG exports; full artifact overhaul pending. |
-| R92 | Date Scrapbook | Missing | No date scrapbook. |
-| R93 | Multiplayer Is Now an Authorized Development Priority | Missing | Authorized now; no actual second client or networking implemented. |
-| R94 | Free Multiplayer Infrastructure | Blocked by a technical dependency | Free-tier research, architecture selection, potential service setup and two-client access required; no paid service authorized. |
-| R95 | Private Multiplayer Rooms | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R96 | Independent Players | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R97 | Shared World Synchronization | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R98 | Shared Arrival Experience | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R99 | Player-to-Player Interactions | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R100 | Mandatory Player-to-Player Gifting System | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R101 | Inventory Item Exchanges | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R102 | Shared Shopping and Dining | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R103 | Shared Rides | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R104 | Shared Photography | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R105 | Two-Player Photo Booths | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R106 | Cooperative Quests | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R107 | Shared Discoveries and Random Encounters | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R108 | Multiplayer Dialogue | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R109 | Shared Morning-to-Night Progression | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R110 | Shared Scheduled Events | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R111 | Shared Observatory Experience | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R112 | Multiplayer Communication | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R113 | Shared Souvenirs and Scrapbooks | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R114 | Multiplayer Save and Ownership Integrity | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
-| R115 | Reconnection and Session Recovery | Missing | No online reconnect/session recovery. |
-| R116 | Reset Progress | Partially implemented | Confirmed reset exists, scope and multiplayer isolation/export pending. |
+| R92 | Date Scrapbook | Partially implemented | 3.12.0 provides a visit scrapbook download from the physical journal, suitable to open and print to PDF; dedicated date-night theme and native PDF export remain pending. |
+| R93 | Multiplayer Is Now an Authorized Development Priority | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R94 | Free Multiplayer Infrastructure | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R95 | Private Multiplayer Rooms | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R96 | Independent Players | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R97 | Shared World Synchronization | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R98 | Shared Arrival Experience | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R99 | Player-to-Player Interactions | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R100 | Mandatory Player-to-Player Gifting System | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R101 | Inventory Item Exchanges | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R102 | Shared Shopping and Dining | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R103 | Shared Rides | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R104 | Shared Photography | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R105 | Two-Player Photo Booths | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R106 | Cooperative Quests | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R107 | Shared Discoveries and Random Encounters | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R108 | Multiplayer Dialogue | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R109 | Shared Morning-to-Night Progression | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R110 | Shared Scheduled Events | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R111 | Shared Observatory Experience | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R112 | Multiplayer Communication | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R113 | Shared Souvenirs and Scrapbooks | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R114 | Multiplayer Save and Ownership Integrity | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R115 | Reconnection and Session Recovery | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R116 | Reset Progress | Partially implemented | Confirmed single-player reset exists; save export/recovery work remains. |
 | R117 | Persistent Progress | Partially implemented | 3.7.8 illustrated visual inventory uses unchanged inventory and equipment save data. Mock checks passed. |
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
-| R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.10.1 full simulated startup and accessibility checks passed; actual final browser rendering/audio pending. |
-| R120 | Mandatory Two-Client Multiplayer Testing | Blocked by a technical dependency | No multiplayer service or two actual clients configured. |
-| R121 | REVISED DEVELOPMENT PRIORITY ORDER | Implemented but requiring refinement | New priority sequence appended and active; Priority 1 initial reconciliation and Priority 2 first correction increment. |
+| R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.10.1 mocked startup/accessibility checks; 3.12.0 embedded-script syntax and focused mocked scrapbook/weather/bouquet checks. Browser launch unavailable in this environment, so actual gameplay, download, visual and audio checks remain pending. |
+| R120 | Mandatory Two-Client Multiplayer Testing | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R121 | REVISED DEVELOPMENT PRIORITY ORDER | Partially implemented | Current 2026-12-08 single-player sprint supersedes the older phase sequence; extensive world/content audit remains. |
 | R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development, docs and recovery branch; extensive remaining work. |
 
 ## Ratlaw 3.7 — first correction increment
@@ -453,3 +453,58 @@ Audit aquarium inter-tank gaps during remapping. Enclose unused non-circulation 
 
 - Owner requests: louder jazz, physical instrument set-down and departure after the performance, no inaccessible items/objects behind walls, use open space before expanding. Backup `backup/ratlaw-3.10-before-accessibility-and-jazz`; final game commit `364852238150c37e849db4b9f66217276c10414d`. Jazz synthesis gain increased from 1.5 to 2.8 before attenuation, radius 38 to 48 m, live-feed ducking less aggressive; master/music/mute controls retained. Musicians lower instruments over 1.3 seconds, leave stage instruments behind, descend the stage and follow collision-checked exit/rest paths. Encore resets stage positions and instruments. Stage and daily schedule retain advertised performance time. Actual sound level and visible movement remain unverified.
 - New attraction placement requires a walkable route from a district public path. Counter map destinations favor actual front-side unobstructed approaches; benches use checked forward/side exits and two fountain benches rotated away from the basin. No further expansion in this pass. All 88 amenity locations had a sampled walkable approach in the initial full mock audit (admission/lakeside special geography checked by valid position rather than full route). Six blocked forward bench approaches identified. Final full mock confirms all 52 bench sit/stand cycles and all 39 physical counter fronts have valid unobstructed approaches, 56 staffed amenities, three musicians leaving stage and restoring instruments on encore, module startup, and no directory amenities. Exact wildlife, nine sky, museum and spacecraft source parity verified against 3.10. Individual mesh intersections, every loose item, actual pixels, real audio and entire-world navigation remain unverified; aquarium gap audit and broader remap pending.
+
+
+## Ratlaw 3.11.0 — Evening at Ratlaw (2026-12-08)
+
+- Implemented a personalized day-admission ticket: visitor name entry at the staffed admission window, persisted name, branded preview and downloadable PNG with issue date and ticket identifier. Existing/legacy admission saves remain supported.
+- Added a seasonal Hanukkah Festival of Lights gathering using the Hebrew calendar date window (Kislev 24–30 and Tevet 1–2): physical menorah and lanterns, garden host, timed lighting, concise educational dialogue, synthesized musical cue, map destination and schedule listing. It is absent outside the festival window.
+- Added scheduled Moonlight Garden fountain sequence and an evening fireworks finale, with physical animated effects, event prompts, map directions, journal attendance, and original synthesized audio. Events begin on the park clock without player activation. No prerecorded footage or external media is used.
+- Added five physical district jukeboxes, each with four original synthesized melodies, each staffed. Selection starts nearby spatial playback and obeys the existing Music, master-volume and mute controls.
+- Made the existing birdwatching binoculars usable: equipping raises a modeled handheld pair, switches to magnified first-person view, adds an on-screen two-lens mask and supports B to raise/lower. It is disabled during rides, menus and camera capture.
+- Prior single-player content preserved. Directory signs remain removed. Multiplayer and co-op remain postponed.
+- Validation: `node --check` passes for the embedded application script and `git diff --check` passes. Runtime startup smoke check and actual browser rendering/audio, jukebox playback, flashlight beam, ticket download, save/reload and route feel remain to be verified. Controlled mocks passed binocular zoom/restore, camera-mode guard, jukebox note progression, and flashlight beam/view/hand-item toggle restoration. No dependencies or external assets added.
+- Still outstanding from the owner directive: park trains/trams, underwater tunnel, butterfly conservatory, interactive 3D pottery painting, comprehensive secret rooms, broad encounter-library implementation, weather simulation, scrapbook and several downloadable keepsakes, complete map redesign/aquarium-wall audit, and visual/audio/browser acceptance. This pass does not claim completion of the full directive.
+
+### Single-player sprint acceptance matrix
+
+This matrix reconciles the concrete feature lists in the 2026-12-08 directive. “Existing, partial” means code exists but the directive’s complete functional and browser acceptance standard has not been met. The 60-concept exhibit and 245 ambient / 75 dialogue encounter catalogs remain itemized in EXHIBIT_REGISTER.md and ENCOUNTER_REGISTER.md; their individual completion is not inferred from catalog presence.
+
+| Directive feature group | Current disposition |
+|---|---|
+| Personalized admission | Implemented in 3.11.0: named, saved pass; ticket preview and PNG export. Actual browser download not verified. |
+| Hanukkah, fountain, fireworks | Implemented in 3.11.0: seasonal Hanukkah event and nightly fountain/fireworks schedule with modeled effects/audio. Actual playback and visual acceptance pending. |
+| Jukeboxes | Implemented in 3.11.0: five physical, staffed stations; four original synthesized tracks each; proximity audio and volume controls. Actual playback and placement pending. |
+| Directory signs | Removed in 3.9.1 and retained absent in 3.10.1–3.12.0. Interpretive exhibit, business and event signs remain. |
+| Ferris wheel; swan boats; carnival games; pottery studio; portraits; wishing fountain | Existing, partial. Wheel and boats are rideable; carnival minigames are playable; pottery has a 2D customization and save flow; portrait booths and wishes persist. Third-person rides, hand-painted 3D pottery, full dining sequence and real browser interaction remain incomplete. |
+| Train and park trams; underwater observation tunnel; butterfly conservatory; wildlife documentary cinema; functional restaurants; driveable keeper Jeep | Outstanding. |
+| Custom flower arrangements; aquarium koi feeding; Hanukkah event; physical jazz set; fountain shows; fireworks | 3.12.0 adds a saved, color/wrap/stem-count bouquet maker and dynamic carry model. Aquarium koi feeding remains outstanding. Hanukkah/fountain/fireworks/jazz exist in part; audible and visual acceptance pending. |
+| Hillside viewfinder; beaver window; meerkat bubble; otter tunnel; treehouse aviary; canopy bridge; frog pond; insect hotel; ant wall; bee hive; butterfly nursery; jellyfish room; octopus enrichment; seahorse alcove; aquarium floor window; shark ceiling tank; restaurant habitat windows; veterinary nursery; waterfall cave; bird blind; rooftop habitat; duck island; moth garden; turtle bridge; submersible simulator; animal overpass; coral nursery; thermal viewing; eagle overlook | Reconcile item-by-item against EXHIBIT_REGISTER.md. Existing generic habitat models do not count as completion of these physical viewing experiences. Most requested architectural builds and livestream pairings remain outstanding. |
+| Falconry; armadillo ambassador; butterfly release; penguin/giraffe feeding; diver tasks; narrated keeper talks; nocturnal house; astronomer presentations; jazz; fountain and fireworks | Existing, partial. Keeper talks, diver and jazz are scheduled; several named events, genuine narration, live animal feeding behaviors and full start/end animation remain outstanding or unverified. |
+| Listed secret rooms and themed spaces | Five walk-in rooms now exist: retired carriage, greenhouse, photographer’s darkroom, archives and camera room, with unique interior meshes and saved discovery rewards. Additional monitoring-room functions, jazz lounge, museum, gift-shop back room, rooftop, cave, observatory platform, club, lost-and-found, break room, picnic area and viewpoints remain to build; real access and rendering are unverified. Five personal notes remain separate discoveries. |
+| Functional inventory objects | Existing camera, map, journal, food, camera equipment, carryables and selected toys have interactions. 3.11.0 binoculars can be equipped and raised with B for first-person optical magnification and a physical viewfinder; browser view acceptance pending. A purchasable, hand-carried trail flashlight has a real camera-directed spot beam and T-key toggle; browser light rendering remains pending. Specimen microscope, periscope, magnifier, sound toys, portable telescope, radio, mechanical bird, fortune dispenser, train controller, filters and wearable hat need individual reconciliation and implementation. |
+| 245 ambient events; 75 dialogue encounters | Not complete. Existing patrols, five duck discoveries, selected guest reactions and keeper routines are not substitutes for the full catalogs. Individual entries remain in ENCOUNTER_REGISTER.md; contextual/time/weather/inventory triggers and cooldown validation remain open. |
+| Living NPC world; staff all counters; borrowed animals; food/eating; journal; seating orientation | Staffed service counters, roving quest guests, animal return limits, visible eating, temporary smiles, witnessed comments, physical journal and corrected bench orientation exist in part. Full behavior, animation, dialogue follow-ups and visual acceptance remain open. |
+| Observatory | Existing physical telescope, nine camera stations, projected acquisition/static effect, simulated eyepiece and saved observations. True ephemerides, additional observatory staff/presentations, additional source verification, browser playback and the complete short accessible return-route acceptance remain open. |
+| Downloadable souvenirs and scrapbook | Admission ticket and 3.12.0 visit scrapbook are downloadable; scrapbook includes saved memories and up to six photos and can be printed to PDF. Adoption, guide, stars, postcards, penny album and photographs have partial exports. Receipts, attraction tickets, memberships, event programs, botanical guide, awards, certificates, letters, seasonal cards and park passport remain missing or superficial. |
+| Weather and nighttime environment | Time-based sky, fog and lighting plus one timed rain shower, animated rain, overcast fog, rain cues and a post-shower Wildlands rainbow. Multiple weather types, repeatable/dynamic forecasting, rain shelter effects, wet surfaces, broader nighttime lighting and actual browser acceptance remain outstanding. |
+| Audio and education | Original jazz and jukebox synthesis plus existing environmental cues. Actual browser audio, narrated talks, complete attraction and species-specific audio, full licensed/authorized livestream source verification, documentary playback and complete conservation/natural history content remain outstanding. |
+| Geography, map, paths and mesh polish | Parking forecourt, Starlight Walk, Willow Lake, benches, signs and several approach checks exist. Full circular redesign, aquarium gap-by-gap closure, district architecture, comprehensive collision/mesh audit, interaction accessibility and real rendered navigation acceptance remain outstanding. |
+| Save/progression; controls; complete park visit | Existing local save, quests, photo gallery, journal, park clock, access controls, arrival, evening exploration and observatory exist in part. Full persistence audit, end-to-end visit test and downloadable scrapbook finish remain outstanding. |
+| Multiplayer/co-op/networking | Postponed indefinitely by the current owner directive; no implementation or infrastructure work is in scope. |
+
+
+## Ratlaw 3.11.1 — Hidden Rooms (first sprint pass)
+
+- Added five walk-in, collision-enclosed rooms placed by existing route and obstruction checks: a retired visitor carriage, rescued-seedling glasshouse, photographer’s darkroom, sanctuary archives and camera room. The entry is left physically open, and the door is modeled swung clear of the approach. Each room has themed interior geometry, a physical E interaction, stable discovery ID, journal record and one-time $5 sanctuary-credit reward. The camera room labels its internal displays fictional and opens configured public feeds only through existing feed handling.
+- Kept the five separate personalized bench letters and five rubber-duck finds. Room discoveries share the persisted discovery journal; a new journal page lists the latest hidden finds, and rubber-duck progress now counts only duck sightings.
+- Validation: embedded ES module syntax and `git diff --check` pass. No new assets or dependencies. Real startup, room-by-room routing/collision, screen layout, stream playback and visual quality remain unverified because the browser runtime is unavailable in this workspace. This is an initial secret-room foundation, not completion of the extensive room catalog or full game.
+
+
+## Ratlaw 3.12.0 — Visit Keepsakes, Gardens & Weather (second sprint pass)
+
+- The journal now offers a downloadable, print-ready HTML visit scrapbook. It gathers the visitor name, park-time/progression summary, recent discoveries, completed guest requests, attended presentations, recent wishes and up to six locally saved photos. User-provided text is HTML-escaped; photo embeds are restricted to stored base64 JPEG/PNG data. The file is self-contained and can be printed to PDF. Native paginated PDF remains future work.
+- Petals & Lanterns and the Curiosity Shop now open a bouquet maker: four flower palettes, three wrapper colors and three stem counts. A completed $8 purchase equips and saves a modeled bouquet; reload retains the design.
+- A short one-time shower now runs in the Wildlands during the route’s late-morning progression window. It uses 320 camera-relative animated rain streaks, overcast fog and existing synthesized water cues; the following route window shows a six-band rainbow. The first sighting is saved in journey events. This is one scripted cycle, not a general weather simulator.
+- A hidden room enters the map/search list only after discovery; a saved discovery is included on map load without revealing it early.
+- Validation: embedded ES module syntax, `git diff --check`, focused mocked checks for weather state/visibility/saved first sighting, bouquet customization/purchase/equip/save, and scrapbook output/escaping/content all pass. Browser rendering, pointer interaction, actual download/print, saved reload, photo persistence and audio playback remain unverified. Multiplayer/co-op remain out of scope.
