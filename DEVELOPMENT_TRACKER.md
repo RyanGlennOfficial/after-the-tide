@@ -273,12 +273,12 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R6 | Opening Arrival Cutscene | Missing | No vehicle arrival cutscene. |
 | R7 | Functional Parking Lot and Admission | Missing | No parking district or enforced admission. |
 | R8 | Remove Unnecessary Words and Clarifications | Partially implemented | Removed several intrusive camera disclaimers and stale intro copy; entire text corpus still needs editorial audit. |
-| R9 | Every Control Must Have a Keybinding | Partially implemented | 3.7 F1, Q, Y, O, U, Z, F11, X, bracket keys and Space jump; legacy K/G/L/P mappings retained; every attraction and modal key still needs walkthrough. |
+| R9 | Every Control Must Have a Keybinding | Partially implemented | Hold Space repeats grounded jumps; shutter unchanged. Six focused checks passed. |
 | R10 | Simplify the HUD | Implemented but requiring refinement | 3.7 persistent bottom instruction strip replaced by controls button; key labels added. Visual check pending. |
 | R11 | Absolute Mouse Handling Requirement | Untested in actual gameplay | Modal lock/unlock and resume fallback present; every interface needs browser test. |
-| R12 | Jumping | Implemented but requiring refinement | 3.7 grounded vertical jump, gravity, height cap, no repeated jump, horizontal collisions retained and bent-leg pose. Focused tests only. |
-| R13 | Interaction Detection Overhaul | Partially implemented | 3.7 crosshair projection, ranges, approximate collider LOS; precise mesh occlusion and crowded playtest pending. |
-| R14 | Physical Buttons Must Directly Operate Objects | Partially implemented | Telescope buttons direct; penny crank, games and other equipment still use panels. |
+| R12 | Jumping | Partially implemented | Repeat jumps while held, no midair jump, stops on release after landing; simulation passed. |
+| R13 | Interaction Detection Overhaul | Partially implemented | Moderate size-based tolerance, actual counter-front anchors, distance and approximate obstruction retained; simulated checks passed. |
+| R14 | Physical Buttons Must Directly Operate Objects | Partially implemented | Repeat-use shops/booths, purchase-again, reset/cancel guards. Physical machine operation still partial. |
 | R15 | Exhibit Information Interaction | Implemented but requiring refinement | Physical plaque and separate liveview targets; real screen alignment/LOS untested. |
 | R16 | Third-Person Camera | Untested in actual gameplay | Existing three-state view cycle, avatar and camera clearance; rides first-person only. |
 | R17 | Player Reflections | Partially implemented | Five Reflector mirrors; labels/prompts removed. Placement, windows and water reflections pending. |
@@ -289,15 +289,15 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R22 | Eliminate Visible Voids | Untested in actual gameplay | Boundary walls/trees exist; elevated void audit pending. |
 | R23 | Comprehensive World Object Placement Audit | Untested in actual gameplay | Placement helpers and simulated clearance checks do not establish visual orientation or accessibility. |
 | R24 | Fill Empty Areas | Partially implemented | Rest courts and lake added; meaningful empty-area audit pending. |
-| R25 | Correct All Signs | Broken | Owner reports reversed signage. Full orientation audit pending. |
+| R25 | Correct All Signs | Partially implemented | Reverse-facing sign texture added, reverses left/right arrows. Full sign orientation audit pending. |
 | R26 | Appropriate Mirror Placement | Partially implemented | Mirror sign and prompt removed; relocation to believable facilities pending. |
 | R27 | Appropriate Glass Enclosures | Partially implemented | Pavilion glass planes present; enclosure geometry/reflective quality pending. |
 | R28 | Complete Map Redesign | Partially implemented | Map matches some existing layouts, must follow remap. |
-| R29 | Physical Handheld Map | Partially implemented | Held rig plus conventional panel remains; standalone physical reading required. |
-| R30 | Repair Journal Clipping | Broken | Owner reports clipping; page/hand/camera repair pending. |
+| R29 | Physical Handheld Map | Partially implemented | Physical map default; detailed map toggle and separate depth rendering. Visual acceptance pending. |
+| R30 | Repair Journal Clipping | Partially implemented | Journal repositioned and rendered separately from world depth, flat pages, final-page guard. Real visual check pending. |
 | R31 | Preserve Toggleable Navigation Labels | Partially implemented | Quest-only overhead indicators and presets; individual conversation and other category controls pending. |
-| R32 | Comprehensive Animal and Mesh Regression Audit | Broken | Owner reports rendering artifacts; targeted prior substrate offset not full audit. |
-| R33 | Bat Cavern | Broken | Owner reports no visible bats. Code registry/roost model is not evidence of visibility. |
+| R32 | Comprehensive Animal and Mesh Regression Audit | Partially implemented | Removed coplanar water substrate, offset land tile; full mesh audit pending. |
+| R33 | Bat Cavern | Partially implemented | All three bat roost habitats shifted toward front and given subtle emissive fill; visibility not verified. |
 | R34 | Species-Appropriate Wildlife | Partially implemented | 139 procedural model instances and varied motion reported; visual species/behavior audit pending. |
 | R35 | Livestream Preservation | Untested in actual gameplay | 68 wildlife entries (67 embedded source configurations plus seasonal external link), 4 sky and 3 spacecraft configurations; exact preservation verified in source only. |
 | R36 | Species and Stream Consistency | Untested in actual gameplay | Registry species association present; each feed subject/model/audio requires actual inspection. |
@@ -329,13 +329,13 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R62 | Telescope Screen Transitions | Untested in actual gameplay | Animated sky/static transition code present, visual verification pending. |
 | R63 | Unavailable Astronomical Streams | Missing | Astronomical image fallback not implemented. |
 | R64 | Nighttime Observatory Experience | Partially implemented | Observatory terrace, lamps, training records; staff, events and astronomical fallback pending. |
-| R65 | Preserve Wildlife Photography | Untested in actual gameplay | Camera, gallery and recognition implementation; real JPEG/visibility verification pending. |
+| R65 | Preserve Wildlife Photography | Partially implemented | Opt-in exact-current-tab crop for visible live-feed photos; no unverified animal recognition/payout. Actual playback/capture untested. |
 | R66 | Photography Submission Booths | Partially implemented | Five photo labs and dedup ledger; staffing and real payout walkthrough pending. |
 | R67 | Preserve the Physical Wildlife Journal | Partially implemented | Physical journal, photos and facts; clipping and taxonomy content gaps. |
 | R68 | Pressed Penny Collecting | Partially implemented | Ten machines, 44 designs, album and PNG; physical operation/embossing and secret seasonal designs pending. |
 | R69 | Achievement Booth | Missing | No staffed achievement booth. |
 | R70 | Continue From Existing Willow Lake Development | Partially implemented | Willow Lake, 3 boats (one rentable), café and docking code preserved. Three rentable and third-person rides not yet implemented. |
-| R71 | Complete Outstanding Date-Night Attractions | Partially implemented | Wheel, lake, garden, flower shop, carnival, pottery, portraits present; original gaps remain. |
+| R71 | Complete Outstanding Date-Night Attractions | Partially implemented | Repeatable booth interactions and lifecycle checks added; other attractions pending. |
 | R72 | Wildlife Documentary Cinema | Missing | No authorized documentary cinema. |
 | R73 | Expand Museum Information | Partially implemented | 34 displays, mostly short labels; substantive text/art expansion pending. |
 | R74 | Continue Creative Exhibit Expansion | Partially implemented | Four additional habitats plus existing designs; 60 concept-by-concept audit and expansion pending. |
@@ -383,7 +383,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R116 | Reset Progress | Partially implemented | Confirmed reset exists, scope and multiplayer isolation/export pending. |
 | R117 | Persistent Progress | Partially implemented | Legacy localStorage and IndexedDB retained; actual reload and additional progression fields pending. |
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
-| R119 | Mandatory Actual Gameplay Testing | Blocked by a technical dependency | Local Chromium available but environment cannot resolve GitHub Pages. No live gameplay performed. Need reachable WebGL browser. |
+| R119 | Mandatory Actual Gameplay Testing | Partially implemented | Focused simulations only; actual browser/stream verification remains blocked/unperformed. |
 | R120 | Mandatory Two-Client Multiplayer Testing | Blocked by a technical dependency | No multiplayer service or two actual clients configured. |
 | R121 | REVISED DEVELOPMENT PRIORITY ORDER | Implemented but requiring refinement | New priority sequence appended and active; Priority 1 initial reconciliation and Priority 2 first correction increment. |
 | R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development, docs and recovery branch; extensive remaining work. |
@@ -393,3 +393,12 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 - Backup `backup/park-life-3.6-before-ratlaw-directive`; code commit `c6d755c7abef8d556422bd620cb82c8c57b77d4d`. Original design retained; complete 122-section continuation directive appended to GAME_DESIGN.md. New order supersedes old phase order.
 - Source-level rebrand to Ratlaw Animal Sanctuary, shorter intro, legacy save/IndexedDB identifiers preserved. Compact F1 controls panel; visible key labels and additional shortcuts; Space jump with gravity and crouched airborne legs, same horizontal collision barriers. Targeting now considers screen projection/range/approximate collider occlusion and actual physical plaque position, separates centered livestream interaction. Non-quest guests do not stop just because player approaches; quest pause narrowed. Clock caps at 8 simulated minutes per second. Removed mirror labels/prompts; actual relocation pending. Removed intrusive camera clarifications.
 - 11 focused simulation checks passed (jump, repeat prevention, landing, seated/modal guards, projection/range/behind/wall rejection, capped clock); syntax and exact wildlife/museum/sky/registry/space-source parity checked on final commit. No full runtime regression on final 3.7 and no actual browser gameplay: local network DNS cannot resolve public GitHub Pages. No multiplayer or actual stream playback verified. Source baseline 68 wildlife, 34 museum, 4 sky, 3 spacecraft definitions; latest 3.6 reported 139 wildlife models, 105 NPCs, 44 pennies, 34 quests. Do not treat prior counts as visual verification. Continue Priority 2: journal clipping, map physical mode, signs, mirrors, bat cavern and mesh/stream issues. Priority 1 library concept reconciliation and per-exhibit verification remain open.
+
+
+## Ratlaw 3.7.5 — iterative playtest refinements
+
+- Final code commit `81b1c2e2598652179133a6472769fc33da0862ac`. Owner requested repeat grounded jumps while Space is held, photographs that include the actual visible wildlife stream, moderate interaction tolerances, and repeated use of shops and booths. Changes committed incrementally through 3.7.1–3.7.5; original data, registry, sky and spacecraft source parity verified against `backup/park-life-3.6-before-ratlaw-directive`.
+- Hold Space repeats only on landing; release stops after landing. Camera shutter unchanged. Six focused checks passed. Live photo capture uses opt-in browser current-tab sharing, verifies exact origin and per-tab capture handle, rejects other tabs/desktop, crops centered visible feed, stores JPEG with provider metadata in existing gallery. Permission required, no direct iframe access, no claim of verified animal recognition, no research payout. Seven focused tab identity/crop/reward checks passed; actual browser permission, playback and image capture untested.
+- Interaction profile now uses a middle-ground tolerance by object size: person/handler 4.4 m, benches/animals 3.6 m, ordinary services 4.7 m, small controls 3.7 m with tighter aim; plaque/liveview separately targetable. Nine focused checks passed. Counter target samples use physical booth fronts and width rather than only standing waypoint; applies to shop kiosks, photo labs, adoption, penny presses, florist, café, carnival, pottery, portraits and farmyard feed counter. Repeat purchase/keep shopping actions, active round cancellation and reset, pottery draft cleanup, coin/crank reset, stale action protection. Five target geometry and fourteen lifecycle checks passed, including four purchases at one counter, cancelled/completed game replay and multiple pottery saves. Intended single collectible/reward guards retained.
+- Held journal/map repositioned, journal pages flattened, separate depth rendering pass with camera-layer restoration, viewport sizing, odd final page fallback, physical map default with detailed map toggle. Signs have correctly oriented reverse faces with reversed directional arrows. Removed redundant coplanar water-habitat floor tile and shifted land substrate top slightly; three bat roost habitats move forward and receive subtle material fill. Five focused reading-render checks passed. These are source-level corrections, not actual visual acceptance. Mirror relocation, comprehensive sign/mesh audit and audio/stream testing remain outstanding.
+- No new streams or dependencies. Actual browser playtest, camera capture, visual alignment, storage reload and deployment unverified. Priority 2 remains open.
