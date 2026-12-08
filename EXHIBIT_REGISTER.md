@@ -395,3 +395,7 @@ Existing W-001–W-064 model instance IDs used for wildlife photography. Named f
 | W-068 | Honeybee observation hive | BeeStream | CIYS0wDuqEs | 4 bees |
 
 Provider links in game. Original 64 entries and sky/space source definitions unchanged. OctoCam availability uncertain; hive source is entrance camera. Actual playback and species fidelity unverified.
+
+## Ratlaw 3.7 source inventory reconciliation
+
+68 wildlife entries: 18 Wildlands, 14 Aviary, 25 Ocean, 11 Hidden Kingdom; 67 configured embedded source identifiers (66 YouTube and one Twitch) plus seasonal external RattleCam entry. Four sky stations and three spacecraft configurations retained. Exact source/registry parity with 3.6 checked; none individually reverified for playback or permission. Owner reports bat cavern invisible and animal mesh artifacts; mark broken in revised tracker until actual inspection. Physical plaque and separate camera targeting added. No new wildlife/astronomy exhibits.
