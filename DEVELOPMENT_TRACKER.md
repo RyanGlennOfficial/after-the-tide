@@ -273,7 +273,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R6 | Opening Arrival Cutscene | Missing | No vehicle arrival cutscene. |
 | R7 | Functional Parking Lot and Admission | Missing | No parking district or enforced admission. |
 | R8 | Remove Unnecessary Words and Clarifications | Partially implemented | Removed several intrusive camera disclaimers and stale intro copy; entire text corpus still needs editorial audit. |
-| R9 | Every Control Must Have a Keybinding | Partially implemented | Hold Space repeats grounded jumps; shutter unchanged. Six focused checks passed. |
+| R9 | Every Control Must Have a Keybinding | Partially implemented | 3.7.8 persistent Camera · K button and expanded control text; first-use permission prompt. Browser retest pending. |
 | R10 | Simplify the HUD | Implemented but requiring refinement | 3.7 persistent bottom instruction strip replaced by controls button; key labels added. Visual check pending. |
 | R11 | Absolute Mouse Handling Requirement | Untested in actual gameplay | Modal lock/unlock and resume fallback present; every interface needs browser test. |
 | R12 | Jumping | Partially implemented | Repeat jumps while held, no midair jump, stops on release after landing; simulation passed. |
@@ -281,7 +281,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R14 | Physical Buttons Must Directly Operate Objects | Partially implemented | Repeat-use shops/booths, purchase-again, reset/cancel guards. Physical machine operation still partial. |
 | R15 | Exhibit Information Interaction | Implemented but requiring refinement | Physical plaque and separate liveview targets; real screen alignment/LOS untested. |
 | R16 | Third-Person Camera | Untested in actual gameplay | Existing three-state view cycle, avatar and camera clearance; rides first-person only. |
-| R17 | Player Reflections | Partially implemented | Five Reflector mirrors; labels/prompts removed. Placement, windows and water reflections pending. |
+| R17 | Player Reflections | Partially implemented | 3.7.7 five enclosed visitor washrooms with mirrors; simulated approach checked. |
 | R18 | Physical Held Items | Partially implemented | Food, camera, map, journal, flowers, souvenirs modeled; some equipment remains decorative. |
 | R19 | Functional Equipment | Partially implemented | Camera, scope and several machines functional; binoculars and other equipment functionality missing. |
 | R20 | Mandatory Geographic Redesign | Partially implemented | Five linear districts/courts, lake branch; requested complete physical remap not achieved. |
@@ -290,7 +290,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R23 | Comprehensive World Object Placement Audit | Untested in actual gameplay | Placement helpers and simulated clearance checks do not establish visual orientation or accessibility. |
 | R24 | Fill Empty Areas | Partially implemented | Rest courts and lake added; meaningful empty-area audit pending. |
 | R25 | Correct All Signs | Partially implemented | Reverse-facing sign texture added, reverses left/right arrows. Full sign orientation audit pending. |
-| R26 | Appropriate Mirror Placement | Partially implemented | Mirror sign and prompt removed; relocation to believable facilities pending. |
+| R26 | Appropriate Mirror Placement | Partially implemented | 3.7.7 relocated mirrors into visitor washrooms; actual visual check pending. |
 | R27 | Appropriate Glass Enclosures | Partially implemented | Pavilion glass planes present; enclosure geometry/reflective quality pending. |
 | R28 | Complete Map Redesign | Partially implemented | Map matches some existing layouts, must follow remap. |
 | R29 | Physical Handheld Map | Partially implemented | Physical map default; detailed map toggle and separate depth rendering. Visual acceptance pending. |
@@ -301,9 +301,9 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R34 | Species-Appropriate Wildlife | Partially implemented | 139 procedural model instances and varied motion reported; visual species/behavior audit pending. |
 | R35 | Livestream Preservation | Untested in actual gameplay | 68 wildlife entries (67 embedded source configurations plus seasonal external link), 4 sky and 3 spacecraft configurations; exact preservation verified in source only. |
 | R36 | Species and Stream Consistency | Untested in actual gameplay | Registry species association present; each feed subject/model/audio requires actual inspection. |
-| R37 | Animal Stream Out-of-Order Behavior | Partially implemented | YT error flag and retry present; no verified out-of-order maintenance display and recovery. |
-| R38 | Restore Spatial Livestream Audio | Broken | Owner reports audio regression. Distance formula exists, actual YT playback/volume unverified. |
-| R39 | Preserve Existing Successful Audio | Partially implemented | Existing synth audio and volume controls retained; noise mix audit pending. |
+| R37 | Animal Stream Out-of-Order Behavior | Partially implemented | 3.7.7 unavailable YouTube camera signs, retry backoff and stall recovery; Twitch detection pending. |
+| R38 | Restore Spatial Livestream Audio | Partially implemented | 3.7.7 two nearest prioritized audible YouTube feeds, attenuation and volume cap; actual listening check pending. |
+| R39 | Preserve Existing Successful Audio | Partially implemented | 3.7.7 reduced continuous noise; real listening test pending. |
 | R40 | Calm Background Music | Partially implemented | Local café synthesized chords only; global background music and ducking missing. |
 | R41 | Natural In-World Tutorial | Missing | No coherent optional arrival staff tutorial. |
 | R42 | Staff Every Service Desk and Kiosk | Partially implemented | Some existing staff/keepers; every counter not staffed. |
@@ -323,13 +323,13 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R56 | Falconry Demonstration | Missing | No falconry demonstration. |
 | R57 | Live Music | Missing | No actual live musicians; café audio is not a performance. |
 | R58 | Preserve the Existing Observatory | Untested in actual gameplay | Existing observatory retained; four sky sources and spacecraft configurations unchanged. |
-| R59 | Simplify Telescope Controls | Partially implemented | Direct prior/next command and bracket shortcut; station still has extra controls. |
-| R60 | Correct Control Placement | Broken | Owner reports controls backward and sign obstructing; layout repair pending. |
-| R61 | Physical Telescope Movement | Untested in actual gameplay | Physical slew and selected feed coupling code present. |
+| R59 | Simplify Telescope Controls | Partially implemented | 3.7.7 two physical previous/next buttons. |
+| R60 | Correct Control Placement | Partially implemented | 3.7.7 low rotated console, sign moved aside; real visual test pending. |
+| R61 | Physical Telescope Movement | Partially implemented | 3.7.7 sector-specific elevation and azimuth. |
 | R62 | Telescope Screen Transitions | Untested in actual gameplay | Animated sky/static transition code present, visual verification pending. |
-| R63 | Unavailable Astronomical Streams | Missing | Astronomical image fallback not implemented. |
+| R63 | Unavailable Astronomical Streams | Partially implemented | 3.7.7 illustrated unavailable sky fallback, explicitly not live; licensed image fallback pending. |
 | R64 | Nighttime Observatory Experience | Partially implemented | Observatory terrace, lamps, training records; staff, events and astronomical fallback pending. |
-| R65 | Preserve Wildlife Photography | Partially implemented | Opt-in exact-current-tab crop for visible live-feed photos; no unverified animal recognition/payout. Actual playback/capture untested. |
+| R65 | Preserve Wildlife Photography | Partially implemented | 3.7.8 first-camera permission prompt and clear retry/stop controls. Actual livestream photography unverified. |
 | R66 | Photography Submission Booths | Partially implemented | Five photo labs and dedup ledger; staffing and real payout walkthrough pending. |
 | R67 | Preserve the Physical Wildlife Journal | Partially implemented | Physical journal, photos and facts; clipping and taxonomy content gaps. |
 | R68 | Pressed Penny Collecting | Partially implemented | Ten machines, 44 designs, album and PNG; physical operation/embossing and secret seasonal designs pending. |
@@ -381,9 +381,9 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R114 | Multiplayer Save and Ownership Integrity | Missing | No online room/networking or authoritative shared state exists; implement after multiplayer foundation. |
 | R115 | Reconnection and Session Recovery | Missing | No online reconnect/session recovery. |
 | R116 | Reset Progress | Partially implemented | Confirmed reset exists, scope and multiplayer isolation/export pending. |
-| R117 | Persistent Progress | Partially implemented | Legacy localStorage and IndexedDB retained; actual reload and additional progression fields pending. |
+| R117 | Persistent Progress | Partially implemented | 3.7.8 illustrated visual inventory uses unchanged inventory and equipment save data. Mock checks passed. |
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
-| R119 | Mandatory Actual Gameplay Testing | Partially implemented | Focused simulations only; actual browser/stream verification remains blocked/unperformed. |
+| R119 | Mandatory Actual Gameplay Testing | Partially implemented | Owner confirmed 3.7.6 working; 3.7.7 runtime and 3.7.8 focused UI tests passed; real 3.7.8 gameplay pending. |
 | R120 | Mandatory Two-Client Multiplayer Testing | Blocked by a technical dependency | No multiplayer service or two actual clients configured. |
 | R121 | REVISED DEVELOPMENT PRIORITY ORDER | Implemented but requiring refinement | New priority sequence appended and active; Priority 1 initial reconciliation and Priority 2 first correction increment. |
 | R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development, docs and recovery branch; extensive remaining work. |
@@ -407,3 +407,12 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 ## Ratlaw 3.7.6 — startup hotfix
 
 Owner reported `Cannot access 'hemi' before initialization` in 3.7.5. Confirmed temporal dead zone: initPhysical/initJourneyMap called readingLayer before the later `const hemi, sun` declaration. Removed lighting access from rig traversal and enabled the reading layer on each light immediately after creation. Game commit `86806b2445c6301ba8faf9833319853912006c77`. Syntax and focused early-initialization checks passed, plus full mocked module initialization, light/rig layer masks, entering the park, frame processing in all five districts, prior model/museum counts, and render-layer restoration (7 full-module checks). Real browser startup and rendered pixels still require owner retest. No other gameplay or source changes in this hotfix. Priority 2 remains open; mirror relocation, observatory controls, audio, unavailable-stream states and actual visual verification pending.
+
+
+## Ratlaw 3.7.7 — Quiet Connections
+
+Owner confirmed 3.7.6 working. Backup `backup/ratlaw-3.7.6-working-startup`; 3.7.7 game commit `57c56a7fd91e34ead8026624663db616ab81ae0d`. Five visitor washrooms replace freestanding mirrors; two physical telescope buttons, sign moved aside, elevation and heading change with camera selection. YouTube error/ended/stall fallback with retry, two prioritized nearby audio feeds and combined volume cap, quieter continuous ambient noise. Sky fallback is explicitly illustrated, not live. 18 full mock checks and 11 focused audio checks reported passed. Actual rendering, stream audio and Twitch outage detection remain unverified.
+
+## Ratlaw 3.7.8 — Camera & Collector's Bag
+
+Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear camera control, first-use live-photo prompt, and visual inventory. Camera · K now in bottom controls; camera toolbar wraps at narrow sizes. First open prompts for explicit browser sharing of this specific game tab; retry via toolbar or attempted feed shutter, approved session persists while camera is put away, visible stop-sharing button, capture stopped on pagehide. No recording or upload. Current-tab identity verification retained. Visual bag has original locally drawn item illustrations for every catalog item, quantities, six equipment slots, selected item detail/action, five collection shortcuts and always-available camera. Existing inventory/save model retained. 50 focused checks passed (40 illustration paths and ten inventory/UI/permission-state checks), syntax and original camera/registry source parity checked. Real browser permission, rendered artwork and full 3.7.8 startup still unverified. No added dependencies. Priority 2 remains open.
