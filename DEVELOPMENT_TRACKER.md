@@ -308,20 +308,20 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R41 | Natural In-World Tutorial | Missing | No coherent optional arrival staff tutorial. |
 | R42 | Staff Every Service Desk and Kiosk | Partially implemented | Some existing staff/keepers; every counter not staffed. |
 | R43 | NPC Attention Behavior | Partially implemented | 3.7 non-quest visitors no longer pause simply on approach; quest approach pause narrowed. Real walking/dialogue acceptance pending. |
-| R44 | Refine Branching Dialogue | Partially implemented | Branching exists; options overcrowded according to owner, rewrite pending. |
+| R44 | Refine Branching Dialogue | Partially implemented | 3.8 contextual branching with generally <=4 responses, quest and emotional paths retained; real playtest pending. |
 | R45 | Preserve Emotional Reactions | Partially implemented | Expressions, affinity and one-time gifts present; visual/behavior audit pending. |
-| R46 | Do Not Advertise Quest Rewards in Dialogue | Partially implemented | Existing quest system may disclose rewards; dialogue audit pending. |
+| R46 | Do Not Advertise Quest Rewards in Dialogue | Partially implemented | 3.8 removed upfront reward advertising in NPC response choices; earned reward notices retained. |
 | R47 | Escort and Follow Quests | Partially implemented | Escort routes and save exist; unrelated dialogue blocking and follow behavior pending. |
 | R48 | Quest Distribution | Partially implemented | 34 quest givers in existing districts; broader new geography distribution pending. |
-| R49 | Subtle NPC Indicators | Partially implemented | Quest-only markers, spoken records; discreet configurable conversation indicators pending. |
+| R49 | Subtle NPC Indicators | Partially implemented | 3.8 contextual Met before text on ordinary visitor E prompt; no new floating labels. |
 | R50 | Organic Discoveries | Partially implemented | Physical ducks and independently existing penguin booth hints; true unlock state pending. |
-| R51 | Improve Progression-Based Time | Partially implemented | 3.7 caps visible clock at 8 simulated minutes per second; monotonic high-water mark preserved. Broad periods optional pending. |
-| R52 | Scheduled Attractions Must Actually Occur | Partially implemented | Five keeper encounters and diver cycle; actual presentations/music and other scheduled events missing. |
-| R53 | Realistic Event Signage | Broken | Owner requests realistic schedules; existing arrival-trigger wording still present. |
-| R54 | Keeper-Led Animal Presentations | Partially implemented | Keeper interactions and facts, substantial demonstrations pending. |
+| R51 | Improve Progression-Based Time | Partially implemented | 3.8 show times rounded down to actual reachable progression-clock targets; monotonic clock unchanged. |
+| R52 | Scheduled Attractions Must Actually Occur | Partially implemented | 3.8 ten timed activities including five keeper encounters, three exhibit talks, diver and jazz; other requested presentations pending. |
+| R53 | Realistic Event Signage | Partially implemented | 3.8 printed timed district schedules and explicit optional encores; no proximity-trigger wording. |
+| R54 | Keeper-Led Animal Presentations | Partially implemented | 3.8 five detailed ambassador talks and three exhibit-based keeper talks with gestures, educational browse/fish props and optional questions; no actual live-animal manipulation. |
 | R55 | Armadillo and Ambassador Animal Encounters | Partially implemented | Five existing handlers hold models with return thresholds; armadillo/further presentation missing. |
 | R56 | Falconry Demonstration | Missing | No falconry demonstration. |
-| R57 | Live Music | Missing | No actual live musicians; café audio is not a performance. |
+| R57 | Live Music | Partially implemented | 3.8 Lantern Trio, procedural stage and instruments, original synthesized music, seating, audience route logic and distance/stream ducking; real audio and visual test pending. |
 | R58 | Preserve the Existing Observatory | Untested in actual gameplay | Existing observatory retained; four sky sources and spacecraft configurations unchanged. |
 | R59 | Simplify Telescope Controls | Partially implemented | 3.7.7 two physical previous/next buttons. |
 | R60 | Correct Control Placement | Partially implemented | 3.7.7 low rotated console, sign moved aside; real visual test pending. |
@@ -341,7 +341,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R74 | Continue Creative Exhibit Expansion | Partially implemented | Four additional habitats plus existing designs; 60 concept-by-concept audit and expansion pending. |
 | R75 | Reconcile Original Encounter Libraries | Partially implemented | Original libraries retained; no individual concept audit completed. |
 | R76 | Living Employee Routines | Partially implemented | Five groundskeepers and local routines; more staff tasks and visible supplies pending. |
-| R77 | Aquarium Diver Encounters | Partially implemented | One diver cycle; wider tasks and visual verification pending. |
+| R77 | Aquarium Diver Encounters | Partially implemented | 3.8 diver begins on scheduled park clock and can replay on explicit request; other underwater tasks pending. |
 | R78 | Hidden Driveable Jeep | Missing | No driveable keeper Jeep. |
 | R79 | Secret Monitoring Room | Missing | No secret monitoring room. |
 | R80 | Functional Gag Items | Missing | Duck discoveries are not functional inventory gag items. |
@@ -383,7 +383,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R116 | Reset Progress | Partially implemented | Confirmed reset exists, scope and multiplayer isolation/export pending. |
 | R117 | Persistent Progress | Partially implemented | 3.7.8 illustrated visual inventory uses unchanged inventory and equipment save data. Mock checks passed. |
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
-| R119 | Mandatory Actual Gameplay Testing | Partially implemented | Owner confirmed 3.7.6 working; 3.7.7 runtime and 3.7.8 focused UI tests passed; real 3.7.8 gameplay pending. |
+| R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.8 25 full simulated checks before final refinement, nine focused final checks; real-browser acceptance pending. |
 | R120 | Mandatory Two-Client Multiplayer Testing | Blocked by a technical dependency | No multiplayer service or two actual clients configured. |
 | R121 | REVISED DEVELOPMENT PRIORITY ORDER | Implemented but requiring refinement | New priority sequence appended and active; Priority 1 initial reconciliation and Priority 2 first correction increment. |
 | R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development, docs and recovery branch; extensive remaining work. |
@@ -416,3 +416,12 @@ Owner confirmed 3.7.6 working. Backup `backup/ratlaw-3.7.6-working-startup`; 3.7
 ## Ratlaw 3.7.8 — Camera & Collector's Bag
 
 Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear camera control, first-use live-photo prompt, and visual inventory. Camera · K now in bottom controls; camera toolbar wraps at narrow sizes. First open prompts for explicit browser sharing of this specific game tab; retry via toolbar or attempted feed shutter, approved session persists while camera is put away, visible stop-sharing button, capture stopped on pagehide. No recording or upload. Current-tab identity verification retained. Visual bag has original locally drawn item illustrations for every catalog item, quantities, six equipment slots, selected item detail/action, five collection shortcuts and always-available camera. Existing inventory/save model retained. 50 focused checks passed (40 illustration paths and ten inventory/UI/permission-state checks), syntax and original camera/registry source parity checked. Real browser permission, rendered artwork and full 3.7.8 startup still unverified. No added dependencies. Priority 2 remains open.
+
+
+## Ratlaw 3.8 — Sanctuary in Concert
+
+- Backup `backup/ratlaw-3.7.8-before-presentations`; final game commit `82009e0d31ca539903680ca276959e682af680ef`. Incremental work toward revised Priorities 7–8, chosen to address owner-reported absent presentations and excessive dialogue options while preserving existing working single-player systems. Priority 2 actual visual/audio acceptance and Priorities 3–6 remain outstanding.
+- Ten scheduled activities: five existing ambassador encounters, three additional keeper talks at existing elephant/giraffe/penguin habitats, the existing aquarium diver, and Lantern Trio evening jazz. Actual times derived from existing progression clock and rounded down to reachable five-minute intervals; jazz uses walkable entrance coordinate. Events start when clock reaches advertised time even when player is absent, end after defined real-play durations, and permit optional encore on request once due. Printed physical district schedule boards, map directions, presentation facts, keeper gestures and browse/fish props; journal attendance deduplicated. No claim that virtual keepers interact with live-feed animals. Actual habitat feeding behavior, butterfly release, falconry, audible keeper narration and further events remain pending.
+- Jazz: original procedural stage on observatory terrace, three musicians, modeled keyboard/upright bass/saxophone-inspired instrument, lanterns, two benches, animated playing and original synthesized instrumental chord/melody patterns. Audio attenuates over 24 m and ducks when a nearby wildlife stream plays. Eligible ordinary guests may route to audience spots and restore their patrols afterward. Real instruments/audio quality and crowd movement not visually verified.
+- NPC dialogue revised to short contextual branches, generally <=4 response buttons (excluding generic Close). Quest help, hints and completion remain accessible; upfront pay/reward disclosure removed from conversation choices; affinity, humor, apology, dismissal, gifts, secret hints and contextual follow-ups preserved. Previously met ordinary visitors show status only in the E prompt, no new floating labels.
+- 25 full mocked module/runtime checks passed before final timing and crowd/audio refinements; nine focused checks passed for timing (sampled across whole route), guest route/restoration, original synthesized note scheduling, dedup, ducking, distance and mute. Final syntax and exact wildlife/museum/sky/space source and registry parity passed. Public deployment and final full real-browser gameplay/audio are not yet verified. New NPC count 111 in mocked runtime (105 existing plus 6). Existing 68 habitats, 139 modeled exhibit animals, 34 museum displays, 44 pennies and 34 quests preserved.
