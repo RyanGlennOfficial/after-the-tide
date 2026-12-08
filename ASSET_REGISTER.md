@@ -72,3 +72,7 @@ Seven procedural booth structures with game-specific props; animated original ca
 ## Ratlaw 3.7 audit
 
 No new external assets or dependencies. Airborne pose and crosshair targeting refinements. Existing mirrors remain reflective without standalone labels/prompts; relocation and journal/animal mesh audits pending. Browser network access blocked; no actual rendering test.
+
+## Ratlaw 3.7.5 physical refinements
+
+Held paper camera-layer pass, corrected sign reverse faces, foreground roost placement and habitat floor offsets. Physical counter target anchors are invisible and add no markers. No new assets/dependencies; real visual checks pending.
