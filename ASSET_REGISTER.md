@@ -76,3 +76,12 @@ No new external assets or dependencies. Airborne pose and crosshair targeting re
 ## Ratlaw 3.7.5 physical refinements
 
 Held paper camera-layer pass, corrected sign reverse faces, foreground roost placement and habitat floor offsets. Physical counter target anchors are invisible and add no markers. No new assets/dependencies; real visual checks pending.
+
+
+## Ratlaw 3.7.7 — Quiet Connections
+
+Owner confirmed 3.7.6 working. Backup `backup/ratlaw-3.7.6-working-startup`; 3.7.7 game commit `57c56a7fd91e34ead8026624663db616ab81ae0d`. Five visitor washrooms replace freestanding mirrors; two physical telescope buttons, sign moved aside, elevation and heading change with camera selection. YouTube error/ended/stall fallback with retry, two prioritized nearby audio feeds and combined volume cap, quieter continuous ambient noise. Sky fallback is explicitly illustrated, not live. 18 full mock checks and 11 focused audio checks reported passed. Actual rendering, stream audio and Twitch outage detection remain unverified.
+
+## Ratlaw 3.7.8 — Camera & Collector's Bag
+
+Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear camera control, first-use live-photo prompt, and visual inventory. Camera · K now in bottom controls; camera toolbar wraps at narrow sizes. First open prompts for explicit browser sharing of this specific game tab; retry via toolbar or attempted feed shutter, approved session persists while camera is put away, visible stop-sharing button, capture stopped on pagehide. No recording or upload. Current-tab identity verification retained. Visual bag has original locally drawn item illustrations for every catalog item, quantities, six equipment slots, selected item detail/action, five collection shortcuts and always-available camera. Existing inventory/save model retained. 50 focused checks passed (40 illustration paths and ten inventory/UI/permission-state checks), syntax and original camera/registry source parity checked. Real browser permission, rendered artwork and full 3.7.8 startup still unverified. No added dependencies. Priority 2 remains open.
