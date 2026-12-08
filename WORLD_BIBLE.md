@@ -70,3 +70,7 @@ Four additional habitats occupy unused last-court sites in Wildlands, Great Avia
 ## 3.4 Moments Together
 
 The Lantern Wheel stands on the west side of the Wildlands near the far court. Visit for a panoramic ride, or return after nightfall. Moonlight Garden is on the observatory terrace, with benches, flowers, lamps and a tiered wishing fountain. Nearby Petals & Lanterns sells garden bouquets. Wishes are local private journal entries; no new animal habitats or sky sources.
+
+## 3.5 Willow Lake
+
+A new boardwalk branches east from Willow Bridge between the Wildlands and Great Aviary. The lake has a planted island, dock, three swan-shaped boats (one rentable), and the Willow Café with two waterfront tables, pastries, drinks, and sandwiches. The boat rental and café are public map destinations. No wildlife or sky camera additions.
