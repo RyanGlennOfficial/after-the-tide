@@ -71,3 +71,7 @@ Prior encounters preserved. Ordinary guests no longer automatically pause solely
 ## Ratlaw 3.7.5 repeatable services
 
 Shop purchases, carnival rounds, pottery and portrait interactions remain available after closing or completion; physical counter target anchors, repeat purchase controls and session cancellation reset. Single-discovery and same-item reward guards retained. Simulated repeat purchase and game lifecycle checks passed.
+
+## Ratlaw 3.8 presentation encounters
+
+`presentation-0`–`presentation-4` preserve ambassador encounters with educational talk scripts; `talk-<wildlife-id>` at African elephants, giraffes and African penguin colony; `diver-reef` scheduled aquarium maintenance; `lantern-trio` evening jazz. Time derived from visitor approach and monotonic clock, attendance saved once, optional encore, no extra payout. Contextual conversation branches retain all existing quest ownership and surprise gift guards.
