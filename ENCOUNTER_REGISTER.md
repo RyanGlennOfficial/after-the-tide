@@ -59,3 +59,7 @@ One-time regional penny completion $25, complete 40-design album $100. Positive 
 ## 3.5 lakeside activities
 
 `willow-swan-boats`: $8 self-guided rental, W/S propulsion and A/D steering, photo mode, E auto-dock; completed trip recorded once upon return. Willow Café sells seven consumables using existing bag/hand/consume flow; radio toggles local synthesized music. No new quest or payouts.
+
+## 3.6 amusement and creative experiences
+
+`play-ring`, `play-basket`, `play-claw`, `play-balloon`: $2/three attempts; timing and position determine success. One hit postcard, two pin, three themed item plus $3. Best scores and completed rounds saved. `play-pottery`: $6 per saved custom illustrated pottery design. `portrait-2`, `portrait-4`: free preview, $3 saved avatar JPEG; no research reward. No new quest markers.
