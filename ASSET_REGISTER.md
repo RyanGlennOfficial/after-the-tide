@@ -85,3 +85,7 @@ Owner confirmed 3.7.6 working. Backup `backup/ratlaw-3.7.6-working-startup`; 3.7
 ## Ratlaw 3.7.8 — Camera & Collector's Bag
 
 Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear camera control, first-use live-photo prompt, and visual inventory. Camera · K now in bottom controls; camera toolbar wraps at narrow sizes. First open prompts for explicit browser sharing of this specific game tab; retry via toolbar or attempted feed shutter, approved session persists while camera is put away, visible stop-sharing button, capture stopped on pagehide. No recording or upload. Current-tab identity verification retained. Visual bag has original locally drawn item illustrations for every catalog item, quantities, six equipment slots, selected item detail/action, five collection shortcuts and always-available camera. Existing inventory/save model retained. 50 focused checks passed (40 illustration paths and ten inventory/UI/permission-state checks), syntax and original camera/registry source parity checked. Real browser permission, rendered artwork and full 3.7.8 startup still unverified. No added dependencies. Priority 2 remains open.
+
+## Ratlaw 3.8 assets
+
+Three original procedural instruments, covered lantern stage, benches, educational browse and fish bucket props, printed schedule canvas artwork. Original synthesized chords and melody via existing WebAudio engine; no third-party tracks or new dependencies. Actual appearance and sound pending real-browser acceptance.
