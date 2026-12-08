@@ -64,3 +64,7 @@ Original procedural Ferris wheel with steel supports, 12 gondolas, illuminated r
 ## 3.5 lake assets
 
 Edge-joined procedural water surfaces, deck, dock, lantern strings, planted island, three swan boat models with bobbing and wake, café counter and awning, tables, radio, tea/cocoa cups, croissant and sandwich props. Original synthesized ambient chord pattern, no third-party music or new dependencies. Real browser visual and audio checks pending.
+
+## 3.6 creative assets
+
+Seven procedural booth structures with game-specific props; animated original canvas skill games, original illustrated ceramic templates and configurable color/pattern artwork, avatar-clone portrait scene with decorative mascot/flowers and canvas frame. No external assets or dependencies. Real browser visual/export acceptance pending.
