@@ -82,3 +82,7 @@ Four carnival booths across the first four districts; Painted Paw Studio in Wild
 ## Ratlaw continuation directive
 
 Official park name Ratlaw Animal Sanctuary. Current five-district arrangement and Willow Lake retained pending physical eight-district remap. Owner's observations of reversed signs, blank views, misplaced mirrors and incomplete habitats override previous simulated acceptance. New parking/admission and cooperative multiplayer not yet built.
+
+## Ratlaw 3.8 timed day
+
+Ten scheduled presentation entries in existing five districts: rabbit, parrot, sea star, snake, evening keeper, elephant, giraffe, penguin, aquarium diver, and Lantern Trio jazz on the observatory terrace. Public schedule boards list times and offer directions. Visitors may request encores after scheduled time. Three musicians play original synthesized instrumental arrangements; some existing guests may route toward the stage.
