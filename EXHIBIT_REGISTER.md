@@ -399,3 +399,7 @@ Provider links in game. Original 64 entries and sky/space source definitions unc
 ## Ratlaw 3.7 source inventory reconciliation
 
 68 wildlife entries: 18 Wildlands, 14 Aviary, 25 Ocean, 11 Hidden Kingdom; 67 configured embedded source identifiers (66 YouTube and one Twitch) plus seasonal external RattleCam entry. Four sky stations and three spacecraft configurations retained. Exact source/registry parity with 3.6 checked; none individually reverified for playback or permission. Owner reports bat cavern invisible and animal mesh artifacts; mark broken in revised tracker until actual inspection. Physical plaque and separate camera targeting added. No new wildlife/astronomy exhibits.
+
+## Ratlaw 3.7.5 camera/mesh corrections
+
+Current-tab capture can save a visible provider frame with metadata when browser capture permission is granted. No automatic animal-identification payout. Water floor overlap removed; roost positions/emission adjusted for Flying foxes, Giant flying foxes and Bracken Cave. Actual visual and live-feed capture verification pending. All configured sources and registry retained exactly.
