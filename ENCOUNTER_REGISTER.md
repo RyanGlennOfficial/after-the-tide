@@ -63,3 +63,7 @@ One-time regional penny completion $25, complete 40-design album $100. Positive 
 ## 3.6 amusement and creative experiences
 
 `play-ring`, `play-basket`, `play-claw`, `play-balloon`: $2/three attempts; timing and position determine success. One hit postcard, two pin, three themed item plus $3. Best scores and completed rounds saved. `play-pottery`: $6 per saved custom illustrated pottery design. `portrait-2`, `portrait-4`: free preview, $3 saved avatar JPEG; no research reward. No new quest markers.
+
+## Ratlaw 3.7 reconciliation
+
+Prior encounters preserved. Ordinary guests no longer automatically pause solely on player proximity; quest approach pause narrowed. Individual 245 ambient/random, 75 dialogue and 60 unconventional concept audit remains outstanding. No new events or multiplayer behavior claimed.
