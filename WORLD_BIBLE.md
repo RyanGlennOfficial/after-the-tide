@@ -74,3 +74,7 @@ The Lantern Wheel stands on the west side of the Wildlands near the far court. V
 ## 3.5 Willow Lake
 
 A new boardwalk branches east from Willow Bridge between the Wildlands and Great Aviary. The lake has a planted island, dock, three swan-shaped boats (one rentable), and the Willow Café with two waterfront tables, pastries, drinks, and sandwiches. The boat rental and café are public map destinations. No wildlife or sky camera additions.
+
+## 3.6 Playful Memories
+
+Four carnival booths across the first four districts; Painted Paw Studio in Wildlands; Penguin Portraits in World Ocean; Starlight Portraits on the observatory terrace. All are optional public attractions with physical signs, no extra floating markers. Ocean visitors can suggest the penguin booth. These are decorative mascot/ceramic designs, not new animal habitats.
