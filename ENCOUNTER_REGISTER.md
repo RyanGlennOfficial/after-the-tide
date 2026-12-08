@@ -55,3 +55,7 @@ One-time regional penny completion $25, complete 40-design album $100. Positive 
 ## 3.4 date-night activities
 
 `lantern-wheel`: $5 paid 50-second ride, E/Esc early return, photo mode available, completed ride count saved. `wishing-fountain`: $1 private wish, animated coin, journal entry, last 30 saved. Petals & Lanterns sells $6 carryable bouquets. Activities optional, available without quests or overhead markers, and no change to progression clock except normal walking. No new random encounter rewards.
+
+## 3.5 lakeside activities
+
+`willow-swan-boats`: $8 self-guided rental, W/S propulsion and A/D steering, photo mode, E auto-dock; completed trip recorded once upon return. Willow Café sells seven consumables using existing bag/hand/consume flow; radio toggles local synthesized music. No new quest or payouts.
