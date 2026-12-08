@@ -60,3 +60,7 @@ Bison shoulder hump, horns and beard; red-tailed hawk with russet tail and mottl
 ## 3.4 date-night assets
 
 Original procedural Ferris wheel with steel supports, 12 gondolas, illuminated rim, deck and steps; small terrace garden, fountain basin/water/drops, animated brass wishing coin; striped flower kiosk and flower props. Existing bouquet model reused. No external assets, new dependencies or external data transmission for wishes. In-browser rendering/visual acceptance pending.
+
+## 3.5 lake assets
+
+Edge-joined procedural water surfaces, deck, dock, lantern strings, planted island, three swan boat models with bobbing and wake, café counter and awning, tables, radio, tea/cocoa cups, croissant and sandwich props. Original synthesized ambient chord pattern, no third-party music or new dependencies. Real browser visual and audio checks pending.
