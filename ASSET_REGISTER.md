@@ -89,3 +89,7 @@ Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear ca
 ## Ratlaw 3.8 assets
 
 Three original procedural instruments, covered lantern stage, benches, educational browse and fish bucket props, printed schedule canvas artwork. Original synthesized chords and melody via existing WebAudio engine; no third-party tracks or new dependencies. Actual appearance and sound pending real-browser acceptance.
+
+## Ratlaw 3.9.1 assets
+
+Procedural parking lot, car models, gates, ticket counter and staff gestures; player mouth pose animation; nested bench transform correction. Existing map and jazz audio extended without new dependencies. Real visual and audio validation pending.
