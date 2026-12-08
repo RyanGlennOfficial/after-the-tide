@@ -67,3 +67,7 @@ One-time regional penny completion $25, complete 40-design album $100. Positive 
 ## Ratlaw 3.7 reconciliation
 
 Prior encounters preserved. Ordinary guests no longer automatically pause solely on player proximity; quest approach pause narrowed. Individual 245 ambient/random, 75 dialogue and 60 unconventional concept audit remains outstanding. No new events or multiplayer behavior claimed.
+
+## Ratlaw 3.7.5 repeatable services
+
+Shop purchases, carnival rounds, pottery and portrait interactions remain available after closing or completion; physical counter target anchors, repeat purchase controls and session cancellation reset. Single-discovery and same-item reward guards retained. Simulated repeat purchase and game lifecycle checks passed.
