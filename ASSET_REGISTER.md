@@ -68,3 +68,7 @@ Edge-joined procedural water surfaces, deck, dock, lantern strings, planted isla
 ## 3.6 creative assets
 
 Seven procedural booth structures with game-specific props; animated original canvas skill games, original illustrated ceramic templates and configurable color/pattern artwork, avatar-clone portrait scene with decorative mascot/flowers and canvas frame. No external assets or dependencies. Real browser visual/export acceptance pending.
+
+## Ratlaw 3.7 audit
+
+No new external assets or dependencies. Airborne pose and crosshair targeting refinements. Existing mirrors remain reflective without standalone labels/prompts; relocation and journal/animal mesh audits pending. Browser network access blocked; no actual rendering test.
