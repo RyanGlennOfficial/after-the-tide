@@ -7134,3 +7134,7 @@ The sanctuary should feel alive whether or not the player is interacting with it
 Prioritize realism, charm, beauty, functionality, curiosity, humor, spontaneity, and meaningful shared experiences.
 
 **Build a place that two people would genuinely want to visit together, spend an entire evening exploring, and return to again.**
+
+## Owner layout addendum — purposeful aquarium space
+
+During all future geographic redesign and aquarium interior work, preserve navigable visitor paths, exhibit sightlines, accessibility and meaningful attraction spaces. Any residual empty gap between tanks that is neither a visitor route nor a deliberately useful or interesting space should be enclosed with believable finished walls, service-room façades or habitat architecture. Do not create vast empty halls merely because room bounds permit them. Prefer using existing open areas for attractions before expanding; retain sufficient circulation, queueing and viewing clearance. Do not cover actual camera screens or exhibit plaques. Audit each inter-tank gap individually during the geographic redesign and verify approach routes before enclosing it.
