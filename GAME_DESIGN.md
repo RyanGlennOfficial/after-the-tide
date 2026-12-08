@@ -3691,3 +3691,3446 @@ The game should remain enjoyable long after the main journey concludes.
 Above all, build a world that someone would genuinely want to visit, return to, and explore again.
 
 **The zoo is the setting for a memorable experience, not a checklist of objectives.**
+
+---
+
+# SUPERSEDING OWNER CONTINUATION DIRECTIVE — RATLAW
+
+The following owner directive supersedes conflicts with the original document above; all non-conflicting requirements remain. Revised priority order governs further development.
+
+# RATLAW ANIMAL SANCTUARY
+## MASTER DEVELOPMENT CONTINUATION DIRECTIVE
+### Playtest Corrections, World Redesign, Outstanding Features & Two-Player Cooperative Gameplay
+
+---
+
+# 1. CURRENT DEVELOPMENT STATUS
+
+Continue developing the existing Ratlaw Animal Sanctuary game from its latest working build.
+
+The most recently reported version is Park Life 3.5 — Willow Lake.
+
+The development bot has reported approximately:
+
+- 68 wildlife exhibits.
+- 139 animated exhibit animals.
+- 105 NPC characters.
+- 34 museum installations.
+- 44 collectible pressed pennies.
+- 34 quests.
+
+Recent additions reportedly include:
+
+- Bison.
+- Red-tailed hawks.
+- Giant Pacific octopus.
+- Honeybee observation exhibits.
+- Additional wildlife livestreams.
+- Additional museum displays.
+- Additional photography missions.
+- Willow Lake.
+- Boardwalks.
+- An island.
+- A boat dock.
+- Three rentable swan boats.
+- A lakeside café.
+- Physical food and drink models.
+- Functional seating.
+
+Previously reported testing includes simulated functional checks and boat navigation tests.
+
+However, actual browser rendering, livestream playback, visual quality, certain boarding animations, third-person ride functionality, and broader world placement still require verification.
+
+Do not assume these reported counts or completion statuses are authoritative if additional development has occurred.
+
+Inspect the actual latest project state and continue from there.
+
+Do not restart development.
+
+Do not unnecessarily recreate completed systems.
+
+The owner's recent gameplay observations take precedence over simulated test results and earlier completion reports.
+
+---
+
+# 2. DEVELOPMENT RECONCILIATION
+
+The original master design document remains authoritative for the game's long-term requirements.
+
+This continuation directive supplements that document, corrects previous implementation problems, introduces new requirements, and supersedes conflicting instructions.
+
+Compare every requirement from the original master prompt against the actual current implementation.
+
+Categorize each requirement as:
+
+- Fully implemented and verified.
+- Implemented but requiring refinement.
+- Partially implemented.
+- Missing.
+- Broken.
+- Untested in actual gameplay.
+- Blocked by a technical dependency.
+
+Do not mark a feature complete simply because corresponding code exists.
+
+Examples:
+
+- A map interface does not mean the park has actually been geographically redesigned.
+- An animal model does not mean the animal is visible, recognizable, or appropriately animated.
+- A presentation listed in the schedule does not mean the presentation actually occurs.
+- A livestream URL does not mean the stream plays.
+- A dialogue system does not mean conversations feel natural.
+- A physical object does not mean it is placed appropriately.
+- Passing simulated tests does not establish that gameplay looks or feels correct.
+
+Retain and update:
+
+- `GAME_DESIGN.md`
+- `DEVELOPMENT_TRACKER.md`
+- `WORLD_BIBLE.md`
+- `ASSET_REGISTER.md`
+- `EXHIBIT_REGISTER.md`
+- `ENCOUNTER_REGISTER.md`
+- `CHANGELOG.md`
+
+Implement outstanding requirements from the original master prompt, including requirements that were overlooked during previous passes.
+
+Do not interpret this continuation document as permission to abandon earlier requests.
+
+---
+
+# 3. ABSOLUTE FEATURE PRESERVATION
+
+This project is an expansion and refinement of the existing game, not a replacement.
+
+Preserve all previously implemented:
+
+- Attractions.
+- Animal species.
+- Livestreams.
+- Aquarium exhibits.
+- Observatory functionality.
+- Museum exhibits.
+- Buildings.
+- Interior spaces.
+- Shops.
+- NPCs.
+- Dialogue.
+- Quests.
+- Rewards.
+- Photography.
+- Collectibles.
+- Pressed pennies.
+- Minigames.
+- Character customization.
+- Downloadable documents.
+- Secrets.
+- Random encounters.
+- Environmental details.
+- Music.
+- Sounds.
+- Save data.
+- Player progress.
+
+Existing systems may be repaired, relocated, redesigned, expanded, or replaced with functionally equivalent or superior implementations.
+
+Do not permanently remove an existing experience without approval.
+
+Maintain a recoverable working build.
+
+Perform regression testing after every major development pass.
+
+Particularly preserve the genuine real-world livestreams. They are a defining feature of this game.
+
+Every update should add depth rather than unnecessarily subtract existing experiences.
+
+---
+
+# PHASE I — BRANDING, ARRIVAL & FIRST IMPRESSIONS
+
+## 4. Complete Sanctuary Rebranding
+
+The official name of both the game and the zoological park is:
+
+**Ratlaw Animal Sanctuary**
+
+Remove all player-facing references to After the Tide.
+
+Update:
+
+- Intro screen.
+- Main menu.
+- Browser title.
+- Game title.
+- Loading screens.
+- Entrance signs.
+- Welcome signs.
+- Maps.
+- Admission tickets.
+- Receipts.
+- Adoption certificates.
+- Souvenirs.
+- Museum displays.
+- NPC dialogue.
+- Attraction branding.
+- Photography watermarks.
+- Downloadable documents.
+- Scrapbook branding.
+
+Establish a cohesive sanctuary visual identity using appropriate typography, natural colors, attractive signage, and a recognizable logo.
+
+Preserve legacy save-data compatibility where internal identifiers still reference the previous name.
+
+## 5. Intro Screen Redesign
+
+The existing introduction feels too much like a wall of unnecessary text.
+
+Create an attractive opening experience that feels like arriving at an actual zoo.
+
+Include:
+
+- Ratlaw Animal Sanctuary branding.
+- A scenic view of the entrance.
+- Morning lighting.
+- Landscaping.
+- Subtle wildlife sounds.
+- Calm background music.
+- Minimal, intuitive menu options.
+
+Suggested options:
+
+- Continue Visit.
+- New Visit.
+- Multiplayer.
+- Settings.
+- Show Controls.
+- Reset Progress.
+
+Do not overwhelm players with instructions before they begin.
+
+Let the sanctuary introduce itself primarily through gameplay.
+
+## 6. Opening Arrival Cutscene
+
+Create a short, skippable opening cutscene.
+
+Show the player's vehicle:
+
+- Approaching Ratlaw Animal Sanctuary.
+- Passing appropriate entrance signage.
+- Entering the parking lot.
+- Pulling into a parking space.
+- Coming to a stop.
+
+Transition naturally into gameplay.
+
+The player should begin outside their vehicle in the parking lot.
+
+The sequence should be atmospheric and polished without being unnecessarily long.
+
+## 7. Functional Parking Lot and Admission
+
+Create a believable arrival district.
+
+Include:
+
+- Parked vehicles.
+- Parking spaces.
+- Accessible parking.
+- Landscaping.
+- Pedestrian walkways.
+- Entrance gates.
+- Ticket windows.
+- Admission booths.
+- Directional signage.
+- Staff.
+- Arriving guests.
+- Visitor information.
+
+Allow players to approach a staffed ticket booth and purchase an admission ticket.
+
+The ticket must actually grant access to the sanctuary.
+
+Provide enough starting money for admission and ordinary activities.
+
+Give the player their physical park map and default camera during the arrival experience.
+
+Returning players should not needlessly repeat admission when resuming a saved visit.
+
+In multiplayer, allow both players to arrive together and purchase their respective tickets, or allow one player to purchase admission for both.
+
+## 8. Remove Unnecessary Words and Clarifications
+
+Conduct a complete editorial audit of all player-facing text.
+
+Remove unnecessary language such as:
+
+- No film needed.
+- This animal is simulated.
+- The remote feed may show different animals.
+- This attraction begins when the visitor arrives.
+- Repetitive explanations of obvious gameplay mechanics.
+- Unnecessary technical terminology.
+- Development notes.
+- Redundant instructions.
+
+The player understands that this is a game.
+
+The virtual animals and genuine livestreams should coexist naturally without repeatedly explaining their relationship.
+
+Retain concise stream attribution and meaningful availability information.
+
+Do not misrepresent prerecorded material as live, but avoid intrusive disclaimers.
+
+Signs, dialogue, menus, and descriptions should resemble those found in an actual zoological park.
+
+---
+
+# PHASE II — CONTROLS, INTERACTION & PHYSICAL GAMEPLAY
+
+## 9. Every Control Must Have a Keybinding
+
+Every player action must have an appropriate keyboard binding.
+
+Do not rely exclusively on clickable HUD controls.
+
+Review existing bindings before assigning new ones.
+
+Suggested control scheme:
+
+| Action | Suggested Key |
+|---|---|
+| Movement | WASD |
+| Jump | Space |
+| Sprint | Shift |
+| Interact | E |
+| Camera perspective | V |
+| Wildlife camera | C |
+| Map | M |
+| Journal | J |
+| Inventory | I |
+| Quest log | Q |
+| Photography gallery | P |
+| Floating labels | L |
+| Cinematic mode | H |
+| Show controls | F1 |
+| Pause / Back | Escape |
+
+These assignments are suggestions. Preserve better existing bindings and resolve conflicts.
+
+Additional equipment, rides, vehicles, multiplayer interactions, and minigames must also have appropriate contextual keybindings.
+
+Allow remapping where practical.
+
+## 10. Simplify the HUD
+
+The existing clickable controls at the top of the screen are not particularly useful without associated keybindings.
+
+The persistent controls list at the bottom is also redundant.
+
+Redesign the HUD.
+
+Every visible shortcut button should display its corresponding key.
+
+Examples:
+
+- Map — M
+- Camera — C
+- Journal — J
+
+Replace the permanent controls list with a single Show Controls button and corresponding keybinding.
+
+Activating it should reveal an organized controls reference.
+
+Keep ordinary gameplay visually clean.
+
+Preserve cinematic mode and configurable navigation indicators.
+
+## 11. Absolute Mouse Handling Requirement
+
+The player must never be required to manually unlock their mouse to interact with something.
+
+Every interaction must use one of the following approaches:
+
+- Direct physical interaction within the world.
+- Keyboard navigation.
+- A modal interface that automatically suspends movement.
+- A full-screen interface that automatically provides appropriate mouse controls.
+
+Upon closing an interface, restore gameplay controls intuitively.
+
+Where browser security requires a click to restore pointer lock, integrate that click into the normal closing or resume action.
+
+Test every existing interface.
+
+Never leave players trapped in a menu or unable to control their character.
+
+## 12. Jumping
+
+Implement jumping using Space.
+
+Include:
+
+- Gravity.
+- Ground detection.
+- Appropriate jump height.
+- Landing.
+- Collision detection.
+- Appropriate player animations.
+
+Prevent infinite jumping, unintended barrier bypasses, and situations where the player becomes trapped outside the playable environment.
+
+## 13. Interaction Detection Overhaul
+
+The current interaction prompt appears much too early, often before the player is actually looking at the relevant object.
+
+Correct this.
+
+Interaction detection must account for:
+
+- Distance.
+- Camera direction.
+- Viewing angle.
+- Object visibility.
+- Line of sight.
+- Occlusion.
+- Appropriate interaction boundaries.
+
+Prioritize objects near the player's crosshair.
+
+Do not display interaction prompts for objects behind walls or substantially outside the player's view.
+
+Prompts should disappear promptly when the player looks away.
+
+Test interactions in crowded areas containing multiple nearby objects.
+
+## 14. Physical Buttons Must Directly Operate Objects
+
+Physical controls must directly perform their intended functions.
+
+Examples:
+
+- A door button opens the door.
+- A light switch changes the lighting.
+- A telescope button changes the viewing target.
+- A penny machine crank operates the machine.
+- A bell produces a sound.
+- A lever activates its mechanism.
+- A vending machine button dispenses an item.
+
+Do not open redundant menus asking the player to perform the action represented by the physical button.
+
+Menus should only be used when genuinely appropriate, such as selecting merchandise, reading documents, or choosing dialogue.
+
+## 15. Exhibit Information Interaction
+
+Reading information about an exhibit must require looking at the physical information sign.
+
+Do not place the information interaction over the livestream itself.
+
+For example:
+
+- Looking at the rhinoceros sign displays Read About Rhinoceroses.
+- Looking at the screen provides the livestream interaction.
+- Looking at the animal allows observation or photography.
+
+These should be distinct interaction targets.
+
+Do not obstruct livestream viewing with unrelated prompts.
+
+## 16. Third-Person Camera
+
+Preserve and verify the existing single-button camera cycle.
+
+The sequence must remain:
+
+**First Person → Third-Person Rear → Third-Person Front → First Person**
+
+The same button activates and cycles all three perspectives.
+
+Both third-person perspectives should display:
+
+- The player's complete body.
+- Current clothing.
+- Accessories.
+- Held items.
+- Appropriate animations.
+
+Prevent cameras from clipping through walls, terrain, buildings, or furniture.
+
+Allow players to inspect their appearance, take self-portraits, and comfortably navigate the environment.
+
+In multiplayer, both players must independently control their own camera perspective.
+
+## 17. Player Reflections
+
+Preserve and improve player reflections.
+
+Reflective surfaces should accurately display the player's appearance, movements, clothing, and accessories.
+
+Use subtle reflections in:
+
+- Aquarium glass.
+- Shop windows.
+- Darkened windows.
+- Polished surfaces.
+- Calm water.
+
+Use actual mirrors in appropriate architectural locations.
+
+Do not label mirrors as mirrors unless there is a genuine informational reason.
+
+Remove unnecessary Look in Outfit Mirror interactions.
+
+Players should simply be able to look into mirrors.
+
+## 18. Physical Held Items
+
+Continue improving tangible first-person interactions.
+
+Players should visibly hold:
+
+- Ice cream.
+- Drinks.
+- Food.
+- Cameras.
+- Binoculars.
+- Maps.
+- Journals.
+- Flowers.
+- Stuffed animals.
+- Souvenirs.
+- Other appropriate equipment.
+
+Include appropriate animations for eating, drinking, examining, unfolding, page turning, feeding, pressing buttons, pulling levers, and operating equipment.
+
+In multiplayer, the other player should also see these held objects and animations.
+
+## 19. Functional Equipment
+
+Items should provide actual functionality.
+
+### Binoculars
+
+Allow players to equip binoculars, look through them, zoom, observe distant wildlife, and exit the viewing mode intuitively.
+
+### Mounted Viewfinders
+
+Allow players to use physical observation equipment to observe distant scenery, wildlife, or relevant livestreams.
+
+### Camera
+
+Preserve actual photography, zoom, shutter operation, and photograph storage.
+
+### Other Equipment
+
+Introduce or preserve functioning:
+
+- Microscopes.
+- Telescopes.
+- Periscopes.
+- Flashlights.
+- Magnifying glasses.
+- Radios.
+- Musical instruments.
+- Novelty machines.
+
+Include appropriate contextual controls.
+
+Some unusual or humorous inventory items should have unexpected functionality.
+
+Do not treat every inventory item as an inert icon.
+
+---
+
+# PHASE III — COMPLETE PARK REMAPPING & WORLD DESIGN
+
+## 20. Mandatory Geographic Redesign
+
+The previously requested complete remapping of the sanctuary has not been adequately addressed.
+
+Redesigning the map interface is not the same as redesigning the actual park.
+
+Inspect the existing world and establish a coherent geographic plan.
+
+Implement that plan.
+
+If the current world architecture makes complete remapping difficult, introduce a structured layout system and migrate attractions incrementally.
+
+Do not simply abandon the request.
+
+The park must feel like an actual zoo.
+
+Maintain a generally linear morning-to-night journey while allowing realistic geographic freedom.
+
+Include:
+
+- Main pedestrian routes.
+- Secondary pathways.
+- Branching walkways.
+- Loops.
+- Shortcuts.
+- Indoor buildings.
+- Outdoor habitats.
+- Plazas.
+- Gardens.
+- Lakes.
+- Streams.
+- Hills.
+- Bridges.
+- Viewing platforms.
+- Service roads.
+- Rest areas.
+- Restaurants.
+- Restrooms.
+- Hidden pathways.
+
+Preserve every existing attraction.
+
+Relocate attractions where necessary to create believable geography.
+
+## 21. Suggested Geographic Organization
+
+Adapt the following organization to the existing world.
+
+### Entrance District
+
+- Parking lot.
+- Admission.
+- Visitor services.
+- Welcome plaza.
+- Information desk.
+- Tutorial employees.
+- Breakfast café.
+- Early exhibits.
+
+### Woodland District
+
+- Forest trails.
+- North American wildlife.
+- Birds.
+- Streams.
+- Otters.
+- Beavers.
+- Hillside overlooks.
+- Wildlife photography locations.
+
+### Savanna District
+
+- Larger outdoor habitats.
+- Giraffes.
+- Elephants.
+- Lions.
+- Rhinoceroses.
+- Feeding experiences.
+- Keeper presentations.
+- Lunch facilities.
+
+### Tropical District
+
+- Rainforest.
+- Primates.
+- Reptiles.
+- Amphibians.
+- Butterfly conservatory.
+- Botanical gardens.
+- Elevated walkways.
+
+### Museum and Research District
+
+- Natural history displays.
+- Scientific equipment.
+- Educational galleries.
+- Wildlife cinema.
+- Research-style attractions.
+- Hidden rooms.
+
+### Aquarium District
+
+- Marine wildlife.
+- Penguins.
+- Underwater viewing areas.
+- Aquarium livestreams.
+- Diver presentations.
+- Aquatic souvenir booths.
+
+### Willow Lake District
+
+Preserve the recently implemented Willow Lake, boardwalk, island, dock, café, and swan boats.
+
+Integrate:
+
+- Ferris wheel.
+- Lakeside restaurants.
+- Carnival activities.
+- Flower shop.
+- Scenic seating.
+- Additional waterfront attractions.
+
+### Evening District
+
+- Moonlight gardens.
+- Live music.
+- Fountain shows.
+- Nocturnal wildlife.
+- Existing observatory.
+- Fireworks viewing areas.
+
+This is a geographic design guide, not permission to delete existing attractions.
+
+## 22. Eliminate Visible Voids
+
+The player should never look into a completely blank, unfinished void.
+
+Hide world boundaries naturally using:
+
+- Trees.
+- Dense foliage.
+- Hills.
+- Terrain.
+- Buildings.
+- Fences.
+- Walls.
+- Gates.
+- Service structures.
+- Distant scenery.
+- Environmental backdrops.
+
+For example, the main entrance may have a closed vehicle gate with an appropriately modeled parking lot behind it.
+
+Inspect the sanctuary from:
+
+- Ground level.
+- Elevated areas.
+- Third-person perspectives.
+- Rides.
+- Scenic overlooks.
+- The Ferris wheel.
+- Other unusual viewing positions.
+
+Every normal viewing direction should contain believable scenery.
+
+## 23. Comprehensive World Object Placement Audit
+
+The existing placement of world objects is inconsistent.
+
+Some objects face backward, are obstructed, appear far from pathways, overlap, or occupy inappropriate locations.
+
+Correct this systematically.
+
+Every object should be deliberately placed according to its purpose.
+
+Examples:
+
+- Benches face scenery.
+- Signs face approaching visitors.
+- Kiosks face accessible pathways.
+- Ticket counters face guests.
+- Trash cans appear near food service and seating.
+- Vending machines appear against suitable walls.
+- Information boards are accessible.
+- Souvenir machines are near appropriate attractions.
+- Mirrors are mounted on suitable walls.
+- Staff desks occupy believable workspaces.
+
+Validate:
+
+- Orientation.
+- Visibility.
+- Accessibility.
+- Ground contact.
+- Collision.
+- Object overlap.
+- Path proximity.
+- Interaction access.
+- Architectural purpose.
+
+Do not scatter unrelated objects randomly simply to fill space.
+
+## 24. Fill Empty Areas
+
+Large empty spaces between exhibits should receive meaningful environmental detail.
+
+Examples:
+
+- Trees.
+- Landscaping.
+- Flowerbeds.
+- Fountains.
+- Sculptures.
+- Small gardens.
+- Benches.
+- Snack stands.
+- Information boards.
+- Restrooms.
+- Shelters.
+- Picnic areas.
+- Small wildlife observation points.
+- Roaming visitors.
+- Staff activities.
+- Scenic viewpoints.
+- Secret encounters.
+
+Maintain reasonable breathing room.
+
+Do not solve empty spaces by excessively cluttering every available area.
+
+## 25. Correct All Signs
+
+Audit every physical sign.
+
+Some signs are currently backward.
+
+Ensure:
+
+- Text faces approaching players.
+- Signs are readable.
+- Signs are physically mounted.
+- Signs are not obstructed.
+- Directions are accurate.
+- Signs correspond to actual attractions.
+- Signage reflects the redesigned geography.
+
+## 26. Appropriate Mirror Placement
+
+Remove standalone mirrors from random public walkways.
+
+Relocate them to believable settings, such as:
+
+- Restrooms.
+- Clothing stores.
+- Dressing rooms.
+- Appropriate visitor facilities.
+- Decorative indoor locations.
+
+Preserve their reflective functionality.
+
+Do not add unnecessary mirror labels or interaction prompts.
+
+## 27. Appropriate Glass Enclosures
+
+Animals traditionally viewed behind glass should have appropriate glass enclosures.
+
+Examples include:
+
+- Reptiles.
+- Amphibians.
+- Aquatic animals.
+- Insects.
+- Certain small mammals.
+- Nocturnal animals.
+- Appropriate specialized indoor habitats.
+
+Use believable transparent materials, frames, barriers, and subtle reflections.
+
+Preserve appropriate open-air habitats.
+
+Prevent visitors from accidentally entering unsuitable animal enclosures.
+
+---
+
+# PHASE IV — MAP, JOURNAL & NAVIGATION
+
+## 28. Complete Map Redesign
+
+The map must accurately represent the actual redesigned sanctuary.
+
+Create an illustrated visitor map containing:
+
+- Pathways.
+- Buildings.
+- Habitats.
+- Attractions.
+- Waterways.
+- Bridges.
+- Restaurants.
+- Shops.
+- Restrooms.
+- Transportation.
+- Visitor services.
+- Photography booths.
+- Pressed penny machines.
+- Event locations.
+- Major landmarks.
+- Observatory.
+- Player position.
+
+Secret locations should remain hidden until appropriately discovered.
+
+The map should resemble an actual printed zoological park brochure.
+
+## 29. Physical Handheld Map
+
+The map should not open a separate conventional menu.
+
+When equipped, the player should visibly hold a clear, readable map.
+
+Render the actual map directly on the held object.
+
+Allow appropriate:
+
+- Raising and lowering.
+- Viewing distance adjustment.
+- Keyboard zoom.
+- Repositioning.
+- Temporary movement suspension where necessary.
+
+The player should feel as though they are holding and reading a physical visitor map.
+
+In multiplayer, each player should have their own map, with an optional discreet partner location marker.
+
+## 30. Repair Journal Clipping
+
+The physical journal currently clips.
+
+Inspect:
+
+- Model.
+- Scale.
+- Position.
+- Orientation.
+- Camera relationship.
+- Hand placement.
+- Page-turning animation.
+- Depth rendering.
+
+Pages should not clip through one another, the player's hands, camera, or environment.
+
+Preserve the journal's existing content, photography, quests, and discovery records.
+
+Improve the physical journal rather than replacing it with a generic interface.
+
+## 31. Preserve Toggleable Navigation Labels
+
+Retain existing floating labels.
+
+Provide:
+
+- Global on/off toggle.
+- Individual category settings.
+- Full Navigation.
+- Minimal Navigation.
+- Immersive Mode.
+
+Preserve physical signage, visitor maps, and environmental navigation so the game remains navigable with labels disabled.
+
+Keep quest and conversation indicators independently configurable.
+
+Do not overwhelm the screen with floating text.
+
+Cinematic mode and photography should hide unnecessary HUD elements and restore prior settings afterward.
+
+---
+
+# PHASE V — ANIMAL MODELS, HABITATS & LIVESTREAMS
+
+## 32. Comprehensive Animal and Mesh Regression Audit
+
+The previous animal model improvements must be verified through actual gameplay.
+
+Inspect every enclosure.
+
+Correct:
+
+- Missing animals.
+- Floating animals.
+- Incorrect species.
+- Incorrect stream associations.
+- Unrecognizable animal models.
+- Broken textures.
+- Incorrect orientation.
+- Broken animations.
+- Duplicate meshes.
+- Z-fighting.
+- Clipping.
+- Animals leaving designated habitats.
+- Incorrect ground contact.
+- Rendering artifacts beneath animals.
+
+Investigate underlying causes rather than simply adding replacement objects.
+
+Use appropriate rigged and textured models or genuinely recognizable species-specific procedural assets.
+
+Preserve natural animal animations and behaviors.
+
+## 33. Bat Cavern
+
+The bat cavern currently contains no visible bats.
+
+Fix this specifically.
+
+Include:
+
+- Recognizable bat models.
+- Bats hanging from appropriate surfaces.
+- Natural resting poses.
+- Occasional flight.
+- Appropriate movement animations.
+- Cave lighting.
+- Appropriate sounds.
+- Relevant real-world livestream.
+
+Verify that bats are visible during actual gameplay.
+
+## 34. Species-Appropriate Wildlife
+
+Every animal must match its exhibit.
+
+Preserve and expand natural species-specific behaviors.
+
+Examples:
+
+- Lions rest, groom, stretch, and walk.
+- Elephants move their trunks, browse, and bathe.
+- Giraffes browse vegetation.
+- Penguins waddle, swim, and dive.
+- Birds perch, fly, and land.
+- Reptiles bask and crawl.
+- Primates climb and socialize.
+- Aquatic animals swim naturally.
+
+Where appropriate, retain named individuals, distinct personalities, juveniles, babies, and randomized behaviors.
+
+Animals should not glide unnaturally.
+
+## 35. Livestream Preservation
+
+Real-world livestreams are one of the game's defining features.
+
+Preserve every existing working livestream.
+
+Do not sacrifice real-world feeds for purely simulated alternatives.
+
+Every newly introduced animal or astronomical exhibit must include an accompanying additional relevant real-world livestream.
+
+More animals must mean more streams.
+
+More astronomical exhibits must mean more astronomical streams.
+
+Research appropriate stream availability before committing to new exhibits.
+
+Use only publicly intended, appropriately authorized streams and supported embedding methods.
+
+Maintain an exhibit registry containing:
+
+- Exhibit identity.
+- Species.
+- Approved models.
+- Stream provider.
+- Stream subject.
+- Embedding method.
+- Attribution.
+- Availability.
+- Fallback.
+- Educational information.
+- Habitat.
+- Quests.
+- Photography opportunities.
+- Collectibles.
+
+## 36. Species and Stream Consistency
+
+Every exhibit must maintain consistency between:
+
+- Exhibit name.
+- Featured species.
+- Virtual animals.
+- Real-world livestream.
+- Habitat.
+- Educational information.
+- Sounds.
+- Quests.
+- Souvenirs.
+
+Do not surround the penguin booth with generic fish.
+
+Do not add unrelated animals because a generic exhibit template includes them.
+
+Mixed-species habitats must be intentionally designed and appropriate.
+
+Aquatic animals must remain within suitable water volumes.
+
+## 37. Animal Stream Out-of-Order Behavior
+
+When an animal exhibit livestream is unavailable, display a believable Out of Order sign.
+
+Do not simply leave a blank or broken screen.
+
+Create contextual maintenance activity.
+
+Examples:
+
+- A keeper cleaning the viewing glass.
+- An employee checking camera equipment.
+- Staff performing exhibit maintenance.
+- A keeper explaining that the viewing camera is temporarily unavailable.
+
+Preserve the actual virtual animals and habitat.
+
+Retry unavailable streams appropriately where technically feasible.
+
+When the stream becomes available again, restore normal operation.
+
+Do not falsely claim that a stream is unavailable if its status cannot be determined.
+
+## 38. Restore Spatial Livestream Audio
+
+The owner believes that livestream audio previously increased in volume as the player approached an exhibit, but this functionality appears to have regressed.
+
+Investigate and restore it.
+
+Where supported:
+
+- Audio becomes louder as the player approaches.
+- Audio fades with distance.
+- Nearby exhibits have distinct soundscapes.
+- Leaving an exhibit reduces its volume.
+
+Avoid simultaneously playing numerous competing streams.
+
+Use supported provider controls.
+
+Do not circumvent platform restrictions.
+
+Preserve streams even when particular providers have limitations on programmatic volume adjustment.
+
+---
+
+# PHASE VI — AUDIO & MUSIC
+
+## 39. Preserve Existing Successful Audio
+
+The existing sound design is generally good.
+
+Preserve sounds that already work well.
+
+Continue reducing the previously identified overly loud white-noise-like ambience.
+
+Investigate overlapping loops, wind, water, filtration sounds, and unnecessary simultaneous audio sources.
+
+Do not remove successful ambient sound unnecessarily.
+
+## 40. Calm Background Music
+
+Introduce unobtrusive background music.
+
+Appropriate styles include:
+
+- Soft jazz.
+- Acoustic instrumentals.
+- Peaceful piano.
+- Gentle orchestral music.
+- Nature-inspired ambience.
+
+Use original, public-domain, or appropriately licensed music.
+
+Background music should smoothly fade when the player approaches an exhibit with active livestream audio, dialogue, animal presentations, or live musical performances.
+
+The music should gradually return when leaving.
+
+Avoid abrupt cuts.
+
+Maintain separate volume controls for music, ambience, livestock and wildlife sounds, dialogue, livestreams, weather, and interface effects.
+
+---
+
+# PHASE VII — TUTORIAL, NPC BEHAVIOR & SOCIAL SYSTEMS
+
+## 41. Natural In-World Tutorial
+
+Introduce an optional tutorial delivered naturally by sanctuary employees.
+
+Do not rely on a lengthy introductory text screen.
+
+Different employees should explain different mechanics.
+
+### Entrance Employee
+
+Explains admission, navigation, maps, and the daily schedule.
+
+### Wildlife Photographer
+
+Introduces the camera, photography challenges, and submission booths.
+
+### Zookeeper
+
+Explains animal interactions, feeding, and optional quests.
+
+### Souvenir Employee
+
+Introduces pressed pennies and merchandise.
+
+### Researcher
+
+Explains the field journal and wildlife discoveries.
+
+### Observatory Employee
+
+Explains the telescope and astronomical viewing.
+
+Players should be able to ask questions, decline explanations, or revisit information later.
+
+Tutorial NPCs should have personalities and natural dialogue.
+
+## 42. Staff Every Service Desk and Kiosk
+
+All visitor-service counters should have an appropriate NPC employee.
+
+This includes:
+
+- Admission booths.
+- Information desks.
+- Shop counters.
+- Photography submission booths.
+- Adoption desks.
+- Achievement booths.
+- Other staffed-looking kiosks.
+
+Employees should visibly operate their services.
+
+They may perform ambient tasks or take breaks, but important services must remain reasonably accessible.
+
+Intentionally self-service machines, such as vending machines and pressed penny machines, may operate independently.
+
+## 43. NPC Attention Behavior
+
+Non-quest-giving NPCs should not immediately stop what they are doing simply because the player approaches.
+
+They should continue their activities until the player actually initiates conversation.
+
+Examples:
+
+- Gardeners continue watering plants.
+- Keepers continue walking.
+- Photographers continue taking photographs.
+- Visitors continue examining animals.
+- Employees continue restocking merchandise.
+
+When the player deliberately speaks to them, they should stop appropriately and engage.
+
+Afterward, resume their activity.
+
+Quest givers should remain mobile.
+
+Do not make them permanently stand still.
+
+Ensure players can reliably initiate conversations without chasing NPCs.
+
+## 44. Refine Branching Dialogue
+
+The current dialogue system presents too many options simultaneously.
+
+Preserve branching conversations, but limit most dialogue nodes to three or four meaningful responses.
+
+For example:
+
+- Ask a relevant question.
+- Respond warmly.
+- Respond humorously or dismissively.
+- End the conversation.
+
+New options should become available naturally in response to what the NPC says.
+
+If an NPC mentions an unusual animal behavior, follow-up responses should address that behavior.
+
+If an NPC mentions a secret attraction, allow the player to ask about that attraction.
+
+If someone shares a personal story, subsequent responses should relate to their story.
+
+Do not display every possible conversation topic at once.
+
+## 45. Preserve Emotional Reactions
+
+NPCs should visibly react to dialogue choices.
+
+Examples:
+
+- Kindness produces smiles.
+- Humor produces laughter.
+- Helpfulness produces gratitude.
+- Rudeness produces annoyance.
+- Dismissiveness produces disappointment.
+- Apologies improve relationships.
+
+Preserve individual personalities, facial expressions, body language, and persistent conversation history.
+
+Positive interactions may occasionally produce:
+
+- Gifts.
+- Money.
+- Discounts.
+- Complimentary food.
+- Souvenirs.
+- Knowledge.
+- Invitations.
+- New discoveries.
+
+Do not reward every friendly response.
+
+Interactions should feel natural rather than transactional.
+
+## 46. Do Not Advertise Quest Rewards in Dialogue
+
+Ordinary NPC dialogue should not announce the exact reward before the player helps.
+
+Avoid dialogue such as:
+
+"I will give you $150 and a rare penny if you find this item."
+
+Use believable requests.
+
+Example:
+
+"Excuse me! My daughter lost her stuffed penguin somewhere around here. Would you mind keeping an eye out for it?"
+
+Once the player helps, the NPC may naturally offer a gift, money, collectible, or useful information.
+
+Rewards should sometimes be pleasantly surprising.
+
+Explicitly paid commissions may communicate compensation where appropriate.
+
+Preserve the underlying reward system.
+
+## 47. Escort and Follow Quests
+
+When an NPC is leading the player somewhere, ordinary conversations with that NPC should be temporarily unavailable.
+
+Do not allow unrelated dialogue to interrupt the escort.
+
+Provide relevant contextual options where appropriate:
+
+- Wait.
+- Continue.
+- Repeat directions.
+- Cancel escort.
+- Ask an escort-related question.
+
+NPCs should walk at a reasonable pace, wait if the player falls behind, navigate obstacles, and resume normal dialogue upon arrival.
+
+## 48. Quest Distribution
+
+Quest givers must be distributed throughout the entire sanctuary.
+
+Include:
+
+- Entrance.
+- Woodland.
+- Savanna.
+- Rainforest.
+- Aquarium.
+- Museums.
+- Lakeside attractions.
+- Shops.
+- Cafés.
+- Gardens.
+- Hidden rooms.
+- Observatory.
+- Nighttime areas.
+
+Do not concentrate all quests near the entrance.
+
+Include traditional marked quests, hidden quests, conversational quests, collecting challenges, photography missions, and spontaneous encounters.
+
+Preserve multiple simultaneous quests.
+
+Players must be able to accept, progress, and complete quests in any order.
+
+A single relevant action may contribute toward multiple active objectives.
+
+## 49. Subtle NPC Indicators
+
+Preserve or improve the non-obnoxious conversation indicator system.
+
+Suggested indicators:
+
+- Small outlined speech bubble: not yet spoken to.
+- Small muted checkmark: previously spoken to.
+- Small dot: meaningful new dialogue available.
+
+Quest indicators should take precedence where appropriate.
+
+Avoid excessive overlapping icons.
+
+Only show conversation indicators nearby or when targeting an NPC, depending on settings.
+
+Track stable NPC identities.
+
+Previously encountered characters should be able to develop new conversations as the day progresses.
+
+Allow players to independently disable conversation indicators.
+
+## 50. Organic Discoveries
+
+Preserve dialogue-triggered discoveries.
+
+Example:
+
+A guest mentions a penguin selfie booth the player apparently missed.
+
+After the conversation, the booth becomes accessible.
+
+The player returns and actually uses it.
+
+New experiences may:
+
+- Already exist but remain undiscovered.
+- Unlock through dialogue.
+- Become accessible through an opened door.
+- Appear as believable temporary attractions.
+- Be introduced through an off-screen world-state change.
+
+Do not visibly spawn major objects out of thin air.
+
+Not every secret should require speaking to an NPC.
+
+Independent exploration must remain equally important.
+
+Never mention attractions, characters, or experiences that do not actually exist.
+
+---
+
+# PHASE VIII — TIME, PRESENTATIONS & LIVE ENTERTAINMENT
+
+## 51. Improve Progression-Based Time
+
+Preserve the established morning-to-night journey.
+
+Time should advance primarily as the player progresses through the sanctuary.
+
+Backtracking must never reverse time.
+
+Walking in circles or repeatedly crossing milestones must not repeatedly advance the day.
+
+However, the current time sometimes advances several minutes in a fraction of a second.
+
+Correct the presentation.
+
+Use:
+
+- Gradual interpolation.
+- Smoothed progression targets.
+- Sensible maximum visible clock advancement.
+- Gentle environmental lighting transitions.
+- Coherent arrival times.
+
+Consider displaying broad time periods prominently:
+
+- Morning.
+- Late Morning.
+- Midday.
+- Afternoon.
+- Golden Hour.
+- Sunset.
+- Evening.
+- Night.
+
+Exact time may remain available through a watch, schedule, or optional setting.
+
+Do not make players watch the clock rapidly jump forward.
+
+Do not make them wait through an entire real-time day.
+
+## 52. Scheduled Attractions Must Actually Occur
+
+The owner is not currently seeing the requested timed attractions or live music.
+
+Investigate whether these systems genuinely exist.
+
+Implement all outstanding scheduled attractions.
+
+Examples:
+
+- Penguin feeding.
+- Elephant keeper talk.
+- Giraffe feeding.
+- Aquarium diver presentation.
+- Reptile presentation.
+- Bird presentation.
+- Ambassador animal encounter.
+- Butterfly release.
+- Live jazz.
+- Fountain show.
+- Nocturnal house opening.
+- Observatory activities.
+- Fireworks.
+
+These must be actual animated, audible, interactive events.
+
+Do not simply list them on a schedule.
+
+## 53. Realistic Event Signage
+
+Remove language stating that presentations begin when the visitor arrives.
+
+Use realistic event signage.
+
+Examples:
+
+- Penguin Feeding — 4:30 PM
+- Meet the Keepers — 11:00 AM
+- Evening Jazz — 7:00 PM
+
+Internally coordinate event timing with progression so players naturally arrive shortly before the event.
+
+Do not expose the underlying arrival-trigger mechanism through immersion-breaking signage.
+
+Allow recurring presentations or replay opportunities where appropriate.
+
+## 54. Keeper-Led Animal Presentations
+
+Introduce substantial educational presentations.
+
+A keeper should:
+
+- Bring or introduce an actual visible animal.
+- Discuss its habitat.
+- Explain its diet.
+- Discuss notable behaviors.
+- Explain physical adaptations.
+- Discuss conservation where appropriate.
+- Demonstrate an appropriate activity.
+- Answer optional questions.
+
+Provide opportunities for wildlife photography and suitable supervised interactions.
+
+The presentation should feel like something visitors would encounter at a real sanctuary.
+
+## 55. Armadillo and Ambassador Animal Encounters
+
+Create an ambassador animal presentation featuring an armadillo or another appropriate species.
+
+The keeper should visibly bring the animal.
+
+The animal must actually be present and animated.
+
+Provide an educational discussion.
+
+Where appropriate within the fictional sanctuary, allow a supervised gentle petting interaction.
+
+Preserve existing ambassador animal encounters.
+
+Keepers should already visibly hold the animal before offering interaction.
+
+If a player is temporarily allowed to hold an animal, the keeper should prevent them from wandering too far and request its return.
+
+## 56. Falconry Demonstration
+
+Introduce an educational bird-of-prey presentation.
+
+Example:
+
+A trained falcon takes flight, retrieves a designated ring or lure from an elevated perch or roof, and returns to its keeper.
+
+Include:
+
+- Animated keeper.
+- Recognizable bird.
+- Takeoff.
+- Flight animation.
+- Appropriate flight path.
+- Interaction with the designated object.
+- Return to the keeper.
+- Educational narration.
+- Photography opportunities.
+
+Do not simply move a static bird model through the air.
+
+## 57. Live Music
+
+Introduce actual performances throughout the sanctuary.
+
+Include:
+
+- Animated musicians.
+- Appropriate instruments.
+- Audible music.
+- Seating.
+- Performance spaces.
+- Visitors gathering.
+- Appropriate lighting.
+
+Include occasional roaming musicians.
+
+Provide suitable jazz, acoustic, and other relaxing music.
+
+Performance audio should fade naturally with distance.
+
+Do not advertise nonexistent performances.
+
+---
+
+# PHASE IX — NIGHTTIME OBSERVATORY
+
+## 58. Preserve the Existing Observatory
+
+The observatory is one of the most important attractions.
+
+Preserve:
+
+- Existing architecture.
+- Existing screens.
+- All working real-world livestreams.
+- Telescope functionality.
+- Educational displays.
+- Astronomy discoveries.
+- Relevant quests.
+- Downloadable star charts.
+- Existing collectibles.
+
+Do not replace the observatory with a generic simulated planetarium.
+
+It should remain a major nighttime attraction.
+
+## 59. Simplify Telescope Controls
+
+The telescope controls are currently unnecessarily complicated.
+
+The primary operation should consist of only two physical buttons:
+
+**Previous View**
+
+**Next View**
+
+Each button must directly cycle through astronomical viewing targets.
+
+Do not open a redundant menu.
+
+Provide corresponding keyboard bindings when the player is operating the telescope.
+
+## 60. Correct Control Placement
+
+The existing controls are backward, and a large sign obstructs the player's view of the screen.
+
+Correct the entire control station layout.
+
+The player should be able to:
+
+- Approach naturally.
+- Read the controls.
+- Operate the controls.
+- See the telescope.
+- See the connected screen.
+- Observe the stream change.
+
+Buttons must face the player.
+
+Relocate obstructing signs.
+
+## 61. Physical Telescope Movement
+
+The observatory dome remains stationary.
+
+The giant telescope itself must physically rotate and tilt.
+
+Pressing Previous View or Next View should:
+
+- Change the telescope's physical orientation.
+- Produce visible mechanical movement.
+- Play appropriate motor sounds.
+- Transition the connected screen toward the selected viewing target.
+
+The movement of the telescope should determine the viewing target and associated screen feed.
+
+Do not merely change the screen while the telescope remains static.
+
+## 62. Telescope Screen Transitions
+
+While the telescope is rotating, the linked screen should display static.
+
+Where practical, show a moving astronomical background behind a partially opaque static layer.
+
+This should simulate the instrument moving through the sky.
+
+When the telescope finishes aligning, display the selected real-world astronomical stream.
+
+Preserve all existing working astronomical streams.
+
+Do not falsely imply that the player is remotely controlling an actual real-world telescope.
+
+## 63. Unavailable Astronomical Streams
+
+Unlike unavailable wildlife streams, unavailable astronomical streams should fall back to attractive space imagery.
+
+Examples:
+
+- The Moon.
+- Saturn.
+- Jupiter.
+- Nebulae.
+- Galaxies.
+- Star clusters.
+- General astronomical scenery.
+
+Use appropriately licensed imagery.
+
+Prefer imagery corresponding to the selected target.
+
+Generic space imagery is acceptable where a more specific fallback is unavailable.
+
+Do not display an intrusive Out of Order sign over the observatory screen.
+
+Do not replace streams with static images when the streams are working.
+
+## 64. Nighttime Observatory Experience
+
+Integrate the observatory into the nighttime portion of the visit.
+
+Preserve or introduce:
+
+- Dim red lighting.
+- Astronomical charts.
+- Staff astronomers.
+- Equipment.
+- Celestial discoveries.
+- Astronomy quests.
+- Star charts.
+- Photography.
+- Observatory souvenirs.
+- Astronomy pressed pennies.
+- Occasional shooting stars and special simulated astronomical encounters.
+
+Players should be able to remain at the observatory without being forced to leave for fireworks.
+
+Keep the sanctuary accessible at night after the finale.
+
+Every new astronomical exhibit must introduce an additional relevant livestream.
+
+---
+
+# PHASE X — PHOTOGRAPHY, COLLECTING & ACHIEVEMENTS
+
+## 65. Preserve Wildlife Photography
+
+Retain and verify existing functionality:
+
+- Default camera.
+- Actual gameplay photographs.
+- Viewfinder.
+- Zoom.
+- Shutter animation.
+- Shutter sounds.
+- Persistent gallery.
+- Wildlife recognition.
+- Individual animal recognition.
+- Enclosure recognition.
+- Behavior recognition.
+- Photography challenges.
+- Photograph downloading.
+
+Recognition should correspond to actual visible subjects.
+
+Do not award discoveries for animals hidden behind walls or outside the frame.
+
+## 66. Photography Submission Booths
+
+Preserve photography submission booths throughout the park.
+
+Ensure they are staffed.
+
+Players should be able to submit newly captured wildlife photographs and receive appropriate rewards for:
+
+- Previously undocumented species.
+- Previously undocumented enclosures.
+- Individual animals.
+- Rare behaviors.
+- Photography challenges.
+- Significant collection achievements.
+
+Prevent duplicate discovery payouts across different booths.
+
+Submitted photographs should remain in the player's gallery.
+
+Photography should remain a reliable alternative to quest-based income.
+
+## 67. Preserve the Physical Wildlife Journal
+
+The field journal should retain:
+
+- Species names.
+- Scientific names.
+- Habitats.
+- Diets.
+- Geographic ranges.
+- Conservation information.
+- Interesting facts.
+- Player photographs.
+- Discovered behaviors.
+- Completion progress.
+- Astronomy records where appropriate.
+
+Correct visual clipping and preserve readable physical pages.
+
+## 68. Pressed Penny Collecting
+
+Preserve the existing pressed penny machines and collection.
+
+Continue expanding machines throughout the sanctuary.
+
+Each should feature:
+
+- Physical machine.
+- Appropriate signage.
+- Unique designs.
+- Coin insertion.
+- Mechanical operation.
+- Sound.
+- Finished elongated penny.
+- Collection integration.
+
+Keep ordinary pennies inexpensive.
+
+Preserve rare, secret, seasonal, and regional designs.
+
+Ensure the collector's album contains actual collected designs, empty slots, completion information, machine locations, and downloadable collection pages.
+
+## 69. Achievement Booth
+
+Introduce a staffed achievement booth.
+
+Players should be able to receive rewards for completing achievements.
+
+Achievement categories may include:
+
+### Wildlife
+
+- Photograph ten species.
+- Complete an entire habitat collection.
+- Discover a rare behavior.
+- Document a baby animal.
+
+### Exploration
+
+- Discover every major region.
+- Find a hidden room.
+- Discover scenic overlooks.
+- Visit the observatory.
+
+### Collecting
+
+- Collect ten pressed pennies.
+- Complete a regional collection.
+- Discover a secret machine.
+
+### Social
+
+- Help ten visitors.
+- Complete keeper assignments.
+- Discover a secret through conversation.
+- Complete multiple simultaneous quests.
+
+### Recreation
+
+- Ride the Ferris wheel.
+- Ride the train.
+- Rent a swan boat.
+- Win a carnival game.
+- Attend presentations.
+
+### Special Achievements
+
+- Discover the monitoring room.
+- Witness a rare encounter.
+- Find an unusual hidden item.
+- Attend fireworks.
+- Complete the morning-to-night journey.
+
+The booth should have an actual NPC employee.
+
+Allow players to claim several accumulated achievement rewards together.
+
+Rewards may include:
+
+- Money.
+- Certificates.
+- Clothing.
+- Accessories.
+- Exclusive souvenirs.
+- Rare pennies.
+- Collectibles.
+
+Track claimed and unclaimed achievements.
+
+Prevent duplicate claims.
+
+---
+
+# PHASE XI — OUTSTANDING ATTRACTIONS & EDUCATIONAL EXPERIENCES
+
+## 70. Continue From Existing Willow Lake Development
+
+Preserve the recently implemented:
+
+- Willow Lake.
+- Boardwalk.
+- Island.
+- Boat dock.
+- Three rentable swan boats.
+- Lakeside café.
+- Existing boat rental functionality.
+- Food and drink models.
+- Seating.
+
+Do not rebuild these systems unnecessarily.
+
+Verify and improve outstanding details such as:
+
+- Physical walk-on boarding.
+- Pedaling animations.
+- Third-person ride compatibility.
+- Boat collisions.
+- Docking.
+- Café interior quality.
+- Multiplayer compatibility.
+
+Continue from the next outstanding attractions.
+
+## 71. Complete Outstanding Date-Night Attractions
+
+Review the original master document and finish anything missing or incomplete.
+
+Preserve working implementations.
+
+Outstanding or unverified attractions may include:
+
+- Ferris wheel.
+- Underwater observation tunnel.
+- Butterfly conservatory.
+- Moonlight garden.
+- Koi feeding.
+- Park train.
+- Trams.
+- Ring toss.
+- Claw machines.
+- Basketball games.
+- Carnival games.
+- Paint-your-own pottery.
+- Traditional photo booths.
+- Penguin selfie booth.
+- Flower shop.
+- Customizable bouquets.
+- Wishing fountain.
+- Personalized admission tickets.
+- Hidden personal letters.
+- Jukeboxes.
+- Hanukkah celebration.
+- Fountain shows.
+- Fireworks.
+- Additional scenic seating.
+- Restaurants and dining.
+
+Every attraction must genuinely function.
+
+Rides must physically operate.
+
+Games must actually be playable.
+
+Food and drinks must be consumable.
+
+Purchases must be usable.
+
+## 72. Wildlife Documentary Cinema
+
+Introduce a functioning movie theatre.
+
+The cinema should show continuously available animal documentaries.
+
+Prioritize authorized 24/7 wildlife documentary broadcasts.
+
+Where appropriate broadcasts are unavailable, use a continuous playlist of appropriately permitted documentary footage.
+
+Include:
+
+- Theatre entrance.
+- Marquee.
+- Now Showing display.
+- Staff.
+- Ticket counter where appropriate.
+- Concession stand.
+- Seating.
+- Large screen.
+- Darkened room.
+- Appropriate lighting.
+- Spatial audio.
+
+Players must actually be able to enter, sit, and watch.
+
+In multiplayer, both players should be able to attend the same documentary together.
+
+Do not merely create a decorative cinema or poster.
+
+## 73. Expand Museum Information
+
+Museum exhibits consisting mainly of written text should contain approximately one or two substantive paragraphs.
+
+Provide interesting information, such as:
+
+- Historical context.
+- Scientific explanations.
+- Important discoveries.
+- Animal adaptations.
+- Ecological relationships.
+- Geological history.
+- Conservation information.
+- Cultural significance.
+- Unusual facts.
+
+Use engaging museum-label writing.
+
+Avoid redundant technical clarifications.
+
+Support information with relevant artwork, photographs, diagrams, physical models, or artifacts where practical.
+
+## 74. Continue Creative Exhibit Expansion
+
+Reconcile the original 60 unconventional exhibit concepts against the current implementation.
+
+Continue implementing outstanding ideas.
+
+Examples:
+
+- Hillside wildlife viewfinder overlooking a stream.
+- Beaver lodge observation window.
+- Meerkat observation bubble.
+- Otter underwater tunnel.
+- Bat cavern.
+- Treehouse aviary.
+- Rainforest canopy bridge.
+- Hidden frog pond.
+- Insect hotel.
+- Ant colony wall.
+- Bee observation hive.
+- Butterfly nursery.
+- Jellyfish meditation room.
+- Octopus enrichment exhibit.
+- Seahorse alcove.
+- Aquarium floor window.
+- Shark ceiling tank.
+- Restaurant habitat windows.
+- Veterinary nursery observation.
+- Waterfall observation cave.
+- Hidden birdwatching blind.
+- Rooftop habitat.
+- Duck island.
+- Moonlight moth garden.
+- Turtle basking bridge.
+- Submersible simulator.
+- Animal overpass.
+- Coral nursery.
+- Thermal wildlife observation.
+- Eagle overlook.
+
+Every new animal or astronomical exhibit must include an additional relevant real-world livestream.
+
+Do not prioritize sheer exhibit count over visual quality and functionality.
+
+---
+
+# PHASE XII — LIVING WORLD, RANDOM ENCOUNTERS & SECRETS
+
+## 75. Reconcile Original Encounter Libraries
+
+The original master design contains:
+
+- 245 ambient and random encounter concepts.
+- 75 dialogue-triggered encounter concepts.
+- 60 unconventional exhibit concepts.
+
+Review these libraries individually.
+
+Identify what is:
+
+- Fully implemented.
+- Partially implemented.
+- Mentioned only in dialogue.
+- Missing.
+
+Do not treat a dialogue reference as implementation of an actual encounter.
+
+Continue implementing outstanding encounters in meaningful batches.
+
+Preserve existing secrets and Easter eggs.
+
+## 76. Living Employee Routines
+
+Employees should exist independently of the player.
+
+Keepers should occasionally:
+
+- Drive Jeeps.
+- Walk between habitats.
+- Carry supplies.
+- Feed animals.
+- Prepare presentations.
+- Speak with coworkers.
+- Clean exhibits.
+- Hold ambassador animals.
+- Perform maintenance.
+- Take breaks.
+
+Other employees should water plants, restock merchandise, prepare food, clean facilities, and perform other appropriate tasks.
+
+Do not make every employee exist solely to provide quests.
+
+## 77. Aquarium Diver Encounters
+
+Aquarium divers should occasionally:
+
+- Enter appropriate tanks.
+- Swim naturally.
+- Feed fish.
+- Clean viewing windows.
+- Carry equipment.
+- Wave to visitors.
+- Exit tanks.
+
+Do not leave divers permanently floating in the water.
+
+These should feel like actual random or scheduled staff activities.
+
+Introduce appropriate photography challenges, quests, and dialogue.
+
+## 78. Hidden Driveable Jeep
+
+Introduce a hidden, genuinely driveable keeper Jeep.
+
+Place it somewhere believable but easily overlooked.
+
+Include:
+
+- Physical vehicle.
+- Enter and exit.
+- Steering.
+- Acceleration.
+- Braking.
+- Engine sounds.
+- Vehicle collisions.
+- Visible wheel movement.
+- Appropriate camera controls.
+
+The player should be able to discover it and briefly drive it as a playful Easter egg.
+
+After a reasonable period, a keeper should notice and intervene.
+
+Example dialogue:
+
+"Well, that's where my Jeep went! I was beginning to think the monkeys had taken it again."
+
+The keeper should stop the player and reclaim the Jeep.
+
+Keep this encounter humorous.
+
+Do not allow vehicle movement to damage habitats, trap the player, or break progression.
+
+In multiplayer, allow another player to ride as a passenger where practical.
+
+## 79. Secret Monitoring Room
+
+Preserve or complete the previously requested secret monitoring room.
+
+An inconspicuous fictional Do Not Enter door should be slightly ajar.
+
+Inside, players discover:
+
+- A wall of camera monitors.
+- Simulated sanctuary security feeds.
+- Authorized public wildlife cameras.
+- Public scenic webcams.
+- Public city webcams.
+- Nature cameras.
+- Astronomy streams.
+- Monitoring equipment.
+- Employee notes.
+- Hidden interactions.
+
+Only use intentionally public, authorized streams.
+
+Do not access private surveillance systems.
+
+The room should feel like an exciting accidental discovery.
+
+## 80. Functional Gag Items
+
+Introduce unusual items that actually do something.
+
+Examples:
+
+- Squeaky rubber duck.
+- Whoopee cushion.
+- Collectible kazoo.
+- Novelty animal-call machine.
+- Oversized hat.
+- Toy telescope.
+- Music box.
+- Fortune dispenser.
+- Hidden radio.
+- Mechanical bird.
+- Miniature train controller.
+- Funny camera filter.
+- Fake employee award.
+- Tiny flashlight.
+- Magnifying glass revealing hidden details.
+
+Some items should lead to amusing NPC reactions.
+
+Others should provide hidden rewards, discoveries, or purely entertaining interactions.
+
+Do not add inert novelty inventory entries.
+
+## 81. Continue Cute and Funny Encounters
+
+Implement outstanding encounters from the original libraries.
+
+Examples:
+
+- Baby elephant imitates its mother.
+- Otters float together.
+- Penguin investigates its reflection.
+- Ducklings cross a pedestrian path.
+- Butterfly lands on the player's hand.
+- Peacock displays its feathers.
+- Octopus solves a food puzzle.
+- Child insists a flamingo is a dinosaur.
+- Elderly couple recreates their first-date photograph.
+- Visitor loses their map.
+- Collector searches for a rare penny.
+- Photographer waits for an animal to yawn.
+- Keeper misplaces a clipboard.
+- Gardener gives plants individual names.
+- Capybara becomes the unofficial zoo mayor.
+- A mysterious rubber duck appears around the park.
+- Train conductor tells terrible animal puns.
+- Florist gives away a complimentary flower.
+- Café employee offers a pastry.
+- Surprise jazz performance.
+- Fireflies appear after sunset.
+- Rainbow follows rainfall.
+- Shooting star crosses the night sky.
+
+Provide meaningful interaction when warranted.
+
+Some encounters should simply be enjoyable to observe.
+
+Others should produce dialogue, photographs, rewards, knowledge, quests, or discoveries.
+
+## 82. Continue Secret Locations
+
+Preserve and expand:
+
+- Hidden jazz lounge.
+- Retired train carriage.
+- Zoo archives.
+- Tiny museum.
+- Abandoned gift shop.
+- Rare pressed penny machine.
+- Photography darkroom.
+- Rooftop garden.
+- Waterfall cave.
+- Secret observatory platform.
+- Penny collector's club.
+- Lost-and-found room.
+- Hidden greenhouse.
+- Employee break room.
+- Secret picnic area.
+- Penguin selfie booth.
+- Hidden scenic viewpoints.
+
+Not every secret should require a quest.
+
+Some should be independently discoverable.
+
+Use believable environmental clues.
+
+## 83. Encounter Technical Requirements
+
+Every substantial random encounter should support appropriate:
+
+- Stable identifier.
+- Location.
+- Probability.
+- Time-of-day requirements.
+- Prerequisites.
+- Cooldowns.
+- NPC participants.
+- Animations.
+- Dialogue.
+- Interactions.
+- Rewards.
+- Persistent discovery records.
+
+Avoid constant repetition.
+
+Do not overwhelm the player with simultaneous encounters.
+
+Rare experiences should genuinely feel special.
+
+---
+
+# PHASE XIII — COMPLETE AUTHENTIC PDF & SOUVENIR REDESIGN
+
+## 84. Fundamental Downloadable Document Overhaul
+
+The existing downloadable documents look too much like PowerPoint slides.
+
+Redesign every document to resemble an authentic physical artifact.
+
+Preserve all existing downloadable document types.
+
+Use appropriate:
+
+- Dimensions.
+- Typography.
+- Margins.
+- Print design.
+- Paper appearance.
+- Composition.
+- Branding.
+- Illustrations.
+- Document-specific information.
+
+Do not simply place text in generic decorative boxes.
+
+## 85. Admission Tickets
+
+Create authentic tickets featuring:
+
+- Ticket numbers.
+- Admission date.
+- Visitor names.
+- Perforation marks.
+- Sanctuary branding.
+- Appropriate dimensions.
+- Decorative borders.
+- Fictional barcodes.
+
+Offer attractive vintage, traditional, evening, and special-event designs.
+
+## 86. Adoption Certificates
+
+Create authentic animal adoption certificates containing:
+
+- Animal name.
+- Species.
+- Actual animal photograph.
+- Adoption date.
+- Recipient.
+- Sanctuary seal.
+- Signature lines.
+- Decorative illustrations.
+- Conservation message.
+
+## 87. Wildlife Field Journals
+
+Design downloadable naturalist-style journals.
+
+Include:
+
+- Cream paper.
+- Field notes.
+- Actual player photographs.
+- Scientific names.
+- Observation dates.
+- Habitat information.
+- Geographic maps.
+- Illustrations.
+- Handwritten-style annotations.
+
+## 88. Astronomy Documents
+
+Redesign:
+
+- Star charts.
+- Observation records.
+- Astronomical logs.
+- Constellation guides.
+- Celestial discovery certificates.
+- Observatory membership cards.
+
+These should resemble real educational astronomy documents.
+
+## 89. Pressed Penny Albums
+
+Create realistic collector booklets featuring:
+
+- Actual elongated copper penny artwork.
+- Numbered collector slots.
+- Location information.
+- Collection dates.
+- Special edition markings.
+- Regional collections.
+
+## 90. Postcards
+
+Create realistic two-sided postcards.
+
+The front should feature an illustration or actual photograph.
+
+The back should contain:
+
+- Message area.
+- Address lines.
+- Decorative fictional postage stamp.
+- Postal cancellation.
+- Sanctuary branding.
+
+Allow players to create postcards using photographs they personally captured.
+
+## 91. Other Downloadable Documents
+
+Apply the same authentic standards to:
+
+- Restaurant receipts.
+- Menus.
+- Attraction tickets.
+- Membership cards.
+- Maps.
+- Event programs.
+- Museum guides.
+- Botanical guides.
+- Photography awards.
+- Achievement certificates.
+- Personal letters.
+- Carnival prize certificates.
+- Pottery artwork.
+- Seasonal greeting cards.
+- Park passports.
+- Stickers.
+- Existing souvenir documents.
+
+Every download must generate an actual usable file.
+
+## 92. Date Scrapbook
+
+Create or redesign the downloadable scrapbook.
+
+It should resemble a lovingly assembled physical vacation scrapbook.
+
+Include:
+
+- Textured paper.
+- Polaroid-style photographs.
+- Handwritten captions.
+- Decorative tape.
+- Pressed flowers.
+- Ticket stubs.
+- Receipts.
+- Postcards.
+- Penny illustrations.
+- Adoption certificates.
+- Personal letters.
+- Naturally varied compositions.
+
+Use actual visit data and actual player photographs.
+
+Allow players to choose photographs, add captions, write memories, select layouts, customize the cover, and exclude private content.
+
+In multiplayer, allow creation of both individual and shared date scrapbooks.
+
+The scrapbook should feel like a meaningful keepsake, not a presentation or collection of statistics.
+
+---
+
+# PHASE XIV — COMPLETE TWO-PLAYER COOPERATIVE MULTIPLAYER OVERHAUL
+
+## 93. Multiplayer Is Now an Authorized Development Priority
+
+The previous master document reserved multiplayer for a future expansion.
+
+That restriction is now superseded.
+
+Implement genuine online two-player cooperative gameplay.
+
+The objective is to allow two people using separate devices to visit Ratlaw Animal Sanctuary together and enjoy its existing mechanics simultaneously.
+
+Do not merely implement a second decorative avatar.
+
+Do not simulate multiplayer using an NPC companion.
+
+The second character must be controlled by another actual player.
+
+Preserve fully functional single-player gameplay.
+
+## 94. Free Multiplayer Infrastructure
+
+Prioritize free infrastructure suitable for a small private two-player game.
+
+Use an appropriate architecture compatible with the existing game.
+
+Possible approaches include:
+
+- Free static hosting.
+- Free-tier real-time networking services.
+- WebSocket infrastructure.
+- Firebase.
+- Supabase.
+- Other appropriate free multiplayer infrastructure.
+
+Verify current free-tier limits and technical requirements before selecting infrastructure.
+
+Do not introduce paid services or recurring charges without approval.
+
+If account creation, credentials, hosting configuration, or deployment access is required, clearly identify the necessary owner actions.
+
+Never embed privileged server credentials into publicly distributed client code.
+
+Do not claim that multiplayer works until it has been tested using two actual clients.
+
+## 95. Private Multiplayer Rooms
+
+Allow one player to create a private sanctuary visit.
+
+Provide:
+
+- Room code.
+- Invitation link.
+- Private joining.
+- Player names.
+- Independent character customization.
+- Connection status.
+- Reconnection support.
+- Appropriate room persistence.
+
+Do not require public matchmaking.
+
+The intended experience is primarily a private two-person visit.
+
+Prevent unrelated players from entering private rooms.
+
+## 96. Independent Players
+
+Each player must have their own:
+
+- Character.
+- Appearance.
+- Clothing.
+- Accessories.
+- Camera.
+- Camera perspective.
+- Inventory.
+- Money.
+- Wildlife journal.
+- Photographs.
+- Pressed penny album.
+- Quests.
+- Achievements.
+- Settings.
+- Collectibles.
+- Personal progress.
+
+Both players should independently control their movement and interactions.
+
+They should be able to explore separately or remain together.
+
+Neither player should be forced to mirror the other player's camera or movement.
+
+## 97. Shared World Synchronization
+
+Synchronize important shared world state.
+
+Include:
+
+- Player positions.
+- Player rotations.
+- Movement.
+- Animations.
+- Held items.
+- Equipped cosmetics.
+- Animal behavior.
+- NPC movement.
+- Weather.
+- Time of day.
+- Scheduled events.
+- Opened doors.
+- Activated attractions.
+- Discovered world-state changes.
+- Vehicle positions.
+- Ride positions.
+- Telescope orientation.
+- Selected telescope view.
+- Relevant encounter state.
+
+Use interpolation and efficient networking.
+
+Avoid visibly teleporting characters during ordinary movement.
+
+Prevent duplicated or contradictory world states.
+
+Both players should see a coherent shared sanctuary.
+
+For embedded livestreams, synchronize the selected feed and viewing state where practical. Do not promise perfectly synchronized playback when third-party providers independently control their streaming latency.
+
+## 98. Shared Arrival Experience
+
+Allow both players to experience the opening arrival sequence together.
+
+Where appropriate:
+
+- Both arrive in the parking lot.
+- Both appear near the same vehicle or arrival area.
+- Both enter the sanctuary.
+- Both receive maps and cameras.
+- Both can purchase admission.
+
+Allow one player to buy admission tickets for both.
+
+Do not force the second player to repeat an entire unrelated introduction.
+
+## 99. Player-to-Player Interactions
+
+When looking at or approaching the other player, provide appropriate contextual interactions.
+
+Possible actions:
+
+- Wave.
+- Greet.
+- Hug.
+- Hold hands.
+- High-five.
+- Dance.
+- Sit together.
+- Pose together.
+- Offer a gift.
+- Show a photograph.
+- Invite to an attraction.
+- Invite to a shared activity.
+
+Interactions involving coordinated animations should require appropriate participation or acceptance from both players.
+
+Do not force one player's character into an unwanted animation.
+
+Allow either player to end a shared interaction.
+
+## 100. Mandatory Player-to-Player Gifting System
+
+Gifting must be a central feature of multiplayer.
+
+Players should be able to purchase items specifically for one another.
+
+When purchasing merchandise, provide appropriate options such as:
+
+- Buy for Myself.
+- Buy as Gift.
+
+Allow players to:
+
+- Purchase flowers for their partner.
+- Purchase stuffed animals for their partner.
+- Purchase jewelry.
+- Purchase clothing.
+- Purchase hats and accessories.
+- Purchase postcards.
+- Purchase souvenirs.
+- Purchase snacks.
+- Purchase drinks.
+- Purchase meals.
+- Purchase ride tickets.
+- Purchase adoption certificates.
+- Purchase photography equipment.
+- Purchase special collectibles.
+
+Items purchased as gifts may be delivered immediately or retained as wrapped gifts until the player chooses to present them.
+
+The gifting experience should feel physical and meaningful.
+
+For example:
+
+- A player purchases a bouquet.
+- The bouquet appears in their hand.
+- They approach the other player.
+- A Give Gift interaction becomes available.
+- The recipient receives an appropriate prompt.
+- The giver presents the bouquet.
+- The recipient accepts.
+- The item transfers into the recipient's inventory.
+- The recipient can visibly hold the bouquet.
+
+Include appropriate gifting animations.
+
+Allow optional personalized messages and gift wrapping.
+
+The recipient must actually receive ownership of the item.
+
+Do not merely display a notification pretending a transfer occurred.
+
+Prevent duplicate items, repeated transfer exploits, and lost purchases.
+
+## 101. Inventory Item Exchanges
+
+In addition to purchasing new gifts, allow players to offer suitable items already in their inventories.
+
+Examples:
+
+- Duplicate pressed pennies.
+- Extra souvenirs.
+- Clothing.
+- Accessories.
+- Stuffed animals.
+- Food.
+- Drinks.
+- Collectible postcards.
+- Photography equipment.
+
+Provide an appropriate acceptance interface.
+
+Clearly show the item being offered.
+
+If the recipient declines, preserve the giver's item.
+
+Ensure transfers are reliable and atomic.
+
+An item should not simultaneously remain in both inventories unless the interaction intentionally creates a shareable copy, such as sharing a photograph.
+
+Do not permit accidental gifting of essential permanent tools or quest items where doing so would break progression.
+
+The free default camera, map, and essential journal should remain available to both players.
+
+## 102. Shared Shopping and Dining
+
+Players should be able to browse stores together.
+
+Allow one player to:
+
+- Purchase a meal for both.
+- Buy the other player coffee.
+- Buy matching clothing.
+- Purchase matching souvenirs.
+- Buy a bouquet.
+- Purchase both ride tickets.
+- Pay for a shared recreational activity.
+
+Each player should visibly hold and consume their own food or drinks.
+
+Allow both to sit at the same café table.
+
+Provide appropriate two-person seating arrangements.
+
+Do not make purchasing gifts unnecessarily complicated.
+
+## 103. Shared Rides
+
+Allow both players to experience attractions together.
+
+Examples:
+
+- Ferris wheel.
+- Swan boats.
+- Zoo train.
+- Trams.
+- Appropriate simulated rides.
+- Keeper Jeep.
+
+### Ferris Wheel
+
+Both players can board the same gondola and enjoy synchronized movement.
+
+### Swan Boats
+
+One player may steer while the other rides as a passenger.
+
+Allow switching roles where practical.
+
+### Zoo Train
+
+Both can board and sit in the same carriage.
+
+### Jeep
+
+One player drives while the other occupies an available passenger seat.
+
+Ensure both players can safely board and exit.
+
+Preserve independent camera movement during rides.
+
+Do not leave one player's avatar behind while the ride moves.
+
+## 104. Shared Photography
+
+Players should be able to photograph one another.
+
+Allow:
+
+- Photos of the other player.
+- Self-portraits.
+- Couples' photographs.
+- Scenic photographs together.
+- Photographs while seated.
+- Ride photographs.
+- Wildlife photographs containing the other player.
+- Shared souvenir booth photographs.
+
+The other player's actual character model, clothing, accessories, and pose should appear in the photograph.
+
+Allow players to share photographic copies with one another.
+
+Sharing photographs should not delete the original.
+
+Preserve individual ownership of photography submissions and discovery rewards.
+
+## 105. Two-Player Photo Booths
+
+Traditional souvenir photo booths should support both players.
+
+Include:
+
+- Shared poses.
+- Selectable frames.
+- Backgrounds.
+- Romantic themes.
+- Humorous themes.
+- Penguin selfie booth.
+- Seasonal frames.
+- Optional captions.
+- Both visitor names.
+
+Generate actual downloadable images.
+
+Allow each player to receive a copy.
+
+## 106. Cooperative Quests
+
+Preserve individual quests.
+
+Introduce optional cooperative quests.
+
+Allow players to:
+
+- Accept a quest together.
+- Share relevant discoveries.
+- Search for objects together.
+- Participate in scavenger hunts.
+- Help guests together.
+- Complete wildlife challenges.
+- Attend keeper presentations.
+- Assist with collecting objectives.
+
+Define whether each quest is personal, shared, or cooperative.
+
+Do not accidentally complete every personal quest simply because the other player performs an unrelated action.
+
+Shared quests should correctly recognize contributions from either participant.
+
+Provide appropriate rewards to both participating players.
+
+Prevent duplicated rewards through repeated room changes or reconnecting.
+
+## 107. Shared Discoveries and Random Encounters
+
+Both players should experience relevant shared world encounters.
+
+Examples:
+
+- An aquarium diver enters a tank.
+- A keeper drives past.
+- An animal exhibits rare behavior.
+- A secret room opens.
+- A temporary souvenir stall appears.
+- A musician begins performing.
+- A meteor crosses the sky.
+- A presentation begins.
+- A hidden photo booth becomes available.
+
+Synchronize the underlying world-state changes.
+
+Personal dialogue, gifts, knowledge, and NPC relationships may remain individual where appropriate.
+
+Do not force both players to experience every private conversation.
+
+Allow one player to discover something and tell the other about it naturally.
+
+## 108. Multiplayer Dialogue
+
+Both players should be able to interact with NPCs.
+
+Where practical:
+
+- One player may initiate conversation.
+- The other may observe or join.
+- Shared conversations may expose relevant responses.
+- Private conversations may remain local.
+- Cooperative quest conversations should update shared objectives.
+
+Prevent conflicting simultaneous dialogue states.
+
+An NPC should not appear to speak contradictory lines to two players at the same time.
+
+Maintain individual NPC relationships where appropriate.
+
+## 109. Shared Morning-to-Night Progression
+
+The progression-based clock must work in multiplayer.
+
+Both players must experience the same overall time of day.
+
+Do not allow one player to independently turn the shared world to nighttime while the other remains in the morning.
+
+Coordinate major progression milestones intelligently.
+
+Ordinary separation, photography, shopping, or side quests should not cause abrupt shared time jumps.
+
+Consider requiring both players to reach major progression areas, or allowing an explicit shared readiness interaction at significant transitions.
+
+Preserve the established principle that backtracking never reverses time.
+
+The intended experience is spending a coherent day together.
+
+## 110. Shared Scheduled Events
+
+Both players should be able to attend:
+
+- Keeper talks.
+- Animal presentations.
+- Feeding demonstrations.
+- Aquarium diver events.
+- Live music.
+- Fountain shows.
+- Observatory activities.
+- Fireworks.
+
+The event should occur in the shared world.
+
+Avoid situations where one player's presence causes the other to miss an important presentation.
+
+Give players opportunities to wait for their companion.
+
+## 111. Shared Observatory Experience
+
+Both players should be able to visit the observatory together.
+
+Synchronize:
+
+- Telescope orientation.
+- Mechanical movement.
+- Selected astronomical viewing target.
+- Livestream selection.
+- Static transition.
+- Appropriate fallback imagery.
+
+Either player may operate the physical Previous View and Next View controls.
+
+Prevent conflicting rapid commands from breaking the telescope state.
+
+Both players should see the instrument move and the screen change.
+
+Allow both to participate in astronomical discoveries and take photographs.
+
+Preserve genuine astronomical livestreams.
+
+## 112. Multiplayer Communication
+
+Provide a convenient communication mechanism.
+
+At minimum, include:
+
+- Optional private text chat.
+- Emotes.
+- Contextual invitations.
+- Player-to-player interaction prompts.
+
+Voice chat may be implemented if practical using free, appropriate infrastructure.
+
+Do not make voice chat a prerequisite for multiplayer.
+
+External voice communication should remain possible without interfering with the game.
+
+## 113. Shared Souvenirs and Scrapbooks
+
+Allow players to create memorable joint souvenirs.
+
+Examples:
+
+- Admission tickets containing both names.
+- Shared photographs.
+- Couples' postcards.
+- Joint ride photographs.
+- Matching souvenirs.
+- Shared pottery creations where appropriate.
+- Personalized letters.
+- Gift receipts.
+- Commemorative date tickets.
+- Shared scrapbooks.
+
+A joint scrapbook may include:
+
+- Both names.
+- Date.
+- Shared photographs.
+- Gifts exchanged.
+- Attractions visited together.
+- Animals discovered.
+- Events attended.
+- Pressed pennies.
+- Personal messages.
+- Fireworks photographs.
+- Astronomy discoveries.
+
+Allow both players to download their own copy.
+
+Private wishes, letters, and photographs should only be included when the relevant player chooses to share them.
+
+## 114. Multiplayer Save and Ownership Integrity
+
+Preserve personal player data separately from shared world state.
+
+Track:
+
+- Individual inventory.
+- Individual money.
+- Personal quest progress.
+- Shared quest progress.
+- Item ownership.
+- Gifts.
+- Photographs.
+- Achievements.
+- Personal collections.
+- Shared discoveries.
+- Shared time.
+- Room state.
+
+Use reliable state management.
+
+Prevent:
+
+- Duplicate item transfers.
+- Duplicate achievement claims.
+- Duplicate quest rewards.
+- Lost purchases.
+- Lost gifts.
+- Accidental deletion of another player's progress.
+- Unauthorized access to private rooms.
+- Conflicting shared world state.
+
+If a player disconnects during an interaction, handle the interrupted transaction safely.
+
+Do not trust unvalidated client claims for important ownership or currency changes.
+
+## 115. Reconnection and Session Recovery
+
+If either player disconnects:
+
+- Preserve their progress.
+- Preserve relevant room state.
+- Allow reconnection.
+- Restore appropriate player position.
+- Restore owned items.
+- Restore active quests.
+- Restore shared progression.
+
+Do not restart the entire date unnecessarily.
+
+Provide understandable connection status messages.
+
+Single-player gameplay must remain available even if multiplayer services are unavailable.
+
+---
+
+# PHASE XV — SAVE SYSTEM, PERFORMANCE & FINAL QUALITY ASSURANCE
+
+## 116. Reset Progress
+
+Add a clearly accessible Reset Progress option.
+
+Require confirmation before permanently deleting progress.
+
+Clearly identify the affected save.
+
+In multiplayer, resetting one player's personal progress must not delete the other player's progress.
+
+Do not unintentionally delete shared room data.
+
+Where practical, provide save export and import.
+
+## 117. Persistent Progress
+
+Preserve:
+
+- Money.
+- Inventory.
+- Cosmetics.
+- Photographs.
+- Submitted photograph records.
+- Wildlife discoveries.
+- Astronomy discoveries.
+- Pressed pennies.
+- Adoption records.
+- Quests.
+- Achievements.
+- NPC relationships.
+- Conversation history.
+- Discovered secrets.
+- Unlocked attractions.
+- Personal letters.
+- Scrapbook contents.
+- Time progression.
+- Settings.
+- Gifts.
+- Multiplayer room state where appropriate.
+
+Maintain compatibility with previous saves where practical.
+
+## 118. Performance Optimization
+
+Continue optimizing the game.
+
+Use appropriate:
+
+- Optimized GLTF/GLB assets.
+- Compressed textures.
+- Shared materials.
+- Frustum culling.
+- Level-of-detail models.
+- Distance-based animation updates.
+- Efficient animation mixers.
+- Asset caching.
+- Region-based loading.
+- Lazy-loaded livestreams.
+- Optimized reflections.
+- Reduced distant NPC simulation.
+- Efficient multiplayer synchronization.
+- Adjustable graphical settings.
+
+Avoid playing dozens of livestreams simultaneously.
+
+Avoid simulating every distant animal and NPC at maximum detail.
+
+Maintain reasonable browser performance.
+
+Use free, appropriately licensed resources.
+
+## 119. Mandatory Actual Gameplay Testing
+
+Do not rely exclusively on simulated functional tests.
+
+Inspect the game through actual gameplay wherever possible.
+
+Test:
+
+- Opening cutscene.
+- Parking lot.
+- Admission.
+- Tutorial.
+- Navigation.
+- Jumping.
+- Interaction targeting.
+- Object orientation.
+- Glass habitats.
+- Visible world boundaries.
+- Every animal enclosure.
+- Bat cavern.
+- Species-to-stream consistency.
+- Livestream playback.
+- Livestream audio falloff.
+- Background music ducking.
+- Out of Order behavior.
+- Museum displays.
+- Third-person cameras.
+- Reflections.
+- Held items.
+- Physical map.
+- Journal clipping.
+- Multiple simultaneous quests.
+- Escort behavior.
+- Branching dialogue.
+- NPC expressions.
+- Conversation indicators.
+- Quest distribution.
+- Photography.
+- Photography rewards.
+- Pressed penny machines.
+- Achievement booth.
+- Shops.
+- Consumable items.
+- Willow Lake.
+- Swan boats.
+- Existing café.
+- Carnival games.
+- Pottery.
+- Photo booths.
+- Documentary cinema.
+- Timed presentations.
+- Ambassador animal interactions.
+- Falconry demonstration.
+- Live music.
+- Hidden Jeep.
+- Random encounters.
+- Secret rooms.
+- Progression-based time.
+- Nighttime observatory.
+- Telescope controls.
+- Telescope physical movement.
+- Telescope-linked streams.
+- Space imagery fallbacks.
+- Fireworks.
+- Authentic PDF downloads.
+- Scrapbook.
+- Save and reload.
+- Progress reset.
+
+Repair discovered problems rather than merely reporting them.
+
+## 120. Mandatory Two-Client Multiplayer Testing
+
+Test multiplayer using two actual clients.
+
+Verify that both players can:
+
+- Create and join a private room.
+- See one another.
+- Move independently.
+- View synchronized character movement.
+- Equip different clothing.
+- Hold different items.
+- Use different camera perspectives.
+- Explore together.
+- Explore separately.
+- Watch the same exhibit stream.
+- Attend presentations.
+- Speak to NPCs.
+- Accept individual quests.
+- Complete cooperative quests.
+- Purchase items.
+- Purchase gifts.
+- Accept and decline gifts.
+- Exchange inventory items.
+- See transferred items in the recipient's inventory.
+- Hold received gifts.
+- Prevent duplicate transfer rewards.
+- Purchase admission for one another.
+- Buy meals for one another.
+- Sit together.
+- Ride attractions together.
+- Drive or ride together.
+- Pose for photographs.
+- Share photographs.
+- Use a two-player photo booth.
+- Observe the same random encounter.
+- Experience synchronized time.
+- Operate the same telescope.
+- Attend fireworks together.
+- Generate shared souvenirs.
+- Download shared scrapbooks.
+- Disconnect.
+- Reconnect.
+- Preserve personal and shared progress.
+
+Do not claim the multiplayer overhaul is complete based solely on local simulations.
+
+---
+
+# 121. REVISED DEVELOPMENT PRIORITY ORDER
+
+Continue from the actual latest working build.
+
+## Priority 1 — Reconciliation and Preservation
+
+- Audit original requirements.
+- Verify current completion status.
+- Preserve recoverable build.
+- Inventory existing streams.
+- Identify overlooked features.
+
+## Priority 2 — Critical Playtest Corrections
+
+- Controls.
+- Mouse handling.
+- Interaction detection.
+- Jumping.
+- HUD.
+- Journal clipping.
+- Physical map.
+- Backward signs.
+- Mirror placement.
+- Bat cavern.
+- Other animal and rendering problems.
+
+## Priority 3 — Branding and Arrival
+
+- Ratlaw Animal Sanctuary branding.
+- Intro redesign.
+- Arrival cutscene.
+- Parking lot.
+- Admission.
+- Tutorial.
+
+## Priority 4 — Complete Park Remapping
+
+- Coherent geographic plan.
+- Actual attraction relocation.
+- Path networks.
+- Object placement.
+- Void concealment.
+- Glass habitats.
+- Accurate physical visitor map.
+
+## Priority 5 — Multiplayer Foundation
+
+- Free infrastructure.
+- Private rooms.
+- Independent players.
+- Synchronized world state.
+- Reliable inventory ownership.
+- Shared progression.
+- Single-player preservation.
+
+Begin establishing multiplayer architecture early enough that subsequent features do not require unnecessary redevelopment.
+
+## Priority 6 — Multiplayer Activities and Gifting
+
+- Purchase gifts.
+- Physical gift presentation.
+- Inventory exchanges.
+- Shared dining.
+- Shared rides.
+- Player interactions.
+- Couples' photography.
+- Cooperative quests.
+- Shared events.
+
+## Priority 7 — NPC and Dialogue Refinement
+
+- Natural attention behavior.
+- Three or four dialogue choices.
+- Contextual follow-up dialogue.
+- Emotional reactions.
+- Escort corrections.
+- Surprise rewards.
+- Quest distribution.
+- Staffed desks.
+- Conversation indicators.
+
+## Priority 8 — Audio, Time and Events
+
+- Spatial livestream audio.
+- Background music ducking.
+- White-noise balancing.
+- Smoothed progression clock.
+- Actual timed presentations.
+- Keeper demonstrations.
+- Live music.
+
+## Priority 9 — Observatory Corrections
+
+- Preserve existing streams.
+- Simplify controls.
+- Correct control placement.
+- Physically move telescope.
+- Static transitions.
+- Space-image fallbacks.
+- Nighttime integration.
+- Multiplayer synchronization.
+
+## Priority 10 — Remaining Original Attractions
+
+Continue beyond Willow Lake.
+
+Complete outstanding:
+
+- Carnival games.
+- Pottery.
+- Photo booths.
+- Ferris wheel.
+- Gardens.
+- Flower shop.
+- Other original date-night attractions.
+
+Verify existing attractions rather than rebuilding them unnecessarily.
+
+## Priority 11 — New Experiences
+
+- Achievement booth.
+- Wildlife cinema.
+- Hidden Jeep.
+- Expanded museum entries.
+- Functional gag items.
+- Additional exhibits and accompanying streams.
+
+## Priority 12 — Living World and Secrets
+
+- Outstanding encounter libraries.
+- Employee routines.
+- Aquarium divers.
+- Random events.
+- Secret rooms.
+- Dialogue-triggered discoveries.
+- Easter eggs.
+
+## Priority 13 — Authentic Souvenirs
+
+- Complete downloadable document redesign.
+- Authentic tickets.
+- Certificates.
+- Postcards.
+- Field journals.
+- Collector albums.
+- Individual and shared scrapbooks.
+
+## Priority 14 — Comprehensive Polish
+
+- Actual gameplay testing.
+- Two-client multiplayer testing.
+- Performance.
+- Save compatibility.
+- Regression testing.
+- Environmental polish.
+- Audio balancing.
+- Final immersion improvements.
+
+---
+
+# 122. FINAL EXECUTION DIRECTIVE
+
+Actively implement these improvements directly into the existing game.
+
+Do not merely describe what could be done.
+
+Do not create mockups instead of functioning systems.
+
+Do not restart development.
+
+Do not rebuild completed features unnecessarily.
+
+Do not silently omit earlier requirements.
+
+Do not falsely mark untested features as completed.
+
+Do not permanently remove existing experiences without approval.
+
+Preserve every working livestream.
+
+Add additional relevant livestreams whenever introducing new wildlife or astronomical exhibits.
+
+Maintain a stable playable build.
+
+Complete development in functional increments.
+
+At the conclusion of each substantial pass, report:
+
+- Existing features verified.
+- Features preserved.
+- New functionality implemented.
+- Bugs repaired.
+- Previously overlooked requirements addressed.
+- Actual gameplay tests performed.
+- Multiplayer tests performed.
+- Streams verified.
+- Remaining problems.
+- Blocked requirements.
+- Next development priorities.
+
+Update the project documents and development tracker.
+
+The final game should feel like an actual living sanctuary.
+
+Players should arrive in the morning, purchase their admission, meet interesting people, explore believable geography, discover wildlife, watch genuine real-world livestreams, take photographs, collect souvenirs, complete quests, enjoy food, experience attractions, and discover unexpected secrets.
+
+The park should gradually transition into a beautiful evening destination with live music, gardens, astronomical observation, and fireworks.
+
+Two players should be able to experience this entire journey together.
+
+They should be able to walk beside one another, ride attractions together, purchase each other flowers and souvenirs, exchange gifts, take photographs together, share discoveries, complete cooperative activities, enjoy dinner, watch the stars, and create meaningful downloadable memories of their visit.
+
+The game should remain enjoyable even when players choose not to pursue objectives.
+
+The sanctuary should feel alive whether or not the player is interacting with it.
+
+Prioritize realism, charm, beauty, functionality, curiosity, humor, spontaneity, and meaningful shared experiences.
+
+**Build a place that two people would genuinely want to visit together, spend an entire evening exploring, and return to again.**
