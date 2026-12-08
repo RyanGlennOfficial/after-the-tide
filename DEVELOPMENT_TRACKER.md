@@ -269,9 +269,9 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R2 | DEVELOPMENT RECONCILIATION | Partially implemented | Original 134 tracker rows retained and corrected where stale; this separate 122-row reconciliation. Individual encounter/exhibit concept audit still pending. |
 | R3 | ABSOLUTE FEATURE PRESERVATION | Implemented but requiring refinement | Recoverable branch and exact data/registry/space-source parity; runtime regression pending. |
 | R4 | Complete Sanctuary Rebranding | Implemented but requiring refinement | 3.7 replaced visible legacy branding and export filenames, preserved storage keys. Full artifact/logo and visual audit pending. |
-| R5 | Intro Screen Redesign | Partially implemented | Shortened intro and removed stale counts; scenic entrance/menu/audio pending. |
-| R6 | Opening Arrival Cutscene | Missing | No vehicle arrival cutscene. |
-| R7 | Functional Parking Lot and Admission | Missing | No parking district or enforced admission. |
+| R5 | Intro Screen Redesign | Partially implemented | 3.9.1 scenic parking/entrance view behind minimal intro; expanded menu and music pending. |
+| R6 | Opening Arrival Cutscene | Partially implemented | 3.9.1 skippable 6.5-second car arrival into parking; actual visual acceptance pending. |
+| R7 | Functional Parking Lot and Admission | Partially implemented | 3.9.1 parking and staffed $5 game-credit gate; old saves grandfathered; actual route acceptance pending. |
 | R8 | Remove Unnecessary Words and Clarifications | Partially implemented | Removed several intrusive camera disclaimers and stale intro copy; entire text corpus still needs editorial audit. |
 | R9 | Every Control Must Have a Keybinding | Partially implemented | 3.7.8 persistent Camera · K button and expanded control text; first-use permission prompt. Browser retest pending. |
 | R10 | Simplify the HUD | Implemented but requiring refinement | 3.7 persistent bottom instruction strip replaced by controls button; key labels added. Visual check pending. |
@@ -284,15 +284,15 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R17 | Player Reflections | Partially implemented | 3.7.7 five enclosed visitor washrooms with mirrors; simulated approach checked. |
 | R18 | Physical Held Items | Partially implemented | Food, camera, map, journal, flowers, souvenirs modeled; some equipment remains decorative. |
 | R19 | Functional Equipment | Partially implemented | Camera, scope and several machines functional; binoculars and other equipment functionality missing. |
-| R20 | Mandatory Geographic Redesign | Partially implemented | Five linear districts/courts, lake branch; requested complete physical remap not achieved. |
+| R20 | Mandatory Geographic Redesign | Partially implemented | 3.9.1 parking extension adds land without displacing existing habitats. Owner authorizes further expansion, prefer open sites first. |
 | R21 | Suggested Geographic Organization | Partially implemented | Existing five districts and Willow Lake; eight-region geography and migration pending. |
 | R22 | Eliminate Visible Voids | Untested in actual gameplay | Boundary walls/trees exist; elevated void audit pending. |
-| R23 | Comprehensive World Object Placement Audit | Untested in actual gameplay | Placement helpers and simulated clearance checks do not establish visual orientation or accessibility. |
+| R23 | Comprehensive World Object Placement Audit | Partially implemented | 3.9.1 nested bench world-facing correction; actual placement and access audit ongoing. |
 | R24 | Fill Empty Areas | Partially implemented | Rest courts and lake added; meaningful empty-area audit pending. |
-| R25 | Correct All Signs | Partially implemented | Reverse-facing sign texture added, reverses left/right arrows. Full sign orientation audit pending. |
+| R25 | Correct All Signs | Partially implemented | 3.9.1 removed all generated park/court directories and associated map boards; preserve meaningful signs. |
 | R26 | Appropriate Mirror Placement | Partially implemented | 3.7.7 relocated mirrors into visitor washrooms; actual visual check pending. |
 | R27 | Appropriate Glass Enclosures | Partially implemented | Pavilion glass planes present; enclosure geometry/reflective quality pending. |
-| R28 | Complete Map Redesign | Partially implemented | Map matches some existing layouts, must follow remap. |
+| R28 | Complete Map Redesign | Partially implemented | 3.9.1 parking included on handheld map; actual map alignment pending. |
 | R29 | Physical Handheld Map | Partially implemented | Physical map default; detailed map toggle and separate depth rendering. Visual acceptance pending. |
 | R30 | Repair Journal Clipping | Partially implemented | Journal repositioned and rendered separately from world depth, flat pages, final-page guard. Real visual check pending. |
 | R31 | Preserve Toggleable Navigation Labels | Partially implemented | Quest-only overhead indicators and presets; individual conversation and other category controls pending. |
@@ -305,11 +305,11 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R38 | Restore Spatial Livestream Audio | Partially implemented | 3.7.7 two nearest prioritized audible YouTube feeds, attenuation and volume cap; actual listening check pending. |
 | R39 | Preserve Existing Successful Audio | Partially implemented | 3.7.7 reduced continuous noise; real listening test pending. |
 | R40 | Calm Background Music | Partially implemented | Local café synthesized chords only; global background music and ducking missing. |
-| R41 | Natural In-World Tutorial | Missing | No coherent optional arrival staff tutorial. |
-| R42 | Staff Every Service Desk and Kiosk | Partially implemented | Some existing staff/keepers; every counter not staffed. |
+| R41 | Natural In-World Tutorial | Partially implemented | 3.9.1 optional entrance guide; remaining distributed tutorials pending. |
+| R42 | Staff Every Service Desk and Kiosk | Partially implemented | 3.9.1 all 56 service counters assigned NPCs in mock runtime, working gestures added; visual check pending. |
 | R43 | NPC Attention Behavior | Partially implemented | 3.7 non-quest visitors no longer pause simply on approach; quest approach pause narrowed. Real walking/dialogue acceptance pending. |
 | R44 | Refine Branching Dialogue | Partially implemented | 3.8 contextual branching with generally <=4 responses, quest and emotional paths retained; real playtest pending. |
-| R45 | Preserve Emotional Reactions | Partially implemented | Expressions, affinity and one-time gifts present; visual/behavior audit pending. |
+| R45 | Preserve Emotional Reactions | Partially implemented | 3.9.1 temporary player smile/chewing and unsolicited witnessed snack concern with cooldown and temporary subtitle. |
 | R46 | Do Not Advertise Quest Rewards in Dialogue | Partially implemented | 3.8 removed upfront reward advertising in NPC response choices; earned reward notices retained. |
 | R47 | Escort and Follow Quests | Partially implemented | Escort routes and save exist; unrelated dialogue blocking and follow behavior pending. |
 | R48 | Quest Distribution | Partially implemented | 34 quest givers in existing districts; broader new geography distribution pending. |
@@ -321,7 +321,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R54 | Keeper-Led Animal Presentations | Partially implemented | 3.8 five detailed ambassador talks and three exhibit-based keeper talks with gestures, educational browse/fish props and optional questions; no actual live-animal manipulation. |
 | R55 | Armadillo and Ambassador Animal Encounters | Partially implemented | Five existing handlers hold models with return thresholds; armadillo/further presentation missing. |
 | R56 | Falconry Demonstration | Missing | No falconry demonstration. |
-| R57 | Live Music | Partially implemented | 3.8 Lantern Trio, procedural stage and instruments, original synthesized music, seating, audience route logic and distance/stream ducking; real audio and visual test pending. |
+| R57 | Live Music | Partially implemented | 3.9.1 8:40 PM visible set time, 180-second nearby set, explicit listen/encore/audio resume and separate Music volume; mocked oscillator tests passed; actual audio unverified. |
 | R58 | Preserve the Existing Observatory | Untested in actual gameplay | Existing observatory retained; four sky sources and spacecraft configurations unchanged. |
 | R59 | Simplify Telescope Controls | Partially implemented | 3.7.7 two physical previous/next buttons. |
 | R60 | Correct Control Placement | Partially implemented | 3.7.7 low rotated console, sign moved aside; real visual test pending. |
@@ -349,7 +349,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R82 | Continue Secret Locations | Partially implemented | Penguin booth and duck secrets exist; other actual hidden rooms pending. |
 | R83 | Encounter Technical Requirements | Partially implemented | Some stable IDs/cooldowns/discovery rewards; general encounter architecture pending. |
 | R84 | Fundamental Downloadable Document Overhaul | Partially implemented | Simple existing PDFs and PNG/JPEG exports; authentic artifacts not achieved. |
-| R85 | Admission Tickets | Missing | No personalized admission tickets. |
+| R85 | Admission Tickets | Partially implemented | 3.9.1 functional basic admission pass, personalization/download pending. |
 | R86 | Adoption Certificates | Partially implemented | Personalized adoption PNG exists; actual photo/seal/signatures and realistic format pending. |
 | R87 | Wildlife Field Journals | Partially implemented | Physical journal and simple guide; full downloadable naturalist journal pending. |
 | R88 | Astronomy Documents | Partially implemented | Star keepsake and observation records; authentic astronomy documents pending. |
@@ -383,7 +383,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R116 | Reset Progress | Partially implemented | Confirmed reset exists, scope and multiplayer isolation/export pending. |
 | R117 | Persistent Progress | Partially implemented | 3.7.8 illustrated visual inventory uses unchanged inventory and equipment save data. Mock checks passed. |
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
-| R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.8 25 full simulated checks before final refinement, nine focused final checks; real-browser acceptance pending. |
+| R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.9.1 19 full simulated checks and seven focused jazz audio checks passed; final small changes syntax checked; actual gameplay unverified. |
 | R120 | Mandatory Two-Client Multiplayer Testing | Blocked by a technical dependency | No multiplayer service or two actual clients configured. |
 | R121 | REVISED DEVELOPMENT PRIORITY ORDER | Implemented but requiring refinement | New priority sequence appended and active; Priority 1 initial reconciliation and Priority 2 first correction increment. |
 | R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development, docs and recovery branch; extensive remaining work. |
@@ -425,3 +425,13 @@ Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear ca
 - Jazz: original procedural stage on observatory terrace, three musicians, modeled keyboard/upright bass/saxophone-inspired instrument, lanterns, two benches, animated playing and original synthesized instrumental chord/melody patterns. Audio attenuates over 24 m and ducks when a nearby wildlife stream plays. Eligible ordinary guests may route to audience spots and restore their patrols afterward. Real instruments/audio quality and crowd movement not visually verified.
 - NPC dialogue revised to short contextual branches, generally <=4 response buttons (excluding generic Close). Quest help, hints and completion remain accessible; upfront pay/reward disclosure removed from conversation choices; affinity, humor, apology, dismissal, gifts, secret hints and contextual follow-ups preserved. Previously met ordinary visitors show status only in the E prompt, no new floating labels.
 - 25 full mocked module/runtime checks passed before final timing and crowd/audio refinements; nine focused checks passed for timing (sampled across whole route), guest route/restoration, original synthesized note scheduling, dedup, ducking, distance and mute. Final syntax and exact wildlife/museum/sky/space source and registry parity passed. Public deployment and final full real-browser gameplay/audio are not yet verified. New NPC count 111 in mocked runtime (105 existing plus 6). Existing 68 habitats, 139 modeled exhibit animals, 34 museum displays, 44 pennies and 34 quests preserved.
+
+
+## Ratlaw 3.9.1 — Welcome to Ratlaw / Friendly Faces
+
+- Final game commit `5654fc696402205bb2e2c0393d7661c96d7a2989`; rollback `backup/ratlaw-3.8-before-arrival`. Owner requested food-related facial/world reactions, unsolicited NPC check-ins, staff at every kiosk, removal of directory signs, correct bench orientation and audible jazz with advertised times. Owner also authorized geographic expansion when useful, preferring existing open space first.
+- Eating/drinking animates a temporary smile on the actual player avatar (9 seconds per bite/sip, 15 seconds at completion). Three completed solid snacks in 150 seconds may cause a nearby ordinary visitor who witnessed at least two to ask whether the player feels alright, without initiating an E interaction. No shaming, health penalty or forced modal. Witness expiry, distance/visibility checks and cooldowns keep it occasional. Ambient dialogue uses a temporary named subtitle and facial/attention reaction, not another overhead marker.
+- All 56 enumerated visitor service counters assigned NPC attendants in simulated runtime, including shops, quizzes, photo labs, adoption, pennies, carnival, pottery, portraits, stamps, rides and admission. Staff have small work gestures and open the associated service when approached; original service interactions remain. Actual staff mesh positions and animation require visual playtest. Removed physical park/court directory sign creation and map-directory boards, along with associated interactions; retain entrance, shop, exhibit and schedule signs and handheld map.
+- Added parking forecourt in negative-Z area (new land rather than displacing existing exhibits), seven parked cars plus player vehicle, parking bays, pedestrian path, landscaping, entrance guide, three arriving guests and staffed admission window. Short skippable arrival camera sequence; $5 game-credit day pass opens gate and enables quick travel. Legacy saves grandfathered into complimentary entry; normal new visit requires pass. Admission included in normal and photo-ledger saves. Basic pass display; personalized/downloadable ticket, complete entrance menu and wider remap remain pending. Map includes parking area and gate; existing district geography retained. New parking layout and arrival sequence are provisional and not visually verified.
+- Bench facing now uses composed world transform of local forward (rather than local rotation alone); applied to player sitting/standing, seated NPCs, body yaw and camera obstacle checks. Corrects nested parent rotation. Jazz physical sign and E interaction show scheduled 8:40 PM; show length 180 seconds of nearby play, no silent expiry while player distant, on-demand listen/encore also before showtime. Explicit audio gesture resumes audio context, unmutes if requested, separate Music volume, stronger 38 m distance attenuation and stream ducking. Actual audible playback not verified; synthesized instrumental remains, no copyrighted recordings.
+- Full mocked runtime passed 19 checks: module startup, directory removal, arrival start/finish, gate and travel lock, purchase/save/de-duplication, park entry, nested bench facing and stand, smile and expiration, witnessed comment and expiration, all 56 service attendants, preserved wildlife/museum counts and frames in all five districts. Seven focused jazz tests exercised actual oscillator scheduling through mocked WebAudio nodes, independent Music slider, range, mute, explicit resume/encore and gain restoration. Final small staff/map refinement syntax checked. Original wildlife/museum/sky/space/registry source parity verified before final presentation-only refinement. 169 NPCs and 52 benches in mock runtime. Real-browser visuals, audio, input, actual admission route and saved reload still unverified. Next: prioritize unoccupied spaces and only expand district bounds where needed for attractions; larger remap and genuine multiplayer remain open.
