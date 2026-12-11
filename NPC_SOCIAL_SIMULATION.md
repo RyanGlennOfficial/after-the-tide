@@ -90,3 +90,8 @@ Stage B3 establishes reusable context data/resolution and spawn/population contr
 ## NS-04 implementation checkpoint — 3.15.29 (partial)
 
 `npc-dialogue-context.js` provides a bounded deterministic authored-line resolver that checks actor identity, line position and available activity/state, daypart, region/setting, personality, mood, relationship band and quest context. No matching line returns the original authored fallback. One existing Wildlands visitor uses activity-, time- and personality-aware variants for its three routine conversation lines while travelling, observing wildlife or taking a refreshment break. Other NPCs and all other dialogue channels, including ambient, quest, encounter, NPC-to-NPC, scheduled and fictional phone dialogue, remain outstanding. This does not satisfy NS-04 acceptance; in-world and two-client behavior remain untested. NS-05 population scope is unchanged and no NPC population code is added.
+
+
+## NS-04 implementation checkpoint — 3.15.30 (ambient extension)
+
+The existing repeated-snacking ambient comment now uses the shared resolver. Authored variants respect the observation trigger, speaker personality, daypart and current region/setting, with the original line as safe fallback. This extends only one ambient case across visitors; all broader ambient, quest/encounter, social, autonomous, scheduled and phone coverage remains open. No population runtime or browser/two-client acceptance is claimed.

@@ -138,3 +138,8 @@ Implementation order: build shared actor/activity/calendar/location/social conte
 ## LW-07 implementation checkpoint — 3.15.29 (partial dialogue slice)
 
 A reusable dialogue context resolver is connected to one existing Wildlands leisure visitor’s ordinary conversation. It selects authored lines for wildlife-watching, refreshment or travel based on available activity state, daypart, region and personality, and preserves the existing line as fallback. The requirement still covers every NPC and every channel; broad integration and actual browser/co-op acceptance are not complete. LW-06 remains not implemented: this release adds no district NPC population or spawn system.
+
+
+## LW-07 implementation checkpoint — 3.15.30 (ambient extension)
+
+The existing repeated-snacking ambient reaction now selects an authored line through the shared context resolver using the observed-snacking state, concerned mood, current park region/setting, speaker personality and daypart. Sixteen variants and the original fallback are covered by smoke tests. This is one ambient trigger, not general ambient or all-channel integration; LW-06 and browser/co-op acceptance remain open.

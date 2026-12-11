@@ -10,7 +10,7 @@ const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');
 assert.ok(moduleCode.includes("import {createActivityReservationManager} from './activity-reservations.js?v=3.15.28';"),'the live module imports the versioned reservation service');
 assert.ok(moduleCode.includes("import {createNpcActivitySnapshot,readNpcActivitySnapshot} from './npc-activity-sync.js?v=3.15.28';"),'the live module imports the versioned NPC activity sync contract');
-assert.ok(moduleCode.includes("import {resolveNpcDialogueLine} from './npc-dialogue-context.js?v=3.15.29';"),'the live module imports the versioned dialogue context resolver');
+assert.ok(moduleCode.includes("import {resolveNpcDialogueLine} from './npc-dialogue-context.js?v=3.15.30';"),'the live module imports the versioned dialogue context resolver');
 assert.match(moduleCode,/function npcDialogueLine\(o,lineIndex,fallback\)/,'NPC dialogue uses a shared context adapter');
 assert.match(moduleCode,/o\.dialogueCandidates=visitorDialogueCandidates/,'the selected existing visitor receives contextual authored candidates');
 assert.match(moduleCode,/function netWorldSnapshot\(\)[^{]*\{[^}]*createNpcActivitySnapshot\(/,'host shared-world snapshots include NPC activities');

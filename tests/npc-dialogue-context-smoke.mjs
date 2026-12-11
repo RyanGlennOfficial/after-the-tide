@@ -15,6 +15,14 @@ assert.equal(resolveNpcDialogueLine({ ...base, context: { activityId: 'leisure.w
 assert.equal(resolveNpcDialogueLine({ ...base, context: { activityId: null, activityState: 'waiting', daypart: 'night', regionId: 'wildlands', personality: 'cheerful' } }), candidates[3].text);
 assert.equal(resolveNpcDialogueLine({ ...base, context: { activityId: null, activityState: 'waiting', daypart: 'night', regionId: 'aviary' } }), base.fallback, 'unmatched context preserves the existing authored line');
 assert.equal(resolveNpcDialogueLine({ ...base, context: { activityId: 'leisure.wildlife-watching', activityState: 'working', daypart: 'morning', regionId: 'wildlands', personality: 'curious' } }), resolveNpcDialogueLine({ ...base, context: { personality: 'curious', regionId: 'wildlands', daypart: 'morning', activityState: 'working', activityId: 'leisure.wildlife-watching' } }), 'selection is deterministic when context key order changes');
+const ambientCandidates = [
+  { id: 'ambient.snack.morning.cheerful', lineIndex: 0, when: { activityId: 'social.observed-snacking', activityState: 'observing', daypart: 'morning', regionId: ['wildlands', 'great-aviary'], settingId: ['zoo', 'aviary'], personality: 'cheerful', mood: 'concerned' }, text: 'A kind morning reminder, in a cheerful voice.' },
+  { id: 'ambient.snack.evening.reserved', lineIndex: 0, when: { activityId: 'social.observed-snacking', activityState: 'observing', daypart: 'evening', regionId: 'wildlands', settingId: 'zoo', personality: 'reserved', mood: 'concerned' }, text: 'A quiet evening reminder.' }
+];
+const ambient = { actorId: 'npc.wildlands.visitor.maya', lineIndex: 0, candidates: ambientCandidates, fallback: 'Original ambient line.' };
+assert.equal(resolveNpcDialogueLine({ ...ambient, context: { activityId: 'social.observed-snacking', activityState: 'observing', daypart: 'morning', regionId: 'great-aviary', settingId: 'aviary', personality: 'cheerful', mood: 'concerned' } }), ambientCandidates[0].text, 'ambient line matches its observed activity, voice, time and setting');
+assert.equal(resolveNpcDialogueLine({ ...ambient, context: { activityId: 'social.observed-snacking', activityState: 'observing', daypart: 'evening', regionId: 'wildlands', settingId: 'zoo', personality: 'reserved', mood: 'concerned' } }), ambientCandidates[1].text);
+assert.equal(resolveNpcDialogueLine({ ...ambient, context: { activityId: 'social.observed-snacking', activityState: 'observing', daypart: 'night', regionId: 'world-ocean', settingId: 'water', personality: 'reserved', mood: 'concerned' } }), ambient.fallback, 'ambient context safely retains the original line when no authored variant applies');
 assert.throws(() => resolveNpcDialogueLine({ ...base, candidates: [...candidates, candidates[0]], context: { regionId: 'wildlands' } }), /unique/);
 assert.throws(() => resolveNpcDialogueLine({ ...base, candidates: [{ ...candidates[0], when: { invented: 'value' } }], context: {} }), /context key/);
 

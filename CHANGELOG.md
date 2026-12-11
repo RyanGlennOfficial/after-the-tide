@@ -466,3 +466,10 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Adapted the three ordinary conversation lines for one existing Wildlands leisure visitor with context-fit lines for wildlife-watching, refreshment and travel; opening variants reflect the visitor’s personality. Existing lines and all other NPC/dialogue channels remain intact.
 - The broader requirement remains open: every NPC and all ambient, player, quest, encounter, NPC-to-NPC, scheduled and phone dialogue still need context-aware coverage. No district population system was added in this release.
 - Focused dialogue-context tests, full smoke suites, startup/module syntax and diff checks pass. Actual WebGL dialogue, save/reload and two-client consistency remain untested because this environment cannot provide a WebGL-capable browser.
+
+
+## Ratlaw 3.15.30 — Contextual ambient dialogue slice
+
+- Routed the existing repeated-snacking visitor remark through the shared deterministic dialogue resolver. Sixteen authored variants reflect speaker personality and time of day and are eligible only for the observed-snacking state, concerned reaction, and current park region/setting. The original remark remains the fallback; snack triggers, rewards, saves and progression are unchanged.
+- Added contextual ambient-selection and mismatch-fallback checks. All 15 repository smoke suites, startup/module syntax and whitespace checks pass.
+- This is one ambient dialogue case, not completion of context-sensitive dialogue across NPCs and channels. Actual WebGL dialogue and two-client consistency remain untested.
