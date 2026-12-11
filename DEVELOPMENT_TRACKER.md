@@ -621,6 +621,19 @@ Candidate IDs J01–J10, NG-C01–02, NG-01–09, NG-T01–09 and SE-01–31 are
 4. Continue open secret, photo-income, varied-quest, NPC-life and preservation requirements.
 
 
+## Ratlaw 3.13.5 — Fireworks lights scope repair (2026-12-11)
+
+- Fixed the owner-reported `lights is not defined` error. The Hanukkah-only `lights` variable was block-scoped, but the separate fireworks event also used it as an object shorthand property. Removed that unrelated property; fireworks continue to use their own `sparks` collection and animation, while Hanukkah retains its own lights.
+- Validation: embedded-module syntax, `git diff --check`, and focused source assertions for the Hanukkah-only `lights` binding and independent fireworks spark data pass. Live startup, seasonal event rendering, Mac/Windows gameplay and two-client play remain unverified because the available browser disables WebGL.
+
+### Next priorities
+
+1. Verify live startup and the fireworks/Hanukkah events in a WebGL-enabled browser.
+2. Keep hidden-letter prompt/read/save acceptance open until tested in play.
+3. Continue the connected, expandable map redesign and cross-platform/two-client acceptance.
+4. Continue Camera Room feed, secret, photo-income, quest, NPC-life and preservation requirements.
+
+
 ## NPC social simulation owner expansion — December 10, 2026 (owner local date)
 
 Authority: [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). Existing sections 62, 63 and 69 remain in force; reconcile overlaps rather than claiming implementation from player-NPC dialogue.

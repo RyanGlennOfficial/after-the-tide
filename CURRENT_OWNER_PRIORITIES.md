@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-11  
 **Current published game:** Ratlaw 3.13.0
-**Latest working build:** Ratlaw 3.13.4 (browser-first package; direct-file opening remains unverified here)
+**Latest working build:** Ratlaw 3.13.5 (browser-first package; direct-file opening remains unverified here)
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -81,6 +81,10 @@ Read [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) 
 ## Owner-reported blocker — hidden-letter startup error (December 11, 2026)
 
 The owner supplied the exact error: `Uncaught ReferenceError: buildHiddenLettersSafe is not defined`. The cause was a missing closing brace after `buildLivingWorld`: the hidden-letter helpers (and adjacent builders) were accidentally nested inside that function, while startup called them at module scope. Ratlaw 3.13.4 moves the function boundary to the end of district population, making `buildHiddenLettersSafe` and `buildSecretRooms` visible to startup. Ratlaw 3.13.3's world-coordinate targeting, five-district fallback placement and per-letter reward handling remain. The cloud browser separately reports WebGL disabled in its sandbox; real startup, prompts, reading and save reload still need testing in a WebGL-enabled desktop browser.
+
+## Owner-reported blocker — undefined fireworks lights (December 11, 2026)
+
+The owner reports `lights is not defined` after the hidden-letter scope repair. Ratlaw 3.13.5 removes the invalid `lights` shorthand from the fireworks event record; `lights` is created only inside the Hanukkah-season block and is used by that event alone. Fireworks still retain their own spark meshes and animation. Embedded-module syntax and source-level checks pass; live event startup and seasonal rendering remain unverified in a WebGL-enabled browser.
 
 ## Owner update — autonomous NPC social simulation (December 10, 2026, owner local date)
 

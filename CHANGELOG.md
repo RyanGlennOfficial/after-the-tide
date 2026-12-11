@@ -1,5 +1,10 @@
 # Changelog — After the Tide
 
+## 2026-12-11 — Ratlaw 3.13.5 working pass: Fireworks lights scope repair
+
+- Fixed `lights is not defined`: fireworks no longer reference the Hanukkah-only block-scoped lights object. Their independent spark array and animation are unchanged.
+- Validation: embedded-module syntax, source-level assertions and `git diff --check` pass. Live startup/event rendering, Mac/Windows and two-client play remain unverified; this browser environment has WebGL disabled.
+
 ## 2026-12-11 — Ratlaw 3.13.4 working pass: Hidden-letter startup scope fix
 
 - Fixed `Uncaught ReferenceError: buildHiddenLettersSafe is not defined`. A missing closing brace had nested the helper inside `buildLivingWorld`, while the startup sequence called it at module scope. The builder is now module-visible; hidden letters can proceed through startup.
