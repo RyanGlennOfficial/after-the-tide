@@ -215,6 +215,8 @@ Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear ca
 
 ### 3.13.0 — Shared Visits, Secrets and Date-Night Direction
 
+- Added `CURRENT_OWNER_PRIORITIES.md` so future development sessions have a durable, itemized handoff for the latest owner direction and multiplayer retrofit requirements.
+
 - Reopened multiplayer development with two-person private rooms, peer-to-peer player-position sync and text chat.
 - Added four configured wildlife feeds to the physical camera-room monitors while visitors are inside.
 - Made undiscovered secret-room buildings stay hidden until approached and added one-time keepsakes to secret rooms, letters and rubber-duck easter eggs.
