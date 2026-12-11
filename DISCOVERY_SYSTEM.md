@@ -48,3 +48,7 @@ First fix and verify the currently broken letters. Capture baseline content IDs 
 ## Owner approval and permanent expansion catalog
 
 The owner approves the broad reusable discovery framework and hundreds of secrets. [SECRET_CATALOG.md](SECRET_CATALOG.md) contains 300 numbered planned concepts; implement progressively and continue RS-301 onward. Exact HD architecture details and individual concepts can be refined without silently deleting features. The current letter blocker remains first. Use an authoring schema and content validation that allow new definitions without rewriting engine logic; require tests, stable IDs, versioned save migration, one-time reward ownership, discovery state and no spoilers in ordinary UI. Keep a per-secret status/evidence ledger, historical records, and separate authored versus generated IDs. Add new secrets as new districts, items, characters and attractions arrive, and support new trigger/interaction types by extending the registry rather than duplicating entire subsystems.
+
+## Recurring calendar integration
+
+[TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) supersedes geography-driven time with repeating days and weeks. Discovery registry supports weekday, time interval (including midnight wrap), recurrence, weather, venue/show occurrence and actor availability predicates. Keep secret timing off public boards until discovery, preserve earlier IDs, avoid permanently missable clues and prevent hotel skips or repeated occurrences from farming rewards. Solo and co-op use coherent clock rules.
