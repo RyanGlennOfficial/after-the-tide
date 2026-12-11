@@ -223,3 +223,10 @@ Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear ca
 - Reduced repeatable photo-collection cash rewards and added distinct pause, wish and secret-finding quest objectives.
 - Recorded the owner’s direction: Ratlaw is becoming a broad date-night attraction destination, with the zoo remaining its primary anchor.
 - Online behavior, actual streams, visuals and audio still need two-client and browser acceptance.
+
+## Ratlaw 3.14.0-dev — Cooperative avatars and observatory (development branch)
+
+- Remote visitors now use the same articulated avatar model as the local player, with transmitted skin, hair/cut, clothing, cosmetics, carried souvenirs and food, bouquet settings, sitting, jumping and poses. Smooth ordinary movement and facing; large discontinuities snap. Appearance packets are sanitized and do not modify the recipient's saved appearance, wallet or inventory.
+- Observatory commands are host-serialized and rate-limited. Guests near the physical observatory controls can request changes; host sends a revisioned target snapshot and guests use the existing motor, camera selection and transition code. Local observation logs remain personal. Third-party video playback is not frame synchronized.
+- Room buttons update immediately; two-person capacity feedback corrected; stale callbacks ignored; failed library loading can be retried; explicit leave/rejoin supported while the host room remains available. Automatic reconnect, recovery after host loss, and shared admission are still open.
+- Validation: full embedded module parsed as JavaScript after stripping static imports; focused packet validation checks passed. No real browser, network, WebGL, stream, or two-client acceptance testing. Development branch only; 3.13.0 published build untouched.
