@@ -375,3 +375,11 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Removed stale source text appended after the complete document. The browser had parsed that fragment as page text; it was outside the executable module and was not active gameplay code.
 - Kept the live game module, existing feature content, saved progress and all historical commits intact. Added a startup smoke assertion to keep the document boundary clean.
 - Validation: source boundary assertion and embedded-module syntax pass. The cloud browser displays the 3.15.18 entry page but cannot create a WebGL context. Actual park play and two-client acceptance remain untested.
+
+
+## 2026-12-11 UTC — Ratlaw 3.15.19: Ambassador reward claims
+
+- Routed all five existing keeper hand-back rewards through owner-scoped one-time claims while preserving the $3 and badge reward, keeper return behavior, IDs, and historical completion records.
+- Matching prior claims reconcile a missing completion flag without a duplicate payout. Conflicting claims leave the encounter incomplete and grant nothing. Previously completed encounters are not paid retroactively.
+- Extended reward-transaction smoke coverage for the keeper claim and repeat claim.
+- Validation: reward-transaction smoke test and changed-function syntax check pass; the full embedded game module parses. Canonical browser startup is pending deployment verification. WebGL gameplay, save/reload, and two-client acceptance remain open.
