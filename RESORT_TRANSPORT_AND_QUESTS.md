@@ -245,3 +245,7 @@ All planned concepts, not implemented. Cross-link overlapping previous quests an
 ## Megaregion, expedition and era layer extension
 
 [MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), and [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) extend RX requirements with mandatory lake, coast, actual companions, concealed city, tower, airport, HQ, research submarine and alternate-period district portals. Proposed 42 expedition programs and 16 era-layer candidates supplement QX/GX/TR catalogs. New region/era/vehicle IDs remain stable and preserve original content. Submarine is actual player-controlled mission gameplay with fictional station controls, not a scripted ride.
+
+## Universal feature expansion contract
+
+[FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) requires new districts, transport, quests, eras and attractions to expand applicable existing systems (EXF-01–42). Use stable registry IDs instead of fixed zone arrays; preserve previous collectibles, photo sets, stamps, quests, maps, inventories and rewards. Record per-region coverage and actual evidence. Legacy 3.13 map time capsule is additive.
