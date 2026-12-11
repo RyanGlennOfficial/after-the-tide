@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.18, continuing the Ratlaw 3.10.1 repository lineage. Versioned save compatibility, stable player/NPC identity, owner-scoped inventory stacks, quest/activity progress snapshots and an idempotent owner-scoped reward ledger for quests, quizzes, stamps and discoveries are present in the existing save boundary. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay, payout/reload and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.19, continuing the Ratlaw 3.10.1 repository lineage. Versioned save compatibility, stable player/NPC identity, owner-scoped inventory stacks, quest/activity progress snapshots and an idempotent owner-scoped reward ledger for quests, quizzes, stamps and discoveries are present in the existing save boundary. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay, payout/reload and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -930,3 +930,10 @@ The existing five walk-in rooms remain in place; the broader secret-location cat
 Removed 297 KB of stale source text that followed the completed HTML document. The executable module, game features, player saves and all prior commits remain preserved; the extra text was parsed as page content and was not part of the running module. The startup smoke test now requires the HTML closing tags to be the end of the file.
 
 Validation: the live site displays 3.15.18 and the intro remains available. The cloud browser still cannot create a WebGL context, so gameplay, supported-browser rendering, saves and two-client co-op remain untested. D00 remains active; next priority is supported-browser gameplay acceptance and the remaining reward-path audit.
+
+
+## 3.15.19 — Ambassador hand-back reward claims
+
+- The five existing `keeper-0`–`keeper-4` encounters now commit the original $3 and one-badge payout through stable personal claims `encounter.<keeper-id>.reward`. Duplicate claims cannot pay twice; a matching prior claim restores a missing existing completion flag without a second payout, while a conflicting claim grants nothing.
+- Existing keeper encounter IDs, animal return behavior, reward amounts, completed flags and player saves remain compatible. Historical completion flags are not reinterpreted as reward claims, so already-completed encounters receive no retroactive reward.
+- The reward-transaction smoke suite now covers the keeper claim namespace and duplicate payout behavior. Actual keeper encounter play, old-save reload/reconciliation and two-client behavior remain untested because the available browser cannot create a WebGL context. D00 remains open.
