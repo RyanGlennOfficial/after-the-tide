@@ -143,4 +143,4 @@ Audit and preserve existing source IDs, saves and doc history. Establish shared 
 
 ## Integrated megaregion bundles
 
-[PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) require relevant existing features to grow with new megaregions. Plan actual distinctive photography booths, region/era props and frames, local photo challenges, pressed pennies/stamps, NPC contacts, souvenirs that can decorate rooms, pet interactions, transport, schedules and quests as linked experiences. Apply action/input/ownership/VR-ready interfaces before large expansion. No new gameplay claimed.
+[PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) require relevant existing features to grow with new megaregions. Plan actual distinctive photography booths, region/era props and frames, local photo challenges, pressed pennies/stamps, NPC contacts, souvenirs that can decorate rooms, pet interactions, transport, schedules and quests as linked experiences. Apply shared action/input/ownership and world/portal interfaces before large expansion. No new gameplay claimed.
