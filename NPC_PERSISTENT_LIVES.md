@@ -99,3 +99,8 @@ One existing Wildlands visitor now uses a generic future-compatible preference p
 ## 3.15.35 spawn anchor and presence lifecycle checkpoint
 
 Existing park-built NPCs now enter a reusable reserve/arrive lifecycle at a stable anchor derived from their authored home spawn position. The presence registry enforces anchor bounds and capacity, one active instance per actor, and profile route/era/schedule/secret eligibility for logical transfer. Release and revisioned shared-snapshot contracts are available, with atomic rejection of duplicate, stale, over-capacity or unauthorized state. This is not yet cross-district visual travel, saved current location, arrival/departure simulation or host/guest actor synchronization; PL-01–07 acceptance remains open.
+
+
+## 3.15.36 candidate — authored entrance spawn bounds repair
+
+The owner’s 3.15.35 screenshot showed home-anchor registration rejecting arrival staff/guests at z=-41 through -4.4 because Wildlands graph bounds began at zero. The candidate extends the existing Wildlands region’s graph minimum to z=-48, retaining exact arrival positions and identities. Owner-browser startup confirmation remains pending.

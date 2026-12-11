@@ -17,7 +17,7 @@ presence.registerAnchor({id:'anchor.boardwalk.keeper',regionId:'future-boardwalk
 presence.registerAnchor({id:'anchor.boardwalk.public',regionId:'future-boardwalk',position:{x:-2,z:35}});
 presence.registerAnchor({id:'anchor.nightglass',regionId:'nightglass',position:{x:0,z:65}});
 
-assert.throws(()=>presence.registerAnchor({id:'anchor.outside',regionId:'wildlands',position:{x:12,z:5}}),/within its region bounds/);
+assert.throws(()=>presence.registerAnchor({id:'anchor.outside',regionId:'wildlands',position:{x:12,z:5}}),/must lie within region wildlands bounds/);
 assert.equal(presence.reserve('npc.wildlands.keeper.one','anchor.wildlands.gate',{day:1,minute:600,role:'staff.keeper'}).state,'reserved');
 assert.equal(presence.occupancy('anchor.wildlands.gate'),1,'reservations consume their bounded slot');
 assert.equal(presence.reserve('npc.wildlands.guest.one','anchor.wildlands.gate',{day:1,minute:600}),null,'full anchors do not overfill');

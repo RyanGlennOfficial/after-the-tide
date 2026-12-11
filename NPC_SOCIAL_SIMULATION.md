@@ -116,3 +116,8 @@ Every existing park-built NPC now registers a stable population profile with kin
 ## NS-05 implementation checkpoint — 3.15.35 bounded presence lifecycle
 
 `npc-presence.js` now provides region-bound anchors, role filters, capacity, reserve/arrive/release, eligibility-checked logical transfer and revisioned presence snapshots. Existing NPC creation records every built actor at a stable home anchor using the existing initial position; stable identity and profile are preserved. The service rejects duplicate actor presence, full-anchor placement, schedule/route/era violations and unauthorized secret access. It does not yet integrate transfer with visual pathing, durable current location, NPC social activity, density selection or the host multiplayer snapshot channel. NS-05 district coverage and real-browser/two-client acceptance remain outstanding.
+
+
+## 3.15.36 candidate — NPC spawn bounds startup repair
+
+The existing arrival NPCs occupy the real entrance forecourt in front of the Wildlands’ former graph bounds. The owner supplied browser evidence that anchor validation then prevented startup. The candidate includes that forecourt in Wildlands bounds without moving characters; verify startup after deployment.

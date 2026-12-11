@@ -306,3 +306,8 @@ Added `npc-population.js`, a shared B3 registry for stable NPC identities, role 
 ## B3 implementation update — 3.15.35 bounded NPC presence
 
 The 3.15.34 population profile registry now has a companion presence lifecycle. Existing park-built NPCs are recorded at stable home spawn anchors based on their authored starting positions; anchor bounds, optional role filters, capacity and profile schedule/route/era/secret rules are checked. Reserve/arrive/release and atomic logical transfer are available, and revisioned snapshots reject stale, duplicate, over-capacity or unauthorized presence without partial mutation. This does not yet move a visible NPC across district geometry, save its current location, establish crowd density policy or synchronize presence through multiplayer. R136/LW-06/NS-05 remain partial. Next: connect route-following and host-owned presence to an actual cross-district actor test; continue R135 all-NPC/all-channel contextual dialogue.
+
+
+## Owner-reported 3.15.35 startup regression and 3.15.36 repair candidate
+
+The owner supplied a real browser screenshot showing `NPC spawn anchor must lie within its region bounds` during park-attraction construction. The existing arrival attendants and guests are authored in front of the Wildlands graph bounds (z=-41 through -4.4; the old region began at z=0). The 3.15.36 candidate extends the Wildlands graph region to z=-48, keeps all actors in their existing physical positions, and adds a bounds regression check. Do not claim verified until a deployed build starts in the owner’s browser.

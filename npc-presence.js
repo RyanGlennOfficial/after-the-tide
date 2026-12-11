@@ -36,7 +36,7 @@ export function createNpcPresenceRegistry({ worldGraph, populationRegistry } = {
     if (!region) throw new Error(`NPC spawn anchor region is not registered: ${regionId}`);
     const position = definition.position;
     if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.z) || (position.y !== undefined && !Number.isFinite(position.y)) || (position.yaw !== undefined && !Number.isFinite(position.yaw))) throw new TypeError('NPC spawn anchor needs a finite position and optional yaw');
-    if (position.x < region.bounds.minX || position.x > region.bounds.maxX || position.z < region.bounds.minZ || position.z > region.bounds.maxZ) throw new RangeError('NPC spawn anchor must lie within its region bounds');
+    if (position.x < region.bounds.minX || position.x > region.bounds.maxX || position.z < region.bounds.minZ || position.z > region.bounds.maxZ) throw new RangeError(`NPC spawn anchor ${id} at (${position.x}, ${position.z}) must lie within region ${regionId} bounds`);
     const capacity = definition.capacity === undefined ? 1 : definition.capacity;
     if (!Number.isSafeInteger(capacity) || capacity < 1) throw new RangeError('NPC spawn anchor capacity must be a positive safe integer');
     const roles = definition.roles == null ? null : [...new Set(definition.roles.map(role => stableId(role, 'Anchor role')))].sort();

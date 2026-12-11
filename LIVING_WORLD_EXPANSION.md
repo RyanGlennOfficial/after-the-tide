@@ -164,3 +164,8 @@ The existing keeper animal-care offer and held-animal return request now use con
 ## LW-06 implementation checkpoint — 3.15.35 (presence lifecycle foundation)
 
 `npc-presence.js` adds stable region-bounded anchors, optional role/capacity constraints, schedule- and access-aware presence reservation, arrival, release and logical transfer over the 3.15.34 population registry. Existing park-built actors register an anchor at their original initial position and are activated through that lifecycle without changing their identity or visible spawn location. Revisioned snapshots reject stale/duplicate/unknown/over-capacity and secret-unauthorized states atomically. Physical routing, visible cross-district transfer, saved location, host authority, crowd policy and new-district population are not implemented; LW-06 remains partial.
+
+
+## LW-06 startup regression repair candidate — 3.15.36
+
+Owner browser evidence showed the old Wildlands graph bounds excluded existing entrance NPC positions, blocking startup when their anchors registered. The candidate extends the Wildlands graph boundary to include the arrival forecourt and adds a regression assertion; all actors stay at their authored positions. Confirm the game starts in the owner’s browser after deployment before treating the population lifecycle as usable.

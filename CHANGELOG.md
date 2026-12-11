@@ -1,3 +1,9 @@
+## 2026-12-11 UTC — Ratlaw 3.15.36: Entrance NPC spawn bounds startup repair
+
+- The owner’s real browser screenshot caught a 3.15.35 startup failure: entrance NPCs spawn in front of the Wildlands graph’s old `minZ: 0` boundary, so anchor registration rejected them. Expanded the existing Wildlands world-graph bounds to `minZ: -48`, covering its arrival forecourt and preserving all authored positions, identities and district membership.
+- Improved spawn-anchor validation errors to include anchor ID, coordinates and region. Added regression checks for the entrance extents and current release module loading; no character was relocated and no save data changed.
+- Run the repository smoke suites, embedded module/startup syntax and `git diff --check` before release. User-browser startup confirmation is still required after deployment; cloud-browser WebGL cannot independently start the scene.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.35: Bounded NPC presence and spawn anchors
 
 - Added `npc-presence.js`, a reusable registry for validated region anchors, per-anchor capacity, single-instance actor occupancy, schedule/role/access-aware reservations, arrival, release and atomic logical transfer. Revisioned snapshots validate actor/anchor membership, capacity, duplicate identities and secret-region authorization before applying any changes.

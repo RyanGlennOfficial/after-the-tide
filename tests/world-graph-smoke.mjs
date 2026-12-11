@@ -6,7 +6,7 @@ const {createWorldGraph} = await import(`data:text/javascript;base64,${source.to
 
 const graph = createWorldGraph();
 const currentDistricts = [
-  ['wildlands', 'The Wildlands', -52, 52, 0, 196, 0],
+  ['wildlands', 'The Wildlands', -52, 52, -48, 196, 0],
   ['great-aviary', 'The Great Aviary', -49, 49, 220, 344, 1],
   ['world-ocean', 'The World Ocean', -56, 56, 374, 552, 2],
   ['hidden-kingdom', 'The Hidden Kingdom', -46, 46, 584, 712, 3],
@@ -24,6 +24,8 @@ for (let i = 0; i < currentDistricts.length - 1; i++) {
 }
 assert.equal(graph.validate().valid, true);
 assert.equal(graph.regions().length, 5);
+assert.equal(graph.getRegion('wildlands').bounds.minZ, -48, 'the existing Wildlands graph region includes its entrance forecourt and attendant spawn anchors');
+assert.equal(graph.getRegion('wildlands').bounds.minZ <= -41, true, 'the arrival guests and entrance staff remain inside their authored home district');
 assert.equal(graph.links().length, 8);
 assert.deepEqual(graph.shortestRoute('wildlands', 'celestial-observatory').regionIds,
   ['wildlands', 'great-aviary', 'world-ocean', 'hidden-kingdom', 'celestial-observatory']);

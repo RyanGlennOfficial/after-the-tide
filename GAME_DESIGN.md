@@ -7261,3 +7261,8 @@ Existing NPCs now register with a reusable profile and eligibility service tied 
 ## Implementation checkpoint — bounded NPC presence and spawn anchors (3.15.35)
 
 The shared NPC population profiles now feed `npc-presence.js`, which registers spatial anchors within world-graph bounds, validates optional role/capacity constraints, and manages reserve/arrive/release with one active presence per stable actor. It supports atomic logical transfer only when the NPC remains eligible by public route, era, role, schedule and secret access. Revisioned presence snapshots are bounded and reject stale, duplicate, unknown, over-capacity or unauthorized state atomically. Existing park-built characters register their existing authored home spawn position through the reserve/arrive lifecycle. This is a reusable runtime foundation, not visible cross-district travel, persistent location, autonomous population density or multiplayer presence authority; all original NPC behavior and requirements remain active.
+
+
+## Startup regression record — 3.15.36 candidate
+
+The owner’s browser exposed that entrance NPC spawn anchors at z=-41 through -4.4 were outside the Wildlands world-graph region, whose prior minimum z was zero. The repair extends that existing region’s graph bounds to -48 while preserving every visible NPC position, original identity, district experience and save. The change is a candidate pending a successful owner-browser startup check after deployment.
