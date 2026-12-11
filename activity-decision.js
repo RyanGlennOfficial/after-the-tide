@@ -64,7 +64,8 @@ export function createActivityDecisionPlanner({ registry } = {}) {
     minute = 0,
     duration = 0,
     accessibleOnly = false,
-    includeSecret = false
+    includeSecret = false,
+    allowedVenueIds
   } = {}) {
     const actorId = stableId(actor?.id, 'Actor ID');
     if (typeof worldSeed !== 'string' || !worldSeed.trim()) throw new TypeError('A shared world seed is required');
@@ -78,7 +79,12 @@ export function createActivityDecisionPlanner({ registry } = {}) {
       return Object.freeze({ status: 'invalid-profile', actorId, issues: profile.issues, plannedCapabilities: profile.plannedCapabilities });
     }
 
-    const compatible = registry.findCompatibleVenues(actor, { day, minute, duration, accessibleOnly, includeSecret });
+    if (allowedVenueIds !== undefined && (!Array.isArray(allowedVenueIds) || allowedVenueIds.some(id => typeof id !== 'string' || !ID_PATTERN.test(id)))) {
+      throw new TypeError('Allowed venue IDs must be an array of stable lowercase IDs');
+    }
+    const allowed = allowedVenueIds === undefined ? null : new Set(allowedVenueIds);
+    const compatible = registry.findCompatibleVenues(actor, { day, minute, duration, accessibleOnly, includeSecret })
+      .filter(match => !allowed || allowed.has(match.venue.id));
     const interests = actor.interests || {};
     const candidates = Object.keys(interests).sort().flatMap(activityId => {
       const weight = contextWeight(interests[activityId], day);

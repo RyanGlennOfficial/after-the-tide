@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.25
-**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.22 added capability-based venue matching; 3.15.23 separates planned capabilities from runnable venue handlers. 3.15.24 implements the approved continuous two-hour game day and approximate quarter-hour HUD in source; 3.15.25 adds deterministic registry-backed activity choice as a reusable contract. WebGL gameplay, saved-time progression, event-duration alignment and two-client acceptance remain unverified. NPC routine integration, fallback lifecycle, reservations, travel and actual two-client runtime behavior remain unimplemented.
+**Current published game:** Ratlaw 3.15.26
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.22 added capability-based venue matching; 3.15.23 separates planned capabilities from runnable venue handlers. 3.15.24 implements the approved continuous two-hour game day and approximate quarter-hour HUD in source; 3.15.25 adds deterministic registry-backed activity choice; 3.15.26 connects that planner to one existing Wildlands visitor routine using registered viewing and refreshment targets. WebGL gameplay, saved-time progression, event-duration alignment and two-client acceptance remain unverified. Full NPC schedule integration, reservations, travel and authoritative shared NPC state remain open.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -255,6 +255,10 @@ The game clock now advances at the approved rate of five real seconds per simula
 
 Eddie is an illustrative example for future-compatible preferences, not a required actor and not hard-coded into the game. The same dormant preference profile framework is intended for any NPC who can exist before a preferred activity is built.
 
+
+## B2 existing routine planner adapter — 3.15.26
+
+One existing Wildlands visitor now makes a seeded choice at a one-game-hour boundary from registered wildlife-viewing and shop-refreshment targets. The adapter reuses stable NPC identity, route movement, camera/drink props and safe idle/retry behavior. The generic profile also retains latent bowling, mini-golf and garden-rest preferences; Eddie remains illustrative only. Other NPC routines are unchanged. This narrow slice is not persisted, host-authoritative, cross-district or browser-tested; reservations and travel buffers remain next.
 
 ## B2 deterministic future-compatible activity decisions — 3.15.25
 

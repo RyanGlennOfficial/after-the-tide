@@ -46,6 +46,12 @@ The adapted 3.15.22 venue registry now declares stable semantic capability IDs s
 Eddie is an illustrative FC-02 preference profile, not a required or hard-coded Ratlaw character. The latent capability and preference system applies generically to any authored NPC. Bowling preferences remain dormant until actual compatible content is registered; no profile should require that Eddie exist or that bowling be built for the foundational systems to function.
 
 
+## Implementation checkpoint — 3.15.26 (bounded existing-routine integration)
+
+The deterministic planner now drives one pre-existing Wildlands visitor at a one-game-hour boundary. Stable NPC identity, existing route movement and existing camera/drink presentation are reused. Registered venue records point only to current habitat-viewing approaches and the current shop refreshment stop; an allowed-venue list prevents the planner from selecting an activity this routine cannot execute. A generic profile retains latent bowling, mini-golf and garden-rest weights; only wildlife viewing and refreshment are runnable in this slice. Missing eligibility waits safely for the next planning window, while target/path failures use a three-attempt bound. Other visitors, staff and their routines are unchanged.
+
+This does not complete FC-02/03: preferences are not persisted for all actors, reservations/capacity and travel buffers are absent, runtime actor state is not host-authoritative, and no cross-district route is activated. Browser/WebGL and two-client acceptance are still required.
+
 ## Implementation checkpoint — 3.15.25 (B2 deterministic choice slice)
 
 `activity-decision.js` now provides a deterministic category-then-venue planning contract over the existing registry. It uses positive profile weights only after filtering runnable handlers, compatible venue capabilities/equipment/assets, opening windows, access and connected routes. Weekday/weekend relative weights are normalized over eligible categories; same-category venue count cannot increase category weight. A shared seed, actor ID and planning-window ID make a choice reproducible across clients given the same registry snapshot. Valid future interests are retained as dormant data, while invalid undeclared IDs receive diagnostics and no eligible choices produce a safe idle decision.

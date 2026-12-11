@@ -88,6 +88,12 @@ const withSecondBowling = completePlanner.plan(actor, slot);
 assert.equal(withSecondBowling.activityId, weekdayChoice.activityId, 'adding another venue does not multiply its activity category weight');
 assert.equal(withSecondBowling.totalEligibleWeight, weekdayChoice.totalEligibleWeight);
 assert.ok(['venue.bowling', 'venue.bowling.second'].includes(withSecondBowling.venueId) || withSecondBowling.activityId !== 'minigame.bowling', 'venue selection stays within the selected activity category');
+const limited = completePlanner.plan(actor, { ...slot, planningWindowId: 'bounded-routine-slot', allowedVenueIds: ['venue.mini-golf'] });
+assert.equal(limited.activityId, 'minigame.mini-golf', 'runtime adapters can restrict selection to actions they can execute');
+assert.equal(limited.venueId, 'venue.mini-golf');
+const noAllowedVenues = completePlanner.plan(actor, { ...slot, planningWindowId: 'bounded-routine-empty', allowedVenueIds: [] });
+assert.equal(noAllowedVenues.status, 'idle', 'an empty runtime action set safely yields idle');
+assert.throws(() => completePlanner.plan(actor, { ...slot, allowedVenueIds: ['UPPERCASE'] }), /stable lowercase IDs/);
 
 const noOptionsWorld = makeWorld();
 for (const venue of noOptionsWorld.registry.venues()) noOptionsWorld.registry.setActivityHandlerEnabled(venue.activityCapability, false);
@@ -98,4 +104,4 @@ assert.equal(idle.reason, 'no-eligible-positive-weight-activity');
 const invalidProfile = completePlanner.plan({ ...actor, interests: { 'minigame.typo': 10 } }, slot);
 assert.equal(invalidProfile.status, 'invalid-profile', 'unknown undeclared IDs are diagnosed rather than treated as future content');
 assert.throws(() => completePlanner.plan(actor, { ...slot, planningWindowId: '' }), /stable lowercase ID/);
-console.log('activity-decision-smoke: 14 checks passed');
+console.log('activity-decision-smoke: assertions passed');

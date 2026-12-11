@@ -42,6 +42,12 @@
 
 # Changelog — After the Tide
 
+## 2026-12-11 UTC — Ratlaw 3.15.26: Existing visitor routine planner integration
+
+- Connected the deterministic activity planner to one existing Wildlands visitor at a one-game-hour planning boundary. The generic profile preserves latent bowling, mini-golf and garden-rest weights, while only current registered wildlife-viewing and shop-refreshment targets are eligible. Eddie remains an illustrative example and is not added to the cast.
+- Reused stable NPC identity, existing route movement, and camera/drink props. Added a runtime venue allowlist, idle behavior for an empty eligible set, and a three-attempt bound for target/path failures. Every other existing routine remains on its prior path. No save format or reward behavior changed.
+- Planner and repository smoke suites, embedded startup/module syntax, and `git diff --check` are run for this release. The canonical site can be inspected in a browser, but the available cloud browser cannot create a WebGL context; in-world routine movement, saves/reload, and two-client NPC synchronization remain untested. Reservations, travel buffers, persistent schedules, cross-district routing, and authoritative NPC state remain open.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.5: Shared semantic interaction action
 
 - Added a renderer- and DOM-independent action registry with stable IDs, explicit state-ownership labels, source context, validation and safe unknown-action results. The existing desktop `E` interaction now dispatches `world.interact` through the registry and retains its existing target selection and behavior.
