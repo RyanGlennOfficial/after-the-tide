@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.20
-**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, and penny collection completion bonuses. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
+**Current published game:** Ratlaw 3.15.21
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -227,3 +227,8 @@ The five original ambassador encounters now route their existing first-completio
 ## Ratlaw 3.15.20 — penny completion bonus integrity
 
 The original pressed-penny designs and regional ($25), original-set ($100), and expansion-set ($20) bonuses remain unchanged. Each completion bonus now uses its own personal reward claim. Existing saved `pennyAwards` flags stay intact, with no retroactive payouts; duplicate claims can restore a missing flag without paying twice. Browser and two-client acceptance remain open.
+
+
+## Ratlaw 3.15.21 — photography reward integrity
+
+The existing one-time wildlife subject, behavior, enclosure, museum/attraction, and challenge rewards now share the owner-scoped claim contract. Existing `photoLedger` keys remain intact and continue to control gallery progress; old flags suppress retroactive payouts. Claim conflicts grant no payout and are reported. The current reward amounts, subjects, challenge goals, submission booths, and no-farm requirement are preserved. Actual browser photo submission, save/reload, and two-client checks remain outstanding.
