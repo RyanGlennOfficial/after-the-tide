@@ -1,4 +1,6 @@
 /** Ephemeral local developer session. It never writes a test save or enables network mutation. */
+import { SIMULATION_RATES } from './simulation-clock.js';
+
 export function createDevTestSession() {
   let session = null;
   return Object.freeze({
@@ -12,6 +14,7 @@ export function createDevTestSession() {
         saveCheckpoint: typeof normalSave === 'string' ? normalSave : null,
         storageMode: 'memory-only',
         clockFrozen: false,
+        simulationRate: 1,
         followActorId: null,
         followView: 'third-person'
       };
@@ -25,6 +28,7 @@ export function createDevTestSession() {
         saveCheckpointPresent: session.saveCheckpointPresent,
         storageMode: session.storageMode,
         clockFrozen: session.clockFrozen,
+        simulationRate: session.simulationRate,
         followActorId: session.followActorId,
         followView: session.followView
       };
@@ -35,6 +39,11 @@ export function createDevTestSession() {
     setClockFrozen(value) {
       if (!session) return false;
       session.clockFrozen = !!value;
+      return true;
+    },
+    setSimulationRate(value) {
+      if (!session || !SIMULATION_RATES.includes(value)) return false;
+      session.simulationRate = value;
       return true;
     },
     setFollowActor(id) {

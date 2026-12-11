@@ -7295,3 +7295,8 @@ The hidden code recognizer observes the initial `D` without preventing ordinary 
 ## DEVMENU spectator camera checkpoint — 3.15.42 candidate
 
 The existing NPC inspector now supports arrow-key cycling across registered actors, first/third-person follow, an active-target hint, already-built district visibility, and camera occlusion masking that restores scenery on exit. It never moves the player avatar or triggers game interactions. This is a developer observation tool, not autonomous schedule coverage: complete daily/weekly lives, varied routes, jobs, meals, recreation, sleep, arrivals and departures for every regular NPC remain required by `NPC_PERSISTENT_LIVES.md`. Real camera quality and co-op acceptance remain unverified without WebGL.
+
+
+## DEVMENU simulation clock checkpoint — 3.15.43 candidate
+
+The local offline developer console now offers pause, 0.25×, 0.5×, 1×, 2×, 5× and 10× simulation rates and a single 25 ms paused step. A bounded fixed-step clock currently scales the park clock, player movement, loaded-district NPC routines/movement, event activity and supported local timers. The renderer, camera/UI responsiveness, media streams and network services remain real-time. This is a test-only candidate; full offscreen NPC schedules, co-op simulation speed, legacy timer/animation audit and actual WebGL/two-client acceptance remain outstanding. No existing gameplay feature or feature catalog is removed or considered complete by this checkpoint.

@@ -1,3 +1,9 @@
+## 2026-12-11 UTC — Ratlaw 3.15.43: Whole-world test speed controls (partial)
+
+- Added DEVMENU simulation rates of pause, 0.25×, 0.5×, 1×, 2×, 5× and 10×, plus one 25 ms step while paused. A bounded fixed-step clock limits catch-up work after long frames. Calendar time, player movement, active-district NPC movement/routines, scheduled event activity and migrated local activity timers advance through the selected simulation rate; rendering, interface response, streams and network services remain real-time.
+- Controls are local/offline only and preserve the normal save through the existing memory-only session. Full offscreen NPC schedule simulation and co-op speed control are not provided. Some older animation and timer paths still need an in-world audit.
+- All 23 repository smoke suites, module syntax, startup checks and `git diff --check` pass. Real-browser gameplay and two-client behavior remain unverified; the available browser has previously failed to create WebGL. Deployment verification pending.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.42: Stable NPC spectator follow
 
 - Reworked the DEVMENU follow camera so it no longer uses the player’s movement-boundary camera check. It follows registered NPCs in their already-built district scenes, temporarily masks scenery that blocks the camera view, and restores all masked objects and scene visibility when follow ends.
