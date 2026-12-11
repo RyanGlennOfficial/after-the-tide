@@ -104,3 +104,8 @@ Existing park-built NPCs now enter a reusable reserve/arrive lifecycle at a stab
 ## 3.15.36 candidate — authored entrance spawn bounds repair
 
 The owner’s 3.15.35 screenshot showed home-anchor registration rejecting arrival staff/guests at z=-41 through -4.4 because Wildlands graph bounds began at zero. The candidate extends the existing Wildlands region’s graph minimum to z=-48, retaining exact arrival positions and identities. Owner-browser startup confirmation remains pending.
+
+
+## 3.15.37 — Wildlands ride-attendant anchor follow-up
+
+A second owner screenshot showed the remaining bounded-presence startup error at the existing ride attendant’s home point `(17.8, 200.4)`. Wildlands graph bounds now extend to z=208 at the north end and -48 at the entrance; the physical zone still ends at z=196. Tests exercise this precise anchor without changing NPC placement or save state. Real-browser start is not yet confirmed.

@@ -169,3 +169,8 @@ The existing keeper animal-care offer and held-animal return request now use con
 ## LW-06 startup regression repair candidate — 3.15.36
 
 Owner browser evidence showed the old Wildlands graph bounds excluded existing entrance NPC positions, blocking startup when their anchors registered. The candidate extends the Wildlands graph boundary to include the arrival forecourt and adds a regression assertion; all actors stay at their authored positions. Confirm the game starts in the owner’s browser after deployment before treating the population lifecycle as usable.
+
+
+## LW-06 / R136 follow-up — 3.15.37 spawn boundary
+
+The owner’s second screenshot found a ride-attendant anchor at `(17.8, 200.4)` beyond Wildlands’ graph maximum z=196 after the 3.15.36 forecourt-only fix. The 3.15.37 graph-only boundary extends to z=208 and includes an exact-anchor presence regression. The physical region and visible NPC stay unchanged. Browser startup is pending owner confirmation; the wider population/spawn lifecycle remains partial.

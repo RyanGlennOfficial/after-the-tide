@@ -7266,3 +7266,8 @@ The shared NPC population profiles now feed `npc-presence.js`, which registers s
 ## Startup regression record — 3.15.36 candidate
 
 The owner’s browser exposed that entrance NPC spawn anchors at z=-41 through -4.4 were outside the Wildlands world-graph region, whose prior minimum z was zero. The repair extends that existing region’s graph bounds to -48 while preserving every visible NPC position, original identity, district experience and save. The change is a candidate pending a successful owner-browser startup check after deployment.
+
+
+## Startup regression follow-up — Ratlaw 3.15.37
+
+The owner’s second live-browser screenshot showed a remaining NPC presence validation failure after the 3.15.36 forecourt fix. The ride attendant’s authored home point `(17.8, 200.4)` belongs to the Wildlands visit but was just outside its old graph maximum z=196. Ratlaw 3.15.37 extends only the Wildlands graph boundary to z=208, leaving the physical map, actor, save and prior features intact. Exact-boundary and NPC-presence tests were added. Real-browser startup remains unverified until confirmed by the owner.

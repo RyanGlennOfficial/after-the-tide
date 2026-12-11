@@ -129,3 +129,8 @@ Do not overwrite a full file with truncated tool output (previous real incident)
 
 
 3.15.36 candidate repairs the owner-reported 3.15.35 startup regression by including the existing Wildlands arrival forecourt and its authored entrance NPC positions within the graph bounds. This does not move or replace characters. Verify deployment and owner-browser startup before continuing B3 NPC dialogue coverage and route-linked presence work.
+
+
+## B3 urgent startup follow-up — Ratlaw 3.15.37
+
+The owner’s follow-up browser screenshot showed the 3.15.36 entrance-bound repair was incomplete: the ride-attendant home anchor at `(17.8, 200.4)` still exceeded Wildlands’ graph maximum z=196. The 3.15.37 source sets a graph-only maximum z=208; actual zone geometry, neighboring district starts, NPC placement and saves stay intact. Added exact-coordinate graph and presence tests. Keep this as a startup blocker until the owner confirms a successful real-browser start. After confirmation, resume R135 contextual dialogue coverage, then connect R136 presence to route movement and host-authoritative co-op state.

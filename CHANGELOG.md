@@ -510,3 +510,10 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Added a reusable NPC population registry over the shared world graph. Existing stable actors register with their home region, compatible visit/work/performance roles, public-connected mobility, era access and optional weekly windows. Once a connected public district is registered later, its role query can discover previously authored compatible actors without changing their definitions. Default secret-region filtering protects hidden content; callers can exclude actors already present to avoid duplicate assignment.
 - Connected registration and a current-home eligibility check to the existing NPC construction path. This is the B3 profile/eligibility contract only; no actors are newly spawned, no district is added, and cross-district movement, saved presence, visual population density and two-client authority remain unimplemented.
 - All 18 repository smoke suites, population/dialogue module syntax checks, startup parsing and `git diff --check` pass. The live browser continues to report its WebGL context limitation, so in-world population and two-client behavior remain untested.
+
+
+## Ratlaw 3.15.37 — Complete Wildlands NPC spawn bounds repair
+
+- Follow-up to 3.15.36 after the owner’s second browser report identified the ride attendant at `(17.8, 200.4)`, beyond the existing Wildlands graph maximum of z=196. Expanded only the Wildlands graph maximum to z=208; the physical district extent, authored actor positions, identities, saves, and other districts remain unchanged.
+- Added an exact-coordinate world-boundary regression and an NPC-presence lifecycle check for the reported ride-attendant anchor, alongside startup source assertions.
+- Full repository smoke suites and syntax/diff checks are run before publishing. This correction is not browser-verified until the owner confirms the park starts.

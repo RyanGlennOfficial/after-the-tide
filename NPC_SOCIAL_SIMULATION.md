@@ -121,3 +121,8 @@ Every existing park-built NPC now registers a stable population profile with kin
 ## 3.15.36 candidate — NPC spawn bounds startup repair
 
 The existing arrival NPCs occupy the real entrance forecourt in front of the Wildlands’ former graph bounds. The owner supplied browser evidence that anchor validation then prevented startup. The candidate includes that forecourt in Wildlands bounds without moving characters; verify startup after deployment.
+
+
+## 3.15.37 — Existing ride-attendant spawn included in Wildlands
+
+The follow-up to the owner-reported 3.15.36 failure adds the existing ride-attendant home anchor `(17.8, 200.4)` to the Wildlands graph-only extent (maximum z=208). This prevents bounded NPC registration from rejecting the character while keeping its current location, role, identity, visuals and save unchanged. Exact-anchor smoke coverage is added; owner-browser startup remains unverified.

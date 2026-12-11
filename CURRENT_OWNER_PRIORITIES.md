@@ -311,3 +311,8 @@ The 3.15.34 population profile registry now has a companion presence lifecycle. 
 ## Owner-reported 3.15.35 startup regression and 3.15.36 repair candidate
 
 The owner supplied a real browser screenshot showing `NPC spawn anchor must lie within its region bounds` during park-attraction construction. The existing arrival attendants and guests are authored in front of the Wildlands graph bounds (z=-41 through -4.4; the old region began at z=0). The 3.15.36 candidate extends the Wildlands graph region to z=-48, keeps all actors in their existing physical positions, and adds a bounds regression check. Do not claim verified until a deployed build starts in the owner’s browser.
+
+
+## Owner follow-up — remaining Wildlands spawn boundary (December 11, 2026)
+
+The 3.15.36 site still fails startup: the owner’s second screenshot identifies the ride attendant `npc.wildlands.1844.ellie.rye-ride-attendant` at `(17.8, 200.4)`, just beyond the Wildlands graph maximum z=196. The 3.15.37 correction sets an explicit graph-only maximum z=208 while retaining physical district bounds, actor placement and saves. It adds exact-point graph and bounded-presence regression checks. Do not claim the park starts until the owner’s WebGL-capable browser confirms it.
