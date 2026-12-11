@@ -1,3 +1,9 @@
+## 2026-12-11 UTC — Ratlaw 3.15.39: Safe activity descriptions for NPC dialogue
+
+- Added a reusable NPC activity-description helper for work tasks, registered venues, travel, services, presentations and role-based activities. Unknown or missing task/venue data now falls back to safe wording instead of evaluating an undefined `venue` reference during ordinary conversation.
+- Travel descriptions do not reveal specific destinations. No authored dialogue, quest choice/outcome, reward, save field, or NPC placement changed.
+- Added focused helper and startup wiring regression coverage. Browser/WebGL gameplay and two-client conversation remain unverified; the available browser still cannot create a WebGL context.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.36: Entrance NPC spawn bounds startup repair
 
 - The owner’s real browser screenshot caught a 3.15.35 startup failure: entrance NPCs spawn in front of the Wildlands graph’s old `minZ: 0` boundary, so anchor registration rejected them. Expanded the existing Wildlands world-graph bounds to `minZ: -48`, covering its arrival forecourt and preserving all authored positions, identities and district membership.
