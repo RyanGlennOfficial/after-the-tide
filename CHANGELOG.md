@@ -1,3 +1,10 @@
+## 2026-12-11 UTC — Ratlaw 3.15.40: Memory-only DEVMENU first slice
+
+- Added a hidden, buffered `DEVMENU` / `DEVMENU.` activation and a clearly labeled developer session. It is a local testing convenience, not authentication. The console is unavailable while connected to a shared multiplayer peer.
+- Added a memory-only session guard for regular save writes, photo reward submission/IndexedDB writes and network world publishing; exit requests a reload so the last ordinary save is restored. Added forward-only exact park day/time setting, skips, event reconciliation, calendar freeze, live NPC roster/available runtime diagnostics and a lock-on follow camera.
+- The calendar freeze affects only park-calendar advancement. Whole-simulation speed/pause/step, reverse-time restore, actual weekly schedule data, separate test save namespace, P1 scenarios and reports are not implemented.
+- Added session contract coverage and updated the entrance bulletin. All 22 repository smoke suites, JavaScript syntax and `git diff --check` pass. Live WebGL gameplay/startup and two-client acceptance remain unverified because the available browser cannot create a WebGL context.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.39: Safe activity descriptions for NPC dialogue
 
 - Added a reusable NPC activity-description helper for work tasks, registered venues, travel, services, presentations and role-based activities. Unknown or missing task/venue data now falls back to safe wording instead of evaluating an undefined `venue` reference during ordinary conversation.
