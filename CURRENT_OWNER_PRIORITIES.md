@@ -19,6 +19,14 @@ Ratlaw is evolving into a large, multi-attraction date-night destination. The zo
 
 Keep planned go-karts, more live music, restaurants and dining, park transportation, gardens, games, rides, and other attractions in the geographic and multiplayer plan. Add attractions without displacing or diminishing the animal exhibits. Favor meaningful use of existing space, preserve circulation and viewing, and keep the park’s time-of-day progression coherent.
 
+## Owner update — expandable, connected park map (December 11, 2026, owner local date)
+
+After the current 3.13.1 multiplayer-presence package, the next major development priority is a complete, expansion-ready redesign of the actual park geography and visitor map. The finished park is expected to become huge. Keep a clear overall journey through the zoo, but make it feel like a real park with many branches, loops, cross-connections and more than one way into and out of each district. Design district boundaries as modular connection points so later attractions can be woven into existing space and routes rather than appended as a long disconnected tail. The animal sanctuary remains the park’s primary anchor; planned go-karts, more live music and future attractions should connect naturally to it.
+
+Use vertical space as real geography: distinguish ground paths from elevated overlooks, bridges or canopy routes and below-ground passages. Show how players actually reach each level with ramps, stairs, lifts or accessible alternative routes. The visitor map should communicate level changes and connections without flattening the park into one misleading plane. Keep undiscovered secrets off the map until discovery. Do not add broad empty land merely to imply future scale; expansions should arrive as useful, connected destinations.
+
+The immediate 3.13.2 pass makes map bounds and click-to-destination projection expand with the actual park coordinates. That is groundwork only: it does not redesign the current physical path network, add map levels, or claim that the eventual large-park layout is complete. Track those remaining changes as the first major workstream.
+
 ## Owner’s latest gameplay corrections
 
 - **Secret areas must actually be secret.** Conceal entrances and map locations before discovery. Use subtle environmental clues, hidden mechanisms, disguised entrances, or other intentional discovery methods. A building that is simply visible beside a path is not a secret. Discovery should be surprising but fair, and every secret room, hidden area, letter, and easter egg should grant a meaningful one-time collectible, unlock, or other reward.

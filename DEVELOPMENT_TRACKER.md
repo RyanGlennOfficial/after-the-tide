@@ -284,15 +284,15 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R17 | Player Reflections | Partially implemented | 3.7.7 five enclosed visitor washrooms with mirrors; simulated approach checked. |
 | R18 | Physical Held Items | Partially implemented | Food, camera, map, journal, flowers, souvenirs modeled; some equipment remains decorative. |
 | R19 | Functional Equipment | Partially implemented | Camera, scope and several machines functional; binoculars and other equipment functionality missing. |
-| R20 | Mandatory Geographic Redesign | Partially implemented | 3.9.1 parking extension adds land without displacing existing habitats. Owner authorizes further expansion, prefer open sites first. |
-| R21 | Suggested Geographic Organization | Partially implemented | Existing five districts and Willow Lake; eight-region geography and migration pending. |
+| R20 | Mandatory Geographic Redesign | In development | Owner now makes the full, expansion-ready geography the first major workstream after 3.13.1: retain a clear sanctuary journey but redesign the actual route graph for frequent branches, loops, cross-links and alternate district entrances/exits; interweave future attractions and use upper/lower levels. The current map frame now grows from current content bounds; physical geography redesign is still pending. |
+| R21 | Suggested Geographic Organization | In development | Preserve existing districts and Willow Lake while redesigning their joins as modular connection points. Future district count/names and coordinate migration remain open; do not append one disconnected linear tail. |
 | R22 | Eliminate Visible Voids | Untested in actual gameplay | Boundary walls/trees exist; elevated void audit pending. |
 | R23 | Comprehensive World Object Placement Audit | Partially implemented | 3.10.1 all 88 amenity approach positions checked in simulated world; 39 counter fronts and 52 bench exits passed. Actual mesh visibility and all loose items still need audit. |
 | R24 | Fill Empty Areas | Partially implemented | 3.10.1 new attraction placement requires routed access within existing open space; larger remap pending. |
 | R25 | Correct All Signs | Partially implemented | 3.9.1 removed all generated park/court directories and associated map boards; preserve meaningful signs. |
 | R26 | Appropriate Mirror Placement | Partially implemented | 3.7.7 relocated mirrors into visitor washrooms; actual visual check pending. |
 | R27 | Appropriate Glass Enclosures | Partially implemented | Pavilion glass planes present; enclosure geometry/reflective quality pending. |
-| R28 | Complete Map Redesign | Partially implemented | 3.9.1 parking included on handheld map; actual map alignment pending. |
+| R28 | Complete Map Redesign | In development | 3.13.2 projection computes map bounds from districts and live attractions; click mapping uses that same projection instead of fixed 1000×1930 constants. Complete illustrated routes, multi-entrance topology, vertical layers, level transitions, elevation symbols, secrecy, actual world/map alignment and browser acceptance remain open. |
 | R29 | Physical Handheld Map | Partially implemented | Physical map default; detailed map toggle and separate depth rendering. Visual acceptance pending. |
 | R30 | Repair Journal Clipping | Partially implemented | Journal repositioned and rendered separately from world depth, flat pages, final-page guard. Real visual check pending. |
 | R31 | Preserve Toggleable Navigation Labels | Partially implemented | Quest-only overhead indicators and presets; individual conversation and other category controls pending. |
@@ -385,8 +385,9 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
 | R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.10.1 mocked startup/accessibility checks; 3.12.0 embedded-script syntax and focused mocked scrapbook/weather/bouquet checks. Browser launch unavailable in this environment, so actual gameplay, download, visual and audio checks remain pending. |
 | R120 | Mandatory Two-Client Multiplayer Testing | In development | User requires separate-client acceptance. This pass has not been tested with two actual clients; browser and network acceptance, including reconnect, remains explicitly unverified. |
-| R121 | REVISED DEVELOPMENT PRIORITY ORDER | Partially implemented | The latest date-night direction and active multiplayer directive guide the ongoing work; the extensive world/content and acceptance backlog remains. |
-| R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development and companion records are maintained; extensive implementation and acceptance work remains. |
+| R121 | REVISED DEVELOPMENT PRIORITY ORDER | In development | Owner makes the connected, expandable, vertically layered park geography/map the first major workstream after 3.13.1. This 3.13.2 pass adds expandable projection groundwork; actual topology redesign and the extensive gameplay/acceptance backlog remain. |
+| R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active implementation continues with companion records updated and current 3.13.2 package; extensive implementation and acceptance work remains. |
+| R123 | Connected, Expansion-Ready and Vertical Park Geography | In development | Current map frame derives its extents from live district/attraction coordinates and the detail-map click uses the same inverse projection. The actual path graph still follows a mostly linear five-district spine; branch/loop/cross-link redesign, multiple district entrances/exits, vertical route layers and transitions, map legend, accessible routes, attraction placement and real-browser verification remain open. |
 
 ## Ratlaw 3.7 — first correction increment
 
@@ -573,3 +574,19 @@ Candidate IDs J01–J10, NG-C01–02, NG-01–09, NG-T01–09 and SE-01–31 are
 4. Verify the four Camera Room feeds and orientation in a real browser.
 5. Continue making secrets genuinely hidden and rewarding; audit photo payout exploit paths and item-level varied quest objectives.
 6. Continue the zoo-preserving date-night expansion with underwater viewing, dining, go-karts and more live music.
+
+
+## Ratlaw 3.13.2 — expandable map projection groundwork (2026-12-11)
+
+- Map projection bounds now derive from district dimensions and the current exhibit, museum, amenity and landmark coordinates, with padding for the entrance and Starlight Walk. The rendered visitor map grows vertically for north/south expansion and compresses its horizontal scale when the park widens beyond the original frame. The physical brochure map and PDF use the same drawing function.
+- Detailed-map clicks now invert the exact projection used to draw the current canvas; adding geography no longer leaves click-to-destination hard-coded to 1000×1930 and fixed origin/scales. Existing map icons, hidden-secret filtering, destinations and navigation state are retained.
+- Owner clarified the target: a huge but connected park with a legible overall zoo journey, frequent branches, loops, cross-links, multiple section entrances/exits and real upper/lower circulation, designed so future attractions can be woven into the network. This pass records that as first priority and is projection groundwork only; it does not redesign physical paths, add vertical routes or assert full map alignment.
+- Validation: embedded-module syntax and `git diff --check` pass; mocked north/south and wide expansion bounds plus projection/inverse round-trip pass. Visual appearance, canvas-click interaction, PDF/physical map, route graph and upper/lower navigation remain unverified in a real browser.
+
+### Next priorities
+
+1. Redesign the actual park route graph for branches, loops, cross-links and multiple entrances/exits while preserving every exhibit and the clear overall zoo journey.
+2. Design connected ground, elevated and below-ground routes, including accessible level changes, and give the visitor map clear layer/transition notation.
+3. Place future date-night attractions into the connected district plan rather than extending a single corridor; keep the animal sanctuary as the anchor.
+4. Verify map alignment, click projection and navigation with the complete layout in a real browser; test two clients after multiplayer access is available.
+5. Continue all open acceptance work: two-client co-op, camera-room feeds, secret rewards, photo anti-farming, varied quests, NPC life and preservation audits.
