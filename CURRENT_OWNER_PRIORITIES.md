@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.13
-**Current release status:** B1 owner-scoped quest reward claims are published; browser gameplay, payout/reload behavior and two-client acceptance remain open
+**Current published game:** Ratlaw 3.15.17
+**Current release status:** Owner-scoped reward claims now cover quests, quizzes, stamps, hidden rooms, letters, and Easter eggs. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -207,3 +207,8 @@ The five existing district quiz IDs (`quiz-0`–`quiz-4`) now issue stable `acti
 ## 3.15.16 discovery stamp reward transaction
 
 Existing first-time stamp IDs retain their `completed` keys and $2 payout, now recorded as `stamp.<stamp-id>.reward` claims owned by the current player. Wallet and claim update together before the original completion flag is saved. If a claim exists while the completion flag is absent, the flag is reconciled without another payout; conflicts leave the stamp incomplete and unchanged. Historical completion flags are not inferred as claims. The reward transaction smoke suite now covers zero-item currency claims and duplicate stamp claims. Actual stamp play, old-save reconciliation, save/reload and two-client behavior remain untested in WebGL-capable clients. D00 remains active; next continue live acceptance when a WebGL browser is available and audit the remaining one-time award paths.
+## 3.15.17 discovery reward transactions
+
+First-time discoveries for hidden rooms, letters and the existing rubber-duck Easter eggs now use stable discovery.<id>.reward owner-scoped claims. Existing reward amounts and items remain unchanged: a room grants $1 and its existing keepsake, a letter grants the field guide, and a duck grants its pin. The claim, wallet, inventory and discovery journal metadata are saved together. Existing saved discovery flags are not retroactively paid; a matching claim restores missing journal metadata without a duplicate payout, while a conflicting claim leaves new progress unchanged. Shared discovery visibility remains separate from each player’s personal reward ownership.
+
+The existing five walk-in rooms remain in place; the broader secret-location catalog and hidden-area acceptance are still open. Validation: embedded module syntax and focused reward-claim smoke checks pass. The live site displays the new version, but the cloud browser fails to create a WebGL context, so room/letter/Easter-egg play, save/reload and two-client co-op are untested. D00 remains active. Next priority: test in a WebGL-capable browser, then continue auditing remaining one-time awards.
