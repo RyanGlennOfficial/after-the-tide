@@ -243,3 +243,7 @@ Each gets stable ID, recurrence and time window, actor/venue prerequisites, cool
 ## Persistent guest and performer lives
 
 [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md) mandates real lodging, sleep, meals, leisure, work, check-in/check-out and parking departures for regular NPCs, including performers after shows. Reserve rooms, transport, seats and activities with shared calendar; protect occupied room privacy. Rare event-only characters follow authored triggers and exits, not full routines. Preserve all room/presentation concepts.
+
+## Personal rooms and cross-system integration
+
+[PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) requires customizable persistent hotel rooms, functional furniture, physical display cases, actual photographs, safe storage, consented visits and phone-linked room/booking/rest. Preserve all 50 proposed unique room encounters and fixed secret anchors; furniture cannot block access. Every region adds suitable decor and display-compatible souvenirs, including regional booth photos. [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) orders room/ownership/placement foundations before large room catalogs.
