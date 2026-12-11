@@ -160,3 +160,7 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 ## Ratlaw 3.15.17 — discovery reward safety
 
 The existing hidden-room, letter, and Easter-egg rewards now use the shared owner-scoped claim ledger without changing their IDs, reward contents, shared discovery visibility, or older saved discoveries. New claims do not retroactively pay existing discovery records. Browser gameplay and two-client acceptance remain open pending a WebGL-capable browser.
+
+## Incomplete-content resilience (FC-01–05)
+
+[FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md) is binding: every feature system must tolerate valid planned-but-unimplemented semantic references and zero/one/many actual registered instances. Never depend on future geometry, assets or handlers for startup. Filter out unavailable tasks and retain declared preferences/goals until relevant content is built. Preserve hard prerequisites, save data, secrecy and rewards; use safe fallback rather than fake completion. Each new district registers runnable capabilities with existing systems and tests old actor/save integration. Distinguish declared future IDs from invalid IDs; no duplicate engines or phantom content. This adds to EXF/IX coverage, not replaces it.
