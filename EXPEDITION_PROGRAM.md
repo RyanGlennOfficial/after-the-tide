@@ -81,3 +81,7 @@ Two players can share vehicle/base with meaningful separate stations, switch rol
 
 ## Future additions
 Add permanent IDs EP-043 onward; each needs several actual distinct objectives and a reusable set of controls or systems. Link earlier MW/QX/TR/RS requirements rather than double-counting or deleting them. Integrate time travel via TIME_MACHINE_AND_ERA_LAYERS.md, Nightglass, existing park history and new regions without forcing lore. Incremental vertical slices: requested submarine first among expedition concepts, then reuse shared station and mission systems for land/rail/flight/space as owner priorities allow. Verify actual browser visuals, controls, terrain, collisions, save/reload, NPC roles, both clients, disconnect/reconnect and feature preservation. Record status per ID. No mock-only completion.
+
+## Expedition feature coverage
+
+Apply [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) EXF-01–42 to each program and destination: meaningful regional photo subjects and nonfarmable mission challenges, keepsakes, journal and tickets, NPC crew and equipment, time/transport, companions where suitable, secret/quest hooks and safe solo/co-op. Preserve old sets; no repetitive filler or forced penny press inside every vehicle.
