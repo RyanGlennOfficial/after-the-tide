@@ -93,3 +93,7 @@ These ideas implement the broad owner vision. They are recorded for review and p
 ## D. Tracking and staging
 
 A requirements LW-01 through LW-05 are active owner direction; status is open pending item-level code audit. Proposed entries D/A/C/P/R are a candidate feature backlog, not shipped or individually approved. Existing overlapping features keep their existing tracker status; no status regression inferred. Start with inventory/NPC parity and shared activity foundations alongside existing multiplayer priorities, then progressively build and verify attractions and encounters. Keep DEVELOPMENT_TRACKER.md, WORLD_BIBLE.md, ENCOUNTER_REGISTER.md and ASSET_REGISTER.md aligned as designs are approved and implemented. Record actual browser and two-client evidence, not just code or catalog entries.
+
+## Subsequent owner clarification — seasonal policy and secret narrative
+
+A12 and R01 seasonal content must comply with [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md): exclusively Jewish holiday-themed celebrations; neutral winter activities/weather permitted, no Halloween, Christmas, Easter, Valentine's Day or other non-Jewish holiday-themed content. D07 Forgotten Park and R02 layered secrets now also support a mandatory optional dark fictional conspiracy and X-Files-inspired alien investigation. Read SC-01–SC-04 and the proposed Nightglass, Easter egg and Jewish festival catalogs together with this register. These requirements supersede any inconsistent brainstorm suggestions; no features are claimed implemented.
