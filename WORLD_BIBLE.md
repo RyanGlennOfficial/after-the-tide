@@ -113,3 +113,7 @@ The owner requires a fictional dark conspiracy beneath the otherwise welcoming p
 ## Proposed resort geography and transportation
 
 [RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md) defines a connected expandable resort graph and proposed GX-01–25 districts/anchors, TR-01–25 transport modes, QX-001–100 quests. Zoo remains primary; retain existing regions and map owner requirements. Exact names, routes and new geography are provisional; no gameplay availability inferred.
+
+## Time anomalies, megaregions and fictional history
+
+[MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), and [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) describe the owner's central lake, coast, true virtual companions, hidden 1950s-belief underground city, skytower, airport, HQ, submarine and rare time-machine gate to a different era of the same district. Time anomalies may explain anachronistic greasers, Abraham Lincoln and other period-specific figures without fully resolving their mystery. Proposed names, eras, locations and stories remain provisional; preserve earlier lore, fictional institutional mystery distinct from actual providers and religion, and no map spoilers.
