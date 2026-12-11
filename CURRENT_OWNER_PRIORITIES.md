@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.17
-**Current release status:** Owner-scoped reward claims now cover quests, quizzes, stamps, hidden rooms, letters, and Easter eggs. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
+**Current published game:** Ratlaw 3.15.18
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, and Easter eggs. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -212,3 +212,8 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 First-time discoveries for hidden rooms, letters and the existing rubber-duck Easter eggs now use stable discovery.<id>.reward owner-scoped claims. Existing reward amounts and items remain unchanged: a room grants $1 and its existing keepsake, a letter grants the field guide, and a duck grants its pin. The claim, wallet, inventory and discovery journal metadata are saved together. Existing saved discovery flags are not retroactively paid; a matching claim restores missing journal metadata without a duplicate payout, while a conflicting claim leaves new progress unchanged. Shared discovery visibility remains separate from each player’s personal reward ownership.
 
 The existing five walk-in rooms remain in place; the broader secret-location catalog and hidden-area acceptance are still open. Validation: embedded module syntax and focused reward-claim smoke checks pass. The live site displays the new version, but the cloud browser fails to create a WebGL context, so room/letter/Easter-egg play, save/reload and two-client co-op are untested. D00 remains active. Next priority: test in a WebGL-capable browser, then continue auditing remaining one-time awards.
+ 
+
+## Ratlaw 3.15.18 — source boundary repair
+
+The canonical page now ends at its first complete HTML document boundary; stale text outside the document was removed and a startup smoke assertion prevents its return. This does not alter park behavior, save data, prior builds or the approved feature backlog. Gameplay and two-client acceptance are still open because the cloud browser cannot create a WebGL context.
