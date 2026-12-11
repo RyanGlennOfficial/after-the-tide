@@ -451,3 +451,10 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Multiplayer exit resets guest-controlled routine and reservation state to prevent stale local reservations from affecting later offline/host play. Other NPC routines, personal rewards/saves, and existing world fields are preserved.
 - Added a standalone snapshot contract with bounded actor counts, stable-reference validation, atomic rejection of malformed/stale snapshots, and focused smoke coverage. No save migration.
 - Full repository smoke suites, startup/module syntax checks and whitespace checks pass. Canonical browser/WebGL movement and two-client behavior are not verified; this cloud environment cannot create a WebGL context.
+
+
+## Owner backlog addition — NPC dialogue context and district populations (2026-12-11)
+
+- Added permanent owner requirements LW-06/07 and NS-04/05: context-responsive dialogue across all NPC communication channels and appropriate living NPC populations in every developed district/attraction area.
+- Scheduled reusable context and population foundations in Stage B3 and district-specific population/dialogue registration in Stages D/E. Added tracker rows R135/R136 and cross-references in the master design and handoff.
+- Backlog documentation only; no runtime behavior or acceptance is claimed. Existing NPC identities, authored dialogue, historical records and the full prior feature list remain preserved.
