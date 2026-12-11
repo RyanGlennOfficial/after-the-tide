@@ -124,3 +124,12 @@ The five existing district quiz IDs (`quiz-0`–`quiz-4`) now issue stable `acti
 ## 3.15.16 discovery stamp reward transaction
 
 Existing first-time stamp IDs retain their `completed` keys and $2 payout, now recorded as `stamp.<stamp-id>.reward` claims owned by the current player. Wallet and claim update together before the original completion flag is saved. If a claim exists while the completion flag is absent, the flag is reconciled without another payout; conflicts leave the stamp incomplete and unchanged. Historical completion flags are not inferred as claims. The reward transaction smoke suite now covers zero-item currency claims and duplicate stamp claims. Actual stamp play, old-save reconciliation, save/reload and two-client behavior remain untested in WebGL-capable clients. D00 remains active; next continue live acceptance when a WebGL browser is available and audit the remaining one-time award paths.
+## Ratlaw 3.15.17 — discovery reward claims
+
+| Existing experience | Stable reward claim | Preserved reward | Legacy behavior / acceptance |
+|---|---|---|---|
+| Hidden-room first discovery | discovery.<room-id>.reward | $1 and that room’s existing keepsake | Existing journaled rooms receive no retroactive payout; play, persistence, and co-op untested |
+| Letter first read | discovery.<letter-id>.reward | One field guide | Existing read records receive no retroactive payout; play, persistence, and co-op untested |
+| Rubber-duck Easter egg | discovery.<egg-id>.reward | One existing pin | Existing discovery records receive no retroactive payout; play, persistence, and co-op untested |
+
+The world-level multiplayer discovery remains shared while each reward claim is personal to its owner. No entries or historical reward definitions were removed.
