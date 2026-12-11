@@ -7257,3 +7257,7 @@ The five existing keeper ambassador interactions now select contextual hold and 
 ### 3.15.34 implementation note — future-ready NPC population
 
 Existing NPCs now register with a reusable profile and eligibility service tied to the shared world graph. New connected public regions can query compatible earlier visitor, staff and performer profiles by role while preserving stable identity and home region. This does not physically spawn or move actors and does not complete LW-06/NS-05; see the tracker for remaining presence lifecycle, district coverage and co-op acceptance.
+
+## Implementation checkpoint — bounded NPC presence and spawn anchors (3.15.35)
+
+The shared NPC population profiles now feed `npc-presence.js`, which registers spatial anchors within world-graph bounds, validates optional role/capacity constraints, and manages reserve/arrive/release with one active presence per stable actor. It supports atomic logical transfer only when the NPC remains eligible by public route, era, role, schedule and secret access. Revisioned presence snapshots are bounded and reject stale, duplicate, unknown, over-capacity or unauthorized state atomically. Existing park-built characters register their existing authored home spawn position through the reserve/arrive lifecycle. This is a reusable runtime foundation, not visible cross-district travel, persistent location, autonomous population density or multiplayer presence authority; all original NPC behavior and requirements remain active.

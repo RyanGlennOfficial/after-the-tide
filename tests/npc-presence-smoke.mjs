@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {createWorldGraph} from '../world-graph.js';
+import {createNpcPopulationRegistry} from '../npc-population.js';
+import {createNpcPresenceRegistry} from '../npc-presence.js';
+
+const graph = createWorldGraph();
+graph.registerRegion({id:'wildlands',name:'Wildlands',bounds:{minX:-10,maxX:10,minZ:0,maxZ:20}});
+graph.registerRegion({id:'future-boardwalk',name:'Future boardwalk',bounds:{minX:-10,maxX:10,minZ:30,maxZ:50}});
+graph.registerRegion({id:'nightglass',name:'Nightglass',access:'secret',bounds:{minX:-10,maxX:10,minZ:60,maxZ:80}});
+graph.registerLink({id:'wildlands-boardwalk',from:'wildlands',to:'future-boardwalk',cost:2,accessibility:'accessible'});
+const population = createNpcPopulationRegistry({worldGraph:graph});
+population.registerActor({id:'npc.wildlands.keeper.one',homeRegionId:'wildlands',kind:'staff',roles:['visit.public','staff.keeper'],availability:[{days:[1],startMinute:480,endMinute:720}]});
+population.registerActor({id:'npc.wildlands.guest.one',homeRegionId:'wildlands',kind:'visitor',roles:['visit.public']});
+const presence = createNpcPresenceRegistry({worldGraph:graph,populationRegistry:population});
+presence.registerAnchor({id:'anchor.wildlands.gate',regionId:'wildlands',position:{x:0,z:5},capacity:1});
+presence.registerAnchor({id:'anchor.boardwalk.keeper',regionId:'future-boardwalk',position:{x:2,z:35},roles:['staff.keeper']});
+presence.registerAnchor({id:'anchor.boardwalk.public',regionId:'future-boardwalk',position:{x:-2,z:35}});
+presence.registerAnchor({id:'anchor.nightglass',regionId:'nightglass',position:{x:0,z:65}});
+
+assert.throws(()=>presence.registerAnchor({id:'anchor.outside',regionId:'wildlands',position:{x:12,z:5}}),/within its region bounds/);
+assert.equal(presence.reserve('npc.wildlands.keeper.one','anchor.wildlands.gate',{day:1,minute:600,role:'staff.keeper'}).state,'reserved');
+assert.equal(presence.occupancy('anchor.wildlands.gate'),1,'reservations consume their bounded slot');
+assert.equal(presence.reserve('npc.wildlands.guest.one','anchor.wildlands.gate',{day:1,minute:600}),null,'full anchors do not overfill');
+assert.equal(presence.arrive('presence.npc.wildlands.keeper.one.anchor.wildlands.gate.1').state,'present');
+assert.throws(()=>presence.reserve('npc.wildlands.keeper.one','anchor.boardwalk.keeper',{day:1,minute:600,role:'staff.keeper'}),/already has an active presence/,'one actor cannot have duplicate active instances');
+const moved = presence.transfer('npc.wildlands.keeper.one','anchor.boardwalk.keeper',{day:1,minute:600,role:'staff.keeper'});
+assert.equal(moved.regionId,'future-boardwalk','an existing profile can enter a later connected public region');
+assert.equal(presence.getPresence('npc.wildlands.keeper.one').anchorId,'anchor.boardwalk.keeper');
+assert.equal(presence.transfer('npc.wildlands.keeper.one','anchor.boardwalk.public',{day:1,minute:600,role:'visit.public'}).anchorId,'anchor.boardwalk.public','a public actor can use an unfiltered public anchor');
+assert.equal(presence.transfer('npc.wildlands.keeper.one','anchor.nightglass',{day:1,minute:600}),null,'secret regions remain protected');
+assert.equal(presence.transfer('npc.wildlands.keeper.one','anchor.boardwalk.public',{day:2,minute:600,role:'visit.public'}),null,'weekly availability is respected');
+
+const hostSnapshot = presence.snapshot();
+const replica = createNpcPresenceRegistry({worldGraph:graph,populationRegistry:population});
+for (const anchor of presence.listAnchors()) replica.registerAnchor(anchor);
+assert.equal(replica.applySnapshot(hostSnapshot,{afterRevision:0}).applied,true,'a newer bounded host snapshot can be applied atomically');
+assert.equal(replica.getPresence('npc.wildlands.keeper.one').regionId,'future-boardwalk');
+assert.deepEqual(replica.applySnapshot(hostSnapshot,{afterRevision:hostSnapshot.revision}).reason,'stale-snapshot');
+const beforeBadSnapshot = replica.snapshot();
+assert.equal(replica.applySnapshot({...hostSnapshot,revision:hostSnapshot.revision+1,actors:[...hostSnapshot.actors,{...hostSnapshot.actors[0],actorId:'npc.wildlands.guest.one'}]},{afterRevision:hostSnapshot.revision}).applied,false,'duplicate instance state is rejected');
+assert.equal(replica.applySnapshot({...hostSnapshot,revision:hostSnapshot.revision+1,actors:[{...hostSnapshot.actors[0],anchorId:'anchor.nightglass',regionId:'nightglass'}]},{afterRevision:hostSnapshot.revision}).applied,false,'replicated presence cannot bypass secret-region authorization');
+assert.equal(replica.applySnapshot({...hostSnapshot,revision:hostSnapshot.revision+1,actors:[{actorId:'npc.wildlands.keeper.one',anchorId:'anchor.boardwalk.public',regionId:'future-boardwalk',state:'reserved',reservationId:'presence.shared'},{actorId:'npc.wildlands.guest.one',anchorId:'anchor.boardwalk.public',regionId:'future-boardwalk',state:'reserved',reservationId:'presence.shared'}]},{afterRevision:hostSnapshot.revision}).applied,false,'replicated reservations must have unique stable claims');
+assert.deepEqual(replica.snapshot(),beforeBadSnapshot,'a rejected snapshot cannot partially mutate the replica');
+assert.equal(presence.release('npc.wildlands.keeper.one'),true);
+assert.equal(presence.release('npc.wildlands.keeper.one'),false,'releasing an absent actor is safe and idempotent');
+console.log('npc-presence-smoke: bounded anchors, reservations, placement, transfer, schedule, secrecy and snapshots passed');

@@ -1,3 +1,10 @@
+## 2026-12-11 UTC — Ratlaw 3.15.35: Bounded NPC presence and spawn anchors
+
+- Added `npc-presence.js`, a reusable registry for validated region anchors, per-anchor capacity, single-instance actor occupancy, schedule/role/access-aware reservations, arrival, release and atomic logical transfer. Revisioned snapshots validate actor/anchor membership, capacity, duplicate identities and secret-region authorization before applying any changes.
+- The existing NPC constructor now registers each built character at a stable home anchor using the original spawn position, then completes the same reserve/arrive lifecycle. Character IDs, visual positions, routes, schedules, save data, rewards and dialogue remain unchanged.
+- This establishes the next B3 population/spawn slice; logical transfer does not animate/path an actor, save current presence, choose crowd density or create host authority. Cross-district visible travel and genuine two-client presence remain open.
+- All 19 `tests/*.mjs` suites, module syntax, startup integration assertions and `git diff --check` pass. Browser gameplay and two-client acceptance remain unverified due to the available browser's WebGL context failure.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.25: Deterministic activity planning foundation
 
 - Added a registry-backed planner that validates actor preference profiles, filters choices to enabled activities with compatible open venues and connected routes, normalizes weekday/weekend preference weights across eligible activity categories, and uses a shared world seed plus stable actor/planning-window IDs for reproducible choices across clients.
