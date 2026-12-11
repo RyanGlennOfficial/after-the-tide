@@ -23,6 +23,15 @@ const ambient = { actorId: 'npc.wildlands.visitor.maya', lineIndex: 0, candidate
 assert.equal(resolveNpcDialogueLine({ ...ambient, context: { activityId: 'social.observed-snacking', activityState: 'observing', daypart: 'morning', regionId: 'great-aviary', settingId: 'aviary', personality: 'cheerful', mood: 'concerned' } }), ambientCandidates[0].text, 'ambient line matches its observed activity, voice, time and setting');
 assert.equal(resolveNpcDialogueLine({ ...ambient, context: { activityId: 'social.observed-snacking', activityState: 'observing', daypart: 'evening', regionId: 'wildlands', settingId: 'zoo', personality: 'reserved', mood: 'concerned' } }), ambientCandidates[1].text);
 assert.equal(resolveNpcDialogueLine({ ...ambient, context: { activityId: 'social.observed-snacking', activityState: 'observing', daypart: 'night', regionId: 'world-ocean', settingId: 'water', personality: 'reserved', mood: 'concerned' } }), ambient.fallback, 'ambient context safely retains the original line when no authored variant applies');
+const questCandidates = [
+  { id: 'quest.available.morning.curious', lineIndex: 0, when: { channel: 'player-quest', questState: 'available', questType: 'lost', activityState: 'travel', daypart: 'morning', regionId: 'wildlands', role: 'Visitor', personality: 'curious' }, text: 'Could I ask for your help this morning?' },
+  { id: 'quest.ready.morning.curious', lineIndex: 0, when: { channel: 'player-quest', questState: 'ready', questType: 'lost', activityState: 'travel', daypart: 'morning', regionId: 'wildlands', role: 'Visitor', personality: 'curious' }, text: 'Welcome back; how did it go this morning?' }
+];
+const questBase = { actorId: 'npc.wildlands.visitor.maya', lineIndex: 0, candidates: questCandidates, fallback: 'Original objective text.' };
+const questContext = { channel: 'player-quest', questType: 'lost', activityState: 'travel', daypart: 'morning', regionId: 'wildlands', role: 'Visitor', personality: 'curious' };
+assert.equal(resolveNpcDialogueLine({ ...questBase, context: { ...questContext, questState: 'available' } }), questCandidates[0].text, 'quest introduction respects channel, phase, role, activity, time, setting and voice');
+assert.equal(resolveNpcDialogueLine({ ...questBase, context: { ...questContext, questState: 'ready' } }), questCandidates[1].text, 'ready-to-return dialogue cannot select an available-request line');
+assert.equal(resolveNpcDialogueLine({ ...questBase, context: { ...questContext, questState: 'active' } }), questBase.fallback, 'unmatched quest phase preserves the original text');
 assert.throws(() => resolveNpcDialogueLine({ ...base, candidates: [...candidates, candidates[0]], context: { regionId: 'wildlands' } }), /unique/);
 assert.throws(() => resolveNpcDialogueLine({ ...base, candidates: [{ ...candidates[0], when: { invented: 'value' } }], context: {} }), /context key/);
 

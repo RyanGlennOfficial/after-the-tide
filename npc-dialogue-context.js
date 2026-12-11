@@ -1,7 +1,7 @@
 const ID_PATTERN = /^[a-z0-9][a-z0-9._:-]*$/;
 const CONTEXT_KEYS = new Set([
-  'activityId', 'activityState', 'daypart', 'eventId', 'mood',
-  'personality', 'regionId', 'settingId', 'venueId', 'affinityBand', 'questState'
+  'activityId', 'activityState', 'actorId', 'channel', 'daypart', 'eventId', 'mood',
+  'personality', 'regionId', 'role', 'settingId', 'venueId', 'affinityBand', 'questState', 'questType'
 ]);
 
 function isRecord(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }

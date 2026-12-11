@@ -473,3 +473,10 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Routed the existing repeated-snacking visitor remark through the shared deterministic dialogue resolver. Sixteen authored variants reflect speaker personality and time of day and are eligible only for the observed-snacking state, concerned reaction, and current park region/setting. The original remark remains the fallback; snack triggers, rewards, saves and progression are unchanged.
 - Added contextual ambient-selection and mismatch-fallback checks. All 15 repository smoke suites, startup/module syntax and whitespace checks pass.
 - This is one ambient dialogue case, not completion of context-sensitive dialogue across NPCs and channels. Actual WebGL dialogue and two-client consistency remain untested.
+
+
+## Ratlaw 3.15.31 — Context-aware quest dialogue slice
+
+- Extended the shared NPC context contract with actor role, dialogue channel and quest type. Quest introductions, active/ready check-ins, and request detail/reminder replies now select authored framing using quest phase, personality, daypart, district and current activity state. The NPC state context also retains setting/venue, mood and affinity information.
+- Kept exact quest objectives, hints, choice labels, reward handling and progression outcomes unchanged; original authored lines remain the fallback. Added quest-context and safe-phase-fallback checks.
+- All 15 repository smoke suites and syntax/diff checks pass. Actual WebGL conversation, save/reload and two-client quest behavior remain untested; this does not complete all-NPC/all-channel dialogue or district populations.

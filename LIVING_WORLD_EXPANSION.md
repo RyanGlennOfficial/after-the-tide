@@ -143,3 +143,8 @@ A reusable dialogue context resolver is connected to one existing Wildlands leis
 ## LW-07 implementation checkpoint — 3.15.30 (ambient extension)
 
 The existing repeated-snacking ambient reaction now selects an authored line through the shared context resolver using the observed-snacking state, concerned mood, current park region/setting, speaker personality and daypart. Sixteen variants and the original fallback are covered by smoke tests. This is one ambient trigger, not general ambient or all-channel integration; LW-06 and browser/co-op acceptance remain open.
+
+
+## LW-07 implementation checkpoint — 3.15.31 (quest dialogue extension)
+
+Quest introduction, active/ready check-in, and reminder/detail lines now pass through the shared context layer. Context includes current actor/channel, quest phase/type, routine or travel state, daypart, region/setting, personality, mood and relationship band. Authored objective instructions and progression choices remain intact, with original-line fallback. This is limited quest-channel coverage; other quest and encounter text, other NPC channels, full district populations, real browser play and two-client acceptance remain open.

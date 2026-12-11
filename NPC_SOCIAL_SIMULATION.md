@@ -95,3 +95,8 @@ Stage B3 establishes reusable context data/resolution and spawn/population contr
 ## NS-04 implementation checkpoint — 3.15.30 (ambient extension)
 
 The existing repeated-snacking ambient comment now uses the shared resolver. Authored variants respect the observation trigger, speaker personality, daypart and current region/setting, with the original line as safe fallback. This extends only one ambient case across visitors; all broader ambient, quest/encounter, social, autonomous, scheduled and phone coverage remains open. No population runtime or browser/two-client acceptance is claimed.
+
+
+## NS-04 implementation checkpoint — 3.15.31 (quest dialogue extension)
+
+The shared resolver now covers quest introductions, active/ready check-ins and reminder/detail replies. Candidate eligibility uses the dedicated quest channel, phase, speaker personality, daypart, district and supported activity state; the NPC context builder also supplies stable identity/role, setting/venue, mood, affinity and quest type for future use. Quest objective text, choice labels, rewards and progression outcomes remain unchanged. Fallback preserves original authored text if no contextual candidate applies. This remains partial coverage: encounter branches and other quest lines/channels still need integration, and WebGL/two-client behavior is untested.
