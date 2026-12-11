@@ -59,3 +59,7 @@ Each relevant booth gets a stable ID, actual placement/approach, visual model, r
 
 ## Acceptance
 Test physical/accessible phone navigation and migrated old functions; contacts/threads/calls, NPC schedule-linked invitation and missed response, private messages; editable room, furniture collisions and persistent display, old item ownership, real photos and unique encounters; regional booth and actual partner/pet image where appropriate, download and gallery; the physical in-game VR venue, fictional headset, playable simulated worlds, normal browser controls and two actual browser clients. No feature marked tested from mockups, static code or documentation. Preserve current working build and every earlier ID.
+
+## Help and Guide app
+
+[VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) mandates optional Welcome Center phone introduction and persistent public Help/Guide lessons, accessible at any time. Search current controls and known public mechanics, revisit or skip, respect personal preferences and do not reveal hidden content. Advanced lessons appear at relevant venues, not all at arrival.
