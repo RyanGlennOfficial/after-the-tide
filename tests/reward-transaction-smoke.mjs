@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {applyRewardClaim, createRewardLedgerSnapshot, rewardLedgerMatchesLegacyClaims} from '../reward-transaction.js';
+import {createOwnershipRef} from '../identity-contract.js';
+
+const owner = createOwnershipRef('player.reward-test', 'personal');
+const bag = {postcard: 2};
+const claims = {};
+const grant = {wallet: 20, bag, claims, owner, claimId: 'quest.social-0-1.reward', currency: 6, items: {badge: 1}};
+const first = applyRewardClaim(grant);
+assert.equal(first.applied, true);
+assert.equal(first.wallet, 26);
+assert.deepEqual(first.bag, {postcard: 2, badge: 1});
+assert.equal(first.claims['quest.social-0-1.reward'].ownerId, owner.id);
+assert.deepEqual(bag, {postcard: 2}, 'a claim does not mutate state before its caller commits it');
+assert.deepEqual(claims, {});
+
+const duplicate = applyRewardClaim({...grant, wallet: first.wallet, bag: first.bag, claims: first.claims});
+assert.equal(duplicate.applied, false);
+assert.equal(duplicate.reason, 'already-claimed');
+assert.deepEqual(duplicate.claim, first.claim);
+const conflicting = applyRewardClaim({...grant, wallet: first.wallet, bag: first.bag, claims: first.claims, currency: 7});
+assert.equal(conflicting.applied, false);
+assert.equal(conflicting.reason, 'claim-conflict', 'a stable claim ID cannot silently change its reward definition');
+
+const snapshot = createRewardLedgerSnapshot(first.claims, owner);
+assert.equal(snapshot.claims.length, 1);
+assert.equal(rewardLedgerMatchesLegacyClaims(snapshot, first.claims, owner), true);
+const tampered = JSON.parse(JSON.stringify(snapshot));
+tampered.claims[0].currency = 7;
+assert.equal(rewardLedgerMatchesLegacyClaims(tampered, first.claims, owner), false);
+assert.equal(rewardLedgerMatchesLegacyClaims(snapshot, first.claims, createOwnershipRef('player.other-owner')), false);
+assert.throws(() => applyRewardClaim({...grant, claimId: 'not a stable ID'}), /stable ID/);
+assert.throws(() => applyRewardClaim({...grant, currency: Number.NaN}), /finite and nonnegative/);
+assert.throws(() => applyRewardClaim({...grant, items: {constructor: 1}}), /Invalid reward item/);
+console.log('Reward transaction checks passed: atomic result creation, stable owner claims, duplicate payout prevention, and tamper rejection.');

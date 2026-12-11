@@ -1,6 +1,7 @@
 import {createOwnershipRef} from './identity-contract.js?v=3.15.10';
 import {createInventorySnapshot,inventoryMatchesLegacyBag} from './inventory-contract.js?v=3.15.11';
 import {createProgressSnapshot,progressMatchesLegacyState} from './progress-contract.js?v=3.15.12';
+import {createRewardLedgerSnapshot,rewardLedgerMatchesLegacyClaims} from './reward-transaction.js?v=3.15.13';
 /** Compatibility boundary for the existing local Ratlaw save slot. */
 export const CURRENT_SAVE_SCHEMA = 1;
 export const SAVE_FORMAT = 'ratlaw.save';
@@ -48,10 +49,11 @@ export function decodeSaveRecord(raw) {
     const owner = readOwner(record.owner);
     const inventoryValid = record.inventory === undefined ? true : owner && inventoryMatchesLegacyBag(record.inventory, record.data?.bag || {}, owner);
     const progressValid = record.progress === undefined ? true : owner && progressMatchesLegacyState(record.progress, record.data?.completed || {}, record.data?.questStates || {}, owner);
-    if (record.schemaVersion !== CURRENT_SAVE_SCHEMA || !isSavePayload(record.data) || owner === false || !inventoryValid || !progressValid) {
+    const rewardsValid = record.rewards === undefined ? true : owner && rewardLedgerMatchesLegacyClaims(record.rewards, record.data?.rewardClaims || {}, owner);
+    if (record.schemaVersion !== CURRENT_SAVE_SCHEMA || !isSavePayload(record.data) || owner === false || !inventoryValid || !progressValid || !rewardsValid) {
       return {ok: false, kind: 'invalid', reason: 'invalid-envelope', schemaVersion: record.schemaVersion, owner: null, data: null};
     }
-    return {ok: true, kind: 'envelope', schemaVersion: record.schemaVersion, owner, inventory: record.inventory || null, progress: record.progress || null, data: record.data};
+    return {ok: true, kind: 'envelope', schemaVersion: record.schemaVersion, owner, inventory: record.inventory || null, progress: record.progress || null, rewards: record.rewards || null, data: record.data};
   }
 
   if (!isSavePayload(record)) return {ok: false, kind: 'invalid', reason: 'invalid-legacy-save', data: null};
@@ -63,5 +65,6 @@ export function encodeSaveRecord(data, {owner} = {}) {
   const stableOwner = createOwnershipRef(owner?.id, owner?.scope || 'personal');
   const inventory = createInventorySnapshot(data.bag || {}, stableOwner);
   const progress = createProgressSnapshot(data.completed || {}, data.questStates || {}, stableOwner);
-  return JSON.stringify({format: SAVE_FORMAT, schemaVersion: CURRENT_SAVE_SCHEMA, owner: stableOwner, inventory, progress, data});
+  const rewards = createRewardLedgerSnapshot(data.rewardClaims || {}, stableOwner);
+  return JSON.stringify({format: SAVE_FORMAT, schemaVersion: CURRENT_SAVE_SCHEMA, owner: stableOwner, inventory, progress, rewards, data});
 }

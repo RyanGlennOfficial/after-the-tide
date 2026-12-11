@@ -343,3 +343,9 @@ Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear ca
 - Added a deterministic `ratlaw.progress` snapshot alongside the unchanged legacy `completed` and `questStates` maps. Every existing completion key (stamps, secrets, missions and other activity state) and each active quest key is tagged to the save owner; quest state keeps its existing IDs and objective data.
 - Save decoding verifies both projections and rejects owner or progress mismatches. Legacy flat saves and earlier schema-1 envelopes remain readable and add progress metadata only after a normal save. No reward-claim semantics were inferred from the mixed completion map.
 - Validation: progress, save, inventory, identity, action, world-graph and startup smoke suites; module syntax, embedded game module syntax and diff checks pass. Canonical browser verification and real two-client play are still required; this cloud browser cannot create the WebGL context, so gameplay and save/reload were not tested.
+
+## 2026-12-11 UTC — Ratlaw 3.15.13: One-time quest reward claims
+
+- Added explicit owner-scoped reward claim IDs and an idempotent transaction for quest currency and optional item payouts. The existing quest completion and mixed activity-completion IDs remain preserved; historical completion flags are not mistaken for payout records.
+- Added a deterministic reward ledger snapshot to the save envelope. Legacy saves and prior envelopes without reward metadata remain compatible; normal save writes migrate them. Both the ordinary save and direct photo payout save preserve the quest reward ledger.
+- Validation: reward, save, progress, inventory, identity, action, world-graph and startup smoke suites; module syntax, embedded game module syntax and diff checks pass. The public page still cannot be played in this cloud browser because it cannot create a WebGL context. Quest payout/reload, photo payout regression and two-client behavior remain unverified.

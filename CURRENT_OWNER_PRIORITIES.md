@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.12
-**Current release status:** B1 owner-scoped quest and activity progress snapshots are published; browser gameplay, save/reload and two-client acceptance remain open
+**Current published game:** Ratlaw 3.15.13
+**Current release status:** B1 owner-scoped quest reward claims are published; browser gameplay, payout/reload behavior and two-client acceptance remain open
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -190,3 +190,7 @@ The existing count-based `bag` now gains a deterministic stack snapshot in the v
 ## B1 owner-scoped quest and activity progress — 3.15.12
 
 The save envelope now mirrors the existing stable completion IDs and active journal quest IDs into a deterministic owner-scoped progress snapshot. Completion flags include stamps, secrets and other existing activity progress; no mixed `completed` keys were reinterpreted as quest reward claims. Active quest objective state remains keyed by the existing quest IDs. The exact legacy maps stay in the game payload and are checked against the snapshot when loading; legacy flat saves and earlier schema-1 envelopes remain readable and migrate only on a subsequent normal save. This is save ownership metadata and integrity checking, not a new quest/reward flow, reward deduplication ledger, cross-device sync or shared co-op authority. Browser gameplay/save reload and two-client acceptance remain open due to the WebGL limitation.
+
+## B1 idempotent quest payout transaction — 3.15.13
+
+Added the `reward-transaction.js` contract for explicit, stable quest reward IDs and owner-scoped claim records. The existing quest completion path now calculates currency and optional item rewards as a single transaction result; a committed quest claim can only be applied once, while an interrupted completion can be reconciled without paying twice. The old `completed[id]` map remains intact and continues to gate existing quests. Both the normal save writer and the photo payout writer preserve the new `rewardClaims` map. Older saves remain compatible and do not infer claims from historical completion flags. This is local player quest payout protection only; photography claims still use their existing `photoLedger`, and shared co-op reward authority, disconnect races and live browser payout/reload tests remain open.

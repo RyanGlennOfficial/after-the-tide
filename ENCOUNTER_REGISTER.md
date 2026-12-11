@@ -107,3 +107,7 @@ See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) f
 ## Megaregion, expedition and time machine encounter reference
 
 [MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), and [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) supplement prior RS/SE/NG/QX and encounter IDs. MW-01–09 and TM-01–06 are owner requirements, EP-001–042 and TE-01–16 are planned concepts including requested submarine and era portals. Track appearance, actual objectives, region/era, crew/actor, rewards, return, recurrence and browser/two-client evidence. No undiscovered map spoilers, no silent deletion or double counting.
+
+## Runtime reward transaction — 3.15.13
+
+Existing quest completions now issue a one-time owner-scoped claim `quest.<quest-id>.reward`; currency and the optional catalog item are applied together by `reward-transaction.js`. Duplicate claims cannot reapply that payout, and a persisted claim can reconcile completion without a second grant. This covers the current quest `finishQuest` payout path only. Existing photo claims remain in `photoLedger`; other stamp, event, gift, adoption, and collection award paths require their own stable claim IDs and migration/audit before being moved. Contract smoke checks pass; actual browser claim, save/reload and two-client tests remain open.
