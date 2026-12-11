@@ -305,7 +305,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R38 | Restore Spatial Livestream Audio | Partially implemented | 3.7.7 two nearest prioritized audible YouTube feeds, attenuation and volume cap; actual listening check pending. |
 | R39 | Preserve Existing Successful Audio | Partially implemented | 3.7.7 reduced continuous noise; real listening test pending. |
 | R40 | Calm Background Music | Partially implemented | Local café synthesized chords only; global background music and ducking missing. |
-| R41 | Natural In-World Tutorial | Partially implemented | 3.9.1 optional entrance guide; remaining distributed tutorials pending. |
+| R41 | Natural In-World Tutorial | Partially implemented | 3.9.1 optional entrance guide; mandatory first-visit Welcome Center orientation and remaining distributed tutorials pending (WC-01–06). |
 | R42 | Staff Every Service Desk and Kiosk | Partially implemented | 3.9.1 all 56 service counters assigned NPCs in mock runtime, working gestures added; visual check pending. |
 | R43 | NPC Attention Behavior | Partially implemented | 3.7 non-quest visitors no longer pause simply on approach; quest approach pause narrowed. Real walking/dialogue acceptance pending. |
 | R44 | Refine Branching Dialogue | Partially implemented | 3.8 contextual branching with generally <=4 responses, quest and emotional paths retained; real playtest pending. |
@@ -811,11 +811,11 @@ Authority: [VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md).
 
 | ID | Requirement | Status | Remaining work |
 |---|---|---|---|
-| WC-01 | Optional physical entrance Welcome Center | Partially implemented (existing entrance guide only) | Arrival district placement, actual desks and practice loop, preserve access and departure. |
+| WC-01 | Required first-visit physical entrance Welcome Center | Partially implemented (existing entrance guide only) | Mandatory brief check-in and essential orientation before wider park access; persistent completion, returning visitors direct access, safe departure and accessible fallback. |
 | WC-02 | Hands-on introductory mechanics | Not started (full practice course) | Actual camera/portrait booth, penny press, one-time keepsake, optional quest, customization, phone and navigation. |
 | WC-03 | Distributed contextual tutorials | Partially implemented (existing guide) | Preserve R41 roles, add WC-L01–20 and future local mentors/lessons as mechanics ship. |
 | WC-04 | Skip/revisit, Help app and personal lesson persistence | Not started | Opt-in prompts, independent history, returning players, current controls and accessible fallback. |
-| WC-05 | Integrated NPC, solo/co-op and tutorial safety | Not started (full acceptance) | Scheduled mentors/substitutes, no forced progression, one-time rewards, privacy, real browser/two clients. |
+| WC-05 | Integrated NPC, solo/co-op and tutorial safety | Not started (full acceptance) | Scheduled mentors/substitutes, required first-visit orientation per player, optional advanced lessons, no forced partner progression, one-time rewards, privacy, real browser/two clients. |
 | WC-06 | Reusable lesson framework and dependency-ordered intake | Partially implemented (documentation only) | Stage B prototype, C/D entrance build, E/F expansion lessons; assign future ideas stable IDs and appropriate stages. |
 
 Exact layout and example lesson mechanics proposed; no new gameplay or browser acceptance claimed.
