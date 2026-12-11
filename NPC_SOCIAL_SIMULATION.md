@@ -44,3 +44,7 @@ Integrate [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) with charac
 ## Graphical smartphone and NPC communication
 
 [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) adds schedule/relationship-driven fictional NPC contacts, calls/texts, invitations and actual consequences; NPCs use phones or period-appropriate alternatives, with private player ownership, opt-in contact, quiet mode, no real-world calls and no spam. Use shared action/identity/event services; [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) establishes dependencies before content expansion.
+
+## Dynamic cross-district routing (CE-SYS-02)
+
+[CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md) mandates a shared venue/activity capability registry and route graph. Existing and future regular NPCs may book compatible stages, eat, shop, play, socialize and travel in districts constructed after their original identity definition. Match skills, preferences, hours, equipment, reservations and actual travel buffers; retain authored lore, privacy, secret and era access constraints. Test an earlier musician booking, reaching and performing at a newly registered venue and returning to hotel, with two real clients. No hardcoded home-district confinement.
