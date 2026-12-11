@@ -1,0 +1,95 @@
+# Ratlaw — Living World & Date-Night Expansion Register
+
+Recorded December 10, 2026 (owner local date). Companion to GAME_DESIGN.md, CURRENT_OWNER_PRIORITIES.md, DEVELOPMENT_TRACKER.md, WORLD_BIBLE.md, ASSET_REGISTER.md and ENCOUNTER_REGISTER.md. Preserve all existing requirements and playable features. No entry below is evidence of implementation.
+
+## A. Owner directives (requirements, not optional)
+
+- LW-01 — Universal player/NPC item parity. Every item accessible to a player must also be accessible to NPCs as an appropriate wearable, held prop, consumable, tool, instrument, ride/vehicle, interactable or usable object. Retrofit existing items; every new player item must ship with an NPC-compatible version. Prefer shared asset definitions, attachments, animations and action interfaces rather than duplicate meshes. No silent player-only exceptions: if an object is fundamentally player UI, provide the equivalent in-world NPC behavior and document the distinction.
+- LW-02 — Procedural everyday guests. Generate varied ordinary NPCs from the complete compatible player/NPC wardrobe and accessory pool (context-appropriate combinations; no clipping or nonsensical attachment conflicts), with faces, hair, age-appropriate silhouettes, personalities, interests, group relationships, routines and activity preferences. Ordinary guests may use any applicable clothes; no artificial whitelist that silently excludes new items. Include children, adults, older visitors, families, couples, tourists and themed visitors. Keep NPC population performant, diverse and alive.
+- LW-03 — Hand-authored special NPCs. Quest givers, story NPCs, rare/one-off encounters, secret characters and named recurring cast have stable identities, intentional fixed signature outfits, distinctive props, personalities, dialogue, schedules, prerequisites and behavior. Staff such as zookeepers have deliberate uniforms. A greaser has an intentional 1950s look. Do not overwrite handcrafted wardrobe with procedural randomization; temporary outfit changes must be intentional.
+- LW-04 — Ordinary and absurd characters coexist. Include Abraham Lincoln (fictional park cameo) and the Goldfish King (believes he controls fish), alongside recognizable normal guests, children, employees and 1950s greasers. Give each named character meaningful, distinct interactions, not merely a costume/name. Add a large continuing catalog of playful, rare, surreal and genuinely hidden encounters. Avoid revealing secrets via map/quest icons before discovery; grant meaningful one-time rewards when applicable.
+- LW-05 — Ratlaw is an expanding, feature-rich long-distance date destination. Zoo remains the primary anchor and must remain a complete rewarding experience. Expand into a huge park of rides, mini-games, performances, places to see and things to do. Preserve single-player; new activities must be designed for real two-person participation when appropriate, not a remote avatar watching a menu. Do not substitute a collection of decorative facades or repetitive quests for functional content.
+
+## B. Implementation design and acceptance
+
+- Maintain a single item registry with stable IDs, category, model, equip/hold attachment points, size/rig adjustments, animation/action, player and NPC eligibility, interaction role, availability and multiplayer visibility. Add an automated content validation report for parity, missing assets and incompatible combinations; inspect actual rendered player and NPC versions. Include retroactive audit of the entire existing inventory, including cosmetics, food, tools, instruments, souvenirs and future ride/vehicle assets.
+- Distinguish procedural visitors, staff, recurring authored characters, quest/story characters, rare encounters and hidden characters in the spawn system. Persistent identities for authored NPCs; controlled random seeds for procedural guests. In multiplayer shared sessions synchronize relevant guest appearance, motion, equipment, schedules, activities and rare encounter state. Keep personal conversations/progress private where appropriate.
+- NPCs should actively eat, shop, take photos, watch wildlife, play games, ride attractions, drive vehicles, carry prizes, picnic, dance, sit, perform jobs and attend shows with actual visible props and animations. NPCs should form groups, queue, sit together, compete and react; do not require the player to trigger every behavior. Avoid blocking paths; use LOD/spawn budgets and validate performance.
+- For every attraction record district, mechanics, controls, accessibility, physical assets, NPC use, solo play, co-op mode (shared/competitive/cooperative/parallel), timing, rewards, economy limits, save/reconnect, test evidence and dependencies. Reuse and deepen current attractions before duplicating them. Respect licensing, free infrastructure, independent inventories, anti-farming, privacy, existing saves and feature preservation. Do not claim completion before real-browser testing and relevant two-client acceptance.
+- Keep secret character/area locations off undiscovered maps. Define trigger, cooldown, prerequisite, repeatability, reward and discovery ledger. Avoid checklist saturation; allow spontaneous encounters and relaxing activities with no quests.
+
+## C. Brainstormed expansion candidates (proposed backlog, not individually owner-approved yet)
+
+These ideas implement the broad owner vision. They are recorded for review and phased prioritization; do not treat every idea as a binding approved requirement or promise of immediate implementation. Reconcile duplicates against the existing master design, encounter catalog and tracker; preserve all earlier commitments.
+
+### Proposed districts (D01–D07; names and layouts provisional)
+
+- D01 Retro Row: 1950s diner, drive-in, bowling, roller rink, jukeboxes, vintage arcade, rockabilly stage, go-kart track.
+- D02 Boardwalk: waterfront carnival, coaster, carousel, bumper cars, concession stands, midway, street performers, water rides.
+- D03 Botanical Gardens: butterfly conservatory, koi ponds, greenhouse, flower fields, hedge maze, gazebos, hidden picnic spots.
+- D04 Curiosity Village: antiques, books, magic shops, escape rooms, flea markets, odd museums and eccentric residents.
+- D05 Music District: listening rooms, jazz club, dance hall, amphitheater, buskers, open mics, record shop.
+- D06 Adventure Woods: hiking, treehouses, zip lines, caves, fishing, camping, horseback rides, treasure hunts.
+- D07 Forgotten Park: truly concealed abandoned attractions, maintenance tunnels, remnants of fictional park history, hidden rewards and characters. No undiscovered map pins.
+- Retain and expand all existing sanctuary, aquarium, aviary, underground, museum, observatory, lake and garden experiences. Plan pedestrian links, park transit, sightlines, wayfinding, queues and time-of-day progression; avoid sprawling empty geography.
+
+### Playable attraction catalog (A01–A12; each line contains individual candidates)
+
+- A01 Racing: go-karts (solo timed laps, two-player race, optional tandem/driver-passenger vehicles), tandem bikes, pedal cars, time trials.
+- A02 Rides: roller coaster, log flume, carousel, bumper cars, teacups, drop tower, miniature train; actual ride control/boarding, shared seating, scenery, ride photos, NPC riders.
+- A03 Sports: mini golf, bowling, billiards, darts, basketball, table tennis, badminton.
+- A04 Arcade: pinball, skee-ball, air hockey, rhythm games, racing cabinets, claw machines.
+- A05 Carnival: balloon darts, ring toss, milk bottle knockdown, duck pond, strength tester; expand current midway.
+- A06 Water: canoe, kayak, paddleboat, fishing, lazy river; approved wildlife interactions only.
+- A07 Creative: pottery and canvas painting, jewelry and bracelet making, flower arranging, build-a-plush, portrait drawing.
+- A08 Music: karaoke with authorized audio, playable instruments, rhythm/dance games, songwriting station, record listening, more original/appropriately licensed live music, rotating acts, buskers.
+- A09 Puzzles: escape rooms with asymmetric cooperative clues and solo alternatives, riddles, scavenger hunts, jigsaw puzzles, chess and checkers.
+- A10 Adventure: geocaching, metal detecting, fossil excavation, zip lines, hedge maze.
+- A11 Relaxation: picnics, stargazing, birdwatching, approved duck feeding, reading, campfires, comfortable scenic seating without a mandatory task.
+- A12 Seasonal: ice skating, sledding, snowball games, seasonal markets; weather and calendar-aware content without restricting basic park access.
+
+### Authored NPC and encounter candidates (C01–C14)
+
+- C01 Abraham Lincoln: recognizable period outfit, tall hat, unexpected animal-related wisdom; nobody remarks on his identity. Owner requested character.
+- C02 Goldfish King: homemade crown, fish scepter, grandiose claims of command over fish; humorous failed attempts and possible secret encounter. Owner requested character.
+- C03 Johnny Two-Tone: 1950s greaser with leather jacket, hangs at diner, challenges players to go-kart race. Owner requested greaser archetype; name/story proposed.
+- C04 Detective Mallard: duck-related absurd investigations.
+- C05 Pigeon Lawyer: represents birds in imaginary legal disputes.
+- C06 Time Traveler: claims Ratlaw will be historically significant in 2174.
+- C07 Midnight Cowboy: guitar-playing stranger who appears after dark.
+- C08 Invisible Man: animated clothes with no visible body.
+- C09 Professor Pickles: scientist researching a comically useless phenomenon.
+- C10 World's Worst Magician: failed tricks occasionally reveal a clue.
+- C11 Goose Cult: whimsical matching goose-costumed group, harmless absurdity.
+- C12 Last Pirate: searches the lake with an inaccurate treasure map.
+- C13 Park Historian: knows the history of old attractions and abandoned spaces.
+- C14 Employee Who Never Left: elusive former employee near closed attractions.
+- Expand with ordinary named zookeepers, children, families, tourists, older couples, musicians, artists, maintenance workers, security and other grounded visitors. Use stable encounter IDs, clues, scripts, individual objectives, non-farmable rewards and actual testing; character details beyond owner-specified concepts remain proposals.
+
+### Long-distance date interactions (P01–P12)
+
+- P01 Consent-based handholding, hugs, dances, sitting and synchronized walking; either player can cancel, solo controls unaffected.
+- P02 Shared vehicles, side-by-side rides, two-player ride photos, safe boarding/exit, optional driver/passenger roles.
+- P03 Gift flowers, clothing, food and souvenirs with accept/decline, atomic inventory transfer and distinct wallets.
+- P04 Selfies, group photos, portrait painting, matching bracelets, custom plushes and keepsakes.
+- P05 Movie theater with synchronized authorized public-domain/embeddable video, playback controls, popcorn, shared seating and honest provider latency handling.
+- P06 Record listening together; authorized music only, no unlicensed streaming.
+- P07 Full restaurant experience: choose table, order individually or offer to pay for both, receive food, eat/drink with real props and separate consumption ownership.
+- P08 Friendly two-player competitive and co-op mini-games, optional NPC opponents, solo equivalents, clear scores and rematches.
+- P09 Tandem activities and cooperative puzzles, e.g. shared paddling and asymmetric escape-room clues.
+- P10 Personalized letters, hidden surprises, customizable shared itinerary and quiet conversation spots; do not expose personal content without consent.
+- P11 Optional voice chat with mute, push-to-talk and explicit permission; investigate free peer-to-peer infrastructure and privacy before adding; text chat stays available and no recording by default.
+- P12 Optional persistent shared date scrapbook: opt-in photos, concert tickets, notes, pressed pennies, receipts, ride photos, achievements, dates and memories. Export/share only by choice. Optional anniversary of first shared visit. Preserve private records and individual ownership.
+
+### Living-world and replayability candidates (R01–R06)
+
+- R01 Dynamic daily events: changing performers, pop-up markets, wandering entertainers, parades and temporary themed events; shared schedule and optional replays.
+- R02 Layered secrets: environmental puzzles, odd conversations, concealed doors, sound cues, multi-stage mysteries and rare one-time keepsakes.
+- R03 Park-wide culture: recurring running jokes, fictional newspapers, radio announcements, lost-and-found, park history exhibits and evolving character relationships.
+- R04 Souvenir ecosystem: district clothing, postcards, pins, plushes, tokens, ticket stubs, custom merchandise; all subject to NPC parity and anti-farming rules.
+- R05 Date modes: unstructured free roam by default; optional short/long suggested itineraries, wishlists and daily agenda that can be ignored.
+- R06 Functional transport: train/tram routes, shuttle stops, bikes and walking shortcuts; actual vehicle movement, seating, NPC boarding and two-player compatibility.
+
+## D. Tracking and staging
+
+A requirements LW-01 through LW-05 are active owner direction; status is open pending item-level code audit. Proposed entries D/A/C/P/R are a candidate feature backlog, not shipped or individually approved. Existing overlapping features keep their existing tracker status; no status regression inferred. Start with inventory/NPC parity and shared activity foundations alongside existing multiplayer priorities, then progressively build and verify attractions and encounters. Keep DEVELOPMENT_TRACKER.md, WORLD_BIBLE.md, ENCOUNTER_REGISTER.md and ASSET_REGISTER.md aligned as designs are approved and implemented. Record actual browser and two-client evidence, not just code or catalog entries.
