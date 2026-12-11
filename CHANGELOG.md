@@ -1,8 +1,8 @@
-## 2026-12-11 UTC — Ratlaw 3.15.8 candidate: Stable player identity and ownership
+## 2026-12-11 UTC — Ratlaw 3.15.8: Stable player identity and ownership
 
 - Added `identity-contract.js` for stable player IDs, extensible actor/item identity registration and explicit ownership scopes. The existing local player identity and personal owner reference now travel in the current save envelope and desktop interaction context. Legacy saves and identity-free 3.15.6–3.15.7 envelopes remain readable.
 - This does not add account login, cloud saves, NPC routing into future districts, or completed co-op ownership.
-- Validation: startup, world-graph, action-registry, save-contract and identity-contract smoke suites pass; module syntax and diff checks pass. The 3.15.8 published page and actual save/reload still need browser verification; two-client ownership remains open.
+- Validation: startup, world-graph, action-registry, save-contract and identity-contract smoke suites pass; module syntax and diff checks pass. The canonical 3.15.8 page title and startup diagnostic were verified in browser; WebGL gameplay and actual save/reload remain unverified, and two-client ownership remains open.
 
 ## 2026-12-11 UTC — Ratlaw 3.15.7: Save payload validation
 
