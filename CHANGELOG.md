@@ -485,3 +485,9 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 
 - The five existing scheduled keeper presentations now add a short authored lead-in before each existing animal fact. The shared deterministic dialogue resolver selects it by stable keeper identity and role, scheduled-presentation channel/event, current show state, park daypart, district/setting and keeper personality. Existing educational facts, timing, choices, rewards and attendance behavior are unchanged; unsupported context falls back to no added framing.
 - Added a focused presentation-context smoke test. Full repository smoke tests, embedded/module syntax and diff checks are recorded below after validation. Browser gameplay and two-client presentation dialogue remain unverified in a WebGL-capable environment.
+
+## Ratlaw 3.15.33 — Contextual keeper encounter dialogue
+
+- Keeper offers and held-animal hand-back requests for the five existing ambassador encounters now use the shared deterministic dialogue context resolver. The keeper’s authored voice, encounter phase, park daypart, district/setting and stable identity determine the line; the original text remains fallback.
+- Kept the existing animal-holding constraints, controls, keeper identities, personal completion flags and one-time $3 plus badge reward path unchanged. No encounter trigger, save format or reward was added.
+- All 17 repository smoke suites, NPC dialogue module syntax checks and `git diff --check` pass. The live page reaches the established WebGL context limitation in this browser, so keeper interaction, saved reload and two-client behavior remain untested.

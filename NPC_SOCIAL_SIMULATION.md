@@ -104,3 +104,7 @@ The shared resolver now covers quest introductions, active/ready check-ins and r
 ## NS-04 implementation checkpoint — 3.15.32 (scheduled presentation dialogue)
 
 The five existing keeper presentations now prepend a short authored introduction resolved from the same NPC context service. It uses the keeper’s stable identity and role, personality, current calendar daypart, presentation event/state, current district and setting. Original animal facts and all encounter timing/interactions remain unchanged. Focused tests cover voice, time, event state, place and fallback; real browser and two-client acceptance remain open. This is one scheduled channel slice; all-NPC/all-channel dialogue and NS-05 population work remain incomplete.
+
+## NS-04 implementation checkpoint — 3.15.33 (keeper care encounters)
+
+The five current ambassador keeper interactions now resolve hold offers and held-animal return requests by stable actor/encounter, speaker role and personality, interaction phase, park daypart and district/setting. Original lines remain safe fallback and all existing hold, return, reward and save behavior is preserved. Focused and repository smoke checks pass; WebGL, persistent-save and two-client acceptance remain open. Broader dialogue-channel coverage and NS-05 district population remain incomplete.

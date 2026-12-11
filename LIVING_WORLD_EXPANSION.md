@@ -152,3 +152,7 @@ Quest introduction, active/ready check-in, and reminder/detail lines now pass th
 ## LW-07 implementation checkpoint — 3.15.32 (scheduled keeper presentation)
 
 Contextual dialogue now also frames the five existing scheduled keeper presentations according to speaker identity/role and personality, current event state, park daypart, district and setting. Educational animal facts remain verbatim and unchanged. Focused smoke coverage exercises context selection and safe fallback. This is limited scheduled-dialogue coverage; all-NPC/all-channel implementation, browser/co-op acceptance and LW-06 district populations remain open.
+
+## LW-07 implementation checkpoint — 3.15.33 (keeper encounter dialogue)
+
+The existing keeper animal-care offer and held-animal return request now use context-filtered authored lines based on keeper identity/role/personality, encounter activity phase, park time and place. Original dialogue is a safe fallback and animal handling, completion, reward and persistence outcomes remain unchanged. This is a limited encounter slice; full dialogue coverage, browser/co-op acceptance and LW-06 population work remain open.

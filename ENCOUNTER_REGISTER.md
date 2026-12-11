@@ -142,3 +142,7 @@ The five registered `keeper-0`–`keeper-4` ambassador encounters retain their o
 ## 3.15.32 scheduled keeper dialogue addendum
 
 The five existing `presentation-0`–`presentation-4` events now prepend a brief keeper-voiced context line to the selected educational fact. Eligibility is filtered by stable keeper identity/role, scheduled-presentation channel and event ID, current waiting/show/ended state, daypart, region/setting and personality. The original `keeperPresentation(species)` fact text remains unchanged and is always displayed. No schedule, trigger, attendance flag, payout, completion or repeat behavior changed. Focused module tests pass; in-browser presentation and two-client behavior remain untested. This extends only scheduled keeper dialogue and does not complete encounter-channel coverage under R135/LW-07/NS-04.
+
+## 3.15.33 ambassador keeper dialogue addendum
+
+The existing `keeper-0`–`keeper-4` talk → hold → return flow now resolves the keeper’s hold offer and in-hand return request through the shared context service. Candidate lines are eligible by stable keeper ID/role, personality, `player-encounter` channel, encounter phase, park daypart, region and setting. Original authored offer/acknowledgement text is the fallback. Holding constraints, R-key and panel return controls, existing completion IDs, one-time personal $3 + badge award and model restoration are unchanged. Unit smoke coverage passes; real-browser and two-client encounter play remain untested. This is partial encounter dialogue coverage only.

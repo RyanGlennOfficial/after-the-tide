@@ -7249,3 +7249,7 @@ A reusable deterministic dialogue-context resolver now supports activity/state, 
 ## Current development-order addendum — December 2026
 
 The owner’s later A–F roadmap supersedes older sequencing language where it conflicts, including earlier statements that multiplayer should be deferred. Preserve every feature and historical record, while following the current dependency order in `DEVELOPMENT_ROADMAP.md`: stabilize the canonical game, establish reusable foundations (including genuine cooperative functionality and context-responsive NPC systems), then design geography and complete/expand districts in integrated packages. Current B3 NPC dialogue work is partial and must not be represented as complete; see R135/R136 and the living-world/NPC registers.
+
+### 3.15.33 implementation note — keeper dialogue
+
+The five existing keeper ambassador interactions now select contextual hold and hand-back wording through the shared dialogue layer. Existing original lines, encounter IDs, handling rules, rewards and save progress remain intact. This is partial dialogue coverage under LW-07/R135; consult the current tracker and roadmap for open acceptance.
