@@ -166,6 +166,10 @@ The existing hidden-room, letter, and Easter-egg rewards now use the shared owne
 [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md) is binding: every feature system must tolerate valid planned-but-unimplemented semantic references and zero/one/many actual registered instances. Never depend on future geometry, assets or handlers for startup. Filter out unavailable tasks and retain declared preferences/goals until relevant content is built. Preserve hard prerequisites, save data, secrecy and rewards; use safe fallback rather than fake completion. Each new district registers runnable capabilities with existing systems and tests old actor/save integration. Distinguish declared future IDs from invalid IDs; no duplicate engines or phantom content. This adds to EXF/IX coverage, not replaces it.
 
 
+## B2 reservation lifecycle integration — 3.15.27
+
+The single Wildlands visitor activity slice now requests a capacity-limited reservation before using its existing movement routine. Travel estimates reuse the approved calendar rate and actual route distance/speed; a buffer, flexible slot search and opening check at planned start are explicit inputs. Arrive/start/complete/release/expiry and validated revisioned snapshot import/export are implemented and smoke-tested. The shared-world network adapter still does not carry the reservation or NPC activity snapshots, and broad schedule, migration, WebGL play and two-client acceptance remain open. No EXF/FX entries or deferred districts are removed by this narrow B2 addition.
+
 ## B2 existing actor integration — 3.15.26
 
 The 3.15.25 deterministic planner now drives one existing Wildlands visitor’s flexible leisure routine at an hourly planning boundary. Only the real registered wildlife-viewing and refreshment targets this routine can execute are eligible; latent interests remain dormant, bounded retries end in idle, and other NPC routines are preserved. This extends the implementation foundation for FC-01–03 without narrowing the EXF/FX matrix or claiming full schedules, reservations, travel buffers, saved preference state, cross-district NPC routing or multiplayer acceptance.

@@ -8,6 +8,10 @@ assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may fol
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');
+assert.ok(moduleCode.includes("import {createActivityReservationManager} from './activity-reservations.js?v=3.15.27';"),'the live module imports the versioned reservation service');
+assert.match(moduleCode,/activityReservations\.reserve\(/,'the selected visitor routine reserves before travel');
+assert.match(moduleCode,/activityReservations\.arrive\(/,'the selected visitor confirms arrival before starting its activity');
+assert.match(moduleCode,/activityReservations\.complete\(/,'the selected visitor releases venue capacity when its activity ends');
 const parsed=spawnSync(process.execPath,['--input-type=module','--check'],{input:moduleCode,encoding:'utf8'});
 assert.equal(parsed.status,0,parsed.stderr);
 function fixture(){

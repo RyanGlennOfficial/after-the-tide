@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.26
-**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.22 added capability-based venue matching; 3.15.23 separates planned capabilities from runnable venue handlers. 3.15.24 implements the approved continuous two-hour game day and approximate quarter-hour HUD in source; 3.15.25 adds deterministic registry-backed activity choice; 3.15.26 connects that planner to one existing Wildlands visitor routine using registered viewing and refreshment targets. WebGL gameplay, saved-time progression, event-duration alignment and two-client acceptance remain unverified. Full NPC schedule integration, reservations, travel and authoritative shared NPC state remain open.
+**Current published game:** Ratlaw 3.15.27
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.22 added capability-based venue matching; 3.15.23 separates planned capabilities from runnable venue handlers. 3.15.24 implements the approved continuous two-hour game day and approximate quarter-hour HUD in source; 3.15.25 adds deterministic registry-backed activity choice; 3.15.26 connects that planner to one existing Wildlands visitor; 3.15.27 adds a clock-aware reservation and travel-buffer lifecycle to that routine. Reservation snapshot import/export exists as a contract, but host-authoritative NPC and reservation synchronization is not connected. WebGL gameplay, saved-time progression, event-duration alignment and two-client acceptance remain unverified. Full NPC schedules, cross-district travel and authoritative shared NPC state remain open.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -255,6 +255,10 @@ The game clock now advances at the approved rate of five real seconds per simula
 
 Eddie is an illustrative example for future-compatible preferences, not a required actor and not hard-coded into the game. The same dormant preference profile framework is intended for any NPC who can exist before a preferred activity is built.
 
+
+## B2 reservation and travel-buffer lifecycle — 3.15.27
+
+The selected Wildlands visitor now reserves the chosen venue against its capacity before traveling. The reservation estimate uses the shared calendar rate and the actor’s current route distance/speed, includes a two-game-minute arrival buffer, checks venue opening at the reserved start, and can search flexible slots for up to twenty game minutes in five-minute steps. Arrival, activity start, completion, cancellation/release and expiry are explicit states. Existing route movement and props execute the same selected activity. The reusable service can export/apply revisioned snapshots, but the game’s host/guest network message does not yet carry NPC or reservation state. No live browser movement, persisted reservation or two-client acceptance is claimed.
 
 ## B2 existing routine planner adapter — 3.15.26
 

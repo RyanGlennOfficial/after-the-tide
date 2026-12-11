@@ -84,6 +84,10 @@ NPCs can converse in leisure, plan joint meals/rides/performances, and react to 
 
 [CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md) requires persistent regular NPCs to discover compatible future venues/activities through shared capabilities, calendars and routes. An earlier musician may perform at a new district, eat, play, rest and return to lodging without edits to original identity. Preserve commitments, authored roles, hidden/private access, and real shared actor state.
 
+## 3.15.27 reservation lifecycle checkpoint
+
+The existing visitor leisure example now uses a capacity-aware reservation with route-time estimate, explicit arrival buffer, a bounded flexible-slot search, and venue-hour recheck at its reserved activity start. The generic service tracks arrival, activity, completion, release and expiry, and validates revisioned snapshots. This one bounded routine does not meet PL-01 schedule acceptance: recurring jobs, meals, lodging, transit, durable state, host-authoritative synchronization and district-to-district lives remain open.
+
 ## 3.15.26 bounded runtime integration checkpoint
 
 One existing Wildlands visitor now uses a generic future-compatible preference profile and deterministic hourly planner decision to reach an existing wildlife viewpoint or refreshment stop. Existing movement and props are reused; other actors remain unchanged. This is a flexible leisure slot slice only, not acceptance for PL-01 persistent schedules, jobs, lodging, meals, transport, travel buffers, reservations, NPC save persistence, cross-district lives or shared multiplayer actor state.

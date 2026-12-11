@@ -42,6 +42,12 @@
 
 # Changelog — After the Tide
 
+## 2026-12-11 UTC — Ratlaw 3.15.27: Capacity reservations and travel buffers
+
+- Added `activity-reservations.js` with venue-capacity checks, clock-rate-based travel estimates, an explicit arrival buffer, bounded flexible-slot search, opening-window recheck, lifecycle transitions and expiry/release handling. Revisioned snapshots can be validated and applied; stale, malformed and capacity-conflicting snapshots are rejected.
+- Connected the existing Wildlands visitor routine: it reserves before using its existing route, waits for its slot when early, starts on arrival, and completes/releases its reservation after the existing camera/drink activity. The current example uses a two-game-minute arrival buffer and ten-minute activity, with a 20-minute maximum wait in five-minute slot steps.
+- Planner/reservation and repository smoke suites, embedded startup/module syntax and `git diff --check` pass. Browser title/intro and deployment will be checked after publish. In-world movement, save/reload and two-client operation remain untested because the available browser cannot create a WebGL context; reservation snapshots are not yet connected to host-authoritative network messages.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.26: Existing visitor routine planner integration
 
 - Connected the deterministic activity planner to one existing Wildlands visitor at a one-game-hour planning boundary. The generic profile preserves latent bowling, mini-golf and garden-rest weights, while only current registered wildlife-viewing and shop-refreshment targets are eligible. Eddie remains an illustrative example and is not added to the cast.

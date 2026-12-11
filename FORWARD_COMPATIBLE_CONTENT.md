@@ -46,6 +46,10 @@ The adapted 3.15.22 venue registry now declares stable semantic capability IDs s
 Eddie is an illustrative FC-02 preference profile, not a required or hard-coded Ratlaw character. The latent capability and preference system applies generically to any authored NPC. Bowling preferences remain dormant until actual compatible content is registered; no profile should require that Eddie exist or that bowling be built for the foundational systems to function.
 
 
+## Implementation checkpoint — 3.15.27 (capacity reservation and travel buffer)
+
+The current Wildlands visitor slice now checks venue capacity and reserves a flexible slot before travel. It estimates route time using the shared calendar rate and actor movement speed, includes a two-game-minute arrival buffer, checks opening eligibility at the proposed activity start, and searches up to twenty game minutes in five-minute increments. The service tracks reserved, arrived, active, completed, released and expired states and supports revisioned snapshot import/export with stale/capacity-conflict validation. The service is wired to one existing visitor routine, but its snapshots are not yet carried through the live network channel; no host-authoritative multiplayer acceptance is claimed.
+
 ## Implementation checkpoint — 3.15.26 (bounded existing-routine integration)
 
 The deterministic planner now drives one pre-existing Wildlands visitor at a one-game-hour boundary. Stable NPC identity, existing route movement and existing camera/drink presentation are reused. Registered venue records point only to current habitat-viewing approaches and the current shop refreshment stop; an allowed-venue list prevents the planner from selecting an activity this routine cannot execute. A generic profile retains latent bowling, mini-golf and garden-rest weights; only wildlife viewing and refreshment are runnable in this slice. Missing eligibility waits safely for the next planning window, while target/path failures use a three-attempt bound. Other visitors, staff and their routines are unchanged.
