@@ -64,3 +64,12 @@ assert.equal(keeperGrant.wallet, 13);
 assert.deepEqual(keeperGrant.bag, {badge: 1});
 const repeatedKeeperGrant = applyRewardClaim({wallet: keeperGrant.wallet, bag: keeperGrant.bag, claims: keeperGrant.claims, owner, claimId: 'encounter.keeper-0.reward', currency: 3, items: {badge: 1}});
 assert.equal(repeatedKeeperGrant.reason, 'already-claimed');
+
+
+for (const [key, currency] of [['region-0', 25], ['all', 100], ['expansion', 20]]) {
+  const penny = applyRewardClaim({wallet: 5, bag: {}, claims: {}, owner, claimId: `penny.collection.${key}.reward`, currency, items: {}});
+  assert.equal(penny.applied, true, key);
+  assert.equal(penny.wallet, 5 + currency, key);
+  const replay = applyRewardClaim({wallet: penny.wallet, bag: penny.bag, claims: penny.claims, owner, claimId: `penny.collection.${key}.reward`, currency, items: {}});
+  assert.equal(replay.reason, 'already-claimed', key);
+}
