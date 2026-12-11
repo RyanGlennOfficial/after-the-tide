@@ -57,3 +57,8 @@ A first runtime capability-registry slice now registers the existing Lantern Sta
 ## Future-compatible preferences and safe empty registries
 
 [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md) extends CE-SYS-02 and the 3.15.22 venue registry. Authored NPC profiles may prefer declared future activities before venues exist, with weekday/weekend/time weighting. Filter actual executable options first, normalize positive category weights, then select suitable venue; zero options safely fall back without infinite retries. New venues activate existing preferences automatically, no actor edits, no independent per-frame/co-op random selection. Existing preferences and commitments preserved; no new runtime feature claimed.
+
+
+## Implementation checkpoint — 3.15.23
+
+The venue registry distinguishes declared future activity capabilities from runnable handlers. The existing Lantern Stage requires a registered live-music handler and stage asset tag; missing handlers/assets and inaccessible or closed venues are not returned as executable matches. Synthetic Eddie preference data can reference planned bowling and mini-golf with no runtime venue, while the real current musician profile continues to match the existing stage. Weighted choice, safe fallback, reservation/travel, runtime Eddie behavior, cross-district movement and two-client actor state remain open. This checkpoint is partial FC-01 evidence; it does not reduce the full social, schedule or multiplayer acceptance requirements.

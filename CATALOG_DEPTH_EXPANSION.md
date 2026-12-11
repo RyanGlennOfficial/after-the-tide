@@ -153,3 +153,8 @@ The game now has a reusable venue registry over the shared region graph. It matc
 ## Forward-compatible content activation (FC-01–05)
 
 [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md) clarifies CE-SYS-02: planned capabilities can be referenced by profiles now without needing any implemented venue. Keep original weights intact, filter only runnable and reachable options and normalize by activity category before venue selection. Safe fallback for zero eligible options; new districts activate existing latent preferences without recoding actors or changing saves. Universal incomplete-content resilience covers every other system too. Stage B1/B2/B3 foundation; C–F actual content registration. Exact illustrative profile weights beyond Eddie's bowling example proposed, not a new mandatory schedule.
+
+
+## Implementation checkpoint — planned capabilities, 3.15.23
+
+The current shared registry now separates catalog-linked semantic capability declarations from implemented activity handlers. A future activity can appear in validated actor-profile data before any venue exists; it stays non-runnable until an enabled handler, required asset, compatible actor, open venue and permitted route are all present. Synthetic checks activate the bowling preference only after the connected venue and handler are registered, without changing the actor profile. Weighted selection, category normalization, reservations, travel timing and actual future-district behavior remain incomplete.

@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.21, continuing the Ratlaw 3.10.1 repository lineage. Versioned save compatibility, stable player/NPC identity, owner-scoped inventory stacks, quest/activity progress snapshots and an idempotent owner-scoped reward ledger for quests, quizzes, stamps, discoveries, keeper encounters, penny collections and photo payouts is present in the existing save boundary. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay, payout/reload and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.23, continuing the Ratlaw 3.10.1 repository lineage. Versioned save compatibility, stable player/NPC identity, owner-scoped inventory stacks, quest/activity progress snapshots and an idempotent owner-scoped reward ledger for quests, quizzes, stamps, discoveries, keeper encounters, penny collections and photo payouts is present in the existing save boundary. A graph-backed venue registry distinguishes declared capabilities from runnable handlers; weighted NPC choice and cross-district travel remain open. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay, payout/reload and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -974,11 +974,11 @@ Authority: [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md). Addit
 
 | ID | Requirement | Status | Remaining work |
 |---|---|---|---|
-| FC-01 | Planned capabilities independent of runnable content | Partially implemented (venue registry groundwork) | Planned ID validation, actual availability/handler checks, safe empty registries and compatibility. |
+| FC-01 | Planned capabilities independent of runnable content | Partially implemented (3.15.23) | Stable declared IDs and catalog references, latent profile validation, and runtime handler/asset/route/hour filtering are covered by focused tests. Shared decision and action execution remain open. |
 | FC-02 | Authored future-compatible contextual NPC preference profiles | Not started (full weighted profiles) | Preserve latent activity weights, weekday/weekend/time, explicit defaults and exclusions; activate through new venue registration. |
 | FC-03 | Available-only selection, normalization and safe fallback/replanning | Not started (full scheduler) | Category weights then venue matching, zero/one/many, deterministic shared choice, reservation/travel failure recovery. |
 | FC-04 | Universal incomplete-content resilience | Not started (full acceptance) | Every system functions without optional future instances, no phantom tasks or crashes, preserve genuine prerequisites, IDs and saves. |
-| FC-05 | Foundation-stage tests and future activation | Not started (new acceptance suite) | B1 contracts, B2 shared decisions, B3 weighted scheduler; synthetic absent/one/many and new venue tests, real browser and two-client lifecycle; C–F register content. |
+| FC-05 | Foundation-stage tests and future activation | Partially implemented (3.15.23 contract tests only) | 22 synthetic checks cover planned-versus-runnable state, absent handlers/assets, route eligibility and future activation. WebGL browser movement, saved profiles and two-client lifecycle remain open. |
 
 ## TC-07 calendar pacing clarification
 
@@ -987,3 +987,14 @@ Authority: [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md). Addit
 | TC-07 | Slower continuous park clock and coarse HUD display | Not started (new design clarification) | Change default from 60 to 120 real active minutes/day, keep exact simulation minutes continuous, floor HUD to 15-minute steps, precise clock detail and event times. Preserve saved day/time, synchronized clock, rest and recurring events. Validate scheduling, travel buffers, rollover, save/reload and real two-client play. |
 
 Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Historical 3.15.0 60-minute implementation record remains unchanged; this is a new target, not a shipped rate. B2 calendar foundation; no gameplay changed.
+
+
+## 3.15.23 — Planned capabilities versus runnable venue activities
+
+- Extended the shared venue registry with stable semantic capability declarations, catalog references, authored-profile validation, and separate enabled activity-handler registration. A declared future preference can be valid and dormant without a venue or handler; an unknown/invalid reference is reported instead of causing a runtime lookup failure.
+- Venue matching now excludes disabled/unhandled activities, missing required venue assets, unavailable hours, incompatible actor equipment/capabilities, inaccessible or disconnected routes, and disallowed era/privacy access. The current Lantern Stage is bound to the existing live-event implementation and stage asset tag, preserving both current weekly show windows.
+- The synthetic Eddie profile uses the owner-approved bowling, mini-golf, wildlife-watching and garden-rest weekday/weekend weights. The profile validates while bowling and mini-golf have no venues or handlers. This is profile validation only: weighted selection, probabilistic behavior, fallback and real Eddie runtime behavior are not implemented.
+- Validation: venue-registry smoke suite passes 22 checks; module syntax passes Node. Browser still cannot create WebGL context, so in-world activity, save/reload and two-client behavior remain untested. D00 remains open.
+- Clock audit: current source advances the park calendar at 0.4 simulated minute per active real second (about 60 real minutes per full game day at 60 fps), while the approved TC-07 target is 120 real active minutes/day and a 15-minute HUD. 3.15.23 does not change the clock; implement the time-scale adapter next in B2 while preserving saved times and exact event timing.
+
+Next: complete D00 browser acceptance where possible; implement the approved continuous 120-minute/day clock rate and coarse HUD display in B2, then build deterministic shared activity choices before B3 weighted NPC scheduling.

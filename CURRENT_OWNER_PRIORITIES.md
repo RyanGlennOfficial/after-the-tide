@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.22
-**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there. 3.15.22 adds capability-based venue matching over the shared route graph and registers Lantern Stage; physical cross-district NPC travel, reservations and performance routing are not implemented.
+**Current published game:** Ratlaw 3.15.23
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there. 3.15.22 added capability-based venue matching; 3.15.23 separates planned capabilities from runnable venue handlers. Weighted scheduling, safe activity fallback, reservations and NPC travel remain unimplemented.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -240,3 +240,10 @@ The existing one-time wildlife subject, behavior, enclosure, museum/attraction, 
 ## Owner-approved slower time and HUD (TC-07)
 
 [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) supersedes the 60-real-minute day with a 120-real-minute default and a quarter-hour HUD (exact underlying time continuous, precise detail available). Five real minutes per game hour; retain intentional hotel skips, existing save timestamps, synchronized shared clock, real calendar and real stream independence. Implement/test in B2 calendar work; no runtime change claimed by this documentation pass.
+
+
+## Implementation update — 3.15.23
+
+The venue registry now separates declared future activity capabilities from runnable instances. The existing Lantern Stage has an enabled handler/asset binding; planned bowling, mini-golf, wildlife-watching and garden-rest IDs can be referenced by a validated profile without creating placeholder gameplay. In 22 synthetic checks, the Eddie example’s documented weights remain latent while venues/handlers are absent, then the connected bowling venue becomes eligible only after a runnable handler and required asset are registered. This does not implement probabilistic scheduling, safe fallbacks, reservation/travel, or a runtime Eddie actor. Browser game startup and two-client acceptance remain blocked by WebGL initialization.
+
+The approved clock target remains 120 active real minutes per game day with exact continuous time and a 15-minute HUD. The current source is still about 60 real minutes per game day at 60 fps; 3.15.23 does not change it. Implement the clock rate/display adapter in B2 next, preserving saved times and existing exact event starts.

@@ -406,3 +406,12 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Registered the existing Lantern Stage and resolve the trio through the same capability matcher for its Saturday and Sunday event windows. A synthetic newly added connected region demonstrates that an existing musician profile can find a compatible future stage without modifying the musician’s original definition.
 - Physical cross-district travel, time buffers, capacity reservations, actor replanning and performance lifecycle at future venues remain unimplemented. No current event schedule or actor route changed.
 - Focused Node smoke tests: 10 passed. Browser gameplay and two-client acceptance remain open because the available browser cannot create a WebGL context. D00 remains active.
+
+
+## 2026-12-11 — Ratlaw 3.15.23: Planned activity capability contracts
+
+- Extended the existing venue registry to distinguish declared semantic capabilities from runnable content. Profiles can retain valid future activity weights and catalog references without venues; unknown capability IDs and malformed weights are diagnosed.
+- Venue matching now requires an enabled activity handler and required asset tags as well as capability/equipment fit, operating hours, era/access and a reachable shared-graph route. Lantern Stage is attached to the existing event implementation, preserving its Saturday and Sunday performance windows.
+- Added a synthetic Eddie profile with the documented weekday/weekend bowling preference and other approved activity weights. It validates while those future activities remain dormant. No weighted scheduler, fallback behavior, new bowling venue or Eddie runtime behavior is claimed.
+- 22 focused Node smoke checks pass. Browser play, save/reload and two-client state remain unverified because WebGL initialization is unavailable.
+- Source audit found current clock pace is 0.4 game-minute per active real second (about a 60-minute game day at 60 fps), short of the approved 120-minute day. This release leaves clock behavior unchanged; B2 clock pacing is next.
