@@ -79,3 +79,7 @@ Shop purchases, carnival rounds, pottery and portrait interactions remain availa
 ## Ratlaw 3.9.1 ambient food and service encounters
 
 Temporary eating/drinking smile, witnessed three-solid-snack check-in (two observed meals, 150-second window, cooldown, no player punishment). All 56 services assigned attendants. New arrival admission transaction is guarded against duplicate purchase. Existing encounters retained.
+
+## Owner expansion — hidden conspiracy, Jewish seasonal celebrations and paranormal investigation
+
+See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) for proposed stable IDs NG-C01–02 (detectives), NG-01–09 (case chapters), SE-01–31 (hidden encounters/Easter eggs) and J01–J10 (Jewish calendar events). SC-01–SC-04 are binding owner requirements. These catalog entries are unimplemented unless separately verified; no spawn probability or reward amounts established yet. As each is built, register prerequisites, region, trigger, cooldown/frequency, reward, persistence, NPC assets, solo/co-op and actual test evidence here. Preserve existing encounter catalog. Conceal undiscovered locations and avoid spoilers.
