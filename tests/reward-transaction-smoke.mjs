@@ -41,3 +41,10 @@ assert.equal(activityGrant.wallet, 39);
 assert.equal(activityGrant.bag.cap, 1);
 const repeatedActivityGrant = applyRewardClaim({wallet: activityGrant.wallet, bag: activityGrant.bag, claims: activityGrant.claims, owner, claimId: 'activity.quiz-0.reward', currency: 4, items: {cap: 1}});
 assert.equal(repeatedActivityGrant.reason, 'already-claimed');
+
+
+const stampGrant = applyRewardClaim({wallet: 35, bag: {}, claims: {}, owner, claimId: 'stamp.stamp-0-0.reward', currency: 2, items: {}});
+assert.equal(stampGrant.applied, true);
+assert.equal(stampGrant.wallet, 37);
+const repeatedStampGrant = applyRewardClaim({wallet: stampGrant.wallet, bag: stampGrant.bag, claims: stampGrant.claims, owner, claimId: 'stamp.stamp-0-0.reward', currency: 2, items: {}});
+assert.equal(repeatedStampGrant.reason, 'already-claimed');
