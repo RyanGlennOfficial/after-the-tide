@@ -646,3 +646,59 @@ Authority: [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). Existing sectio
 
 Detailed proposed designs and example numeric stats are in the linked register. Documentation only; no new build, runtime testing or acceptance claimed.
 | R124 | Entrance Bulletin Board Change Log | Implemented but untested | 3.14.0 adds a physical readable board and interaction panel at the park entrance with current and recent version notes. Future releases must add their change notes. Browser visibility and interaction remain unverified. |
+
+## Owner-approved large-scale secrets expansion
+
+See [SECRET_CATALOG.md](SECRET_CATALOG.md) (RS-001–300) and [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md). Preserve all existing requirements, HD candidate detail and SC/NG/SE entries. Owner has approved the broad framework and hundreds-of-secrets direction; detailed content designs remain proposals. Existing letter blocker is still active.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| RS-SYS-01 | Extensible discovery registry and authoring workflow | Not started (full framework) | Reusable typed definitions, stable IDs, validated world anchors, common interaction/reveal/ledger, safe optional failure, debug and regression tooling; migrate incrementally preserving saves. |
+| RS-SYS-02 | Hundreds of distinct functional secrets | Not started (new catalog) | RS-001–300 are individually enumerated planned concepts, not shipped content; reconcile overlaps with previous catalogs; implement in batches and record actual acceptance per ID. |
+| RS-SYS-03 | Continuous secret expansion without a fixed ceiling | Not started (formal workflow) | Add permanent IDs starting RS-301, validate data and links, preserve historical records, avoid repetitive filler, add secrets with new content; no player-facing total. |
+| RS-SYS-04 | Solo/co-op and discovery regression acceptance | Not started (full suite) | Verify actual browser paths, triggers, prompts, rewards, save/reload, two clients, reconnect, secrecy and old feature preservation. |
+
+Do not remove completed entries; update status and evidence in catalog or linked item-level status ledger. No code or runtime acceptance in this documentation pass.
+
+## Owner-approved continuous day/night, weekly calendar and hotel expansion
+
+Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Original sections 27–30, R51 and related event/weather/multiplayer rows remain historical and track existing code; the geographic time dependency and permanent finale are superseded, not deleted. All existing events and gameplay preserved. Source inspection only; no new implementation.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| TC-01 | Continuous repeating day/night and weekday/week | Not started (new clock model) | Replace geographic clock dependency, preserve route progress, approximately 60 real minutes/day, absolute clock save/migration, rollover, lighting and HUD. |
+| TC-02 | Time-specific events, characters, encounters, quests, secrets | Partially implemented (old time predicates only) | Recurring predicates, day/night/weekday windows, fair reavailability, no permanent misses, hidden disclosure. |
+| TC-03 | Rotating weekly stages, performers, staff, rides and operations | Partially implemented (existing one-time shows and staff routines) | Recurrence/occurrence IDs, venues/actors, weekly schedules, physical signs and calendar, opening/closing and replay fallback; preserve current shows. |
+| TC-04 | Physical hotel and intentional rest/time advance | Not started | Physical accessible lobby/rooms, rest targets and preview, safe transition, consent for co-op, no farming or save loss. |
+| TC-05 | Migrate existing time-dependent systems | Not started (migration) | Retain lighting, weather/rainbow, keeper/diver/jazz/encore/animation, fountain/fireworks/Hanukkah, rides, quest/attendance/journal timestamps and legacy save progress. |
+| TC-06 | Extensible calendar and shared time acceptance | Not started (full system) | Shared room clock, weather, occurrences, closure and actor states, two-client skip/pause/reconnect, solo fallback, future data-driven schedules and regression suite. |
+
+Exact sample schedules, phase boundaries, hotel name/rooms and new acts remain creative proposals. Test actual browser and two real clients; no feature completion inferred from tables.
+
+## Deep living-calendar and hotel expansion
+
+Authority: [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md). All previous TC/LW/NS/SC/RS requirements remain; preserve existing exhibit presentation and hotel time advance requirements. New detailed concepts are planned, not implemented.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| LV-01 | Distinctive physical hotel rooms and encounters | Not started | Proposed 50 individual HT-R rooms, 20 HT-S services/encounters; unique gameplay, safe visits, guest privacy, NPC use, rest, solo/co-op. |
+| LV-02 | Diverse wildlife presentations by exhibit | Partially implemented | Existing keeper talks, diver and ambassadors retained; 136 proposed formats across W-001–068 include current retained formats; research, implement, verify each and rotate. |
+| LV-03 | Massive daily/weekly operations and entertainment | Partially implemented | Preserve existing stage/acts/routines; add 12 venue programs, 28 weekly slots, 32 rotating encounters, staff shifts and real time-specific actions. |
+| LV-04 | Ongoing data-driven content depth | Not started (formal workflow) | Unique room/exhibit/venue records, conflict/placement validation, extend indefinitely, maintain IDs and per-entry status. |
+| LV-05 | Real browser and co-op living-calendar acceptance | Not started (full suite) | Clock/skip, schedules, occupancy/privacy, event/quest access, animal education/stream integrity, performance and two clients. |
+
+Individual entries remain planned unless existing separate implementation evidence says otherwise. No new gameplay in this documentation update.
+
+## Persistent NPC lives and arrival/departure expansion
+
+Authority: [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md). Existing routines are foundations only; no new gameplay in this documentation update.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| PL-01 | Every regular NPC has valid daily/weekly schedule | Partially implemented | Audit all actors and classify, assign residence/arrival, schedule, persistent identity and commitments. |
+| PL-02 | Actual full-day activities outside jobs | Partially implemented | Existing patrols and performance exit retained; hotel sleep, meals, rides, naps, clothing and return to show through real actions. |
+| PL-03 | Rare Easter egg character exception | Not started (formal classification) | Trigger, encounter, departure, cooldown and return; no full routine or public spoilers for genuinely rare event-only characters. |
+| PL-04 | Day/night/weekend/weekday/24-7 and multi-day presence | Not started (full model) | Recurring windows, private rest, arrival/departure, identity continuity and quest alternatives. |
+| PL-05 | Physical parking-lot arrivals and car departures | Not started (NPC lifecycle) | Reuse current parking/arrival foundation, vehicles, boarding, routes, traffic, off-map state and return. |
+| PL-06 | Rare surreal departures and return | Not started | Owner examples helicopter pickup and cartoon pit fall/return; safe authored sequences, stable identity and controlled recurrence. |
+| PL-07 | Shared schedule, social/quest, save and co-op acceptance | Not started (full suite) | Validate all actors, real browser and two clients, clock skips/reconnect, preserve existing features and rewards. |
