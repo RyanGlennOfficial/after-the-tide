@@ -133,3 +133,8 @@ Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). NS-01–NS-03 extend 
 - LW-07 — Context-responsive dialogue across all NPCs. Every ambient utterance, player-facing branch, quest conversation, NPC-to-NPC exchange and scheduled/phone communication must respect relevant current activity, personality/voice, time/day, location/setting, relationships/memories, event/weather, quest state and knowledge/secrecy boundaries. Use one reusable context contract with authored fallbacks and safe variation; preserve authored wording/lore and progression outcomes where they fit, and do not force every line to mention every dimension. No contradiction with an NPC's present action or knowledge.
 
 Implementation order: build shared actor/activity/calendar/location/social context and a reusable population/spawn interface in Stage B3 using existing districts; then include fitting NPC populations, schedules and contextual dialogue registrations in every Stage D/E district package. Requirements are owner-approved; exact population counts, line catalog sizes and authored scripts remain to be designed. No runtime implementation is claimed.
+
+
+## LW-07 implementation checkpoint — 3.15.29 (partial dialogue slice)
+
+A reusable dialogue context resolver is connected to one existing Wildlands leisure visitor’s ordinary conversation. It selects authored lines for wildlife-watching, refreshment or travel based on available activity state, daypart, region and personality, and preserves the existing line as fallback. The requirement still covers every NPC and every channel; broad integration and actual browser/co-op acceptance are not complete. LW-06 remains not implemented: this release adds no district NPC population or spawn system.

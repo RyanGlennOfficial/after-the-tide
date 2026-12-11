@@ -458,3 +458,11 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Added permanent owner requirements LW-06/07 and NS-04/05: context-responsive dialogue across all NPC communication channels and appropriate living NPC populations in every developed district/attraction area. The entrance bulletin now identifies these as future roadmap scope, not shipped gameplay.
 - Scheduled reusable context and population foundations in Stage B3 and district-specific population/dialogue registration in Stages D/E. Added tracker rows R135/R136 and cross-references in the master design and handoff.
 - Backlog documentation only; no runtime behavior or acceptance is claimed. Existing NPC identities, authored dialogue, historical records and the full prior feature list remain preserved.
+
+
+## Ratlaw 3.15.29 — Context-aware visitor dialogue foundation
+
+- Added a reusable deterministic NPC dialogue-line resolver. It filters authored lines against live actor/activity, activity state, daypart, region/setting, personality, mood, relationship and quest context, resolves ties deterministically, and preserves the existing authored line as fallback. Candidate IDs, context keys and size limits are validated.
+- Adapted the three ordinary conversation lines for one existing Wildlands leisure visitor with context-fit lines for wildlife-watching, refreshment and travel; opening variants reflect the visitor’s personality. Existing lines and all other NPC/dialogue channels remain intact.
+- The broader requirement remains open: every NPC and all ambient, player, quest, encounter, NPC-to-NPC, scheduled and phone dialogue still need context-aware coverage. No district population system was added in this release.
+- Focused dialogue-context tests, full smoke suites, startup/module syntax and diff checks pass. Actual WebGL dialogue, save/reload and two-client consistency remain untested because this environment cannot provide a WebGL-capable browser.
