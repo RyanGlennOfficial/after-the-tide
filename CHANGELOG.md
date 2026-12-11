@@ -1,3 +1,9 @@
+## 2026-12-11 UTC — Ratlaw 3.15.9 candidate: Stable NPC identities
+
+- Existing NPCs now receive stable IDs derived from their authored home region, source seed and name. Their actor records keep identity separate from current district. Conversation and relationship records migrate lazily to the stable key while preserving every legacy key and existing stable value.
+- This does not yet route NPCs to future-district venues or provide persistent cross-district schedules/co-op actor synchronization.
+- Validation: identity, save, action, world-graph and startup smoke suites plus syntax/diff checks. Actual NPC play, legacy save reload and two-client testing still require a WebGL-capable browser.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.8: Stable player identity and ownership
 
 - Added `identity-contract.js` for stable player IDs, extensible actor/item identity registration and explicit ownership scopes. The existing local player identity and personal owner reference now travel in the current save envelope and desktop interaction context. Legacy saves and identity-free 3.15.6–3.15.7 envelopes remain readable.

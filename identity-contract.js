@@ -25,6 +25,34 @@ export function createOwnershipRef(ownerId, scope = 'personal') {
   return Object.freeze({id: ownerId, scope});
 }
 
+function slugIdentityPart(value, label) {
+  if (value === null || value === undefined || String(value).trim() === '') throw new TypeError(`${label} is required`);
+  const slug = String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (!slug) throw new TypeError(`${label} needs a stable text key`);
+  return slug;
+}
+
+/** Existing NPCs retain their authored home-region identity when they travel. */
+export function createNpcIdentity(homeRegionId, identityKey, displayName) {
+  if (!isStableIdentityId(homeRegionId)) throw new TypeError('NPC home region needs a stable ID');
+  const key = slugIdentityPart(identityKey, 'NPC identity key');
+  const name = slugIdentityPart(displayName, 'NPC display name');
+  const id = `npc.${homeRegionId}.${key}.${name}`;
+  if (!isStableIdentityId(id)) throw new TypeError('NPC identity is too long or malformed');
+  return Object.freeze({id, kind: 'npc', homeRegionId});
+}
+
+/** Copy a legacy record to an actor's stable key without removing the old key. */
+export function identityLedgerKey(ledger, identityId, legacyKey) {
+  if (ledger === null || typeof ledger !== 'object' || Array.isArray(ledger)) throw new TypeError('Identity ledger must be an object');
+  if (typeof legacyKey !== 'string' || !legacyKey) throw new TypeError('Legacy ledger key is required');
+  if (!isStableIdentityId(identityId)) return legacyKey;
+  if (identityId !== legacyKey && !Object.hasOwn(ledger, identityId) && Object.hasOwn(ledger, legacyKey)) {
+    ledger[identityId] = ledger[legacyKey];
+  }
+  return identityId;
+}
+
 /** Small registry; content modules can add NPC, item, and world identities later. */
 export function createIdentityRegistry() {
   const identities = new Map();

@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.8, continuing the Ratlaw 3.10.1 repository lineage. 3.15.6 adds a versioned save compatibility envelope on the existing local save key; 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.8 (candidate 3.15.9), continuing the Ratlaw 3.10.1 repository lineage. 3.15.6 adds a versioned save compatibility envelope on the existing local save key; 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -866,3 +866,10 @@ Exact layout and example lesson mechanics proposed; no new gameplay or browser a
 - Added `identity-contract.js` for stable `player.*` IDs, extensible player/NPC/entity/item identity registration, duplicate and malformed ID checks, and explicit personal/shared/cooperative/contextual ownership references. The current local player receives a stable identity from the save owner metadata; older identity-free saves get an in-memory identity and persist it only on the next ordinary save.
 - The same player ID and personal owner reference are written into the existing schema-1 envelope and passed with desktop `world.interact` context. No save payload fields, legacy IDs, storage keys or rewards were removed. Existing identity-free envelopes remain readable.
 - Identity, save, action, world graph and startup smoke tests and syntax/diff checks pass. The canonical 3.15.8 page title and startup diagnostic are browser-verified, but this browser cannot create a WebGL context. Real browser save/reload, identity persistence, NPC identity registration and dynamic future-district scheduling, network authority, and two-client ownership remain open. Stage A/D00 remains open.
+
+
+## Stage B1 — 3.15.9 existing NPC identity migration (candidate)
+
+- Every NPC created through the existing `person()` builder receives a stable identity derived from its authored home-region ID, existing source seed and name. Its `homeRegionId` and `identityId` stay on the actor record, independent of its current district; collision fallbacks remain deterministic from authored spawn coordinates.
+- Conversation and relationship ledgers now use that stable identity. When an old `zone|name` record exists, it is copied to the new key on lookup and the legacy key remains intact; already-migrated stable progress is never replaced by an older alias. No quest rewards or NPC schedule behavior changed.
+- Identity tests cover stable IDs, runtime registration wiring, fallback inputs and preservation of legacy progress. This does not yet route NPCs to future venues, implement persistent schedules, or prove two-client actor state. Browser startup, WebGL gameplay and two-client verification remain open.

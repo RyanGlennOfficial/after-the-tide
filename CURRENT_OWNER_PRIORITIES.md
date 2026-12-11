@@ -1,7 +1,7 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.8
+**Current published game:** Ratlaw 3.15.8 (candidate 3.15.9)
 **Current release status:** B1 adds stable local player identity and personal save ownership metadata; real WebGL gameplay and two-client acceptance remain open
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
@@ -175,4 +175,4 @@ The save adapter now requires the legacy game’s existing finite, nonnegative w
 
 ## B1 player identity and save ownership release — 3.15.8
 
-`identity-contract.js` adds stable player IDs, actor/item identity registration, and validated personal/shared/cooperative/contextual ownership references. The current local player is registered under a `player.*` ID; that ID and its personal owner reference are stored in the existing save envelope on the next ordinary save and passed into desktop `world.interact` context. Identity-free legacy flat saves and 3.15.6–3.15.7 envelopes remain readable. This is not account authentication, cross-device sync, shared-room ownership, or NPC venue routing. The canonical 3.15.8 page title and startup diagnostic were browser-verified; WebGL gameplay, save/reload and two-client tests remain open.
+`identity-contract.js` adds stable player IDs, actor/item identity registration, and validated personal/shared/cooperative/contextual ownership references. The current local player is registered under a `player.*` ID; that ID and its personal owner reference are stored in the existing save envelope on the next ordinary save and passed into desktop `world.interact` context. Identity-free legacy flat saves and 3.15.6–3.15.7 envelopes remain readable. This is not account authentication, cross-device sync, shared-room ownership, or NPC venue routing. NPC identity and legacy-ledger migration have source-level tests; the 3.15.9 page and actual NPC browser behavior still need verification. WebGL gameplay, save/reload and two-client tests remain open.

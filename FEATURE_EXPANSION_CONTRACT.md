@@ -121,3 +121,8 @@ The `save-contract.js` compatibility adapter requires the existing game’s fini
 ## Runtime progress — 3.15.8 player identity and ownership contract
 
 `identity-contract.js` provides stable `player.*` IDs, an extensible identity registry for player/NPC/entity/item kinds, and validated ownership scopes. The local save envelope now carries the player ID and `personal` owner reference; desktop `world.interact` passes the same actor and ownership references through the shared action registry. Identity-free legacy saves and schema-1 envelopes from 3.15.6–3.15.7 remain compatible and receive identity metadata only on a normal subsequent save. This is an EXF-39/D02 interface slice, not account authentication, NPC future-venue routing, network authority, save separation, or gameplay acceptance. The published page title and startup diagnostic were browser-verified; the available browser has WebGL disabled, and save reload/two-client tests remain open.
+
+
+## Runtime progress — 3.15.9 existing NPC identity migration (candidate)
+
+Existing sanctuary people created by `person()` now register as `npc.*` identities keyed from authored home region, legacy source seed and display name, with home region stored separately from current location. Relationship and conversation ledgers copy legacy `zone|name` values to stable identity keys without deleting old keys or overwriting an existing stable record. This advances EXF-25/39 and D02 identity compatibility; cross-district routing, persistent schedule/venue capability work, and browser/two-client acceptance remain open.
