@@ -182,3 +182,7 @@ The registry-backed deterministic planner adds an implementation slice for FC-01
 ## Shared actor-state integration checkpoint — 3.15.28
 
 The bounded B2 vertical slice carries one existing visitor's activity/venue/reservation state over the established host world channel, with guest-side local-planner suppression and position interpolation. It preserves shared identity and personal reward/save ownership; it does not reduce FX-01–06, EXF-01–42, IX-01–20 or any catalog coverage. Broader NPC schedules, future-region activation, real two-client lifecycle and the per-district integration gate remain outstanding.
+
+## Supplemental district completion and world behavior checks
+
+[DISTRICT_COMPLETION_AND_WORLD_BEHAVIOR.md](DISTRICT_COMPLETION_AND_WORLD_BEHAVIOR.md) extends the per-expansion ledger with DC-01–24 and relevant WB-01–16 acceptance checks. Each substantial district assesses physical connectivity, real interiors/interactions, service and operating rhythms, contextual populations, replayability, local identity, shared state, safe lifecycle/recovery, accessibility and actual performance/real-client acceptance alongside all existing EXF/UX/IX/MG/DN and other requirements. Smaller attractions link shared amenities, with justified N/A. Use stable IDs and evidence; never count dormant/placeholder content as complete. No replacement of existing scope or new release quota.
