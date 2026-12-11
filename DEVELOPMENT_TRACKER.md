@@ -751,3 +751,18 @@ Authority: [MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPE
 | TM-06 | Extensible region-era registry | Not started | TE-01–16 proposals, integrate calendar, travel, quests, pets and real browser/two-client acceptance. |
 
 Restore historical missing tracker material from the last intact owner-backlog commit while retaining later 3.15.1 updates. Never write tool-truncated content into the repository. Exact creative proposals are not shipped features.
+
+## Legacy map and universal feature expansion
+
+Authority: [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md). Retain all previous requirements and progress. Source audit only; no new runtime implementation in this documentation pass.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| FX-01 | Rare time-machine destination recreates OG Version 13 map | Not started | Provisional 3.13.0 historical source, modern era manifest, recognizable original layout, safe return, saves and co-op. |
+| FX-02 | Existing systems expand with all new content | Partially implemented (existing systems only) | EXF-01–42 applicability matrix, supporting regional/era content and actual coverage; no orphaned features. |
+| FX-03 | Extensible stable IDs and legacy collection continuity | Partially implemented | Current fixed district/penny/photo/stamp/quest logic requires migration; preserve old definitions, progress and nonfarmable rewards. |
+| FX-04 | Per-expansion feature coverage ledger | Not started | Record applicable content IDs, status, N/A rationale, dependencies, actual evidence. |
+| FX-05 | Cross-system expansion integration | Partially implemented (existing foundations) | Calendar, NPC/item parity, save, real streams, ownership, accessibility, performance and two-client state. |
+| FX-06 | Expansion regression and documentation preservation | Partially implemented | Historical backups and restoration exist; enforce complete-content reads, ID comparison, actual browser and two-client acceptance. |
+
+No catalog entry proves implementation. Exact version reference and vintage items remain provisional.
