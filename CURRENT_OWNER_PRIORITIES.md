@@ -236,3 +236,7 @@ The existing one-time wildlife subject, behavior, enclosure, museum/attraction, 
 ## Owner clarification — future-compatible content and NPC preferences
 
 [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md) (FC-01–05) is mandatory. All systems must function before future content is implemented, including empty registries. Author NPC preferences for existing and planned activities now, e.g. Eddie prefers bowling 50% of eligible leisure selections weekdays / 90% weekends when all weighted choices are available. Keep latent weights, filter currently executable activities, normalize by category, select venue, safely fall back if none. Adding bowling later automatically enables that preference without changing the actor. Extend current venue registry in B1, shared decisions in B2, weighted scheduling and fallback in B3. Test absent/one/many and future activation; no mass content or full map redesign prematurely. No new runtime implementation claimed.
+
+## Owner-approved slower time and HUD (TC-07)
+
+[TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) supersedes the 60-real-minute day with a 120-real-minute default and a quarter-hour HUD (exact underlying time continuous, precise detail available). Five real minutes per game hour; retain intentional hotel skips, existing save timestamps, synchronized shared clock, real calendar and real stream independence. Implement/test in B2 calendar work; no runtime change claimed by this documentation pass.
