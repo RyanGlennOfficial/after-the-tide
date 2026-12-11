@@ -105,3 +105,7 @@ The owner requires a fictional dark conspiracy beneath the otherwise welcoming p
 ## NPC social simulation design reference
 
 [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md) specifies autonomous social behavior and proposed personality/relationship examples. Named cast keep authored identities, outfits, interests and lore; everyday guests generate profiles and can interact with anyone contextually. Do not canonize illustrative trait numbers or example relationships without review. Track fictional rumor sources and Nightglass disclosure restrictions; preserve existing lore.
+
+## Proposed Grand Hotel and recurring park life
+
+[GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md) contains the provisional Lantern Grand Hotel layout, fifty distinctive room concepts, twenty shared services, rotating performer/venue proposals and daily/weekly encounter concepts. These are not confirmed in-game locations or fixed canon names. Respect player/NPC room privacy, public encounter alternatives, existing lore and hidden Nightglass disclosure. Keep real religious calendar separate from fictional weekdays.
