@@ -53,3 +53,7 @@ Integrate [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) with charac
 ## Implementation checkpoint — 3.15.22
 
 A first runtime capability-registry slice now registers the existing Lantern Stage by stable venue ID, region, live-music capability, instrument requirement and weekday hours. Existing trio actors are matched against that registration through their stable NPC identities. A focused synthetic-region test confirms the same actor profile can match a compatible connected venue added after the actor was authored. Route eligibility is returned from the shared world graph; physical travel, reservations, schedule replanning, social life simulation and cross-district performance behavior are still open. This checkpoint records partial implementation evidence only; it does not reduce CE-SYS-02 or any later acceptance criteria.
+
+## Future-compatible preferences and safe empty registries
+
+[FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md) extends CE-SYS-02 and the 3.15.22 venue registry. Authored NPC profiles may prefer declared future activities before venues exist, with weekday/weekend/time weighting. Filter actual executable options first, normalize positive category weights, then select suitable venue; zero options safely fall back without infinite retries. New venues activate existing preferences automatically, no actor edits, no independent per-frame/co-op random selection. Existing preferences and commitments preserved; no new runtime feature claimed.
