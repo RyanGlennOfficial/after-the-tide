@@ -1,0 +1,73 @@
+# Ratlaw — Persistent NPC Lives, Schedules, Arrivals and Departures
+
+Owner directives, December 10, 2026 (local date). Read with NPC_SOCIAL_SIMULATION.md, TIME_AND_WEEKLY_CALENDAR.md, GRAND_HOTEL_AND_LIVING_CALENDAR.md, LIVING_WORLD_EXPANSION.md, GAME_DESIGN.md and DEVELOPMENT_TRACKER.md. No new gameplay is claimed.
+
+## Mandatory owner requirements
+- PL-01 Every regular NPC, authored or procedural, has a believable daily and weekly schedule throughout their presence at Ratlaw. Recurring characters are persistent identities, not disposable quest/event props. Include staff, performers, keepers, hotel residents, regular visitors, families, vendors, security, drivers, detectives when recurring, and named comedic regulars. Ordinary day guests have arrival, activity, meal/rest and departure plans. Every new regular NPC ships with a valid schedule and home/lodging/arrival plan.
+- PL-02 Schedules produce actual observable behavior. A performer with a 9 PM show prepares, travels, performs, packs up, returns to hotel, sleeps, wakes, gets dressed, eats breakfast, rides rides, eats lunch, rests on a bench, socializes, and performs again on the next booked evening. Staff and regulars similarly live outside their jobs. NPCs physically walk or use transport and use beds, chairs, food, rides, instruments and other items using shared player/NPC parity. Do not merely switch visibility at showtime.
+- PL-03 Rare genuinely intermittent Easter egg characters are exempt from full daily/weekly life simulation. They still have authored entry trigger, short encounter/behavior, exit, cooldown and return rules if applicable. No secret schedule disclosed to players. A quirky but regularly present character is not exempt merely because they are humorous.
+- PL-04 Recurring characters have differing availability: daytime only, nighttime only, always based at Ratlaw, weekends only, specific weekdays or shifts, multi-day hotel visits, occasional bookings and recurring visitors. 24/7 residence is not 24/7 awake or interactable: sleep, private rooms and breaks still matter. Regulars who appear only on weekends still have schedules during their visits. Distinguish predictable availability from secret triggers.
+- PL-05 NPCs can actually enter and leave the sanctuary. Use existing parking/arrival area and connected public routes; walk to assigned vehicles, board, drive through a valid exit and leave the active world. On next eligible visit, arrive by car, park, exit, walk to admission, check in when appropriate and resume a schedule. Support transit and walking alternatives. No new real-world travel or paid services.
+- PL-06 Comedic, surreal and Easter egg departure methods: a helicopter occasionally picks up an NPC; an unusual character falls into a cartoon bottomless pit and later falls back into the world. These owner examples must be supported as authored rare sequences, with safe staging, visible animations, appropriate effects, arrival/exit state and controlled recurrence. Other playful exits may be proposed. The bottomless-pit gag is fictional slapstick, no gore, player trapping or ordinary path hazard. Character identity and relevant memories persist through exits. Do not apply surreal exits to all visitors; normal departures predominate.
+- PL-07 Integrate schedules with shared clock, hotel, parking, vehicles, operating hours, stats, needs, relationships, autonomous conversations, quests, secrets and multiplayer. Preserve IDs, inventory/outfits, prior interactions, all existing features and saves. No actor double-booking, duplication, inexplicable visible teleporting or lost quest progress. Real browser and two actual client acceptance.
+
+## Persistent character lifecycle
+Registry fields: stable identity, authored/procedural/rare class, residence/lodging or off-map base, availability weekdays and local time intervals (including midnight wrap), arrival/departure dates and modes, weekly commitments, habits, traits, sleep/wake rhythm, wardrobe sets, gear, wallet, social group, relationships, current location/activity, travel and vehicle reservation, persistence policy and quest restrictions. Ordinary visits have bounded persistence; named recurring characters retain meaningful history. Off-map lives need not be rendered or simulated in full. Distinguish present, active, off-duty, sleeping, private, traveling, departed, expected back and rare hidden state. Do not interpret 24/7 presence as constant access. Keep secret whereabouts undisclosed.
+
+Activity definition fields: stable activity ID, actor(s), weekday/time window, duration, priority, flexibility, venue/approach, required outfit/props, reservation, travel buffer, action animation, fallback, interruption, recurrence and state. Hard commitments (show, work, animal care) versus flexible meals, leisure, naps, errands, social plans. Use traits/needs/preferences, actual availability and seeded variation; do not clone everyone's day. Plan at day/week boundaries, replan for weather, closure, mood, delays and conversations; never duplicate or visibly teleport actor. Actual activity lifecycle: prepare/equip -> travel -> queue/reserve -> act -> finish/clean up -> record -> next activity. Respect private sleeping guests and occupied rooms; outfits change privately or offscreen.
+
+### Example musician schedule (illustrative, not fixed canon)
+| Time | Activity |
+|---|---|
+| 1 AM–8:30 AM | Sleep in assigned hotel room |
+| 8:30–9 AM | Wake and dress |
+| 9–10 AM | Walk to breakfast, order/eat and converse |
+| 10 AM–noon | Aviary walk with binoculars |
+| Noon–1 PM | Lunch with bandmate |
+| 1–3 PM | Mini golf or Ferris wheel |
+| 3–4 PM | Nap on park bench or in room |
+| 4–6 PM | Return to hotel, change outfit, rehearse |
+| 6–7:30 PM | Dinner and travel to venue |
+| 7:30–9 PM | Setup and soundcheck |
+| 9–10:30 PM | Perform booked show |
+| 10:30–11:30 PM | Pack up, optional audience chat, leave |
+| 11:30 PM–1 AM | Lounge snack and return to room to sleep |
+On day off: attend another act, enjoy rides, write music, shop, or check out and drive home. Owner's 9 PM is an example, not a change to Saturday 8 PM jazz.
+
+Other roles: keeper Mara wakes, eats, travels, does care round and presentation, lunches, hands over, visits pottery, rests; diver prepares, dives, cleans gear, eats, enjoys boardwalk and sleeps; bellhop does check-ins, breaks, handoff and evening music; night guard sleeps daytime, eats, patrols at night, hands over at dawn and leaves; family arrives and spends day exploring, drives out or checks into hotel; retired regular visits selected weekdays for dawn birding, coffee and conversation then returns home; detectives investigate at night, research and rest in day. Recurring comedic characters have their own schedules.
+
+## Availability examples (provisional)
+- Morning-only birdwatcher: drives in before dawn, leaves after lunch.
+- Day-only school group: arrives by bus, visits exhibits, eats lunch, departs.
+- Night-only investigator: arrives at dusk, works case, returns to hotel or drives out.
+- 24/7 resident pianist: lives in hotel, sleeps privately, performs and takes days off.
+- Weekend regular: Friday evening check-in, Saturday activities, Sunday checkout/drive home.
+- Tuesday/Thursday artisan: visits on assigned shifts, otherwise off-map.
+- Rotating guest band: booked multi-day stay, concert, leisure, departure.
+- Long-term keeper: regular shift, staff housing/off-map base, off-duty activities.
+- Rare alien or strange mascot: event-only appearance and unusual exit, no public full schedule.
+
+## Transport and ordinary arrivals/departures
+Parking lot is an actual simulated place, not decorative. Audit current arrival car, road, gate, parking and valid paths. Assign vehicles/parking spaces, reserve routes, manage safe speed, pedestrian yielding, occupancy, luggage and groups. NPC walks to car, opens door/boards, drives out and becomes off-map only after exiting view/park boundary. Arrival inverse with parking and entry. Shared vehicles and family groups travel together; NPCs can be drivers or passengers. NPC-compatible versions for player-accessible vehicles and props. No need for every off-map car to be rendered. Keep traffic out of pedestrian-only space, collision-safe; never strand players. Optional buses, trams, shuttles, taxis and bicycles as future modes. Vehicle identity can persist for recurring guests. Luggage, tickets and room checkout integrate with NPC and hotel registry. If path blocked, wait/replan or reconcile safely offscreen; no duplicate avatars.
+
+## Rare departure/arrival gags (owner examples plus proposed additions)
+- EX-01 Helicopter pickup: rare NPC receives a radio message, walks to a safe designated landing/pickup area, helicopter appears and visibly takes them away; subsequent return depends on authored rules.
+- EX-02 Bottomless pit: comedic NPC steps into a clearly staged fictional hole/portal, falls out of view, later falls from above into a safe authored landing spot and resumes life with funny reaction. No injury, collision hazard or player punishment. Preserve identity, belongings and memory. Rare and surprising; no public countdown or marker.
+- EX-03 (proposal) A tiny model train arrives and a peculiar character hops aboard before it rolls out of sight.
+- EX-04 (proposal) An odd magician exits behind a theatrical curtain and reappears on a later visit.
+- EX-05 (proposal) A fictional time traveler steps into a phone booth and vanishes with a harmless sound cue.
+- EX-06 (proposal) Goldfish King departs on a comically ornate swan boat during a special event.
+- EX-07 (proposal) A guest appears to fold into a life-sized cardboard cutout before the cutout is carried away.
+- EX-08 (proposal) A mysterious character boards a fictional unmarked tram at a concealed platform.
+These supplement, not replace, the existing RS/SE/NG/encounter catalogs. Each needs stable encounter ID, trigger, prerequisites, duration, cooldown, return rules, animation, safe approach, optional accessibility alternative and solo/co-op test. No global secret count. Ordinary character departures should remain believable and far more frequent.
+
+## Interaction and implementation
+NPCs can converse in leisure, plan joint meals/rides/performances, and react to known schedules. Preserve active quest progress when they leave, with next eligible window or alternate contact/hand-off; rare clues remain fair and not permanently missable. Do not allow players into other occupied hotel rooms without consent. No private messages exposed. NPCs use all applicable items and tools with actual actions/props. Public calendar can show work performances and public events, not private sleep locations or rare event triggers. Nearby players see NPCs prepare, walk, board, eat, ride, nap, work and depart; far away simulate coarse state with shared deterministic anchors and bounded persistence. Hotel skips, reload, week rollover and reconnect reconcile destination state without phantom rewards or duplicate NPCs. Shared room authority synchronizes clock, actor state, location, outfit, equipment, schedule, vehicles and rare events; independent player saves and solo offline fallback.
+
+## Acceptance
+1. Audit all existing NPCs and classify regular, transient scheduled visitor or rare exempt; missing schedule and invalid availability are validation errors.
+2. Reusable schedule, activity and transport registry; check time overlaps, travel buffers, capacity, actor duplication, paths and operating hours.
+3. Vertical slice musician: observable sleep, breakfast, ride, bench nap, outfit, show, packdown and return to sleep. Test active dialogue/quest continuity, day off and departure.
+4. Demonstrate ordinary guest walks to parking, boards car, drives off and later returns as same character; family/car group; day/night/weekend/24-7 availability and off-map reconciliation.
+5. Test two owner-specified rare exit gags and return without duplicated actor or lost inventory, no normal UI spoilers.
+6. Test real browser at midnight/week rollover, hotel skip, weather/closure, privacy, saves, paths, visible animations and performance; test two actual clients and reconnect. Preserve baseline features and all previous requirements. Documentation and mocks are not completion.
