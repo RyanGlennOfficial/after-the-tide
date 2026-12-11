@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.24
-**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.22 added capability-based venue matching; 3.15.23 separates planned capabilities from runnable venue handlers. 3.15.24 implements the approved continuous two-hour game day and approximate quarter-hour HUD in source. WebGL gameplay, saved-time progression, event-duration alignment and two-client acceptance remain unverified. Weighted NPC scheduling, fallback, reservations and travel remain unimplemented.
+**Current published game:** Ratlaw 3.15.25
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.22 added capability-based venue matching; 3.15.23 separates planned capabilities from runnable venue handlers. 3.15.24 implements the approved continuous two-hour game day and approximate quarter-hour HUD in source; 3.15.25 adds deterministic registry-backed activity choice as a reusable contract. WebGL gameplay, saved-time progression, event-duration alignment and two-client acceptance remain unverified. NPC routine integration, fallback lifecycle, reservations, travel and actual two-client runtime behavior remain unimplemented.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -254,3 +254,8 @@ The approved clock target remains 120 active real minutes per game day with exac
 The game clock now advances at the approved rate of five real seconds per simulated minute; the displayed HUD time is rounded down to a marked approximate 15-minute interval. Internal calendar time, event-start comparisons and saved values remain continuous. This is a source-level implementation, not browser-accepted tuning: the available browser cannot create a WebGL context, and live show elapsed timers still use real seconds pending schedule-duration testing.
 
 Eddie is an illustrative example for future-compatible preferences, not a required actor and not hard-coded into the game. The same dormant preference profile framework is intended for any NPC who can exist before a preferred activity is built.
+
+
+## B2 deterministic future-compatible activity decisions — 3.15.25
+
+The planner now filters an actor’s authored interests against runnable venue/handler/route eligibility before selecting. Relative weekday/weekend weights are normalized by activity category, then a venue is selected separately; multiple same-category venues do not amplify that category. Shared world seed, actor ID and planning-window ID reproduce the same result across clients with matching registry state. Missing future content stays dormant, invalid profile references are diagnosed, and zero eligible choices safely return idle. This is a contract-level foundation only: existing NPCs do not yet use it in their routines, and movement, reservations, travel, persistence and live two-client synchronization remain open. Keep the illustrative Eddie profile non-required.

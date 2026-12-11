@@ -164,3 +164,8 @@ The existing hidden-room, letter, and Easter-egg rewards now use the shared owne
 ## Incomplete-content resilience (FC-01–05)
 
 [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md) is binding: every feature system must tolerate valid planned-but-unimplemented semantic references and zero/one/many actual registered instances. Never depend on future geometry, assets or handlers for startup. Filter out unavailable tasks and retain declared preferences/goals until relevant content is built. Preserve hard prerequisites, save data, secrecy and rewards; use safe fallback rather than fake completion. Each new district registers runnable capabilities with existing systems and tests old actor/save integration. Distinguish declared future IDs from invalid IDs; no duplicate engines or phantom content. This adds to EXF/IX coverage, not replaces it.
+
+
+## B2 forward-compatible actor decision foundation — 3.15.25
+
+The registry-backed deterministic planner adds an implementation slice for FC-01/FC-03 without narrowing FX-01–06 or the EXF-01–42 expansion matrix. It preserves dormant semantic preferences, resolves only genuinely runnable and route-eligible activity instances, normalizes context weights by activity category, and returns a safe idle result when content is absent. Venue count is a separate selection step and does not multiply category preference. Runtime actors, reservations, movement, shared authority, persistence and live acceptance remain open; future district coverage and all catalog entries stay required.
