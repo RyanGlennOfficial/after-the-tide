@@ -105,3 +105,7 @@ The first major workstream after the 3.13.1 package is the actual park/map redes
 ## Subsequent owner clarification — autonomous NPC social simulation
 
 Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). NS-01–NS-03 extend LW-01–05: all procedural and authored NPCs can converse autonomously with one another, and their stats, inventory, outfits, interests and contextual state influence social and activity decisions. Preserve fixed outfits, full player/NPC item parity and solo/co-op consistency. Proposed detailed design includes meaningful conversation outcomes, relationships, dynamic needs and information networks. Do not confuse documentation with implementation.
+
+## Calendar and hotel expansion reference
+
+[TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) records owner-approved TC-01–06: repeating simulated days and weeks, rotating venue/keeper/ride schedules, time-specific encounters and physical hotel with time advance. New attractions, transport, staff, restaurants and entertainment must use the shared calendar, with independent solo and coherent co-op. Preserve prior catalogs and existing event functions; names, rate and sample weekly lineup remain tunable proposals.
