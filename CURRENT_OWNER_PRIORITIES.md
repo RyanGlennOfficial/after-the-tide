@@ -1,0 +1,59 @@
+# Current Owner Priorities & Development Handoff
+
+**Updated:** 2026-12-11  
+**Current published game:** Ratlaw 3.13.0  
+**Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
+
+## Read these project records together
+
+- `GAME_DESIGN.md` is the authoritative owner-approved feature specification, including the cooperative multiplayer directive and the original park, animal, attraction, and souvenir requirements.
+- `DEVELOPMENT_TRACKER.md` is the current implementation and acceptance-status record. It distinguishes implemented, partial, missing, and unverified work.
+- `EXHIBIT_REGISTER.md`, `ENCOUNTER_REGISTER.md`, and `ASSET_REGISTER.md` contain itemized catalogs. A catalog entry is not proof that the corresponding feature works in game.
+- `CHANGELOG.md` records shipped changes by version.
+
+At the start of each session, inspect these files and the current build. Reconcile every requirement against implementation and tracker status. Preserve the complete backlog across sessions; do not rely only on this handoff or only on the most recent changelog entry.
+
+## Current product direction
+
+Ratlaw is evolving into a large, multi-attraction date-night destination. The zoo and animal sanctuary remain the primary anchor and must remain a complete, rewarding experience by themselves. Future development should also make the park feel like a place two people can spend an entire evening together.
+
+Keep planned go-karts, more live music, restaurants and dining, park transportation, gardens, games, rides, and other attractions in the geographic and multiplayer plan. Add attractions without displacing or diminishing the animal exhibits. Favor meaningful use of existing space, preserve circulation and viewing, and keep the park’s time-of-day progression coherent.
+
+## Owner’s latest gameplay corrections
+
+- **Secret areas must actually be secret.** Conceal entrances and map locations before discovery. Use subtle environmental clues, hidden mechanisms, disguised entrances, or other intentional discovery methods. A building that is simply visible beside a path is not a secret. Discovery should be surprising but fair, and every secret room, hidden area, letter, and easter egg should grant a meaningful one-time collectible, unlock, or other reward.
+- **Photography must not be an easy cash farm.** Audit every repeatable photo payout, multi-subject claim, challenge, and submission path. Keep photo rewards modest, prevent repeat payouts, and test ways to exploit the economy. Do not retroactively remove existing saved balances unless the owner asks.
+- **Quests need different gameplay.** Do not make a set of quests that only changes the dialogue or target name. Use genuinely different objectives, such as observation, scavenger hunts, creating or customizing an item, attending a scheduled event, helping a guest, discovering a secret, or completing an optional shared activity. Explain each objective and reward clearly, and track its completion and payout rules.
+- **The Camera Room needs actual streams on its screens.** Static monitor artwork or a list of links alone does not satisfy the requirement. Use configured wildlife feeds as visible in-world screen surfaces, provide a clear unavailable/retry state, and verify playback, embedding, orientation, and audio in a real browser. Do not describe unverified sources as working.
+- **Multiplayer is active again.** Do not describe it as postponed. The current 3.13.0 room code, remote position/avatar presence, and text chat are only a foundation; they do not yet make the existing game cooperative.
+- **Development is ongoing.** There is no fixed two-run or two-pass limit. Continue implementation and acceptance work across sessions until the owner-approved feature list is complete. Do not stop after planning or after adding a second avatar.
+
+## Retrofit the existing game for two real players
+
+The goal is for two people on separate devices to experience the existing sanctuary together. Treat every current system below as an adaptation task, not as an assumed multiplayer-ready feature. For each system, record whether state is personal, shared, or cooperative, then implement and test that rule.
+
+| Existing system | Multiplayer requirement |
+|---|---|
+| Private rooms and joining | Host a private two-person visit with a shareable code or invitation link, clear connection state, join failure feedback, disconnect handling, reconnection, and no public matchmaking requirement. Do not claim completion until two actual clients have been tested. |
+| Player character and controls | Each player independently controls movement, camera, perspective, appearance, clothing, accessories, held items, and pose. Render the remote player’s actual customized avatar and animate it smoothly; do not substitute a generic NPC or decorative proxy. |
+| Shared world simulation | Keep players, relevant animal/NPC movement, weather, progression time, scheduled presentations, open/activated shared attractions, and relevant encounter state coherent. Interpolate ordinary movement and avoid visible teleporting or contradictory states. |
+| Admission and arrival | Let both players participate in the arrival and park entry. Support buying admission for both and avoid forcing the second player through an unrelated introduction. |
+| Map, navigation, journal, camera, and settings | Keep each player’s tools, camera controls, settings, map view, journal, personal discoveries, and records independent unless an activity explicitly opts into sharing. |
+| Animals, keepers, NPCs, dialogue, and quests | Let both players approach and interact. Prevent conflicting simultaneous dialogue. Keep private relationships and conversations personal where appropriate. Clearly define personal, shared, and cooperative quest progress and rewards. |
+| Photography and photo booths | Let each player photograph the other, take group/ride/wildlife photographs, and use booths together. Include the remote player’s real appearance in the image. Preserve photo ownership and personal discovery payouts; sharing a copy must not delete the original. |
+| Shops, inventory, credits, and gifts | Keep inventories and money separate. Adapt purchases for oneself or as a gift. A gift must be presented, accepted, and transferred exactly once; declines and disconnects must not lose it. Prevent duplicate purchases, items, rewards, and transfers. Preserve access to essential tools. |
+| Food and dining | Support buying food and drinks for one or both, visible individual holding/eating, sitting together, and clean transaction ownership. Do not charge twice or consume another player’s item. |
+| Existing rides and attractions | Let both players ride the Ferris wheel together and share a swan boat, with safe boarding and exit. Determine participation rules for carnival games, pottery, portraits, wishes, and other current attractions. Design future trains, trams, go-karts, and keeper vehicles for passengers and drivers from the start. |
+| Music and scheduled events | Synchronize shared show/event state so both players can attend keeper talks, diver presentations, jazz, jukebox events, fountain shows, fireworks, and future live music. Playback from third-party streams may have provider latency; disclose and handle that honestly. |
+| Observatory and wildlife streams | Synchronize telescope orientation and selected viewing state where practical, avoid conflicting commands, and preserve independent observation logs. Let both players use the Camera Room; do not promise frame-perfect synchronization of third-party feeds. |
+| Secrets and discoveries | Keep undiscovered entrances and map markers hidden. Let players discover, share, or keep discoveries private by choice. Give each eligible player a defined one-time reward without duplicate payouts on reconnect. |
+| Saves, ownership, and session recovery | Keep personal inventory, credits, photos, achievements, and personal quest progress separate from shared room state and shared quest progress. Reconnect without restarting the visit. Make purchases and transfers atomic where possible, validate important shared actions, and prevent one player’s reset or failure from deleting the other’s data. |
+| Shared keepsakes | Offer optional joint tickets, couples’ photos, matching souvenirs, and date-night scrapbooks. Include private wishes, letters, or photos only when their owner chooses to share them. |
+
+Prefer free infrastructure suitable for a small private game. Verify current provider requirements and limits before relying on them. Do not introduce paid services, recurring costs, privileged client credentials, or account requirements without approval. Preserve full single-player play when the network is unavailable.
+
+## Acceptance and reporting
+
+Maintain item-level status in `DEVELOPMENT_TRACKER.md`. Test in a real browser where possible, and test multiplayer with two separate clients. Exercise join, movement, customized avatar appearance, relevant current interactions, transactions, gifts, shared rides/events, disconnect/reconnect, local-save isolation, and single-player fallback. Verify camera-room streams individually. Report what was actually tested and what remains unverified; never count code presence, documentation, mock data, or catalog entries as acceptance.
+
+Continue the open attraction, exhibit, encounter, weather, map, souvenir, audio, and quality work already itemized in `GAME_DESIGN.md`, `DEVELOPMENT_TRACKER.md`, and the registers. Do not silently drop requirements or falsely mark the full game complete.
