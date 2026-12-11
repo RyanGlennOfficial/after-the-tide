@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.10, continuing the Ratlaw 3.10.1 repository lineage. 3.15.6 adds a versioned save compatibility envelope on the existing local save key; 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.10 (candidate 3.15.11), continuing the Ratlaw 3.10.1 repository lineage. 3.15.6 adds a versioned save compatibility envelope on the existing local save key; 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -884,3 +884,10 @@ Exact layout and example lesson mechanics proposed; no new gameplay or browser a
 
 - Candidate adds a version query to the identity module URL in both the page and save adapter so browsers fetch the matching export set instead of reusing the older cached module.
 - Source smoke and syntax checks pass. The live browser now gets past the stale export and shows the environment’s WebGL context error; this verifies module startup but not gameplay. Save/reload and two-client acceptance remain open until a WebGL-capable client is available.
+
+
+## Stage B1 — 3.15.11 owner-scoped inventory stack contract (candidate)
+
+- Added `inventory-contract.js`, which snapshots the live legacy bag into deterministic stacks keyed by exact existing item IDs. Each stack includes quantity, stable stack ID, and the personal player owner ID. The old `data.bag` representation stays intact and is still the runtime gameplay interface; decoder rejects snapshots that disagree with that bag.
+- New writes include inventory metadata in the existing save envelope. Legacy flat saves and 3.15.6–3.15.10 envelopes without inventory remain readable; metadata is created on the next normal write. The direct photo-discovery payout save path now uses the same envelope, preserving its wallet/ledger atomicity and preventing format downgrade.
+- Inventory, save, identity, action, world graph, and startup smoke suites pass, as do syntax/diff checks. Real browser inventory/save migration, actual reward/purchase flows, and two-client ownership remain untested. No shared item transfer or online inventory authority is implemented.

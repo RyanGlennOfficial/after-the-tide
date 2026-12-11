@@ -1,4 +1,5 @@
 import {createOwnershipRef} from './identity-contract.js?v=3.15.10';
+import {createInventorySnapshot,inventoryMatchesLegacyBag} from './inventory-contract.js?v=3.15.11';
 /** Compatibility boundary for the existing local Ratlaw save slot. */
 export const CURRENT_SAVE_SCHEMA = 1;
 export const SAVE_FORMAT = 'ratlaw.save';
@@ -44,10 +45,11 @@ export function decodeSaveRecord(raw) {
       return {ok: false, kind: 'unsupported', reason: 'newer-schema', schemaVersion: record.schemaVersion, data: null};
     }
     const owner = readOwner(record.owner);
-    if (record.schemaVersion !== CURRENT_SAVE_SCHEMA || !isSavePayload(record.data) || owner === false) {
+    const inventoryValid = record.inventory === undefined ? true : owner && inventoryMatchesLegacyBag(record.inventory, record.data?.bag || {}, owner);
+    if (record.schemaVersion !== CURRENT_SAVE_SCHEMA || !isSavePayload(record.data) || owner === false || !inventoryValid) {
       return {ok: false, kind: 'invalid', reason: 'invalid-envelope', schemaVersion: record.schemaVersion, owner: null, data: null};
     }
-    return {ok: true, kind: 'envelope', schemaVersion: record.schemaVersion, owner, data: record.data};
+    return {ok: true, kind: 'envelope', schemaVersion: record.schemaVersion, owner, inventory: record.inventory || null, data: record.data};
   }
 
   if (!isSavePayload(record)) return {ok: false, kind: 'invalid', reason: 'invalid-legacy-save', data: null};
@@ -57,5 +59,6 @@ export function decodeSaveRecord(raw) {
 export function encodeSaveRecord(data, {owner} = {}) {
   if (!isSavePayload(data)) throw new TypeError('Save data must be an object with a valid wallet balance');
   const stableOwner = createOwnershipRef(owner?.id, owner?.scope || 'personal');
-  return JSON.stringify({format: SAVE_FORMAT, schemaVersion: CURRENT_SAVE_SCHEMA, owner: stableOwner, data});
+  const inventory = createInventorySnapshot(data.bag || {}, stableOwner);
+  return JSON.stringify({format: SAVE_FORMAT, schemaVersion: CURRENT_SAVE_SCHEMA, owner: stableOwner, inventory, data});
 }

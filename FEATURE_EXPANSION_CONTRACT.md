@@ -131,3 +131,8 @@ Existing sanctuary people created by `person()` now register as `npc.*` identiti
 ## Runtime progress — 3.15.10 cache-safe identity module loading
 
 The 3.15.9 browser run showed that a cached identity module did not contain `createNpcIdentity`, preventing startup before the world loaded. Candidate 3.15.10 versions the module URL in both import sites. This hotfix preserves the 3.15.9 NPC identity migration. Browser verification now reaches the WebGL context limitation rather than the missing-export failure; gameplay, save migration and two-client acceptance remain open.
+
+
+## Runtime progress — 3.15.11 owner-scoped inventory stacks (candidate)
+
+`inventory-contract.js` maps existing bag counts to deterministic `stack.*` records carrying exact legacy item IDs, quantities, and the personal player owner ID. The legacy bag payload remains alongside the snapshot and must match it on decode, so current item lookup/equipment/shop behavior is unchanged and mismatch data is protected from overwrite. Old flat saves and prior envelopes are compatible; conversion occurs on the next ordinary save. The photo payout writer now uses the same envelope. This advances EXF-10/39 and D02; shared transfers, separate authoritative inventories, multiplayer transaction ownership, real browser verification and two-client acceptance remain open.

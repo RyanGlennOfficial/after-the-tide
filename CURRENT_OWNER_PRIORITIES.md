@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.10
-**Current release status:** 3.15.10 resolves the stale identity-module import; WebGL gameplay, save/reload, and two-client acceptance remain open
+**Current published game:** Ratlaw 3.15.10 (candidate 3.15.11)
+**Current release status:** B1 owner-scoped inventory stack migration is in candidate 3.15.11; browser gameplay, save/reload, and two-client acceptance remain open
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -181,3 +181,8 @@ The save adapter now requires the legacy game’s existing finite, nonnegative w
 ## Startup cache regression and hotfix — 3.15.9 / 3.15.10
 
 The actual 3.15.9 browser check found a cached `identity-contract.js` without the new `createNpcIdentity` export, which prevented the game module from starting. Candidate 3.15.10 versions that module URL consistently in `index.html` and `save-contract.js` to force a fresh module fetch. Keep 3.15.9 documented as a published startup regression, and verify 3.15.10 in the browser before marking the startup issue fixed. No player save data was modified by the failed startup.
+
+
+## B1 owner-scoped inventory migration — 3.15.11 candidate
+
+The existing count-based `bag` now gains a deterministic stack snapshot in the versioned save envelope. Each item stack carries its unchanged legacy item ID, exact quantity, stable stack ID, and personal player owner ID; current gameplay still reads the same bag shape. Identity-free and pre-inventory envelopes remain readable and gain the stack snapshot only on a normal save. The special photo-research payout writer now uses the same envelope so it cannot demote the save format. This does not add item transfers, shared inventory, transactions, or a cloud save. Browser save/reload and two-client tests remain open.
