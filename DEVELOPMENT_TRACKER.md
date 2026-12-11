@@ -529,3 +529,18 @@ This matrix reconciles the concrete feature lists in the 2026-12-08 directive. �
 3. Remap secret-room entrances so their visual clues, routes and one-time keepsakes feel like real discoveries.
 4. Continue the date-night destination build with the underwater tunnel, butterfly conservatory, functional dining, go-karts and expanded live music, while maintaining animal exhibits as the park’s anchor.
 5. Implement and reconcile the individual encounter library rather than counting catalog rows as working interactions.
+
+
+## Living-world and date-night owner expansion — December 10, 2026 (owner local date)
+
+Authority: [LIVING_WORLD_EXPANSION.md](LIVING_WORLD_EXPANSION.md) sections A and B; also read the latest master design and owner priorities. New requirements are open pending code audit. Existing overlapping tracker entries retain their own status.
+
+| ID | Requirement | Status | Acceptance / remaining work |
+|---|---|---|---|
+| LW-01 | Universal player/NPC item parity | Not started (full parity audit) | Inventory all current items, implement shared registry and appropriate NPC equip/use versions, validate every new item; existing partial NPC props do not prove parity. |
+| LW-02 | Procedural everyday NPC wardrobe and life | Partially implemented | Existing generic guests/routines are a foundation; full compatible wardrobe coverage, diverse procedural combinations, actual item use, activities, group behavior and multiplayer consistency pending. |
+| LW-03 | Authored signature outfits and special identities | Partially implemented | Existing named cast and staff are a foundation; audit every quest/story/rare/hidden NPC, lock intended outfits/props and implement distinct behavior. |
+| LW-04 | Ordinary and absurd encounter expansion | Not started (new owner examples) | Register Abraham Lincoln, Goldfish King and greaser archetype; implement distinct encounters, schedule/trigger, secret discovery and non-farmable rewards. Existing encounter catalog remains open. |
+| LW-05 | Large functional long-distance date destination | Partially implemented | Existing zoo and rides remain; broaden playable attractions, performances, social activities and mini-games, with real solo/co-op and NPC use; test real browser and two actual clients. |
+
+Proposed backlog D01–D07, A01–A12, C01–C14, P01–P12 and R01–R06 is preserved in LIVING_WORLD_EXPANSION.md, separately from owner-approved requirements. Individually review and promote candidates to implementation rows as authorized; reconcile duplicates with current tracker. Documentation only; no gameplay release or new acceptance claimed.
