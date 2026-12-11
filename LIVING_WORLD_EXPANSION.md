@@ -148,3 +148,7 @@ The existing repeated-snacking ambient reaction now selects an authored line thr
 ## LW-07 implementation checkpoint — 3.15.31 (quest dialogue extension)
 
 Quest introduction, active/ready check-in, and reminder/detail lines now pass through the shared context layer. Context includes current actor/channel, quest phase/type, routine or travel state, daypart, region/setting, personality, mood and relationship band. Authored objective instructions and progression choices remain intact, with original-line fallback. This is limited quest-channel coverage; other quest and encounter text, other NPC channels, full district populations, real browser play and two-client acceptance remain open.
+
+## LW-07 implementation checkpoint — 3.15.32 (scheduled keeper presentation)
+
+Contextual dialogue now also frames the five existing scheduled keeper presentations according to speaker identity/role and personality, current event state, park daypart, district and setting. Educational animal facts remain verbatim and unchanged. Focused smoke coverage exercises context selection and safe fallback. This is limited scheduled-dialogue coverage; all-NPC/all-channel implementation, browser/co-op acceptance and LW-06 district populations remain open.

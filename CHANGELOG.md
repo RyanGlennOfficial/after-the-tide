@@ -480,3 +480,8 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Extended the shared NPC context contract with actor role, dialogue channel and quest type. Quest introductions, active/ready check-ins, and request detail/reminder replies now select authored framing using quest phase, personality, daypart, district and current activity state. The NPC state context also retains setting/venue, mood and affinity information.
 - Kept exact quest objectives, hints, choice labels, reward handling and progression outcomes unchanged; original authored lines remain the fallback. Added quest-context and safe-phase-fallback checks.
 - All 15 repository smoke suites and syntax/diff checks pass. Actual WebGL conversation, save/reload and two-client quest behavior remain untested; this does not complete all-NPC/all-channel dialogue or district populations.
+
+## Ratlaw 3.15.32 — Contextual keeper presentation dialogue
+
+- The five existing scheduled keeper presentations now add a short authored lead-in before each existing animal fact. The shared deterministic dialogue resolver selects it by stable keeper identity and role, scheduled-presentation channel/event, current show state, park daypart, district/setting and keeper personality. Existing educational facts, timing, choices, rewards and attendance behavior are unchanged; unsupported context falls back to no added framing.
+- Added a focused presentation-context smoke test. Full repository smoke tests, embedded/module syntax and diff checks are recorded below after validation. Browser gameplay and two-client presentation dialogue remain unverified in a WebGL-capable environment.

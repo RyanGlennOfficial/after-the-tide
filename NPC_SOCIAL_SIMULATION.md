@@ -100,3 +100,7 @@ The existing repeated-snacking ambient comment now uses the shared resolver. Aut
 ## NS-04 implementation checkpoint — 3.15.31 (quest dialogue extension)
 
 The shared resolver now covers quest introductions, active/ready check-ins and reminder/detail replies. Candidate eligibility uses the dedicated quest channel, phase, speaker personality, daypart, district and supported activity state; the NPC context builder also supplies stable identity/role, setting/venue, mood, affinity and quest type for future use. Quest objective text, choice labels, rewards and progression outcomes remain unchanged. Fallback preserves original authored text if no contextual candidate applies. This remains partial coverage: encounter branches and other quest lines/channels still need integration, and WebGL/two-client behavior is untested.
+
+## NS-04 implementation checkpoint — 3.15.32 (scheduled presentation dialogue)
+
+The five existing keeper presentations now prepend a short authored introduction resolved from the same NPC context service. It uses the keeper’s stable identity and role, personality, current calendar daypart, presentation event/state, current district and setting. Original animal facts and all encounter timing/interactions remain unchanged. Focused tests cover voice, time, event state, place and fallback; real browser and two-client acceptance remain open. This is one scheduled channel slice; all-NPC/all-channel dialogue and NS-05 population work remain incomplete.
