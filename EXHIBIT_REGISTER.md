@@ -418,3 +418,7 @@ Current-tab capture can save a visible provider frame with metadata when browser
 ## Regional companions and wildlife expeditions
 
 [MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md) requires actual virtual companion adoption while preserving symbolic adoptions, exhibit individuals and authentic streams. Distinguish habitat companions, clearly fictional miniature/fantasy companions and ordinary pets. Lake/coast/submarine and proposed expedition/era environments need verified education and distinct simulated scenes; no real footage misrepresented as a different era or game-controlled wildlife. Existing IDs and sources retained.
+
+## Expansion coverage across exhibit systems
+
+[FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) requires each new animal/astronomy exhibit to retain previous IDs and educational/stream requirements and expand relevant photo subject/challenge, penny/stamp, souvenirs, keeper presentations, quests, adoptions, journal, map and NPC systems. Stable registry-driven content, preserve completed legacy photo collections; actual companion and symbolic adoption are separate.
