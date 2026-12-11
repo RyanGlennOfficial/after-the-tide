@@ -117,3 +117,7 @@ Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). NS-01–NS-03 extend 
 ## Further owner world expansion
 
 [MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), and [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) record all owner-requested megaregions, actual pet companions, controllable submarine missions and rare time-machine region layers. Additional expedition and era concepts are proposed. Extend NPC/item parity, schedules, regional pets, quests, secrets and actual solo/co-op; no prior feature removal.
+
+## Universal expansion and legacy map
+
+[FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) requires existing systems to grow with every major new region/era/attraction. EXF-01–42 covers collections, photo challenges, gifts, outfits, NPCs, schedules, rides, quests, secrets, transport, maps, documents, saves, co-op and other systems. Legacy Version 13 map time-machine destination is additive. Preserve all earlier concepts and original completion/rewards.
