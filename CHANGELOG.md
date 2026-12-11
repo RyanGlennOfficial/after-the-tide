@@ -383,3 +383,10 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Matching prior claims reconcile a missing completion flag without a duplicate payout. Conflicting claims leave the encounter incomplete and grant nothing. Previously completed encounters are not paid retroactively.
 - Extended reward-transaction smoke coverage for the keeper claim and repeat claim.
 - Validation: reward-transaction smoke test, changed-function syntax check, and full embedded-module parsing pass. GitHub Pages run #391 completed successfully for the 3.15.19 source commit; the live page shows the 3.15.19 title and intro, then reports `Error creating WebGL context`. Gameplay, save/reload, keeper interaction, and two-client acceptance remain untested.
+
+
+## 2026-12-11 UTC — Ratlaw 3.15.20: Penny collection reward claims
+
+- Routed the original regional $25, original-set $100, and expansion-set $20 pressed-penny bonuses through separate owner-scoped reward claims. Penny designs, prices, IDs, collector records, and amounts are unchanged.
+- Existing `pennyAwards` flags remain the compatibility gate and are not converted into retroactive claims. Matching claim records restore missing flags without another payout; conflicting claims grant no additional bonus.
+- Added reward smoke coverage for each bonus namespace and repeated claims; the smoke suite and full embedded module syntax check pass. Browser penny pressing, old-save behavior, and two-client play remain untested; the supported browser needed for D00 acceptance is still outstanding.
