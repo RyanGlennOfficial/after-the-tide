@@ -6,6 +6,12 @@
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
+## Active dependency-ordered implementation sequence
+
+**Read [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) first for the current implementation order, then every linked register for scope.** This new owner-directed sequence supersedes conflicting older priority orders, not any earlier feature, status, acceptance evidence or historical version. Keep the canonical game playable; stabilize existing blockers, expand the connected map and reusable world/action/save/co-op foundations, migrate existing features incrementally, then grow content in integrated slices. VR-ready input/interaction architecture starts early; actual headset support is a later tested slice. Do not restart the game or defer current repairs for a speculative rewrite.
+
+[PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) records active UX-01–08: integrated graphical smartphone, actual schedule/relationship-driven NPC calls and messages, customizable persistent hotel rooms, physical display cases, future VR, continuing distinct physical regional photography/portrait booths, cross-system integration and dependency order. Preserve existing physical tools, booths, photo rewards/records, room encounters and all prior requirements. Use EXF-01–42 plus IX-01–20 as the expansion coverage and integration checklist; every major addition contributes to multiple gameplay systems, not disconnected geometry. Exact app lineup, room decor, supported VR devices and examples remain proposed; no runtime acceptance claimed.
+
 ## Read these project records together
 
 - `GAME_DESIGN.md` is the authoritative owner-approved feature specification, including the cooperative multiplayer directive and the original park, animal, attraction, and souvenir requirements.
