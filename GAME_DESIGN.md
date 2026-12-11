@@ -7147,3 +7147,10 @@ Ratlaw is evolving from a zoo-first park into a large, multi-attraction date-nig
 The owner has reaffirmed multiplayer as an active priority. Continue the existing Phase XIV cooperative multiplayer directive; do not treat multiplayer as postponed. Preserve single-player when online services are unavailable, and do not claim the two-player experience is complete before testing two actual clients.
 
 For the latest owner priorities and the required multiplayer retrofit of existing systems, see `CURRENT_OWNER_PRIORITIES.md`. This supplement records the latest clarifications without replacing the complete feature specification above.
+
+
+## Owner directive — universal NPC item compatibility and living-world expansion (December 10, 2026, owner local date)
+
+The owner requires every player-accessible item to have an NPC-compatible wearable, held, usable or equivalent in-world version; audit existing items and apply this rule to every future item. Generic NPCs must be able to generate varied outfits from the complete compatible wardrobe. Quest givers, story NPCs, special one-off encounters and hidden characters must have deliberately authored signature outfits and identities. Include ordinary characters (zookeepers, children, greasers) and absurd memorable characters (Abraham Lincoln, the Goldfish King who believes he controls fish), with a growing encounter library. Ratlaw is to expand into a huge, feature-rich long-distance date destination with playable rides, mini-games, entertainment and experiences, while retaining the sanctuary as the primary anchor and preserving solo/co-op play.
+
+See [LIVING_WORLD_EXPANSION.md](LIVING_WORLD_EXPANSION.md) for the binding LW-01–LW-05 requirements, implementation/acceptance rules and the separately identified proposed expansion backlog. Read it together with this master specification, the tracker, current owner priorities and existing registers. Existing commitments are preserved.
