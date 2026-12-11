@@ -1,4 +1,4 @@
-import {createOwnershipRef} from './identity-contract.js';
+import {createOwnershipRef} from './identity-contract.js?v=3.15.10';
 /** Compatibility boundary for the existing local Ratlaw save slot. */
 export const CURRENT_SAVE_SCHEMA = 1;
 export const SAVE_FORMAT = 'ratlaw.save';

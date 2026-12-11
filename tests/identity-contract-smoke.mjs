@@ -26,6 +26,8 @@ identityLedgerKey(legacyRelationships,npcIdentity.id,'0|Noah');
 assert.equal(legacyRelationships[npcIdentity.id].affinity,5,'existing stable-key progress wins over legacy alias');
 const runtime = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 assert.match(runtime, /createNpcIdentity\(zones\[i\]\.id,seed,name\)/);
+assert.match(runtime, /identity-contract\.js\?v=3\.15\.10/);
+assert.match(readFileSync(new URL('../save-contract.js', import.meta.url), 'utf8'), /identity-contract\.js\?v=3\.15\.10/);
 assert.match(runtime, /identityRegistry\.register\(\{id:actorIdentity\.id,kind:'npc'\}\)/);
 assert.match(runtime, /homeRegionId:actorIdentity\.homeRegionId,identityId:actorIdentity\.id/);
 assert.match(runtime, /identityLedgerKey\(relationships,identityId,legacyKey\)/);

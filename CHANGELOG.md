@@ -1,8 +1,14 @@
-## 2026-12-11 UTC — Ratlaw 3.15.9 candidate: Stable NPC identities
+## 2026-12-11 UTC — Ratlaw 3.15.10 candidate: Cache-safe module loading
+
+- The live 3.15.9 browser check exposed an import failure: `identity-contract.js` was loaded from a stale browser cache and lacked `createNpcIdentity`. This prevented park startup after the 3.15.9 title rendered.
+- Added a versioned identity-module URL to both import sites to force a fresh fetch of the matching module. This retains the NPC identity changes and does not alter save data.
+- Source identity/save/action/world/startup checks and syntax/diff checks pass. Verify that the public 3.15.10 page clears the import error; WebGL gameplay, save/reload and two-client acceptance remain open.
+
+## 2026-12-11 UTC — Ratlaw 3.15.9: Stable NPC identities (startup regression)
 
 - Existing NPCs now receive stable IDs derived from their authored home region, source seed and name. Their actor records keep identity separate from current district. Conversation and relationship records migrate lazily to the stable key while preserving every legacy key and existing stable value.
 - This does not yet route NPCs to future-district venues or provide persistent cross-district schedules/co-op actor synchronization.
-- Validation: identity, save, action, world-graph and startup smoke suites plus syntax/diff checks. Actual NPC play, legacy save reload and two-client testing still require a WebGL-capable browser.
+- Validation: identity, save, action, world-graph and startup smoke suites plus syntax/diff checks. Browser verification then found a cached older identity module missing `createNpcIdentity`, which blocks startup. The regression is recorded and addressed by the 3.15.10 cache-busted import candidate; actual NPC play, save reload and two-client testing remain open.
 
 ## 2026-12-11 UTC — Ratlaw 3.15.8: Stable player identity and ownership
 

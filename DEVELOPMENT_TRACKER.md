@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.8 (candidate 3.15.9), continuing the Ratlaw 3.10.1 repository lineage. 3.15.6 adds a versioned save compatibility envelope on the existing local save key; 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.9 (candidate 3.15.10), continuing the Ratlaw 3.10.1 repository lineage. 3.15.6 adds a versioned save compatibility envelope on the existing local save key; 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -873,3 +873,14 @@ Exact layout and example lesson mechanics proposed; no new gameplay or browser a
 - Every NPC created through the existing `person()` builder receives a stable identity derived from its authored home-region ID, existing source seed and name. Its `homeRegionId` and `identityId` stay on the actor record, independent of its current district; collision fallbacks remain deterministic from authored spawn coordinates.
 - Conversation and relationship ledgers now use that stable identity. When an old `zone|name` record exists, it is copied to the new key on lookup and the legacy key remains intact; already-migrated stable progress is never replaced by an older alias. No quest rewards or NPC schedule behavior changed.
 - Identity tests cover stable IDs, runtime registration wiring, fallback inputs and preservation of legacy progress. This does not yet route NPCs to future venues, implement persistent schedules, or prove two-client actor state. Browser startup, WebGL gameplay and two-client verification remain open.
+
+
+## Stage A browser regression — Ratlaw 3.15.9
+
+- Actual browser verification found a startup failure: `identity-contract.js` was served from a cached earlier module that did not export `createNpcIdentity`. The page title rendered, but the park module failed before gameplay. This supersedes the prior candidate note; 3.15.9 is a published startup regression and must not be treated as playable acceptance.
+- No save migration or game interaction could run after that import error. Player progress was not intentionally modified by the failed startup. D00 remains open.
+
+## Stage B1 — 3.15.10 cache-safe module hotfix (candidate)
+
+- Candidate adds a version query to the identity module URL in both the page and save adapter so browsers fetch the matching export set instead of reusing the older cached module.
+- Source smoke and syntax checks pass. Public browser startup must be checked after deployment; gameplay, save/reload and two-client acceptance remain open until a WebGL-capable client is available.
