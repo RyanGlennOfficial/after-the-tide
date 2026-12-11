@@ -88,4 +88,4 @@ Apply [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) EXF-01–42
 
 ## Integrated expedition rewards and interfaces
 
-[PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) extends mission integrations: crew contacts and invitations, actual mission photography plus themed physical portrait booths at appropriate terminals/bases, gallery/scrapbook/room display, souvenir and mission patch models, accessible shared UI and future VR-compatible controls. [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) sequences reusable vehicle/mission/action interfaces before mass expedition content.
+[PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) extends mission integrations: crew contacts and invitations, actual mission photography plus themed physical portrait booths at appropriate terminals/bases, gallery/scrapbook/room display, souvenir and mission patch models, accessible shared UI and controls reusable within fictional in-game simulations. [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) sequences reusable vehicle/mission/action interfaces before mass expedition content.
