@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.17, continuing the Ratlaw 3.10.1 repository lineage. Versioned save compatibility, stable player/NPC identity, owner-scoped inventory stacks, quest/activity progress snapshots and an idempotent owner-scoped reward ledger for quests, quizzes, stamps and discoveries are present in the existing save boundary. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay, payout/reload and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.18, continuing the Ratlaw 3.10.1 repository lineage. Versioned save compatibility, stable player/NPC identity, owner-scoped inventory stacks, quest/activity progress snapshots and an idempotent owner-scoped reward ledger for quests, quizzes, stamps and discoveries are present in the existing save boundary. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay, payout/reload and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -923,3 +923,10 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 First-time discoveries for hidden rooms, letters and the existing rubber-duck Easter eggs now use stable discovery.<id>.reward owner-scoped claims. Existing reward amounts and items remain unchanged: a room grants $1 and its existing keepsake, a letter grants the field guide, and a duck grants its pin. The claim, wallet, inventory and discovery journal metadata are saved together. Existing saved discovery flags are not retroactively paid; a matching claim restores missing journal metadata without a duplicate payout, while a conflicting claim leaves new progress unchanged. Shared discovery visibility remains separate from each player’s personal reward ownership.
 
 The existing five walk-in rooms remain in place; the broader secret-location catalog and hidden-area acceptance are still open. Validation: embedded module syntax and focused reward-claim smoke checks pass. The live site displays the new version, but the cloud browser fails to create a WebGL context, so room/letter/Easter-egg play, save/reload and two-client co-op are untested. D00 remains active. Next priority: test in a WebGL-capable browser, then continue auditing remaining one-time awards.
+
+
+## 3.15.18 HTML document boundary cleanup
+
+Removed 297 KB of stale source text that followed the completed HTML document. The executable module, game features, player saves and all prior commits remain preserved; the extra text was parsed as page content and was not part of the running module. The startup smoke test now requires the HTML closing tags to be the end of the file.
+
+Validation: the live site displays 3.15.18 and the intro remains available. The cloud browser still cannot create a WebGL context, so gameplay, supported-browser rendering, saves and two-client co-op remain untested. D00 remains active; next priority is supported-browser gameplay acceptance and the remaining reward-path audit.
