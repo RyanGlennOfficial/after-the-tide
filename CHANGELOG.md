@@ -1,7 +1,7 @@
-## 2026-12-11 UTC — Ratlaw 3.15.7 candidate: Save payload validation
+## 2026-12-11 UTC — Ratlaw 3.15.7: Save payload validation
 
 - Hardened the new save adapter to require the existing finite, nonnegative wallet field in both legacy saves and schema-1 envelopes. Missing, nonnumeric, negative, malformed, unrecognized, and newer-schema records cannot be overwritten.
-- Validation: save-contract checks cover invalid wallet values in both formats; startup, world-graph, action-registry and save-contract suites pass, along with syntax and diff checks. The 3.15.6 canonical browser page was verified; this candidate still needs its own published-page check. WebGL gameplay, actual browser save/reload and two-client acceptance remain open.
+- Validation: save-contract checks cover invalid wallet values in both formats; startup, world-graph, action-registry and save-contract suites pass, along with syntax and diff checks. The canonical 3.15.7 title and startup diagnostic were verified in browser, but the browser cannot create a WebGL context. Gameplay, actual browser save/reload and two-client acceptance remain open.
 
 ## 2026-12-11 UTC — Ratlaw 3.15.6: Versioned save compatibility
 

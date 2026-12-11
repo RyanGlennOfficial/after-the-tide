@@ -113,6 +113,6 @@ The shared `world-graph.js` registry assigns stable IDs and spatial bounds to th
 `save-contract.js` wraps the existing `after-the-tide-life-v1` localStorage record with a schema-versioned envelope on subsequent writes. It reads legacy flat saves without mutation and refuses to overwrite invalid, unknown-format, or newer-schema records. The original payload and key are preserved. This is only an EXF-39/D02 compatibility boundary: no ownership separation, identity migration, atomic multiplayer transactions, export/recovery UI, or actual-browser reload acceptance is claimed. See `tests/save-contract-smoke.mjs` and the current tracker.
 
 
-## Runtime progress — 3.15.7 save payload validation hardening (candidate)
+## Runtime progress — 3.15.7 save payload validation hardening
 
 The `save-contract.js` compatibility adapter requires the existing game’s finite, nonnegative wallet field in legacy and schema-1 payloads. It rejects malformed, unrecognized, invalid-wallet, and newer-schema records so the runtime does not overwrite them. This remains a local compatibility boundary only; ownership migration, multiplayer save/reconnect and browser reload acceptance are outstanding.
