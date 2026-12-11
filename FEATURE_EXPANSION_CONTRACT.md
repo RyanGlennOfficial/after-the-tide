@@ -144,3 +144,8 @@ The 3.15.9 browser run showed that a cached identity module did not contain `cre
 ## Runtime progress — 3.15.13 owner-scoped quest reward claims
 
 `reward-transaction.js` issues an explicit `quest.<quest-id>.reward` claim key and returns an all-or-nothing wallet, bag, and ledger result. The existing quest completion path commits that result once, persists claims in `rewardClaims`, and records an owner-bound deterministic ledger snapshot in the save envelope. A duplicate claim returns no second credit or item; a previously recorded claim can reconcile a quest completion without paying again. Historical `completed` flags are not converted into claims, avoiding assumptions about old rewards. This advances D02 canonical reward IDs/idempotent transaction slices and connects to D04 quest completion. The separate photo-submission `photoLedger` behavior remains unchanged. No network authority, co-op disconnect-race guarantee, or actual browser payout/reload acceptance is claimed.
+
+
+## 3.15.14 quest completion startup hotfix
+
+The first live browser check of 3.15.13 found a cut-off `finishQuest` reward message that prevented the game module from parsing. The complete completion path and one-time owner-scoped reward transaction have been restored; the entrance bulletin now records both the 3.15.13 feature and this hotfix. The 3.15.13 failure remains in release history. Quest payout behavior and two-client play still require WebGL-capable clients.

@@ -905,3 +905,8 @@ Exact layout and example lesson mechanics proposed; no new gameplay or browser a
 - Added a deterministic owner-scoped reward ledger snapshot to the existing save envelope and persisted `rewardClaims` in both ordinary saves and the special photography payout write. Older flat saves and schema-1 envelopes without reward metadata remain readable and acquire a snapshot only on a normal subsequent save. Historical completed quest flags are not retroactively treated as reward claims.
 - Reward transaction, save, progress, inventory, identity, action, world-graph and startup smoke suites pass; module and embedded app syntax plus diff checks pass. Actual quest payout, reconnect/reload, photography payout regression and two-client behavior remain untested in a WebGL-capable browser.
 - D00 acceptance remains open. Next: run an existing save through live quest completion, duplicate/reconnect and photo submission paths in WebGL-capable browser clients; then extend the same explicit transaction boundary to other one-time rewards without merging incompatible legacy ledgers.
+
+
+## 3.15.14 quest completion startup hotfix
+
+The first live browser check of 3.15.13 found a cut-off `finishQuest` reward message that prevented the game module from parsing. The complete completion path and one-time owner-scoped reward transaction have been restored; the entrance bulletin now records both the 3.15.13 feature and this hotfix. The 3.15.13 failure remains in release history. Quest payout behavior and two-client play still require WebGL-capable clients.

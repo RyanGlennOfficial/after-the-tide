@@ -194,3 +194,8 @@ The save envelope now mirrors the existing stable completion IDs and active jour
 ## B1 idempotent quest payout transaction — 3.15.13
 
 Added the `reward-transaction.js` contract for explicit, stable quest reward IDs and owner-scoped claim records. The existing quest completion path now calculates currency and optional item rewards as a single transaction result; a committed quest claim can only be applied once, while an interrupted completion can be reconciled without paying twice. The old `completed[id]` map remains intact and continues to gate existing quests. Both the normal save writer and the photo payout writer preserve the new `rewardClaims` map. Older saves remain compatible and do not infer claims from historical completion flags. This is local player quest payout protection only; photography claims still use their existing `photoLedger`, and shared co-op reward authority, disconnect races and live browser payout/reload tests remain open.
+
+
+## 3.15.14 quest completion startup hotfix
+
+The first live browser check of 3.15.13 found a cut-off `finishQuest` reward message that prevented the game module from parsing. The complete completion path and one-time owner-scoped reward transaction have been restored; the entrance bulletin now records both the 3.15.13 feature and this hotfix. The 3.15.13 failure remains in release history. Quest payout behavior and two-client play still require WebGL-capable clients.

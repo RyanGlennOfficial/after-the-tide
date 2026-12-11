@@ -111,3 +111,8 @@ See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) f
 ## Runtime reward transaction — 3.15.13
 
 Existing quest completions now issue a one-time owner-scoped claim `quest.<quest-id>.reward`; currency and the optional catalog item are applied together by `reward-transaction.js`. Duplicate claims cannot reapply that payout, and a persisted claim can reconcile completion without a second grant. This covers the current quest `finishQuest` payout path only. Existing photo claims remain in `photoLedger`; other stamp, event, gift, adoption, and collection award paths require their own stable claim IDs and migration/audit before being moved. Contract smoke checks pass; actual browser claim, save/reload and two-client tests remain open.
+
+
+## 3.15.14 quest completion startup hotfix
+
+The first live browser check of 3.15.13 found a cut-off `finishQuest` reward message that prevented the game module from parsing. The complete completion path and one-time owner-scoped reward transaction have been restored; the entrance bulletin now records both the 3.15.13 feature and this hotfix. The 3.15.13 failure remains in release history. Quest payout behavior and two-client play still require WebGL-capable clients.
