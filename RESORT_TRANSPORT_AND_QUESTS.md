@@ -252,4 +252,4 @@ All planned concepts, not implemented. Cross-link overlapping previous quests an
 
 ## Integrated region packages and dependency sequence
 
-[DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) is the active implementation order. Apply [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) UX/IX and existing EXF coverage to each substantial expansion: distinct physical photo booths, photo challenges, souvenirs, quests, NPC contacts, transport/phone calendar, room displays and other applicable systems. Use shared controls/input and state for future XR; no disconnected showcase content or lost prior features.
+[DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) is the active implementation order. Apply [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) UX/IX and existing EXF coverage to each substantial expansion: distinct physical photo booths, photo challenges, souvenirs, quests, NPC contacts, transport/phone calendar, room displays and other applicable systems. Use shared controls/input and state for the fictional in-game VR venue; no disconnected showcase content or lost prior features.
