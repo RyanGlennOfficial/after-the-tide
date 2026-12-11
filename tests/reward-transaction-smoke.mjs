@@ -48,3 +48,11 @@ assert.equal(stampGrant.applied, true);
 assert.equal(stampGrant.wallet, 37);
 const repeatedStampGrant = applyRewardClaim({wallet: stampGrant.wallet, bag: stampGrant.bag, claims: stampGrant.claims, owner, claimId: 'stamp.stamp-0-0.reward', currency: 2, items: {}});
 assert.equal(repeatedStampGrant.reason, 'already-claimed');
+
+
+for (const [claimId, currency, items] of [['discovery.room-archive.reward', 1, {postcard: 1}], ['discovery.letter-willow.reward', 0, {guide: 1}], ['discovery.duck-east.reward', 0, {pin: 1}]]) {
+  const discovery = applyRewardClaim({wallet: 35, bag: {}, claims: {}, owner, claimId, currency, items});
+  assert.equal(discovery.applied, true, claimId);
+  const repeat = applyRewardClaim({wallet: discovery.wallet, bag: discovery.bag, claims: discovery.claims, owner, claimId, currency, items});
+  assert.equal(repeat.reason, 'already-claimed', claimId);
+}
