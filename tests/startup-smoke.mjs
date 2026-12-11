@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may follow the complete HTML document');
-assert.ok(html.includes('Desktop Park · 3.15.39'),'the canonical playable page identifies the current release');
+assert.ok(html.includes('Desktop Park · 3.15.40'),'the canonical playable page identifies the current release');
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');
@@ -14,6 +14,16 @@ assert.ok(moduleCode.includes("import {createNpcActivitySnapshot,readNpcActivity
 assert.ok(moduleCode.includes("import {resolveNpcDialogueLine} from './npc-dialogue-context.js?v=3.15.33';"),'the live module imports the versioned dialogue context resolver');
 assert.ok(moduleCode.includes("import {frameNpcDialogueLine} from './npc-dialogue-framing.js?v=3.15.38';"),'the live module imports the shared personality/activity/time/setting dialogue frame');
 assert.ok(moduleCode.includes("import {describeNpcActivity} from './npc-dialogue-activity.js?v=3.15.39';"),'NPC dialogue derives activity descriptions from a bounded reusable helper');
+assert.ok(moduleCode.includes("import {createDevTestSession} from './dev-test-session.js?v=3.15.40';"),'the DEVMENU uses an explicit ephemeral test-session contract');
+assert.match(moduleCode,/window\.addEventListener\('keydown',devCaptureEvent,true\)/,'the hidden code is captured before gameplay shortcuts');
+assert.match(moduleCode,/function saveLife\(\)\{if\(!devTestSession\.canWritePersistentData\(\)\)/,'normal saves are blocked for the full memory-only test session');
+assert.match(moduleCode,/function storePhoto\(p\)\{if\(devIsActive\(\)\|\|!photoDB\)return;/,'photo database writes are blocked in dev mode');
+assert.match(moduleCode,/function submitPhoto\(p\)\{if\(devIsActive\(\)\)/,'photo reward submissions are disabled in dev mode');
+assert.match(moduleCode,/async function netHost\(\)\{if\(devIsActive\(\)\)/,'a local test session cannot host a shared room');
+assert.match(moduleCode,/async function netJoin\(code\)\{if\(devIsActive\(\)\)/,'a local test session cannot join a shared room');
+assert.match(moduleCode,/let followId=devTestSession\.getState\(\)\.followActorId/,'the spectator camera follows an existing registered actor');
+assert.ok(moduleCode.includes('if(target<calendarTotal())'),'developer calendar tools reject backward time changes');
+
 assert.match(moduleCode,/function npcDialogueActivityName\(o,context\).*describeNpcActivity\(/,'work-routine dialogue uses the activity helper rather than an unsafe free variable');
 assert.ok(moduleCode.includes("import {resolvePresentationFrame} from './npc-presentation-dialogue.js?v=3.15.33';"),'the live module imports the contextual presentation dialogue adapter');
 assert.ok(moduleCode.includes("import {resolveKeeperEncounterLine} from './npc-encounter-dialogue.js?v=3.15.33';"),'the live module imports the contextual keeper encounter adapter');
