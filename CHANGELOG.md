@@ -211,3 +211,13 @@ Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear ca
 - Added saved custom bouquet choices and a matching hand-held 3D arrangement.
 - Added a timed Wildlands rain shower, animated rain, weather HUD, subtle overcast fog, synthesized water cues and a post-shower rainbow.
 - Discovered hidden rooms now appear in map search and map artwork; undiscovered rooms remain hidden.
+
+
+### 3.13.0 — Shared Visits, Secrets and Date-Night Direction
+
+- Reopened multiplayer development with two-person private rooms, peer-to-peer player-position sync and text chat.
+- Added four configured wildlife feeds to the physical camera-room monitors while visitors are inside.
+- Made undiscovered secret-room buildings stay hidden until approached and added one-time keepsakes to secret rooms, letters and rubber-duck easter eggs.
+- Reduced repeatable photo-collection cash rewards and added distinct pause, wish and secret-finding quest objectives.
+- Recorded the owner’s direction: Ratlaw is becoming a broad date-night attraction destination, with the zoo remaining its primary anchor.
+- Online behavior, actual streams, visuals and audio still need two-client and browser acceptance.
