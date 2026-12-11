@@ -199,8 +199,9 @@ export function createActivityReservationManager({ maxRecords = 512 } = {}) {
     return expired;
   }
 
-  function snapshot() {
-    return Object.freeze({ schema: 1, revision, reservations: Object.freeze([...reservations.values()].map(immutable)) });
+  function snapshot({ activeOnly = false } = {}) {
+    const records = [...reservations.values()].filter(record => !activeOnly || ACTIVE_STATES.has(record.state));
+    return Object.freeze({ schema: 1, revision, reservations: Object.freeze(records.map(immutable)) });
   }
 
   function applySnapshot(value) {

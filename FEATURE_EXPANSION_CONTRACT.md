@@ -177,3 +177,8 @@ The 3.15.25 deterministic planner now drives one existing Wildlands visitor’s 
 ## B2 forward-compatible actor decision foundation — 3.15.25
 
 The registry-backed deterministic planner adds an implementation slice for FC-01/FC-03 without narrowing FX-01–06 or the EXF-01–42 expansion matrix. It preserves dormant semantic preferences, resolves only genuinely runnable and route-eligible activity instances, normalizes context weights by activity category, and returns a safe idle result when content is absent. Venue count is a separate selection step and does not multiply category preference. Runtime actors, reservations, movement, shared authority, persistence and live acceptance remain open; future district coverage and all catalog entries stay required.
+
+
+## Shared actor-state integration checkpoint — 3.15.28
+
+The bounded B2 vertical slice carries one existing visitor's activity/venue/reservation state over the established host world channel, with guest-side local-planner suppression and position interpolation. It preserves shared identity and personal reward/save ownership; it does not reduce FX-01–06, EXF-01–42, IX-01–20 or any catalog coverage. Broader NPC schedules, future-region activation, real two-client lifecycle and the per-district integration gate remain outstanding.

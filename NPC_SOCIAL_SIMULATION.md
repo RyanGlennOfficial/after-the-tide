@@ -70,3 +70,8 @@ One pre-existing visitor routine now queries the shared planner on an hourly bou
 ## Implementation checkpoint — 3.15.23
 
 The venue registry distinguishes declared future activity capabilities from runnable handlers. The existing Lantern Stage requires a registered live-music handler and stage asset tag; missing handlers/assets and inaccessible or closed venues are not returned as executable matches. Synthetic Eddie preference data can reference planned bowling and mini-golf with no runtime venue, while the real current musician profile continues to match the existing stage. Weighted choice, safe fallback, reservation/travel, runtime Eddie behavior, cross-district movement and two-client actor state remain open. This checkpoint is partial FC-01 evidence; it does not reduce the full social, schedule or multiplayer acceptance requirements.
+
+
+## Related runtime checkpoint — 3.15.28
+
+A single existing Wildlands visitor with a flexible activity profile now provides an initial shared-actor-state slice: the host publishes its activity target, reservation and pose through the shared-world channel, while guests pause their local planner and follow the host pose. This does not implement social conversation, speaker reservation, item parity, shared NPC memory, relationship authority, full schedules, or NPC-to-NPC co-op activities described above. Those requirements and all acceptance steps remain in force; actual browser and two-client verification are outstanding.

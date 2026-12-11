@@ -36,6 +36,7 @@ assert.equal(manager.arrive(first.reservation.id, 603).ok, true, 'actors may arr
 assert.equal(manager.start(first.reservation.id, 603).reason, 'reservation-not-open');
 assert.equal(manager.start(first.reservation.id, 604).ok, true);
 assert.equal(manager.complete(first.reservation.id, 606).reservation.state, 'completed');
+assert.equal(manager.snapshot({ activeOnly: true }).reservations.some(record => record.id === first.reservation.id), false, 'network snapshots can omit terminal history');
 
 const unavailable = manager.reserve({
   actorId: 'npc.visitor.three', planningWindowId: 'park-day.2.hour.8', venueId: 'venue.wildlife.lookout',

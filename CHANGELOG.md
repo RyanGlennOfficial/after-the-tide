@@ -443,3 +443,11 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Existing show elapsed timers remain real-time and are not reinterpreted as simulated minutes in this slice; event duration, presentation timing, weather, hotel rest, reconnect and shared two-client acceptance remain open.
 - Eddie remains a documented illustrative profile only, not a required in-game NPC. FC preferences are generic and may apply to any NPC.
 - 16 calendar-contract smoke checks pass. The canonical page serves this version but the available browser cannot create a WebGL context, so actual time progression, saves and two-client behavior are untested.
+
+
+## Ratlaw 3.15.28 — Host-authoritative visitor activity snapshots
+
+- The existing shared-world channel now carries a validated revisioned activity record for the selected Wildlands visitor and the active reservation ledger snapshot. Guests apply host-owned activity, target, timing and reservation state, pause their local planner for that actor, and interpolate the actor's position and heading between snapshots.
+- Multiplayer exit resets guest-controlled routine and reservation state to prevent stale local reservations from affecting later offline/host play. Other NPC routines, personal rewards/saves, and existing world fields are preserved.
+- Added a standalone snapshot contract with bounded actor counts, stable-reference validation, atomic rejection of malformed/stale snapshots, and focused smoke coverage. No save migration.
+- Full repository smoke suites, startup/module syntax checks and whitespace checks pass. Canonical browser/WebGL movement and two-client behavior are not verified; this cloud environment cannot create a WebGL context.
