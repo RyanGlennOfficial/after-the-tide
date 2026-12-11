@@ -455,6 +455,6 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 
 ## Owner backlog addition — NPC dialogue context and district populations (2026-12-11)
 
-- Added permanent owner requirements LW-06/07 and NS-04/05: context-responsive dialogue across all NPC communication channels and appropriate living NPC populations in every developed district/attraction area.
+- Added permanent owner requirements LW-06/07 and NS-04/05: context-responsive dialogue across all NPC communication channels and appropriate living NPC populations in every developed district/attraction area. The entrance bulletin now identifies these as future roadmap scope, not shipped gameplay.
 - Scheduled reusable context and population foundations in Stage B3 and district-specific population/dialogue registration in Stages D/E. Added tracker rows R135/R136 and cross-references in the master design and handoff.
 - Backlog documentation only; no runtime behavior or acceptance is claimed. Existing NPC identities, authored dialogue, historical records and the full prior feature list remain preserved.
