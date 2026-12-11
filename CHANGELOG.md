@@ -1,8 +1,8 @@
-## 2026-12-11 UTC — Ratlaw 3.15.6: Versioned save compatibility (candidate)
+## 2026-12-11 UTC — Ratlaw 3.15.6: Versioned save compatibility
 
 - Added a versioned save envelope on the existing local save key. Legacy flat saves are read intact and migrate only on the next normal save; malformed, unrecognized and newer-schema data is protected from overwrite. The current payload, key and photo IndexedDB remain unchanged.
 - This is a D02/EXF-39 compatibility slice only. Personal/shared ownership separation, stable item/reward identity migration, cloud/co-op persistence, and save export/recovery remain open.
-- Validation: save-contract round-trip and preservation checks plus prior startup, world-graph and action-registry smoke checks; embedded module and shared-module syntax checks; `git diff --check`. Browser save/reload, actual gameplay and two-client acceptance remain unverified because the available cloud browser has WebGL disabled.
+- Validation: save-contract round-trip and preservation checks plus prior startup, world-graph and action-registry smoke checks; embedded module and shared-module syntax checks; `git diff --check`. The canonical website now serves 3.15.6. The browser startup diagnostic is verified, but WebGL gameplay, save/reload and two-client acceptance remain unverified because the available cloud browser has WebGL disabled.
 
 # Changelog — After the Tide
 

@@ -1,7 +1,7 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.5 (candidate 3.15.6)
+**Current published game:** Ratlaw 3.15.6
 **Current release status:** B1 versioned save compatibility envelope added on the legacy local save key; real WebGL gameplay and two-client acceptance remain open
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
@@ -163,6 +163,6 @@ The current eight district ramp paths are tagged `unverified` for accessibility 
 The existing desktop E interaction now routes through `action-registry.js` as the stable `world.interact` action. Its current target-selection and gameplay handler remain intact; contextual ownership is declared at dispatch. Phone and in-game simulation sources are accepted by the shared registry contract but their runtime adapters are not yet implemented. Continue the D00 browser acceptance lane and expand the action/identity/save contracts in dependency order.
 
 
-## B1 versioned save compatibility update — 3.15.6 candidate
+## B1 versioned save compatibility release — 3.15.6
 
 The existing local save key now accepts its legacy flat payload and writes a `ratlaw.save` schema-1 envelope on the next ordinary save. The adapter preserves the payload intact, and blocks writes when the stored record is malformed, unrecognized, or from a newer schema. This does not yet split personal/shared ownership, migrate stable item/reward identities, or provide cloud/shared multiplayer persistence. Source-level round-trip checks pass; browser reload and two-client verification remain open. Continue D00 acceptance and B1 identity/ownership/save integration in dependency order; do not reset or replace player saves.
