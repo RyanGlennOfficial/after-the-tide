@@ -645,3 +645,16 @@ Authority: [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). Existing sectio
 | NS-03 | Living independent social behavior | Partially implemented | Existing visitor routines and player affinity foundation; NPC relationship graph, conversations leading to activities, information propagation, bounded memory, accessible overhearing, performance and shared-room consistency pending. |
 
 Detailed proposed designs and example numeric stats are in the linked register. Documentation only; no new build, runtime testing or acceptance claimed.
+
+## Owner-approved large-scale secrets expansion
+
+See [SECRET_CATALOG.md](SECRET_CATALOG.md) (RS-001–300) and [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md). Preserve all existing requirements, HD candidate detail and SC/NG/SE entries. Owner has approved the broad framework and hundreds-of-secrets direction; detailed content designs remain proposals. Existing letter blocker is still active.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| RS-SYS-01 | Extensible discovery registry and authoring workflow | Not started (full framework) | Reusable typed definitions, stable IDs, validated world anchors, common interaction/reveal/ledger, safe optional failure, debug and regression tooling; migrate incrementally preserving saves. |
+| RS-SYS-02 | Hundreds of distinct functional secrets | Not started (new catalog) | RS-001–300 are individually enumerated planned concepts, not shipped content; reconcile overlaps with previous catalogs; implement in batches and record actual acceptance per ID. |
+| RS-SYS-03 | Continuous secret expansion without a fixed ceiling | Not started (formal workflow) | Add permanent IDs starting RS-301, validate data and links, preserve historical records, avoid repetitive filler, add secrets with new content; no player-facing total. |
+| RS-SYS-04 | Solo/co-op and discovery regression acceptance | Not started (full suite) | Verify actual browser paths, triggers, prompts, rewards, save/reload, two clients, reconnect, secrecy and old feature preservation. |
+
+Do not remove completed entries; update status and evidence in catalog or linked item-level status ledger. No code or runtime acceptance in this documentation pass.
