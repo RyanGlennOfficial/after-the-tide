@@ -136,3 +136,7 @@ MR01 mountain resort; MR02 polar research settlement; MR03 desert observatory an
 
 ## Delivery
 Audit and preserve existing source IDs, saves and doc history. Establish shared region/portal graph, vehicle, mission, pet/rig, time, quest and discovery registries. Vertical slices: expand existing lake; one companion from adoption to persistent follow/care; coastal pier/shore; working submarine mission and free exploration; first skytower floor and airport passenger flight; HQ public operations; hidden city entrance and lived neighborhood. Iterate without simultaneous rewrite. Use actual browser and two real clients; validate vehicle control/roles, ownership, reload, reconnect, safe return, NPC schedule and terrain, performance and feature preservation. No new gameplay inferred from this design.
+
+## Existing-feature expansion coverage
+
+[FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) applies EXF-01–42 to central lake, ocean, submarine, pets, hidden city, skytower, airport, HQ and future regions. Each substantial area needs relevant penny/stamp, camera/challenge, shops/merch, quest/NPC, transport, calendar, journal and other content, with documented N/A where unsuitable. No loss of original collections or symbolic adoptions; no farmable era clones. Preserve all earlier requirements.
