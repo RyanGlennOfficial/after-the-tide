@@ -98,7 +98,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 88 | Wishing Fountain | Partially implemented | 3.4 fountain interaction accepts private local written wish (120 characters), $1 coin toss, animated trajectory/splash cue, journal and persistent save (most recent 30). Scrapbook and real visual verification pending. |
 | 89 | Personalized Admission Tickets | Implemented but untested | 3.11.0 named day pass produces a branded personalized PNG with issue date and ticket ID; browser download not verified. |
 | 90 | Souvenir Photo Booths | Partially implemented | 3.6 two physical souvenir portrait booths (Ocean penguin and Observatory starlight), clone actual avatar with equipped cosmetics, three poses, three backdrops, three frames, optional caption, free preview and $3 saved JPEG. Existing photo storage and distinct filter, no research payout or multiplayer claim. Actual WebGL crop, visual quality and reload pending. |
-| 91 | Hidden Personal Messages | In development | Owner reports that the current letters fail in play and may be related to startup failure. 3.13.3 fixes child-object world coordinates for proximity/targeting, guarantees a fallback to occupied benches if a district has no empty seat, and catches setup errors so optional letter placement cannot abort park startup. Mock checks place all five letters and confirm district lookup and the one-time saved reward. Actual startup, prompt visibility, reading UI, visual placement and save reload remain unverified in a real browser; the exact owner error message is pending. |
+| 91 | Hidden Personal Messages | In development | 3.13.3 fixes child-object world coordinates for proximity/targeting, guarantees fallback placement in every district and preserves one-time saved rewards. Owner supplied `Uncaught ReferenceError: buildHiddenLettersSafe is not defined`; 3.13.4 fixes the missing function boundary that nested this helper outside module scope. Module syntax and helper-scope checks pass. Actual WebGL-enabled browser startup, prompts, reading UI, visual placement and save reload remain unverified; the available cloud browser has WebGL disabled. |
 | 92 | Jukeboxes and Music | Implemented but untested | 3.11.0 adds five physical, staffed district jukeboxes, four original synthesized instrumentals per cabinet, proximity-based playback and existing Music/master/mute controls. 3.11.0 also equips binoculars with a B-key magnified first-person wildlife view; actual browser visual acceptance remains outstanding. A T-key flashlight also equips a modeled hand prop and adjustable on/off spot light; browser light falloff remains unverified. Browser sound and placement remain unverified. |
 | 93 | Hanukkah Celebration | Implemented but untested | 3.11.0 seasonal Festival of Lights gathering appears during the Hebrew Hanukkah date window; modeled menorah, host, lighting sequence and synthesized cue. Browser rendering/audio pending. |
 | 94 | Scheduled Entertainment | Partially implemented | 3.2 keeper talks, diver, jazz plus 3.11.0 seasonal Hanukkah, fountain and fireworks events on the nightly schedule. Other events and browser acceptance remain. |
@@ -607,6 +607,20 @@ Candidate IDs J01–J10, NG-C01–02, NG-01–09, NG-T01–09 and SE-01–31 are
 4. Keep the expansion-ready map aligned to world routes and fit planned go-karts, more live music and future attractions into its connected graph.
 5. Continue two-client co-op verification and the remaining stream, secret, photo, quest, NPC and preservation acceptance work.
 
+## Ratlaw 3.13.4 — Hidden-letter startup scope fix (2026-12-11)
+
+- Fixed the owner-reported `Uncaught ReferenceError: buildHiddenLettersSafe is not defined`. A missing closing brace left the hidden-letter helpers nested inside `buildLivingWorld` even though startup calls them at module scope. The function now closes after district population; hidden-letter and secret-room builders are module-visible.
+- Retained the 3.13.3 world-coordinate interaction repair, all five district placements, setup-error containment, and first-read-only discovery reward.
+- Validation: embedded-module syntax, `git diff --check`, and a focused scope check for `buildHiddenLettersSafe` and `buildSecretRooms` pass. Live gameplay remains unverified: the cloud browser reports its WebGL renderer disabled by sandbox policy. Letter prompts/read/save, Mac/Windows gameplay and two-client testing remain open.
+
+### Next priorities
+
+1. Test the live site in a WebGL-enabled browser and verify hidden-letter prompts, reading, reward and reload persistence.
+2. Continue the expansion-ready park route redesign, then acceptance-test the new routes and map.
+3. Continue Mac/Windows and two-client acceptance; verify live Camera Room feeds and remaining co-op systems.
+4. Continue open secret, photo-income, varied-quest, NPC-life and preservation requirements.
+
+
 ## NPC social simulation owner expansion — December 10, 2026 (owner local date)
 
 Authority: [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). Existing sections 62, 63 and 69 remain in force; reconcile overlaps rather than claiming implementation from player-NPC dialogue.
@@ -618,19 +632,3 @@ Authority: [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). Existing sectio
 | NS-03 | Living independent social behavior | Partially implemented | Existing visitor routines and player affinity foundation; NPC relationship graph, conversations leading to activities, information propagation, bounded memory, accessible overhearing, performance and shared-room consistency pending. |
 
 Detailed proposed designs and example numeric stats are in the linked register. Documentation only; no new build, runtime testing or acceptance claimed.
-
-## Proposed discovery framework backlog
-
-See [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md). The existing hidden-letter requirement and blocker retain their current status; the following candidate tasks are not yet individually approved or implemented. Record item-level acceptance if promoted.
-
-| ID | Candidate | Status |
-|---|---|---|
-| HD-01 | Common discovery registry and interaction architecture | Proposed / not started |
-| HD-02 | Migrate and validate existing letters without losing IDs, saves or rewards | Proposed migration; existing repair remains active |
-| HD-03 | Reusable tool/context-based discovery mechanics | Proposed / not started |
-| HD-04 | Secret visibility and branching puzzle state | Proposed / not started |
-| HD-05 | Reward ledger and discovery keepsakes integration | Proposed / audit pending |
-| HD-06 | Personal/shared/cooperative discovery and partner gifts | Proposed / not started |
-| HD-07 | Developer-only discovery diagnostics and browser acceptance | Proposed / not started |
-
-HD-E01–15 example discoveries are preserved in the linked design; do not remove older requirements or mark proposed content playable.

@@ -1,5 +1,11 @@
 # Changelog — After the Tide
 
+## 2026-12-11 — Ratlaw 3.13.4 working pass: Hidden-letter startup scope fix
+
+- Fixed `Uncaught ReferenceError: buildHiddenLettersSafe is not defined`. A missing closing brace had nested the helper inside `buildLivingWorld`, while the startup sequence called it at module scope. The builder is now module-visible; hidden letters can proceed through startup.
+- Preserved 3.13.3 letter placement, world-coordinate targeting and one-time discovery rewards.
+- Validation: module syntax, scope check, and `git diff --check` pass. Cloud-browser gameplay remains unverified because WebGL is disabled in its sandbox; Mac/Windows and two-client acceptance remain open.
+
 ## 2026-12-11 — Ratlaw 3.13.3 working pass: Connected routes and hidden letters
 
 - Added paired east/west gates and sloped connecting paths at all four district joins while preserving the continuous central route. The visitor map now shows those eight connections and labels current ground, lower gallery, cavern and hilltop changes. Full internal loops, separate vertical floors and accessible alternatives remain in development.

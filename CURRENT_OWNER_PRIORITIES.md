@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-11  
 **Current published game:** Ratlaw 3.13.0
-**Latest working build:** Ratlaw 3.13.3 (browser-first package; direct-file opening remains unverified here)
+**Latest working build:** Ratlaw 3.13.4 (browser-first package; direct-file opening remains unverified here)
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -78,14 +78,10 @@ Read [LIVING_WORLD_EXPANSION.md](LIVING_WORLD_EXPANSION.md) at the beginning of 
 
 Read [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) every development session. SC-01–SC-04 are active owner requirements: exclusively Jewish holiday-themed seasonal content (neutral weather/seasons allowed); extensive genuinely hidden, rewarding secrets and Easter eggs; an optional dark fictional park conspiracy; and an X-Files-inspired alien investigation quest with functional flashlights and two original believer/skeptic detectives with fixed outfits. Preserve existing flashlight/camera, real livestreams, solo/co-op and NPC item parity. No non-Jewish holiday events. The proposed Project Nightglass narrative, character names, clues, equipment and festival catalog are creative candidates; retain and refine without claiming implementation.
 
-## Owner-reported blocker — hidden letters (December 11, 2026)
+## Owner-reported blocker — hidden-letter startup error (December 11, 2026)
 
-The owner reports that hidden letters do not work in play and that a related error prevents the game from opening. The exact error text is not yet available. The 3.13.3 pass repairs the clear code-level cause found: letters sit under bench objects, but interaction distance was using their local child coordinates. Letter setup errors are now logged and caught so this optional feature cannot prevent the park from starting; all five districts have a bench fallback. Real browser startup and letter interaction still need verification. If the reported startup error persists, use its exact console/on-screen message to identify any remaining cause rather than treating the guard as proof it is resolved.
+The owner supplied the exact error: `Uncaught ReferenceError: buildHiddenLettersSafe is not defined`. The cause was a missing closing brace after `buildLivingWorld`: the hidden-letter helpers (and adjacent builders) were accidentally nested inside that function, while startup called them at module scope. Ratlaw 3.13.4 moves the function boundary to the end of district population, making `buildHiddenLettersSafe` and `buildSecretRooms` visible to startup. Ratlaw 3.13.3's world-coordinate targeting, five-district fallback placement and per-letter reward handling remain. The cloud browser separately reports WebGL disabled in its sandbox; real startup, prompts, reading and save reload still need testing in a WebGL-enabled desktop browser.
 
 ## Owner update — autonomous NPC social simulation (December 10, 2026, owner local date)
 
 Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md) each session. NS-01–NS-03 require autonomous NPC-to-NPC conversations among both handcrafted and procedural characters (all pairing types), integrated personality attributes, items and outfits influencing interactions, and living behavior independent of the player. Extend existing dialogue, routines, relationships and NPC information networks; preserve all player/NPC interactions, item parity, authored wardrobes, solo and coherent co-op. Detailed stat values, needs, rumor and social activity mechanics in the register are proposed designs, not shipped features.
-
-## Discovery framework proposal
-
-Read [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) for the proposed reusable hidden-object, letter, evidence, puzzle and discovery architecture. The current hidden-letter blocker and real-browser verification remain urgent; do not postpone repairs until the broader framework exists. Preserve all existing secret IDs, rewards, saves and earlier requirements. Proposed HD-01–07 and examples are backlog candidates, not proof of implementation or individually approved new requirements.
