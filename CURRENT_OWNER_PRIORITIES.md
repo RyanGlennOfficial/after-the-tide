@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.19
-**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, and keeper hand-back encounters. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
+**Current published game:** Ratlaw 3.15.20
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, and penny collection completion bonuses. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -222,3 +222,8 @@ The canonical page now ends at its first complete HTML document boundary; stale 
 ## Ratlaw 3.15.19 — keeper encounter payout integrity
 
 The five original ambassador encounters now route their existing first-completion $3 and badge reward through the owner-scoped reward ledger. Stable encounter claim IDs prevent duplicate payouts and allow the pre-existing completion record to be reconciled from a matching claim. Existing completed encounters are not paid retroactively, and keeper return behavior remains in place. Browser encounter play, save/reload and two-client verification remain open under D00.
+
+
+## Ratlaw 3.15.20 — penny completion bonus integrity
+
+The original pressed-penny designs and regional ($25), original-set ($100), and expansion-set ($20) bonuses remain unchanged. Each completion bonus now uses its own personal reward claim. Existing saved `pennyAwards` flags stay intact, with no retroactive payouts; duplicate claims can restore a missing flag without paying twice. Browser and two-client acceptance remain open.
