@@ -113,3 +113,7 @@ Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). NS-01–NS-03 extend 
 ## Resort transportation and quest expansion
 
 [RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md) adds active RX-01–06 and initial proposed TR-01–25, GX-01–25 and QX-001–100 catalogs. Reuse existing arrivals/parking, rides and quests; own-car departure ends active play, scheduled tram and controllable modes connect expanding vertical districts, NPCs actually ride and all future content participates in shared calendar and quest systems. Preserve all prior proposals and features.
+
+## Further owner world expansion
+
+[MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), and [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) record all owner-requested megaregions, actual pet companions, controllable submarine missions and rare time-machine region layers. Additional expedition and era concepts are proposed. Extend NPC/item parity, schedules, regional pets, quests, secrets and actual solo/co-op; no prior feature removal.
