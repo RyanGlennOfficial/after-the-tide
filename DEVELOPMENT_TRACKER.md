@@ -1195,3 +1195,18 @@ All 20 repository smoke suites pass, including new framing coverage, inline modu
 - Added pure-function cases for task mapping, known/unknown venues, travel secrecy, waiting, roles, services, presentations and keeper handling, plus a startup integration assertion. All 21 `tests/*.mjs` suites pass, including helper cases and startup wiring; module/inline-script syntax checks and `git diff --check` also pass. The canonical page has not yet been live-verified. WebGL startup and two-client dialogue remain unverified.
 
 Next: continue R135 channel coverage (NPC-to-NPC, broader ambient, and phone dialogue) while keeping the anchor repair and current browser startup acceptance open; connect R136 presence to movement only after a route-following slice can be validated.
+
+## HIGH PRIORITY — Owner developer testing console
+
+Authority: [DEVELOPER_TEST_MODE.md](DEVELOPER_TEST_MODE.md). December 11 owner directive. P0 first usable slice immediately after urgent startup repair, before broader NPC rollout; P1 incremental extension. No implementation yet claimed.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| DEV-01 | Hidden DEVMENU activation and isolated test state | Not started (P0) | Code sequence, labeled session, save namespace isolation, exit and normal-room mutation rejection. |
+| DEV-02 | Exact clock/calendar and event control | Not started (P0) | Time/day set, skip, freeze, event reconciliation and safe test reset. |
+| DEV-03 | Whole simulation speed and pause/step | Not started (P0) | Scale actual actor movement and timers with bounded stepping; restore normal rate, preserve real media/network. |
+| DEV-04 | Generic live NPC inspector | Not started (P0) | Roster, actual schedule and activity, preferences, route/reservation, dialogue, diagnostics; label incomplete fields. |
+| DEV-05 | Lock-on spectator and dev navigation | Not started (P0 follow; additional navigation P1) | Follow selected actor, independent camera, safe exit, cross-scene where supported, overlays and anchor shortcuts. |
+| DEV-06 | Reusable feature scenario harness | Not started (P1 incremental) | Register actual test scenarios per system; isolated test currency/items/quests/transport/events and failures. |
+| DEV-07 | Diagnostic logs, coverage and reports | Not started (P1 incremental) | Build, timing, actors, registry, performance, errors, saves, network, actual acceptance and export. |
+| DEV-08 | Priority and ongoing acceptance | Not started (P0) | Deliver first slice then speed/follow/inspector if split, extend with new systems, real browser and private dev co-op tests; preserve D00 and normal play. |
