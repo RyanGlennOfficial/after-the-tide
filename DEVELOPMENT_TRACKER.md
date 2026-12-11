@@ -544,3 +544,16 @@ Authority: [LIVING_WORLD_EXPANSION.md](LIVING_WORLD_EXPANSION.md) sections A and
 | LW-05 | Large functional long-distance date destination | Partially implemented | Existing zoo and rides remain; broaden playable attractions, performances, social activities and mini-games, with real solo/co-op and NPC use; test real browser and two actual clients. |
 
 Proposed backlog D01–D07, A01–A12, C01–C14, P01–P12 and R01–R06 is preserved in LIVING_WORLD_EXPANSION.md, separately from owner-approved requirements. Individually review and promote candidates to implementation rows as authorized; reconcile duplicates with current tracker. Documentation only; no gameplay release or new acceptance claimed.
+
+## Jewish seasonal policy and Nightglass mystery — December 10, 2026 (owner local date)
+
+Authority: [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md). New rows supplement existing requirements, not a new build.
+
+| ID | Requirement | Status | Remaining acceptance |
+|---|---|---|---|
+| SC-01 | Exclusively Jewish holiday-themed seasonal content | Partially implemented | Existing Hanukkah event untested in real browser; audit non-Jewish seasonal content, Hebrew-calendar/sunset accuracy, proposed Jewish festival mechanics and neutral weather distinction. |
+| SC-02 | Genuinely hidden Easter eggs and layered secrets | Partially implemented | Existing secret concepts/props are foundation; audit map spoiler leakage, implement varied concealed discoveries and meaningful one-time rewards, verify persistence and solo/co-op. |
+| SC-03 | Optional dark fictional institutional conspiracy | Not started (new directive) | Design coherent clue chain, scattered fictional anomalies, hidden research spaces, original lore, fair discovery and nonintrusive opt-in progression. |
+| SC-04 | Two original detectives and playable alien investigation | Not started (questline) | Reuse existing flashlight and camera; implement detective assets, investigations, evidence tools, NPC parity, solo solution, co-op roles, accessibility and actual two-client tests. |
+
+Candidate IDs J01–J10, NG-C01–02, NG-01–09, NG-T01–09 and SE-01–31 are documented in the linked register, not individually approved or playable. Reconcile overlapping existing entries; maintain item-level status as approved and built.
