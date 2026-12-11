@@ -101,3 +101,7 @@ Parking and admission extend south of the Wildlands; entrance guide and admissio
 ## Proposed internal lore — Project Nightglass
 
 The owner requires a fictional dark conspiracy beneath the otherwise welcoming park, with genuinely hidden clues and an X-Files-inspired alien investigation. Proposed working lore: founder records conflict with hidden research, unexplained radio transmissions and unusual simulated events; two original detectives, provisional names Elias Fox and Audrey Vale, have contrasting believer/skeptic perspectives and fixed signature outfits. See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) for the spoiler-sensitive proposed story and candidate encounters. No lore is proof of implementation, and the fictional conspiracy must be separate from Jewish celebrations and actual livestream content. Seasonal holiday celebrations are exclusively Jewish; ordinary weather and natural seasons remain.
+
+## NPC social simulation design reference
+
+[NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md) specifies autonomous social behavior and proposed personality/relationship examples. Named cast keep authored identities, outfits, interests and lore; everyday guests generate profiles and can interact with anyone contextually. Do not canonize illustrative trait numbers or example relationships without review. Track fictional rumor sources and Nightglass disclosure restrictions; preserve existing lore.
