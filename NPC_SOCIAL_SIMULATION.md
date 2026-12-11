@@ -40,3 +40,7 @@ Integrate [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) with charac
 ## Mandatory persistent lives and departures
 
 [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md) defines PL-01–07. Every regular NPC has actual daily/weekly actions, off-duty leisure, meals, sleep and presence windows; ordinary arrivals and departures via parking/cars; rare event-only exception with special authored entry/exit, including helicopter and cartoon pit return. Social plans, wardrobe, items, relationships and memories influence actual activity choices and persist across departures. No duplicate actors or forced visible teleporting.
+
+## Graphical smartphone and NPC communication
+
+[PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) adds schedule/relationship-driven fictional NPC contacts, calls/texts, invitations and actual consequences; NPCs use phones or period-appropriate alternatives, with private player ownership, opt-in contact, quiet mode, no real-world calls and no spam. Use shared action/identity/event services; [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) establishes dependencies before content expansion.
