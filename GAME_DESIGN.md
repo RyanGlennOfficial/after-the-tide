@@ -7285,3 +7285,8 @@ The shared ordinary-conversation panel now frames unmatched NPC lines with curre
 ## DEVMENU implementation checkpoint — 3.15.40 candidate
 
 The first hidden developer console slice provides memory-only local testing, forward-only exact park calendar/event controls, diagnostics from existing live NPC runtime fields and same-scene NPC follow. Normal persistence/photo/network writes are blocked during the session. This is partial: calendar freeze does not freeze actors or timers; whole-world speed/pause/step, a separate persistent test namespace, full weekly schedules, reverse-time restore, feature harness and P1 diagnostics remain outstanding. See `DEVELOPER_TEST_MODE.md` and `DEVELOPMENT_TRACKER.md`; do not infer browser or co-op acceptance from smoke tests.
+
+
+## DEVMENU movement input fix — 3.15.41 candidate
+
+The hidden code recognizer observes the initial `D` without preventing ordinary game input. Additional activation characters remain buffered; failed sequence fragments are replayed. This addresses a real movement-input regression without changing save or gameplay state. Live WebGL interaction remains unverified.
