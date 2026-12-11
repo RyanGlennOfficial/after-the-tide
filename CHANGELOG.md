@@ -1,3 +1,9 @@
+## 2026-12-11 UTC — Ratlaw 3.15.45: Coarse offscreen NPC route continuity
+
+- Existing single-player NPCs now keep progressing along their already-authored local route points when the player explores another district. Offscreen steps run every 0.25 simulated seconds; the NPC currently under developer follow updates at each simulation step, including basic walking motion. Existing routine selection, reservation and work timers now run for all built districts in solo play.
+- Active player-escort quests remain in place until the player returns, and offscreen simulation pauses during a multiplayer visit to avoid unsynchronized guest movement. No schedules, activities, cross-district routes, or new actor behavior are invented. Full daily/weekly lives and co-op actor synchronization remain open.
+- Embedded-module syntax validation and diff checks pass. The full smoke suite was not run for this slice. Browser/WebGL behavior and two-client acceptance remain unverified in the available browser.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.43 source integrity repair
 
 - Recovered the missing middle of the large inline game module from its intact 3.15.42 ancestor while preserving the 3.15.43 developer-console changes. The live startup error was caused by a literal truncation marker in the checked-in JavaScript source.

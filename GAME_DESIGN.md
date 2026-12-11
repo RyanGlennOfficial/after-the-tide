@@ -7300,3 +7300,8 @@ The existing NPC inspector now supports arrow-key cycling across registered acto
 ## DEVMENU simulation clock checkpoint — 3.15.43 candidate
 
 The local offline developer console now offers pause, 0.25×, 0.5×, 1×, 2×, 5× and 10× simulation rates and a single 25 ms paused step. A bounded fixed-step clock currently scales the park clock, player movement, loaded-district NPC routines/movement, event activity and supported local timers. The renderer, camera/UI responsiveness, media streams and network services remain real-time. This is a test-only candidate; full offscreen NPC schedules, co-op simulation speed, legacy timer/animation audit and actual WebGL/two-client acceptance remain outstanding. No existing gameplay feature or feature catalog is removed or considered complete by this checkpoint.
+
+
+## Coarse offscreen NPC route checkpoint — 3.15.45 (partial)
+
+Already-authored local routes and routine timers continue in single-player for NPCs outside the current player district. Offscreen route advancement is bounded and low-frequency; the selected followed NPC advances at the normal simulation step. Active player-escort quest actors wait until the player returns. Multiplayer skips these offscreen updates while full actor authority is absent. This is not full NPC schedule/life simulation, does not create new routes or destinations, and does not complete any NPC or district acceptance requirements.

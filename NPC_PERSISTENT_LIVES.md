@@ -114,3 +114,8 @@ A second owner screenshot showed the remaining bounded-presence startup error at
 ## 3.15.38 — Stable character voice and live conversation location
 
 NPC personality is now captured once when the actor is constructed, so a future district move will not silently change their voice. Ordinary conversation builds its context from the actor’s current coordinates and the shared world-graph region registry, not only their original home district. Unmatched authored lines receive a daypart-, setting-, activity- and personality-aware frame, with original text preserved. This prepares the dialogue/person identity foundation for future movement; current actors still do not physically travel between districts, persist current location, or synchronize presence with multiplayer.
+
+
+## Coarse offscreen route continuity — 3.15.45 (partial)
+
+In single-player, existing NPCs in another built district continue their already-authored local waypoint route, and the existing routine planner/timers continue to run. Updates are low-frequency for offscreen characters and full-step for the NPC currently followed by DEVMENU. Active escort quest actors wait for the player. Multiplayer pauses this offscreen movement because the full NPC roster is not synchronized. This does not implement the PL-01 schedule registry or the PL-02 full daily-life behavior; meals, sleep, arrival/departure, needs/stats, transport, persistent schedule history and cross-district travel remain open. No character receives invented schedule data.
