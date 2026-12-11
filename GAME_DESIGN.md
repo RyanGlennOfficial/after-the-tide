@@ -7253,3 +7253,7 @@ The owner’s later A–F roadmap supersedes older sequencing language where it 
 ### 3.15.33 implementation note — keeper dialogue
 
 The five existing keeper ambassador interactions now select contextual hold and hand-back wording through the shared dialogue layer. Existing original lines, encounter IDs, handling rules, rewards and save progress remain intact. This is partial dialogue coverage under LW-07/R135; consult the current tracker and roadmap for open acceptance.
+
+### 3.15.34 implementation note — future-ready NPC population
+
+Existing NPCs now register with a reusable profile and eligibility service tied to the shared world graph. New connected public regions can query compatible earlier visitor, staff and performer profiles by role while preserving stable identity and home region. This does not physically spawn or move actors and does not complete LW-06/NS-05; see the tracker for remaining presence lifecycle, district coverage and co-op acceptance.

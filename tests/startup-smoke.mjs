@@ -13,6 +13,9 @@ assert.ok(moduleCode.includes("import {createNpcActivitySnapshot,readNpcActivity
 assert.ok(moduleCode.includes("import {resolveNpcDialogueLine} from './npc-dialogue-context.js?v=3.15.33';"),'the live module imports the versioned dialogue context resolver');
 assert.ok(moduleCode.includes("import {resolvePresentationFrame} from './npc-presentation-dialogue.js?v=3.15.33';"),'the live module imports the contextual presentation dialogue adapter');
 assert.ok(moduleCode.includes("import {resolveKeeperEncounterLine} from './npc-encounter-dialogue.js?v=3.15.33';"),'the live module imports the contextual keeper encounter adapter');
+assert.ok(moduleCode.includes("import {createNpcPopulationRegistry} from './npc-population.js?v=3.15.34';"),'the live module imports the reusable NPC population registry');
+assert.ok(moduleCode.includes('npcPopulation.registerActor({id:o.identityId,homeRegionId:o.homeRegionId,kind,roles,mobilityPolicy:'), 'existing stable NPCs register population profiles');
+assert.ok(moduleCode.includes('npcPopulation.eligibleActors(zones[o.zone].id'), 'runtime validates registered NPCs against their existing home districts');
 assert.ok(moduleCode.includes("channel:'player-encounter',eventId:o.id,activityId:'animal.ambassador.encounter',activityState:phase"),'keeper interaction dialogue carries its current encounter context');
 assert.ok(moduleCode.includes('frame=resolvePresentationFrame({actorId:actor.identityId,context,placeName:zones[ev.zone].name})'),'scheduled keeper facts use the contextual presentation adapter');
 assert.match(moduleCode,/function npcDialogueLine\(o,lineIndex,fallback\)/,'NPC dialogue uses a shared context adapter');

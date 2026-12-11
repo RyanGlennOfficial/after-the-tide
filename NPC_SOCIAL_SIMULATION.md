@@ -108,3 +108,7 @@ The five existing keeper presentations now prepend a short authored introduction
 ## NS-04 implementation checkpoint — 3.15.33 (keeper care encounters)
 
 The five current ambassador keeper interactions now resolve hold offers and held-animal return requests by stable actor/encounter, speaker role and personality, interaction phase, park daypart and district/setting. Original lines remain safe fallback and all existing hold, return, reward and save behavior is preserved. Focused and repository smoke checks pass; WebGL, persistent-save and two-client acceptance remain open. Broader dialogue-channel coverage and NS-05 district population remain incomplete.
+
+## NS-05 implementation checkpoint — 3.15.34 (population eligibility contract)
+
+Every existing park-built NPC now registers a stable population profile with kind, home region, public roles, connected-public mobility, era boundaries and optional weekday/time availability. A newly registered connected public region can query earlier actors by role without rewriting their identity, while secret locations stay filtered unless granted explicitly. Candidate queries allow current instances to be excluded and remain deterministic. This establishes part of the B3 spawn/population interface only: no visible spawning, actual cross-region route travel, persistent schedule, crowd budget policy or two-client authority is implemented. NS-05 acceptance remains open.

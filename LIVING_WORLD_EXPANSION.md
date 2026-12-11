@@ -156,3 +156,7 @@ Contextual dialogue now also frames the five existing scheduled keeper presentat
 ## LW-07 implementation checkpoint — 3.15.33 (keeper encounter dialogue)
 
 The existing keeper animal-care offer and held-animal return request now use context-filtered authored lines based on keeper identity/role/personality, encounter activity phase, park time and place. Original dialogue is a safe fallback and animal handling, completion, reward and persistence outcomes remain unchanged. This is a limited encounter slice; full dialogue coverage, browser/co-op acceptance and LW-06 population work remain open.
+
+## LW-06 implementation checkpoint — 3.15.34 (population eligibility foundation)
+
+`npc-population.js` now registers every existing actor built by the park’s human NPC factory using the actor’s stable identity and unchanged authored home region. Profiles include public role capabilities, connected-public mobility, compatible era access and optional weekly availability. Connected public regions registered in the shared graph later can query already-authored visitor, keeper/staff and performer profiles without actor-definition edits; secret areas remain excluded unless explicitly authorized. Home-region eligibility is checked at registration. This is a population contract, not dynamic visible spawning or travel: no new people, density target, anchor placement, departure/return persistence or shared actor authority is claimed. LW-06 remains partial and district-by-district population remains required.
