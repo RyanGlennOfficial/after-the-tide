@@ -3,7 +3,7 @@
 - Added a registry-backed planner that validates actor preference profiles, filters choices to enabled activities with compatible open venues and connected routes, normalizes weekday/weekend preference weights across eligible activity categories, and uses a shared world seed plus stable actor/planning-window IDs for reproducible choices across clients.
 - Activity type is selected independently from venue instances, so registering another bowling alley does not multiply bowling's preference weight. Valid future preferences remain dormant until matching runnable content exists. No eligible positive-weight activity returns a safe idle decision; invalid undeclared IDs are reported.
 - This is a B2 decision contract and integration slice, not a live NPC schedule: movement, reservations, travel buffers, action execution, authoritative network state and profile persistence are still open. The existing park routines and saves are unchanged.
-- Focused activity decision and venue registry smoke checks pass. The canonical 3.15.24 browser page confirms the clock HUD and version, but cannot create a WebGL context; 3.15.25 gameplay, save/reload and two-client runtime behavior remain untested pending deployment and a capable browser.
+- All 11 repository smoke suites pass, including the 14-check activity planner and existing venue registry suite; module/startup syntax and `git diff --check` pass. The canonical Pages site now serves 3.15.25 and its title/intro are browser-verified. The browser still cannot create a WebGL context, so in-world planner behavior, save/reload and two-client runtime behavior remain untested.
 
 ## 2026-12-11 UTC — Ratlaw 3.15.11: Owner-scoped inventory stacks
 
