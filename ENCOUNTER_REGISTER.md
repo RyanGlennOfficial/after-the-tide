@@ -133,3 +133,8 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 | Rubber-duck Easter egg | discovery.<egg-id>.reward | One existing pin | Existing discovery records receive no retroactive payout; play, persistence, and co-op untested |
 
 The world-level multiplayer discovery remains shared while each reward claim is personal to its owner. No entries or historical reward definitions were removed.
+
+
+## Ratlaw 3.15.19 — ambassador payout transaction
+
+The five registered `keeper-0`–`keeper-4` ambassador encounters retain their original talk → hold the animal → return it to the keeper flow and $3 + badge first-completion reward. Payouts now use the player's stable personal claim `encounter.<keeper-id>.reward`. A duplicate matching claim reconciles the existing completion flag without paying twice; a conflicting claim does not create progress or pay out. Historical completed flags are left intact and do not receive retroactive claims. The reward-transaction smoke suite covers one keeper claim and replay. Real interaction, save/reload and two-client acceptance remain open because the available browser cannot create a WebGL context.
