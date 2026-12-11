@@ -89,3 +89,7 @@ All unimplemented unless separately verified in tracker. No exact public map mar
 
 ## Acceptance and sequencing
 Maintain original working build, reconcile existing encounter and asset registers, and track all SC requirements separately. Start by auditing seasonal references/timing and secret marker leakage, then implement reusable evidence/clue, hidden entrance and shared quest infrastructure. Add detectives, equip/animation parity and a small playable end-to-end case, then expand chapters and scattered clues. Test actual browser rendering, paths, flashlight beams, NPC behavior, camera and radio interactions, persistence/reward deduplication, solo completion and two actual clients including disconnect/reconnect. Do not claim documentation, mock screenshots or lore entries are playable. Preserve existing camera-room real stream requirements and avoid paid services without owner approval.
+
+## Proposed reusable discovery architecture
+
+[DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) proposes common clue objects, hidden entrance logic, evidence and reward state, tool-based interaction, co-op ownership, and developer diagnostics. Retain all SC/NG/SE/J requirements and candidates; new HD-E01–15 examples supplement the existing catalog. Existing hidden-letter repair must not be deferred.
