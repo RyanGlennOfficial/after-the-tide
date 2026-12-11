@@ -85,3 +85,7 @@ The owner reports that hidden letters do not work in play and that a related err
 ## Owner update — autonomous NPC social simulation (December 10, 2026, owner local date)
 
 Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md) each session. NS-01–NS-03 require autonomous NPC-to-NPC conversations among both handcrafted and procedural characters (all pairing types), integrated personality attributes, items and outfits influencing interactions, and living behavior independent of the player. Extend existing dialogue, routines, relationships and NPC information networks; preserve all player/NPC interactions, item parity, authored wardrobes, solo and coherent co-op. Detailed stat values, needs, rumor and social activity mechanics in the register are proposed designs, not shipped features.
+
+## Discovery framework proposal
+
+Read [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) for the proposed reusable hidden-object, letter, evidence, puzzle and discovery architecture. The current hidden-letter blocker and real-browser verification remain urgent; do not postpone repairs until the broader framework exists. Preserve all existing secret IDs, rewards, saves and earlier requirements. Proposed HD-01–07 and examples are backlog candidates, not proof of implementation or individually approved new requirements.
