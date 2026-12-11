@@ -658,3 +658,18 @@ See [SECRET_CATALOG.md](SECRET_CATALOG.md) (RS-001–300) and [DISCOVERY_SYSTEM.
 | RS-SYS-04 | Solo/co-op and discovery regression acceptance | Not started (full suite) | Verify actual browser paths, triggers, prompts, rewards, save/reload, two clients, reconnect, secrecy and old feature preservation. |
 
 Do not remove completed entries; update status and evidence in catalog or linked item-level status ledger. No code or runtime acceptance in this documentation pass.
+
+## Owner-approved continuous day/night, weekly calendar and hotel expansion
+
+Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Original sections 27–30, R51 and related event/weather/multiplayer rows remain historical and track existing code; the geographic time dependency and permanent finale are superseded, not deleted. All existing events and gameplay preserved. Source inspection only; no new implementation.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| TC-01 | Continuous repeating day/night and weekday/week | Not started (new clock model) | Replace geographic clock dependency, preserve route progress, approximately 60 real minutes/day, absolute clock save/migration, rollover, lighting and HUD. |
+| TC-02 | Time-specific events, characters, encounters, quests, secrets | Partially implemented (old time predicates only) | Recurring predicates, day/night/weekday windows, fair reavailability, no permanent misses, hidden disclosure. |
+| TC-03 | Rotating weekly stages, performers, staff, rides and operations | Partially implemented (existing one-time shows and staff routines) | Recurrence/occurrence IDs, venues/actors, weekly schedules, physical signs and calendar, opening/closing and replay fallback; preserve current shows. |
+| TC-04 | Physical hotel and intentional rest/time advance | Not started | Physical accessible lobby/rooms, rest targets and preview, safe transition, consent for co-op, no farming or save loss. |
+| TC-05 | Migrate existing time-dependent systems | Not started (migration) | Retain lighting, weather/rainbow, keeper/diver/jazz/encore/animation, fountain/fireworks/Hanukkah, rides, quest/attendance/journal timestamps and legacy save progress. |
+| TC-06 | Extensible calendar and shared time acceptance | Not started (full system) | Shared room clock, weather, occurrences, closure and actor states, two-client skip/pause/reconnect, solo fallback, future data-driven schedules and regression suite. |
+
+Exact sample schedules, phase boundaries, hotel name/rooms and new acts remain creative proposals. Test actual browser and two real clients; no feature completion inferred from tables.
