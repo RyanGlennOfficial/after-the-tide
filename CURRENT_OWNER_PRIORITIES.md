@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.18
-**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, and Easter eggs. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
+**Current published game:** Ratlaw 3.15.19
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, and keeper hand-back encounters. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -217,3 +217,8 @@ The existing five walk-in rooms remain in place; the broader secret-location cat
 ## Ratlaw 3.15.18 — source boundary repair
 
 The canonical page now ends at its first complete HTML document boundary; stale text outside the document was removed and a startup smoke assertion prevents its return. This does not alter park behavior, save data, prior builds or the approved feature backlog. Gameplay and two-client acceptance are still open because the cloud browser cannot create a WebGL context.
+
+
+## Ratlaw 3.15.19 — keeper encounter payout integrity
+
+The five original ambassador encounters now route their existing first-completion $3 and badge reward through the owner-scoped reward ledger. Stable encounter claim IDs prevent duplicate payouts and allow the pre-existing completion record to be reconciled from a matching claim. Existing completed encounters are not paid retroactively, and keeper return behavior remains in place. Browser encounter play, save/reload and two-client verification remain open under D00.
