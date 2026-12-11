@@ -979,3 +979,11 @@ Authority: [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md). Addit
 | FC-03 | Available-only selection, normalization and safe fallback/replanning | Not started (full scheduler) | Category weights then venue matching, zero/one/many, deterministic shared choice, reservation/travel failure recovery. |
 | FC-04 | Universal incomplete-content resilience | Not started (full acceptance) | Every system functions without optional future instances, no phantom tasks or crashes, preserve genuine prerequisites, IDs and saves. |
 | FC-05 | Foundation-stage tests and future activation | Not started (new acceptance suite) | B1 contracts, B2 shared decisions, B3 weighted scheduler; synthetic absent/one/many and new venue tests, real browser and two-client lifecycle; C–F register content. |
+
+## TC-07 calendar pacing clarification
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| TC-07 | Slower continuous park clock and coarse HUD display | Not started (new design clarification) | Change default from 60 to 120 real active minutes/day, keep exact simulation minutes continuous, floor HUD to 15-minute steps, precise clock detail and event times. Preserve saved day/time, synchronized clock, rest and recurring events. Validate scheduling, travel buffers, rollover, save/reload and real two-client play. |
+
+Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Historical 3.15.0 60-minute implementation record remains unchanged; this is a new target, not a shipped rate. B2 calendar foundation; no gameplay changed.
