@@ -253,3 +253,7 @@ All planned concepts, not implemented. Cross-link overlapping previous quests an
 ## Integrated region packages and dependency sequence
 
 [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) is the active implementation order. Apply [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) UX/IX and existing EXF coverage to each substantial expansion: distinct physical photo booths, photo challenges, souvenirs, quests, NPC contacts, transport/phone calendar, room displays and other applicable systems. Use shared controls/input and state for the fictional in-game VR venue; no disconnected showcase content or lost prior features.
+
+## Integrated district production and dynamic activity routes
+
+[DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) active A–F order controls. [WORLD_SCALE_EXPANSION.md](WORLD_SCALE_EXPANSION.md), [CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md), [MINIGAMES_AND_DATE_NIGHTS.md](MINIGAMES_AND_DATE_NIGHTS.md) extend geography, all catalog families, minigames and dates. Shared transport graph and capability registries permit earlier NPCs, quests and activities to use new compatible venues; preserve authored restrictions, routes, old IDs and actual tests. One integrated district at a time, reusable new mechanics, not world-wide retrofits.
