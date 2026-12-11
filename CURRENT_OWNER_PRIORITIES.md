@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.4
-**Latest release candidate:** Ratlaw 3.15.5 (shared semantic interaction action; real WebGL and two-client acceptance remain open)
+**Current published game:** Ratlaw 3.15.5
+**Current release status:** B1 shared semantic interaction action; real WebGL gameplay and two-client acceptance remain open
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
