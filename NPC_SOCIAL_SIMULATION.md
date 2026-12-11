@@ -131,3 +131,8 @@ The follow-up to the owner-reported 3.15.36 failure adds the existing ride-atten
 ## 3.15.38 — Ordinary conversation framing for all current NPCs
 
 The shared talk panel now adds a voice-sensitive contextual lead for lines without an applicable authored contextual variant. It uses the actor’s present graph region, local public setting, current park daypart, activity state and stable personality. The exact authored speech remains at the end of the utterance; matching character-specific dialogue retains priority. Social replies, local guidance and quest speech in the same panel use this layer too. This does not yet resolve every NPC-to-NPC, ambient, phone, event/weather/memory or hidden-knowledge conversation. Existing dialogue is covered through the shared panel rather than mass replacement or rewriting of character lines.
+
+
+## NS-04 implementation checkpoint — 3.15.39 safe activity framing
+
+Ordinary NPC conversation now obtains activity wording from the reusable `npc-dialogue-activity.js` helper. It distinguishes known work tasks and registered venue names, uses safe fallbacks for incomplete routine data, and keeps travel wording generic so unknown or secret destinations are not exposed. The change fixes an undefined venue-name reference reachable while speaking to an NPC during a work routine. No authored line, dialogue branch, reward, or persistent record changes. This remains a narrow robustness slice and does not complete NS-04; phone, autonomous NPC-to-NPC, broad ambient, weather/event/memory and knowledge eligibility remain open, as does live two-client acceptance.
