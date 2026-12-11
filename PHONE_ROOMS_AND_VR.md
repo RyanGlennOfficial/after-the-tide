@@ -62,4 +62,4 @@ Test physical/accessible phone navigation and migrated old functions; contacts/t
 
 ## Help and Guide app
 
-[VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) mandates optional Welcome Center phone introduction and persistent public Help/Guide lessons, accessible at any time. Search current controls and known public mechanics, revisit or skip, respect personal preferences and do not reveal hidden content. Advanced lessons appear at relevant venues, not all at arrival.
+[VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) mandates a required first-visit Welcome Center orientation, with phone/help introduction and optional advanced demonstrations and persistent public Help/Guide lessons, accessible at any time. Search current controls and known public mechanics, revisit or skip, respect personal preferences and do not reveal hidden content. Advanced lessons appear at relevant venues, not all at arrival.
