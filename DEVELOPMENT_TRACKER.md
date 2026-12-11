@@ -819,3 +819,10 @@ Authority: [VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md).
 | WC-06 | Reusable lesson framework and dependency-ordered intake | Partially implemented (documentation only) | Stage B prototype, C/D entrance build, E/F expansion lessons; assign future ideas stable IDs and appropriate stages. |
 
 Exact layout and example lesson mechanics proposed; no new gameplay or browser acceptance claimed.
+
+
+## Stage A — 3.15.2 startup readiness implementation (partial; browser acceptance pending)
+
+- The Enter button remains disabled until the first actual 3D render returns successfully; initialization errors identify the startup phase and expose a safe reload action without deleting saves. Slow loads also offer retry; unrelated optional script resource errors do not automatically disable entry. Graphics context loss exposes the same retry path.
+- Added dependency-free `tests/startup-smoke.mjs` for module parsing and startup-controller state checks; six grouped controller checks passed with mock DOM/timers during authoring. The committed Node harness and real browser/WebGL, controls, Camera Room, old-save reload, and two-client acceptance have not yet been run. No browser acceptance is claimed.
+- Preserved the existing map, feature catalogs, save keys, admission, clock and multiplayer implementation. Updated entrance bulletin. Prior source remains recoverable from parent `8cc6b22d5cbd718a38faada63f721dee140d5673`. Stage A remains open; B1 world/action contracts follow baseline checks.

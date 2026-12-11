@@ -1,5 +1,11 @@
 # Changelog — After the Tide
 
+## 2026-12-11 UTC — Ratlaw 3.15.2: Stage A startup readiness
+
+- The Enter button remains disabled until the first actual 3D render returns successfully; initialization errors identify the startup phase and expose a safe reload action without deleting saves. Slow loads also offer retry; unrelated optional script resource errors do not automatically disable entry. Graphics context loss exposes the same retry path.
+- Added dependency-free `tests/startup-smoke.mjs` for module parsing and startup-controller state checks; six grouped controller checks passed with mock DOM/timers during authoring. The committed Node harness and real browser/WebGL, controls, Camera Room, old-save reload, and two-client acceptance have not yet been run. No browser acceptance is claimed.
+- Preserved the existing map, feature catalogs, save keys, admission, clock and multiplayer implementation. Updated entrance bulletin. Prior source remains recoverable from parent `8cc6b22d5cbd718a38faada63f721dee140d5673`. Stage A remains open; B1 world/action contracts follow baseline checks.
+
 ## 2026-12-11 — Ratlaw 3.15.1: Calendar startup repair
 
 - Fixed the owner-reported `Cannot access 'parkWeekdays' before initialization` startup failure. `parkWeekdays` is now initialized with the early game state, before startup builds weekly schedule signs. Preserved the 3.15.0 repeating calendar, Lantern Inn, recurring events and bulletin board.
