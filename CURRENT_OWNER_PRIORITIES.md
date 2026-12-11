@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.2
-**Latest working release candidate:** Ratlaw 3.15.3 (world graph foundation; real WebGL and two-client acceptance remain open)
+**Current published game:** Ratlaw 3.15.3
+**Current release status:** Ratlaw 3.15.3 (B1 world graph foundation; real WebGL and two-client acceptance remain open)
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
