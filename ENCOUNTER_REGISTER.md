@@ -91,3 +91,7 @@ See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) f
 ## 300-secret expansion catalog
 
 [SECRET_CATALOG.md](SECRET_CATALOG.md) enumerates RS-001–300 with proposed distinct discovery mechanics and rewards, supplementing all previously listed encounters. Owner approves hundreds of secrets and indefinite addition via the [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) framework. All RS entries are planned/not started absent individual implementation/test evidence; record actual trigger, placement, prerequisite, ownership, reward, persistence, dependencies and status per ID. Preserve and reconcile overlaps, no silent removals or double-counting. Developer-facing only; never expose undiscovered secrets or global count.
+
+## Hotel and rotating calendar encounter catalog
+
+[GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md) adds 50 HT-R room concepts, 20 HT-S services, LV-E01–32 rotating encounter candidates and LV-W01–28 example weekly slots, plus venue/presentation formats. These supplement existing secret/encounter catalogs; exact timing, rewards, room assignment and implementation remain unverified/proposed. Register individual recurrence, safe location, actor prerequisites, occupancy/privacy, reward and test status when built, no public spoilers or fixed global secret count.
