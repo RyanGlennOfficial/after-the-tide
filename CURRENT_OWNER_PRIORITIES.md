@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.3
-**Current release status:** Ratlaw 3.15.3 (B1 world graph foundation; real WebGL and two-client acceptance remain open)
+**Current published game:** Ratlaw 3.15.4
+**Current release status:** Ratlaw 3.15.4 (B1 route accessibility metadata; real WebGL and two-client acceptance remain open)
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -152,3 +152,8 @@ Startup now gates entry on first 3D render and offers phase-specific diagnostics
 ## B1 implementation update — 3.15.3
 
 Added the first shared spatial contract as `world-graph.js`: stable region/era/level IDs, public or secret access, bounds, route links, accessible-route lookup, and registry validation. The existing five districts retain their legacy numeric indices and are registered with their current west/east ramps. A synthetic future-region test confirms a sixth region can join the graph without modifying the legacy district list. This does not yet implement full scene streaming, portal transitions, NPC venue routing, or the rest of D01/D02. Continue the D00 browser acceptance lane as a WebGL-enabled browser becomes available, then finish B1 action/identity/save interfaces in dependency order.
+
+
+## B1 route accessibility status — 3.15.4
+
+The current eight district ramp paths are tagged `unverified` for accessibility until their grades and approaches are checked; accessible-only route lookups will not claim them as accessible. Synthetic accessible route behavior is covered by the graph smoke check.

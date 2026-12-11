@@ -1,5 +1,11 @@
 # Changelog — After the Tide
 
+## 2026-12-11 UTC — Ratlaw 3.15.4: Explicit route accessibility status
+
+- World-graph route definitions now distinguish `accessible`, `not-accessible`, and `unverified`; accessibility-filtered route lookup only considers routes explicitly verified as accessible. The existing eight district ramp paths are registered as `unverified` until their physical grade and approach are audited.
+- No current paths, map geometry, numeric district indices, save data, wildlife entries, or gameplay routing were changed. This corrects the 3.15.3 metadata so the graph does not imply a physical accessibility check that has not happened.
+- Validation: startup and world-graph smoke checks pass, including exclusion of unverified routes from accessible-only lookup; embedded module and graph syntax checks and `git diff --check` pass. Full WebGL gameplay remains unavailable in the cloud browser; two-client acceptance remains open.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.3: Extensible world graph foundation
 
 - Added a reusable shared world graph for stable region, era, level, route, access, and spatial-bound records, with duplicate/reference validation and route lookup. Registered the five existing districts without changing their legacy numeric zone indices, and connected their existing west/east walkable ramps to the graph.

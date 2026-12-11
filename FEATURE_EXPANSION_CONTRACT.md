@@ -99,6 +99,6 @@ For each substantial region and era, fill applicable rows with named content IDs
 
 Owner clarification: the Welcome Center itself and its brief first-visit orientation are required before ordinary park access, not optional; returning visitors enter directly. Subsequent contextual and advanced tutorials remain optional. See VISITOR_WELCOME_AND_TUTORIALS.md WC-01–06.
 
-## Runtime progress — 3.15.3 world graph foundation
+## Runtime progress — 3.15.4 world graph route access
 
-The shared `world-graph.js` registry assigns stable IDs and spatial bounds to the current five districts and registers the existing accessible ramp links. Legacy numeric zone indices remain intact. This is a partial FX-03/D01 foundation only: existing fixed-index photo, penny, stamp, quest, schedule, and reward systems still require incremental migration; future-district content parity, per-expansion coverage, actual portal/scene transitions, and browser/co-op acceptance remain open.
+The shared `world-graph.js` registry assigns stable IDs and spatial bounds to the current five districts and registers the existing ramp paths as unverified for accessibility pending physical checks. Legacy numeric zone indices remain intact. This is a partial FX-03/D01 foundation only: existing fixed-index photo, penny, stamp, quest, schedule, and reward systems still require incremental migration; future-district content parity, per-expansion coverage, actual portal/scene transitions, and browser/co-op acceptance remain open.

@@ -250,9 +250,9 @@ All planned concepts, not implemented. Cross-link overlapping previous quests an
 
 [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) requires new districts, transport, quests, eras and attractions to expand applicable existing systems (EXF-01–42). Use stable registry IDs instead of fixed zone arrays; preserve previous collectibles, photo sets, stamps, quests, maps, inventories and rewards. Record per-region coverage and actual evidence. Legacy 3.13 map time capsule is additive.
 
-## B1 runtime implementation note — 3.15.3
+## B1 runtime implementation note — 3.15.4
 
-`world-graph.js` now provides an additive stable-ID registry for the five existing districts and their existing accessible ramps, with region bounds, era/level IDs, secret/public access, route lookup and validation. Numeric zone indices and save data are preserved. Full physical geography, portal transitions, extra regions, layered scene routing, transportation and dynamic NPC venue routing remain open; the registry foundation is not acceptance for those features.
+`world-graph.js` now provides an additive stable-ID registry for the five existing districts and their existing ramp paths, whose accessibility is unverified pending physical checks, with region bounds, era/level IDs, secret/public access, route lookup and validation. Numeric zone indices and save data are preserved. Full physical geography, portal transitions, extra regions, layered scene routing, transportation and dynamic NPC venue routing remain open; the registry foundation is not acceptance for those features.
 
 ## Integrated region packages and dependency sequence
 

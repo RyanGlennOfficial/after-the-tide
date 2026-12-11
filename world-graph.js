@@ -52,10 +52,14 @@ export function createWorldGraph() {
     if (from === to) throw new Error(`Route ${id} must connect two different regions`);
     const cost = definition.cost === undefined ? 1 : definition.cost;
     if (!Number.isFinite(cost) || cost <= 0) throw new TypeError(`Route ${id} needs a positive cost`);
+    const accessibility = ['accessible', 'not-accessible', 'unverified'].includes(definition.accessibility)
+      ? definition.accessibility
+      : definition.accessible === true ? 'accessible' : definition.accessible === false ? 'not-accessible' : 'unverified';
     const link = Object.freeze({
       id, from, to, kind: definition.kind || 'path', cost,
       bidirectional: definition.bidirectional !== false,
-      accessible: definition.accessible !== false,
+      accessibility,
+      accessible: accessibility === 'accessible',
       access: definition.access === 'secret' ? 'secret' : 'public',
       points: Object.freeze((definition.points || []).map(copyPoint)),
       metadata: Object.freeze({ ...(definition.metadata || {}) })

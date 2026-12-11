@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.3, continuing the Ratlaw 3.10.1 repository lineage. 3.15.3 adds the first shared world-graph foundation; WebGL gameplay and two-client acceptance remain open. Calendar gameplay remains partial; co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.4, continuing the Ratlaw 3.10.1 repository lineage. 3.15.4 makes route accessibility status explicit; current district ramps remain unverified for accessible grade. WebGL gameplay and two-client acceptance remain open. Calendar gameplay is partial; co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -833,3 +833,9 @@ Exact layout and example lesson mechanics proposed; no new gameplay or browser a
 - Added `tests/world-graph-smoke.mjs`. The current five regions/eight ramps, accessible route lookup, registering a synthetic sixth region, secret-route filtering, duplicate IDs and unknown endpoints pass. `tests/startup-smoke.mjs`, embedded game-module syntax, world-graph syntax, and `git diff --check` also pass.
 - D00 browser acceptance remains open. The published canonical site loaded in the cloud browser, but the browser reports `GL_VENDOR = Disabled`, `GL_RENDERER = Disabled`, and could not create a WebGL context. The new safe startup error/retry appeared; one retry confirmed the same environment limitation. This does not verify gameplay in a WebGL-capable desktop browser. Two-client, saved-progress reload, Camera Room feeds, Mac/Windows, and live stream availability remain untested.
 - This is only the first B1 spatial-contract slice. Full D01 geography, portals/scene loading and vertical routing, D02 actions/identity/assets/ownership/versioned saves, NPC cross-district venue routing, and later A–F requirements remain open. Stage A is not marked complete and no extra district/content was added.
+
+
+## Stage B1 — 3.15.4 route accessibility metadata correction
+
+- Route definitions distinguish `accessible`, `not-accessible`, and `unverified`; accessible-only queries exclude the latter two. The eight existing district ramp links are now `unverified` pending physical grade and approach checks. Current geometry, save data, legacy zone indices, and ordinary route behavior are unchanged.
+- Tests cover the filter using a synthetic verified route; they do not certify any current park route. WebGL gameplay and two-client acceptance remain open.
