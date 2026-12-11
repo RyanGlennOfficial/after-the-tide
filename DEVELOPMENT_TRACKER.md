@@ -777,9 +777,9 @@ Authority: [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADM
 | UX-02 | NPC contacts, calls and texts | Not started | Persistent opt-in relationship/schedule-based fictional communication, actual invitations and quest consequences, privacy and quiet mode. |
 | UX-03 | Customizable persistent personal hotel rooms | Not started | Physical interior, occupancy, editable furniture/decor, save/ownership, shared consent, unique authored encounters retained. Existing inn exterior/rest is not completion. |
 | UX-04 | Physical display cases and collection decoration | Not started | Stable item-instance placement, functional shelves/frames/cases, retrieval and storage, actual photos, ownership and persistence. |
-| UX-05 | VR-compatible world and actual immersive mode | Not started | Early action/input/render abstraction; later actual headset slice, comfort, desktop interoperability and real testing. |
+| UX-05 | Designated in-game VR attraction and fictional headset | Not started | Physical venue, fictional headset equip/remove, playable nested simulated worlds using ordinary browser controls, solo/co-op, safe return and persistent rewards. Real hardware support explicitly not requested. |
 | UX-06 | Continued distinct regional photo/portrait booth expansion | Partially implemented (original booths only) | Preserve existing Penguin and Starlight Portraits, add actual local booths, frames/props/poses, partner/pet support and gallery/export across expansions. |
 | UX-07 | Multi-system integration across all expansions | Partially implemented (existing foundations) | EXF-01–42 coverage and IX-01–20 integration paths, cross-system state/ownership, actual meaningful links and testing. |
 | UX-08 | Dependency-ordered roadmap and modular vertical slices | Partially implemented (documentation only) | D00–D13 active order recorded; map each register and requirement, implement/verify interfaces and stage gates without regression. |
 
-Exact app names, decor, XR hardware and specific IX concepts remain proposals. Preserve all previous feature IDs, original achievements, current version and actual acceptance limitations.
+Exact app names, decor, virtual-world themes and specific IX concepts remain proposals. Preserve all previous feature IDs, original achievements, current version and actual acceptance limitations.
