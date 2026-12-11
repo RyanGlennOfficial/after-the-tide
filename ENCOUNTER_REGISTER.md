@@ -83,3 +83,7 @@ Temporary eating/drinking smile, witnessed three-solid-snack check-in (two obser
 ## Owner expansion — hidden conspiracy, Jewish seasonal celebrations and paranormal investigation
 
 See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) for proposed stable IDs NG-C01–02 (detectives), NG-01–09 (case chapters), SE-01–31 (hidden encounters/Easter eggs) and J01–J10 (Jewish calendar events). SC-01–SC-04 are binding owner requirements. These catalog entries are unimplemented unless separately verified; no spawn probability or reward amounts established yet. As each is built, register prerequisites, region, trigger, cooldown/frequency, reward, persistence, NPC assets, solo/co-op and actual test evidence here. Preserve existing encounter catalog. Conceal undiscovered locations and avoid spoilers.
+
+## Discovery engine candidate catalog
+
+[DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) records HD-E01–15 proposed hidden-object and encounter ideas and reusable discovery mechanics. These supplement rather than replace every earlier encounter; no entries are claimed playable. Record actual prerequisites, paths, rewards, persistence, frequency and test evidence when built.
