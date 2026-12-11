@@ -804,3 +804,18 @@ Authority: [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) active A–F order, 
 | MG-SYS-05 | Integrated minigames and date memories | Not started (full integration) | Photo booths, collectible/room display, quests, contacts, calendar, companion and two-client integration. |
 
 No gameplay changed in this documentation pass. All proposed individual counts are planning targets/seed entries, not shipped features.
+
+## Visitor Welcome Center and lifelong tutorials
+
+Authority: [VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md). Extends R41; existing entrance guide remains partially implemented. No new runtime work.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| WC-01 | Optional physical entrance Welcome Center | Partially implemented (existing entrance guide only) | Arrival district placement, actual desks and practice loop, preserve access and departure. |
+| WC-02 | Hands-on introductory mechanics | Not started (full practice course) | Actual camera/portrait booth, penny press, one-time keepsake, optional quest, customization, phone and navigation. |
+| WC-03 | Distributed contextual tutorials | Partially implemented (existing guide) | Preserve R41 roles, add WC-L01–20 and future local mentors/lessons as mechanics ship. |
+| WC-04 | Skip/revisit, Help app and personal lesson persistence | Not started | Opt-in prompts, independent history, returning players, current controls and accessible fallback. |
+| WC-05 | Integrated NPC, solo/co-op and tutorial safety | Not started (full acceptance) | Scheduled mentors/substitutes, no forced progression, one-time rewards, privacy, real browser/two clients. |
+| WC-06 | Reusable lesson framework and dependency-ordered intake | Partially implemented (documentation only) | Stage B prototype, C/D entrance build, E/F expansion lessons; assign future ideas stable IDs and appropriate stages. |
+
+Exact layout and example lesson mechanics proposed; no new gameplay or browser acceptance claimed.
