@@ -87,3 +87,7 @@ See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) f
 ## Discovery engine candidate catalog
 
 [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) records HD-E01–15 proposed hidden-object and encounter ideas and reusable discovery mechanics. These supplement rather than replace every earlier encounter; no entries are claimed playable. Record actual prerequisites, paths, rewards, persistence, frequency and test evidence when built.
+
+## 300-secret expansion catalog
+
+[SECRET_CATALOG.md](SECRET_CATALOG.md) enumerates RS-001–300 with proposed distinct discovery mechanics and rewards, supplementing all previously listed encounters. Owner approves hundreds of secrets and indefinite addition via the [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) framework. All RS entries are planned/not started absent individual implementation/test evidence; record actual trigger, placement, prerequisite, ownership, reward, persistence, dependencies and status per ID. Preserve and reconcile overlaps, no silent removals or double-counting. Developer-facing only; never expose undiscovered secrets or global count.
