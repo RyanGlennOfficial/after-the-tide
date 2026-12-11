@@ -52,3 +52,7 @@ The owner approves the broad reusable discovery framework and hundreds of secret
 ## Recurring calendar integration
 
 [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) supersedes geography-driven time with repeating days and weeks. Discovery registry supports weekday, time interval (including midnight wrap), recurrence, weather, venue/show occurrence and actor availability predicates. Keep secret timing off public boards until discovery, preserve earlier IDs, avoid permanently missable clues and prevent hotel skips or repeated occurrences from farming rewards. Solo and co-op use coherent clock rules.
+
+## Time-machine and expedition discovery integration
+
+[TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) adds rare physical machine encounters and persistent region+era portal/discovery state. Separate occurrence IDs from unlocks, hide undiscovered locations and era clues, guarantee safe return and fair revisit, prevent reward farming or lost saves. [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md) adds mission-linked discoveries and physical exploration. Preserve all earlier catalogs.
