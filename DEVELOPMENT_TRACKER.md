@@ -618,3 +618,19 @@ Authority: [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). Existing sectio
 | NS-03 | Living independent social behavior | Partially implemented | Existing visitor routines and player affinity foundation; NPC relationship graph, conversations leading to activities, information propagation, bounded memory, accessible overhearing, performance and shared-room consistency pending. |
 
 Detailed proposed designs and example numeric stats are in the linked register. Documentation only; no new build, runtime testing or acceptance claimed.
+
+## Proposed discovery framework backlog
+
+See [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md). The existing hidden-letter requirement and blocker retain their current status; the following candidate tasks are not yet individually approved or implemented. Record item-level acceptance if promoted.
+
+| ID | Candidate | Status |
+|---|---|---|
+| HD-01 | Common discovery registry and interaction architecture | Proposed / not started |
+| HD-02 | Migrate and validate existing letters without losing IDs, saves or rewards | Proposed migration; existing repair remains active |
+| HD-03 | Reusable tool/context-based discovery mechanics | Proposed / not started |
+| HD-04 | Secret visibility and branching puzzle state | Proposed / not started |
+| HD-05 | Reward ledger and discovery keepsakes integration | Proposed / audit pending |
+| HD-06 | Personal/shared/cooperative discovery and partner gifts | Proposed / not started |
+| HD-07 | Developer-only discovery diagnostics and browser acceptance | Proposed / not started |
+
+HD-E01–15 example discoveries are preserved in the linked design; do not remove older requirements or mark proposed content playable.
