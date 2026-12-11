@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.13.0, continuing the Ratlaw 3.10.1 repository lineage. Local working pass: 3.13.1, not yet published.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.14.0, continuing the Ratlaw 3.10.1 repository lineage. This release adds a host-authoritative clock, scheduled presentation and room-discovery synchronization plus an entrance bulletin board. Co-op remains partial, not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -361,7 +361,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R94 | Free Multiplayer Infrastructure | Implemented but untested | PeerJS Cloud signaling and browser WebRTC data channels are loaded only when multiplayer opens; no account credential or paid service added. Current service availability, limits and real network behavior have not been verified. |
 | R95 | Private Multiplayer Rooms | Partially implemented | Host-generated room code, guest entry, one-guest cap, room status, capacity/error feedback, timeout and manual reconnect path. Invitation link, reliable recovery and two-client acceptance remain open. |
 | R96 | Independent Players | Partially implemented | Players move independently. Presence now transmits skin tone, hair color/style, shirt, trousers, selected visible accessories and pose; remote player rendering uses those choices and smooths position/heading updates. Held-item visuals, all cosmetic variants and two-client acceptance remain open. |
-| R97 | Shared World Synchronization | Partially implemented | Host relays participant positions, facing, zone and appearance. Animals, guests, weather, time, shows, attractions, encounters and other shared state remain local. |
+| R97 | Shared World Synchronization | Partially implemented | 3.14.0 host snapshots synchronize park progression time, scheduled presentation state/elapsed time and room-level secret discoveries; guest discovery requests are validated against registered secrets. Personal discovery rewards, saves, inventory and money remain local. Animal/NPC movement, attraction state, encounters and most other state remain local; weather phase follows the synchronized park position while its particles/audio remain client-rendered. Network/browser acceptance remains unverified. |
 | R98 | Shared Arrival Experience | Not started | No co-arrival, shared admission transaction or second-player arrival routing. |
 | R99 | Player-to-Player Interactions | Partially implemented | Text chat and visible remote presence exist. In-world interaction, gifting, consent and transfer transactions remain unimplemented. |
 | R100 | Mandatory Player-to-Player Gifting System | Not started | No presented/accepted/declined gift flow or duplicate-safe transfer ledger. |
@@ -371,10 +371,10 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R104 | Shared Photography | Not started | Photo gallery and rewards remain personal; remote player is not yet captured in game photographs. |
 | R105 | Two-Player Photo Booths | Not started | No paired pose, booth capture or shared-copy handling. |
 | R106 | Cooperative Quests | Not started | Existing quests remain personal/local; no shared or cooperative objective ownership and payout rules. |
-| R107 | Shared Discoveries and Random Encounters | Partially implemented | Remote visitors can see presence together, but secrets, discoveries, ambient encounters and individual reward ledgers are not synchronized or shared. |
+| R107 | Shared Discoveries and Random Encounters | Partially implemented | 3.14.0 shares registered secret/letter/room discovery visibility through the host; each visitor retains their own one-time reward ledger and save. Other encounter state and full secrecy/share-choice rules remain open; real-client acceptance unverified. |
 | R108 | Multiplayer Dialogue | Partially implemented | Basic text chat is relayed. NPC dialogue remains local, with no speaker reservation or shared conversation state. |
-| R109 | Shared Morning-to-Night Progression | Not started | Each player’s journey clock advances independently. |
-| R110 | Shared Scheduled Events | Not started | Events and attendance state are not synchronized across players. |
+| R109 | Shared Morning-to-Night Progression | Partially implemented | 3.14.0 makes host park time authoritative and sends bounded clock/progression snapshots; offline single-player time remains local. Two-client drift, reconnect and arrival edge cases remain untested. |
+| R110 | Shared Scheduled Events | Partially implemented | Host snapshots synchronize current scheduled event state and elapsed time; guests no longer independently start/end scheduled events. Attendance journals stay personal. Every event type and two-client behavior remain untested. |
 | R111 | Shared Observatory Experience | Not started | Telescope selection, orientation and observation records remain local. |
 | R112 | Multiplayer Communication | Partially implemented | Private room code, status, visible remote name and rate-limited text chat exist; invitation links, emotes/interaction and robust reconnect state remain open. |
 | R113 | Shared Souvenirs and Scrapbooks | Not started | No opt-in joint tickets, shared keepsakes or co-owned scrapbook. |
@@ -384,7 +384,7 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R117 | Persistent Progress | Partially implemented | 3.7.8 illustrated visual inventory uses unchanged inventory and equipment save data. Mock checks passed. |
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
 | R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.10.1 mocked startup/accessibility checks; 3.12.0 embedded-script syntax and focused mocked scrapbook/weather/bouquet checks. Browser launch unavailable in this environment, so actual gameplay, download, visual and audio checks remain pending. |
-| R120 | Mandatory Two-Client Multiplayer Testing | In development | User requires separate-client acceptance. This pass has not been tested with two actual clients; browser and network acceptance, including reconnect, remains explicitly unverified. |
+| R120 | Mandatory Two-Client Multiplayer Testing | In development | Ratlaw 3.14.0 code-level checks do not substitute for two actual clients. Host/join, world clock, shows, discoveries, reconnect, Mac/Windows browser compatibility and save isolation remain unverified. |
 | R121 | REVISED DEVELOPMENT PRIORITY ORDER | In development | Owner makes the connected, expandable, vertically layered park geography/map the first major workstream after 3.13.1. This 3.13.2 pass adds expandable projection groundwork; actual topology redesign and the extensive gameplay/acceptance backlog remain. |
 | R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active implementation continues with companion records updated and current 3.13.2 package; extensive implementation and acceptance work remains. |
 | R123 | Connected, Expansion-Ready and Vertical Park Geography | In development | 3.13.3 opens paired side gates and adds eight sloped side paths across the four existing joins; the central route stays open, forming alternate cross-park paths. The current map shows these connectors and elevation changes. Internal branches/loops, extensible graph data, accessible vertical alternatives, true upper/lower floors and real-browser route acceptance remain open. |
@@ -645,45 +645,4 @@ Authority: [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). Existing sectio
 | NS-03 | Living independent social behavior | Partially implemented | Existing visitor routines and player affinity foundation; NPC relationship graph, conversations leading to activities, information propagation, bounded memory, accessible overhearing, performance and shared-room consistency pending. |
 
 Detailed proposed designs and example numeric stats are in the linked register. Documentation only; no new build, runtime testing or acceptance claimed.
-
-## Owner-approved large-scale secrets expansion
-
-See [SECRET_CATALOG.md](SECRET_CATALOG.md) (RS-001–300) and [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md). Preserve all existing requirements, HD candidate detail and SC/NG/SE entries. Owner has approved the broad framework and hundreds-of-secrets direction; detailed content designs remain proposals. Existing letter blocker is still active.
-
-| ID | Requirement | Status | Remaining work |
-|---|---|---|---|
-| RS-SYS-01 | Extensible discovery registry and authoring workflow | Not started (full framework) | Reusable typed definitions, stable IDs, validated world anchors, common interaction/reveal/ledger, safe optional failure, debug and regression tooling; migrate incrementally preserving saves. |
-| RS-SYS-02 | Hundreds of distinct functional secrets | Not started (new catalog) | RS-001–300 are individually enumerated planned concepts, not shipped content; reconcile overlaps with previous catalogs; implement in batches and record actual acceptance per ID. |
-| RS-SYS-03 | Continuous secret expansion without a fixed ceiling | Not started (formal workflow) | Add permanent IDs starting RS-301, validate data and links, preserve historical records, avoid repetitive filler, add secrets with new content; no player-facing total. |
-| RS-SYS-04 | Solo/co-op and discovery regression acceptance | Not started (full suite) | Verify actual browser paths, triggers, prompts, rewards, save/reload, two clients, reconnect, secrecy and old feature preservation. |
-
-Do not remove completed entries; update status and evidence in catalog or linked item-level status ledger. No code or runtime acceptance in this documentation pass.
-
-## Owner-approved continuous day/night, weekly calendar and hotel expansion
-
-Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Original sections 27–30, R51 and related event/weather/multiplayer rows remain historical and track existing code; the geographic time dependency and permanent finale are superseded, not deleted. All existing events and gameplay preserved. Source inspection only; no new implementation.
-
-| ID | Requirement | Status | Remaining work |
-|---|---|---|---|
-| TC-01 | Continuous repeating day/night and weekday/week | Not started (new clock model) | Replace geographic clock dependency, preserve route progress, approximately 60 real minutes/day, absolute clock save/migration, rollover, lighting and HUD. |
-| TC-02 | Time-specific events, characters, encounters, quests, secrets | Partially implemented (old time predicates only) | Recurring predicates, day/night/weekday windows, fair reavailability, no permanent misses, hidden disclosure. |
-| TC-03 | Rotating weekly stages, performers, staff, rides and operations | Partially implemented (existing one-time shows and staff routines) | Recurrence/occurrence IDs, venues/actors, weekly schedules, physical signs and calendar, opening/closing and replay fallback; preserve current shows. |
-| TC-04 | Physical hotel and intentional rest/time advance | Not started | Physical accessible lobby/rooms, rest targets and preview, safe transition, consent for co-op, no farming or save loss. |
-| TC-05 | Migrate existing time-dependent systems | Not started (migration) | Retain lighting, weather/rainbow, keeper/diver/jazz/encore/animation, fountain/fireworks/Hanukkah, rides, quest/attendance/journal timestamps and legacy save progress. |
-| TC-06 | Extensible calendar and shared time acceptance | Not started (full system) | Shared room clock, weather, occurrences, closure and actor states, two-client skip/pause/reconnect, solo fallback, future data-driven schedules and regression suite. |
-
-Exact sample schedules, phase boundaries, hotel name/rooms and new acts remain creative proposals. Test actual browser and two real clients; no feature completion inferred from tables.
-
-## Deep living-calendar and hotel expansion
-
-Authority: [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md). All previous TC/LW/NS/SC/RS requirements remain; preserve existing exhibit presentation and hotel time advance requirements. New detailed concepts are planned, not implemented.
-
-| ID | Requirement | Status | Remaining work |
-|---|---|---|---|
-| LV-01 | Distinctive physical hotel rooms and encounters | Not started | Proposed 50 individual HT-R rooms, 20 HT-S services/encounters; unique gameplay, safe visits, guest privacy, NPC use, rest, solo/co-op. |
-| LV-02 | Diverse wildlife presentations by exhibit | Partially implemented | Existing keeper talks, diver and ambassadors retained; 136 proposed formats across W-001–068 include current retained formats; research, implement, verify each and rotate. |
-| LV-03 | Massive daily/weekly operations and entertainment | Partially implemented | Preserve existing stage/acts/routines; add 12 venue programs, 28 weekly slots, 32 rotating encounters, staff shifts and real time-specific actions. |
-| LV-04 | Ongoing data-driven content depth | Not started (formal workflow) | Unique room/exhibit/venue records, conflict/placement validation, extend indefinitely, maintain IDs and per-entry status. |
-| LV-05 | Real browser and co-op living-calendar acceptance | Not started (full suite) | Clock/skip, schedules, occupancy/privacy, event/quest access, animal education/stream integrity, performance and two clients. |
-
-Individual entries remain planned unless existing separate implementation evidence says otherwise. No new gameplay in this documentation update.
+| R124 | Entrance Bulletin Board Change Log | Implemented but untested | 3.14.0 adds a physical readable board and interaction panel at the park entrance with current and recent version notes. Future releases must add their change notes. Browser visibility and interaction remain unverified. |

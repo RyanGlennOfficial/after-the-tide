@@ -108,3 +108,8 @@ No new imported assets, models, fonts or runtime dependencies. The canvas-based 
 ## Ratlaw 3.13.3 — route-network and letter-object pass
 
 No imported assets or dependencies added. Procedural end-wall gates and sloped walkway meshes now connect the left/right district promenades across all four existing seams; the map marks those connections and current elevation transitions. The existing folded notes use world-space interaction positions while remaining attached to benches. Mesh appearance, walking clearance, rendered map alignment and browser letter interaction remain unverified.
+
+
+## Ratlaw 3.14.0 — shared visit and entrance bulletin board
+
+Procedural timber posts, framed board, paper face and canvas-textured release notes are built with existing Three.js geometry/material helpers. The board is placed beside the admission area and uses the existing interaction panel. No external model, texture, font, media, library or service was added. Host-authoritative clock/event/discovery data use the existing PeerJS/WebRTC path. Browser rendering, board legibility, and Mac/Windows two-client networking remain unverified.

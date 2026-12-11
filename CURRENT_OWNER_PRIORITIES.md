@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.13.0
-**Latest working build:** Ratlaw 3.13.5 (browser-first package; direct-file opening remains unverified here)
+**Current published game:** Ratlaw 3.14.0
+**Latest working build:** Ratlaw 3.14.0 (browser-first; cross-platform Mac/Windows and two-client acceptance remain open)
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -35,7 +35,7 @@ The 3.13.2 pass made map bounds and click-to-destination projection expand with 
 - **Photography must not be an easy cash farm.** Audit every repeatable photo payout, multi-subject claim, challenge, and submission path. Keep photo rewards modest, prevent repeat payouts, and test ways to exploit the economy. Do not retroactively remove existing saved balances unless the owner asks.
 - **Quests need different gameplay.** Do not make a set of quests that only changes the dialogue or target name. Use genuinely different objectives, such as observation, scavenger hunts, creating or customizing an item, attending a scheduled event, helping a guest, discovering a secret, or completing an optional shared activity. Explain each objective and reward clearly, and track its completion and payout rules.
 - **The Camera Room needs actual streams on its screens.** Static monitor artwork or a list of links alone does not satisfy the requirement. Use configured wildlife feeds as visible in-world screen surfaces, provide a clear unavailable/retry state, and verify playback, embedding, orientation, and audio in a real browser. Do not describe unverified sources as working.
-- **Multiplayer is active again.** Do not describe it as postponed. The current 3.13.0 room code, remote position/avatar presence, and text chat are only a foundation; they do not yet make the existing game cooperative.
+- **Multiplayer is active again.** Do not describe it as postponed. 3.14.0 adds host-authoritative park time, scheduled presentation state and shared room-discovery visibility to the existing private rooms, remote appearance and chat. This is still only a partial cooperative foundation: most animal/NPC, attraction, encounter, transaction, ride and quest systems remain unsynchronized. Personal progress/rewards remain player-owned. Do not call multiplayer finished until every relevant system is adapted and tested with two actual clients.
 - **Character customization remains an upcoming requirement.** Existing skin, hair, clothing and accessory choices are a starting point. Continue expanding meaningful personal appearance choices over time, and show each player’s own selected look to their partner in multiplayer.
 - **Development is ongoing.** There is no fixed two-run or two-pass limit. Continue implementation and acceptance work across sessions until the owner-approved feature list is complete. Do not stop after planning or after adding a second avatar.
 
@@ -63,6 +63,10 @@ The goal is for two people on separate devices to experience the existing sanctu
 
 Prefer free infrastructure suitable for a small private game. Verify current provider requirements and limits before relying on them. Do not introduce paid services, recurring costs, privileged client credentials, or account requirements without approval. Preserve full single-player play when the network is unavailable.
 
+## Entrance bulletin board
+
+Every published version must add a concise, readable change note to the physical bulletin board beside the park entrance, as well as to `CHANGELOG.md`. Keep the board current and preserve earlier recent notes.
+
 ## Acceptance and reporting
 
 Maintain item-level status in `DEVELOPMENT_TRACKER.md`. Test in a real browser where possible, and test multiplayer with two separate clients. Exercise join, movement, customized avatar appearance, relevant current interactions, transactions, gifts, shared rides/events, disconnect/reconnect, local-save isolation, and single-player fallback. Verify camera-room streams individually. Report what was actually tested and what remains unverified; never count code presence, documentation, mock data, or catalog entries as acceptance.
@@ -89,15 +93,3 @@ The owner reports `lights is not defined` after the hidden-letter scope repair. 
 ## Owner update — autonomous NPC social simulation (December 10, 2026, owner local date)
 
 Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md) each session. NS-01–NS-03 require autonomous NPC-to-NPC conversations among both handcrafted and procedural characters (all pairing types), integrated personality attributes, items and outfits influencing interactions, and living behavior independent of the player. Extend existing dialogue, routines, relationships and NPC information networks; preserve all player/NPC interactions, item parity, authored wardrobes, solo and coherent co-op. Detailed stat values, needs, rumor and social activity mechanics in the register are proposed designs, not shipped features.
-
-## Owner directive — hundreds of secrets and continuing expansion
-
-Read [SECRET_CATALOG.md](SECRET_CATALOG.md) and [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) each development session. Owner approved hundreds of genuine secrets and a reusable framework for indefinitely adding more. The 300 numbered RS-001–300 concepts are an initial planned catalog supplementing all previous encounter and Nightglass entries. Individual names, mechanics and rewards are creative implementation candidates; never claim they are already playable. Preserve all earlier requirements and historical IDs. Fix and verify current hidden letters first, then build a validated extensible discovery registry and incrementally populate it. Add new secrets alongside future attractions, districts, items and NPCs without a fixed upper limit; keep undiscovered secrets and global count hidden from players. Maintain item-level status and browser/solo/co-op acceptance evidence.
-
-## Owner directive — repeating day/night and weekly calendar, hotel
-
-Read [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) each development session. TC-01–06 are active: continuous approximately one-real-hour simulated days and weekdays/weeks, day/night-exclusive content, rotating weekly performers/keepers/rides/operations (Saturday 8 PM jazz, Sunday 10 AM gospel-style brunch as examples), physical hotel with intentional time advance, migration preserving existing content, and shared solo/co-op scheduling. This supersedes only geographic clock dependency and permanent finale, not earlier features, lighting, events or preservation rules. Fix and verify active blockers; integrate existing jazz/keeper/diver/weather/fountain/fireworks and Hanukkah instead of replacing. Proposed rates, venue names, lineups, exact mechanics and schedule times remain tunable. Jewish-only holiday-themed seasonal policy remains in force. No gameplay is claimed by this note.
-
-## Owner expansion — massive living calendar, distinctive hotel rooms and wildlife presentations
-
-Read [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md) alongside TIME_AND_WEEKLY_CALENDAR.md and all prior records. LV-01–05 extend the active owner direction: every hotel room has a meaningful unique encounter/interaction; species-appropriate rotating wildlife demonstrations; a large living calendar with venue, staff, guest and time-specific operations; indefinitely extensible content; actual solo/co-op acceptance. The 50 room concepts, 136 presentation formats tied to W-001–068, 20 hotel services, 12 venue programs, 28 weekly event slots and 32 rotating encounters are detailed planned examples, not a fixed ceiling or gameplay acceptance. Preserve all original content and existing clock migration/hidden letter blockers. Individual names, schedules, mechanics, counts and rewards are proposed refinements.

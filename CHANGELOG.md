@@ -1,5 +1,12 @@
 # Changelog — After the Tide
 
+## 2026-12-11 — Ratlaw 3.14.0: Shared visit state and entrance bulletin board
+
+- Added a physical bulletin board by the entrance with readable notes for 3.14.0 and the three preceding repairs. Add a new note to this board with each subsequent release.
+- Expanded co-op beyond avatar presence: the host now publishes authoritative park time and scheduled presentation state; room discoveries are relayed after the host validates each ID against registered secret objects. Guests follow the host clock and event transitions. Each visitor still receives and saves their own discovery rewards, money, inventory and journal records.
+- Multiplayer remains partial. Animal/NPC movement, weather, attraction state, most encounters, joint activities and transaction flows are not synchronized yet.
+- Validation: embedded module syntax and source checks are required before publishing. No actual two-client or WebGL gameplay validation is available in this environment; Mac/Windows browser behavior remains unverified.
+
 ## 2026-12-11 — Ratlaw 3.13.5 working pass: Fireworks lights scope repair
 
 - Fixed `lights is not defined`: fireworks no longer reference the Hanukkah-only block-scoped lights object. Their independent spark array and animation are unchanged.
