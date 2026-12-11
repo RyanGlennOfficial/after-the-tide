@@ -673,3 +673,17 @@ Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Original 
 | TC-06 | Extensible calendar and shared time acceptance | Not started (full system) | Shared room clock, weather, occurrences, closure and actor states, two-client skip/pause/reconnect, solo fallback, future data-driven schedules and regression suite. |
 
 Exact sample schedules, phase boundaries, hotel name/rooms and new acts remain creative proposals. Test actual browser and two real clients; no feature completion inferred from tables.
+
+## Deep living-calendar and hotel expansion
+
+Authority: [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md). All previous TC/LW/NS/SC/RS requirements remain; preserve existing exhibit presentation and hotel time advance requirements. New detailed concepts are planned, not implemented.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| LV-01 | Distinctive physical hotel rooms and encounters | Not started | Proposed 50 individual HT-R rooms, 20 HT-S services/encounters; unique gameplay, safe visits, guest privacy, NPC use, rest, solo/co-op. |
+| LV-02 | Diverse wildlife presentations by exhibit | Partially implemented | Existing keeper talks, diver and ambassadors retained; 136 proposed formats across W-001–068 include current retained formats; research, implement, verify each and rotate. |
+| LV-03 | Massive daily/weekly operations and entertainment | Partially implemented | Preserve existing stage/acts/routines; add 12 venue programs, 28 weekly slots, 32 rotating encounters, staff shifts and real time-specific actions. |
+| LV-04 | Ongoing data-driven content depth | Not started (formal workflow) | Unique room/exhibit/venue records, conflict/placement validation, extend indefinitely, maintain IDs and per-entry status. |
+| LV-05 | Real browser and co-op living-calendar acceptance | Not started (full suite) | Clock/skip, schedules, occupancy/privacy, event/quest access, animal education/stream integrity, performance and two clients. |
+
+Individual entries remain planned unless existing separate implementation evidence says otherwise. No new gameplay in this documentation update.
