@@ -12,7 +12,8 @@ export function createDevTestSession() {
         saveCheckpoint: typeof normalSave === 'string' ? normalSave : null,
         storageMode: 'memory-only',
         clockFrozen: false,
-        followActorId: null
+        followActorId: null,
+        followView: 'third-person'
       };
       return { ok: true, state: this.getState() };
     },
@@ -24,7 +25,8 @@ export function createDevTestSession() {
         saveCheckpointPresent: session.saveCheckpointPresent,
         storageMode: session.storageMode,
         clockFrozen: session.clockFrozen,
-        followActorId: session.followActorId
+        followActorId: session.followActorId,
+        followView: session.followView
       };
     },
     normalSaveCheckpoint() { return session?.saveCheckpoint ?? null; },
@@ -38,6 +40,12 @@ export function createDevTestSession() {
     setFollowActor(id) {
       if (!session || (id !== null && (typeof id !== 'string' || !id))) return false;
       session.followActorId = id;
+      if (id === null) session.followView = 'third-person';
+      return true;
+    },
+    setFollowView(view) {
+      if (!session || !['first-person', 'third-person'].includes(view)) return false;
+      session.followView = view;
       return true;
     },
     end() {
