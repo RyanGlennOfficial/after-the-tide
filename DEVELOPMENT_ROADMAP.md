@@ -156,6 +156,7 @@ DEVMENU follow usability follow-up — 3.15.42 candidate: add a spectator view i
 To support reusable system acceptance before broad content rollout, the offline DEVMENU now has bounded pause/rate/step controls. The local simulation advances through 25 ms quanta for park time and supported active-district behavior while rendering, streams and network services remain real-time. Automated smoke checks pass, but actual WebGL and two-client behavior are unverified; offscreen NPC lives and multiplayer speed control remain open. Continue in dependency order: browser acceptance, then a coarse offscreen actor temporal adapter based on the registered activity and schedule contracts. This testing infrastructure does not alter the A–F world-development scope or replace any existing backlog.
 
 
-## DEVMENU offscreen routine movement checkpoint — 3.15.44 candidate
 
-The existing routine actors now continue their authored movement paths and routine state updates across the five current regions while the player is elsewhere. This uses existing actor records and route generation; it does not implement full schedules for every NPC, new district streaming, or synchronized co-op movement. Continue with actual browser/two-client acceptance and expand schedule coverage through the B3 NPC foundations. No test evidence is claimed for this candidate.
+## 3.15.44 candidate rollback
+
+The route-motion candidate was reverted after the live page failed before park entry. The original canonical `index.html` blob was restored; no offscreen routine movement or entrance-board change from that candidate remains. This is a corrective stability action, not acceptance. Continue only after the restored 3.15.43 page is confirmed.

@@ -72,6 +72,7 @@ Implemented locally in the DEVMENU: 0× pause, 0.25×, 0.5×, 1×, 2×, 5× and 
 Status is partial: offscreen NPCs do not yet receive coarse schedule/time updates; speed controls do not apply to co-op; older timer and animation paths need a complete audit. The repository smoke suites pass, but the actual speed controls, movement, pause/step visuals and browser startup have not been verified in a WebGL-capable browser, and two-client behavior is untested. See DEVELOPMENT_TRACKER.md for evidence and next dependency.
 
 
-## Offscreen routine movement checkpoint — 3.15.44 candidate (partial)
 
-Existing living-world routine actors now keep moving along their already-authored route paths and progress their routine windows across all five existing districts while the player is elsewhere. Their route movement is bounded and uses the DEVMENU fixed-step simulation rate. Actors with no routine profile remain unchanged; this does not complete full life schedules for every NPC. The entrance bulletin board carries this release note and the prior two DEVMENU notes. No automated or WebGL tests were run for this candidate; browser startup, route safety, visual gait, saves and two-client behavior remain unverified.
+## 3.15.44 candidate rollback
+
+The route-motion candidate was removed after the live 3.15.44 page failed before park entry with `Unexpected identifier 'waiting'`. The cause was a truncated rewrite of the large inline game file. The exact pre-change `index.html` blob has been restored; offscreen NPC routine movement and the entrance board from that candidate are not retained. Confirm the restored 3.15.43 build before further implementation. Do not treat the candidate as accepted or deployed.

@@ -1234,9 +1234,6 @@ Added `simulation-clock.js` with validated rates, a 25 ms bounded quantum, 50 ms
 All 23 repository smoke suites, module syntax, startup-state checks and `git diff --check` pass. This does not yet simulate offscreen NPC schedules or accelerate co-op state; some legacy animation and timer paths need an in-world audit. Real-browser controls, movement-rate behavior, pause/step visuals, startup and two-client behavior remain unverified pending a WebGL-capable browser. Next: browser-check this candidate, then implement coarse offscreen NPC temporal updates against their registered profiles and schedules without constructing every district scene.
 
 
-## Ratlaw 3.15.44 candidate — existing NPC route motion across districts
+## Ratlaw 3.15.44 candidate rollback
 
-- Removed the player-district-only gate from routine state updates. Existing routine actors can start and progress their current assigned tasks, reservation windows and work timers in any of the five existing regions while the player explores elsewhere.
-- Added bounded waypoint-following for those routines to the fixed-step simulation loop. It consumes the paths already produced by the navigation system, scales with DEVMENU simulation time, updates the existing human limb gait, and releases a reservation and retries later if a route becomes blocked. Network-controlled actors and guest-owned copies of the host-synchronized leisure actor are excluded from local movement.
-- Added a physical entrance board with the current update and the two previous recent DEVMENU notes.
-- Scope is limited to actors that already have a routine record. NPCs without authored routines still do not receive full schedules, persistent life plans, or simulated offscreen activities. Co-op movement and actual browser acceptance remain unverified. No automated or WebGL tests were run for this candidate.
+The live 3.15.44 page failed before park entry with `Unexpected identifier 'waiting'`. The candidate rewrite had truncated the large inline source file, so the exact pre-change `index.html` blob was restored. The route-motion logic and entrance-board note from this candidate are not retained. Reconfirm the restored 3.15.43 browser build before the next runtime change. No in-world acceptance is claimed.

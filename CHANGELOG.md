@@ -1,8 +1,8 @@
-## 2026-12-11 UTC — Ratlaw 3.15.44: Routine NPC routes continue across districts
+## 2026-12-11 UTC — Ratlaw 3.15.44 candidate rollback
 
-- Existing scheduled visitors and staff now advance their authored route paths and routine state in all five existing districts, whether or not that district contains the player. Movement uses the scaled fixed-step simulation, existing navigation paths, bounded movement per step, and the existing blocked-route recovery.
-- Added a readable three-entry change board beside the Wildlands entrance, retaining the recent 3.15.43 and 3.15.42 notes.
-- This is a bounded movement/runtime slice. It does not add full daily schedules or life plans to every NPC, expand the roster, or complete shared two-client NPC simulation. No automated or WebGL test was run for this candidate; browser and two-client acceptance remain open.
+- The 3.15.44 NPC route-motion candidate failed before park entry in the live browser with `Unexpected identifier 'waiting'`. Investigation found that the oversized inline game file had been truncated during a source rewrite.
+- Restored the exact pre-change `index.html` blob. The routine movement and entrance board from the failed candidate are not retained.
+- Reconfirm the restored 3.15.43 page before proceeding. No full game acceptance is claimed.
 
 ## 2026-12-11 UTC — Ratlaw 3.15.43: Whole-world test speed controls (partial)
 
