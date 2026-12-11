@@ -159,4 +159,4 @@ To support reusable system acceptance before broad content rollout, the offline 
 
 ## 3.15.44 candidate rollback
 
-The route-motion candidate was reverted after the live page failed before park entry. The rollback blob also contained a truncation marker in the inline module. The missing span was recovered locally from the intact 3.15.42 ancestor while preserving the 3.15.43 DEVMENU changes. Local JavaScript syntax validation passes; canonical deployment and live startup verification are pending. No offscreen routine movement or entrance-board change from the failed candidate remains.
+The route-motion candidate was reverted after the live page failed before park entry. The rollback blob also contained a truncation marker in the inline module. The missing span was recovered locally from the intact 3.15.42 ancestor while preserving the 3.15.43 DEVMENU changes. Local JavaScript syntax validation passes. Pages deployment succeeded and the live page reaches graphics initialization; the available browser cannot create a WebGL context. No offscreen routine movement or entrance-board change from the failed candidate remains.

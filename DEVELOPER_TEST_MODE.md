@@ -80,4 +80,4 @@ The route-motion candidate was removed after the live 3.15.44 page failed before
 
 ## Source integrity recovery — 3.15.43
 
-The rollback copy still contained a literal truncation marker in the embedded JavaScript. Its missing span has been recovered from the intact 3.15.42 source while retaining the 3.15.43 console code. The embedded module passes Node syntax validation. Canonical Pages deployment and owner-browser startup confirmation are pending; no gameplay acceptance is claimed.
+The rollback copy still contained a literal truncation marker in the embedded JavaScript. Its missing span has been recovered from the intact 3.15.42 source while retaining the 3.15.43 console code. The embedded module passes Node syntax validation. Pages deployment run 48886986922 succeeded and the live page reaches graphics initialization; the available browser cannot create a WebGL context. No in-world gameplay acceptance is claimed.

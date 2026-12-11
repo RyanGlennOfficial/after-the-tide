@@ -1,7 +1,7 @@
 ## 2026-12-11 UTC — Ratlaw 3.15.43 source integrity repair
 
 - Recovered the missing middle of the large inline game module from its intact 3.15.42 ancestor while preserving the 3.15.43 developer-console changes. The live startup error was caused by a literal truncation marker in the checked-in JavaScript source.
-- The embedded module now passes Node's JavaScript syntax check. Publish this repair to canonical main and verify live startup before claiming gameplay acceptance. Full WebGL play and two-client behavior remain unverified.
+- The embedded module passes Node's JavaScript syntax check. Pages deployment run 48886986922 completed successfully; the live 3.15.43 page now passes module loading and reaches graphics initialization. This browser cannot create a WebGL context, so in-world gameplay and two-client behavior remain unverified.
 
 ## 2026-12-11 UTC — Ratlaw 3.15.44 candidate rollback
 
