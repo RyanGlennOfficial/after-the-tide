@@ -7280,3 +7280,8 @@ The shared ordinary-conversation panel now frames unmatched NPC lines with curre
 ## Owner directive — hidden developer testing mode
 
 [DEVELOPER_TEST_MODE.md](DEVELOPER_TEST_MODE.md) DEV-01–08: prioritize hidden DEVMENU activation, isolated test state, exact clock/calendar adjustment, actual NPC schedule/profile/activity inspector, lock-on spectator camera, whole simulation acceleration and pause/step. Add real feature test scenarios and diagnostics with future systems; keep original save and normal co-op protected, mark unsupported features honestly. This is a near-term B2/B3 infrastructure priority after urgent startup fixes, not a separate game, security authentication, or new runtime claim.
+
+
+## DEVMENU implementation checkpoint — 3.15.40 candidate
+
+The first hidden developer console slice provides memory-only local testing, forward-only exact park calendar/event controls, diagnostics from existing live NPC runtime fields and same-scene NPC follow. Normal persistence/photo/network writes are blocked during the session. This is partial: calendar freeze does not freeze actors or timers; whole-world speed/pause/step, a separate persistent test namespace, full weekly schedules, reverse-time restore, feature harness and P1 diagnostics remain outstanding. See `DEVELOPER_TEST_MODE.md` and `DEVELOPMENT_TRACKER.md`; do not infer browser or co-op acceptance from smoke tests.
