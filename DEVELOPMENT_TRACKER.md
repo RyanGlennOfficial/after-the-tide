@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current implementation: Ratlaw 3.12.0 on the 3.10.1 repository base.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current implementation: Ratlaw 3.13.0, continuing the Ratlaw 3.10.1 repository lineage.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -491,7 +491,7 @@ This matrix reconciles the concrete feature lists in the 2026-12-08 directive. �
 | Audio and education | Original jazz and jukebox synthesis plus existing environmental cues. Actual browser audio, narrated talks, complete attraction and species-specific audio, full licensed/authorized livestream source verification, documentary playback and complete conservation/natural history content remain outstanding. |
 | Geography, map, paths and mesh polish | Parking forecourt, Starlight Walk, Willow Lake, benches, signs and several approach checks exist. Full circular redesign, aquarium gap-by-gap closure, district architecture, comprehensive collision/mesh audit, interaction accessibility and real rendered navigation acceptance remain outstanding. |
 | Save/progression; controls; complete park visit | Existing local save, quests, photo gallery, journal, park clock, access controls, arrival, evening exploration and observatory exist in part. Full persistence audit, end-to-end visit test and downloadable scrapbook finish remain outstanding. |
-| Multiplayer/co-op/networking | Postponed indefinitely by the current owner directive; no implementation or infrastructure work is in scope. |
+| Multiplayer/co-op/networking | 3.13.0 starts the owner-authorized Phase XIV foundation: private two-person rooms using PeerJS Cloud signaling and peer-to-peer WebRTC data, with live player positions and text chat. Independent local saves remain isolated. Two-client gameplay, reconnects, connection reliability, shared activities/progression, gifting and accessibility are not yet verified or complete. |
 
 
 ## Ratlaw 3.11.1 — Hidden Rooms (first sprint pass)
@@ -508,3 +508,22 @@ This matrix reconciles the concrete feature lists in the 2026-12-08 directive. �
 - A short one-time shower now runs in the Wildlands during the route’s late-morning progression window. It uses 320 camera-relative animated rain streaks, overcast fog and existing synthesized water cues; the following route window shows a six-band rainbow. The first sighting is saved in journey events. This is one scripted cycle, not a general weather simulator.
 - A hidden room enters the map/search list only after discovery; a saved discovery is included on map load without revealing it early.
 - Validation: embedded ES module syntax, `git diff --check`, focused mocked checks for weather state/visibility/saved first sighting, bouquet customization/purchase/equip/save, and scrapbook output/escaping/content all pass. Browser rendering, pointer interaction, actual download/print, saved reload, photo persistence and audio playback remain unverified. Multiplayer/co-op remain out of scope.
+
+
+## Ratlaw 3.13.0 — Shared Visits, Real Camera Room, Better Secrets & Economy (2026-12-11)
+
+- Multiplayer is active again under the existing Phase XIV design. Added a two-person private room flow: host creates a PeerJS Cloud room code; guest joins with that code; clients exchange player position, facing, district and display name over peer-to-peer data connections; each sees the other as a named 3D visitor and can text chat. PeerJS is loaded only when multiplayer is opened, preserving the offline single-player path. Local saves, credits, inventory and quest state are not shared. No credentials or paid service were added. Two separate real clients and end-to-end network behavior have not been tested; this is a multiplayer foundation, not completion of cooperative play.
+- The camera room now mounts four configured wildlife livestreams as physical screen surfaces while the player is inside. Each screen uses the current configured public provider embed and is unloaded on exit. Its direct feed list remains available in the room interaction. Stream availability, embed permission, audio and visual placement have not been confirmed in a real browser.
+- Secret-room exteriors now stay invisible until a visitor gets within eight meters of the hidden entrance; they are omitted from map landmarks until discovered, then become journaled and searchable. Each room and letter grants a one-time collectible; the rubber-duck easter eggs grant a collection pin. First room find grants only $1 park credit, keeping secrets valuable through unique keepsakes rather than repeatable cash.
+- Wildlife-photo discovery claims now pay $1–$3 each and other subjects $2. Collection challenge rewards have been reduced from $150–$1,000 to $12–$30. These changes limit future photo income; existing saved park balances are not retroactively reduced.
+- Added three different social-quest objectives: sit and pause in the aviary, find a hidden detail in the cave district, and leave a fountain wish at the observatory. Kept the existing photo, reading, stamp, quiz, escort and astronomy objectives. Quest variety now has multiple activity types, while the much larger 245 ambient and 75 dialogue encounter catalogs still need item-by-item implementation.
+- Owner product direction recorded in `GAME_DESIGN.md`: the zoo remains the central anchor as Ratlaw grows into a broad date-night destination, with planned go-karts, more live music and additional attractions.
+- Checks: `git diff --check` and embedded-module syntax are the local code checks for this pass. Browser visual/audio acceptance, room pathing, source playback, two-device multiplayer, reconnection, and persistent-save behavior remain unverified.
+
+### Next priorities
+
+1. Test the multiplayer room on two separate clients; improve join/leave/reconnect handling and player appearance before adding shared activities, gifting, rides, dining and cooperative quests.
+2. Verify all four in-room feeds and the screen orientation in-browser; audit which configured sources actually embed.
+3. Remap secret-room entrances so their visual clues, routes and one-time keepsakes feel like real discoveries.
+4. Continue the date-night destination build with the underwater tunnel, butterfly conservatory, functional dining, go-karts and expanded live music, while maintaining animal exhibits as the park’s anchor.
+5. Implement and reconcile the individual encounter library rather than counting catalog rows as working interactions.
