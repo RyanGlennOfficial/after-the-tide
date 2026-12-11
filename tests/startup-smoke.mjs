@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may follow the complete HTML document');
-assert.ok(html.includes('Desktop Park · 3.15.38'),'the canonical playable page identifies the current release');
+assert.ok(html.includes('Desktop Park · 3.15.39'),'the canonical playable page identifies the current release');
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');
@@ -13,6 +13,8 @@ assert.ok(moduleCode.includes("import {createActivityReservationManager} from '.
 assert.ok(moduleCode.includes("import {createNpcActivitySnapshot,readNpcActivitySnapshot} from './npc-activity-sync.js?v=3.15.28';"),'the live module imports the versioned NPC activity sync contract');
 assert.ok(moduleCode.includes("import {resolveNpcDialogueLine} from './npc-dialogue-context.js?v=3.15.33';"),'the live module imports the versioned dialogue context resolver');
 assert.ok(moduleCode.includes("import {frameNpcDialogueLine} from './npc-dialogue-framing.js?v=3.15.38';"),'the live module imports the shared personality/activity/time/setting dialogue frame');
+assert.ok(moduleCode.includes("import {describeNpcActivity} from './npc-dialogue-activity.js?v=3.15.39';"),'NPC dialogue derives activity descriptions from a bounded reusable helper');
+assert.match(moduleCode,/function npcDialogueActivityName\(o,context\).*describeNpcActivity\(/,'work-routine dialogue uses the activity helper rather than an unsafe free variable');
 assert.ok(moduleCode.includes("import {resolvePresentationFrame} from './npc-presentation-dialogue.js?v=3.15.33';"),'the live module imports the contextual presentation dialogue adapter');
 assert.ok(moduleCode.includes("import {resolveKeeperEncounterLine} from './npc-encounter-dialogue.js?v=3.15.33';"),'the live module imports the contextual keeper encounter adapter');
 assert.ok(moduleCode.includes("import {createNpcPopulationRegistry} from './npc-population.js?v=3.15.34';"),'the live module imports the reusable NPC population registry');
