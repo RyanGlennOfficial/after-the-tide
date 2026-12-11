@@ -75,3 +75,7 @@ B1: shared IDs/registries/actions/ownership/save/recovery and physical interacti
 4. Two players share a ride or game, one disconnects, both recover without duplicated rewards, lost purchases or stuck controls.
 5. A returning player loads a legacy save after a district release, retains earlier items and accomplishments, sees legitimate new public map entries, and encounters only previously discovered secrets.
 6. A valid future capability has no venue; its latent preferences remain intact, unrelated features work, and new content becomes eligible when genuinely registered.
+
+## Required developer testing coverage for future packages
+
+[DEVELOPER_TEST_MODE.md](DEVELOPER_TEST_MODE.md) (DEV-01–08) adds permanent inspection, scenario and diagnostic tooling. Each major district/system package assesses applicable dev menu support alongside DC-23/24 and WB-16: actual registered entities/activities, meaningful test scenarios, safe state reset, relevant inspection, real browser evidence and explicit unsupported/blocked limitations. Build P0 console now, extend optional tools incrementally. Never count a dev-only forced scenario as normal-play acceptance or leak test progress into the ordinary save. No replacement of any DC/WB or earlier requirement.
