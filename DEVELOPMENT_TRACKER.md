@@ -557,3 +557,15 @@ Authority: [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTE
 | SC-04 | Two original detectives and playable alien investigation | Not started (questline) | Reuse existing flashlight and camera; implement detective assets, investigations, evidence tools, NPC parity, solo solution, co-op roles, accessibility and actual two-client tests. |
 
 Candidate IDs J01–J10, NG-C01–02, NG-01–09, NG-T01–09 and SE-01–31 are documented in the linked register, not individually approved or playable. Reconcile overlapping existing entries; maintain item-level status as approved and built.
+
+## NPC social simulation owner expansion — December 10, 2026 (owner local date)
+
+Authority: [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). Existing sections 62, 63 and 69 remain in force; reconcile overlaps rather than claiming implementation from player-NPC dialogue.
+
+| ID | Requirement | Status | Remaining acceptance |
+|---|---|---|---|
+| NS-01 | Autonomous NPC-to-NPC conversation | Not started (new requirement; code audit pending) | Both initiator directions and generic/generic, generic/authored, authored/authored pairings; contextual conversation, visible reactions, safe exits, resume routines, real browser/two-client tests. |
+| NS-02 | Integrated NPC attributes, items, outfits and interests | Partially implemented | Existing personality styles and props are foundations only; structured seeded/authored profiles, full item parity, context-based choice, meaningful effects of traits/outfits/inventory and dynamic state pending. |
+| NS-03 | Living independent social behavior | Partially implemented | Existing visitor routines and player affinity foundation; NPC relationship graph, conversations leading to activities, information propagation, bounded memory, accessible overhearing, performance and shared-room consistency pending. |
+
+Detailed proposed designs and example numeric stats are in the linked register. Documentation only; no new build, runtime testing or acceptance claimed.
