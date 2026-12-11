@@ -109,3 +109,7 @@ Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). NS-01–NS-03 extend 
 ## Calendar and hotel expansion reference
 
 [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) records owner-approved TC-01–06: repeating simulated days and weeks, rotating venue/keeper/ride schedules, time-specific encounters and physical hotel with time advance. New attractions, transport, staff, restaurants and entertainment must use the shared calendar, with independent solo and coherent co-op. Preserve prior catalogs and existing event functions; names, rate and sample weekly lineup remain tunable proposals.
+
+## Resort transportation and quest expansion
+
+[RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md) adds active RX-01–06 and initial proposed TR-01–25, GX-01–25 and QX-001–100 catalogs. Reuse existing arrivals/parking, rides and quests; own-car departure ends active play, scheduled tram and controllable modes connect expanding vertical districts, NPCs actually ride and all future content participates in shared calendar and quest systems. Preserve all prior proposals and features.
