@@ -1,3 +1,9 @@
+## 2026-12-11 UTC — Ratlaw 3.15.42: Stable NPC spectator follow
+
+- Reworked the DEVMENU follow camera so it no longer uses the player’s movement-boundary camera check. It follows registered NPCs in their already-built district scenes, temporarily masks scenery that blocks the camera view, and restores all masked objects and scene visibility when follow ends.
+- Added arrow-key cycling through the live NPC roster, `V` first/third-person switching, matching inspector controls, and a clear on-screen hint for the active target. Follow remains spectator-only and does not move the player or trigger ordinary interactions.
+- Added mode and scene lifecycle regression checks. All 22 repository smoke suites, source syntax and `git diff --check` pass. Live WebGL camera quality and two-client acceptance remain unverified because the available browser cannot create a WebGL context.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.41: DEVMENU movement-key fix
 
 - Fixed a regression where the activation recognizer swallowed the first `D` key for up to 720 ms, preventing the normal right-movement handler from receiving it. The initial `D` now passes through immediately while the recognizer watches for the remaining sequence; subsequent activation characters continue to be buffered and replayed when the sequence does not match.
