@@ -121,3 +121,7 @@ Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). NS-01–NS-03 extend 
 ## Universal expansion and legacy map
 
 [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) requires existing systems to grow with every major new region/era/attraction. EXF-01–42 covers collections, photo challenges, gifts, outfits, NPCs, schedules, rides, quests, secrets, transport, maps, documents, saves, co-op and other systems. Legacy Version 13 map time-machine destination is additive. Preserve all earlier concepts and original completion/rewards.
+
+## Distributed tenfold expansion
+
+[WORLD_SCALE_EXPANSION.md](WORLD_SCALE_EXPANSION.md), [CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md) and [MINIGAMES_AND_DATE_NIGHTS.md](MINIGAMES_AND_DATE_NIGHTS.md) preserve and substantially extend all previous categories. Date activities, Ferris wheels and other rides, games, dining, music, creative activities and photo booths are distributed across compatible venues, not confined to a single district. Existing NPCs can dynamically visit future districts. Follow active A–F systems-first/district-by-district roadmap; individual seeds and counts proposed.
