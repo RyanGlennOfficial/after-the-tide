@@ -16,7 +16,7 @@
 
 ## Owner-approved Welcome Center and lifelong tutorials
 
-[VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) specifies WC-01–06: optional entrance Welcome Center, hands-on introductory mechanics including character customization, actual practice photo booth, introductory quest, penny press, complimentary keepsake and smartphone, contextual staff lessons across districts, skip/revisit and Help app. Prototype lesson system in Stage B, build physical center in C/D arrival package, extend with every new mechanic/district. New ideas are added to permanent catalogs and scheduled by dependency, not simply tacked onto implementation order. Preserve all previous requirements and R41. No gameplay claimed.
+[VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) specifies WC-01–06: mandatory first-visit entrance Welcome Center check-in and brief essential orientation before park access (returning visitors enter directly); optional advanced lessons, hands-on introductory mechanics including character customization, actual practice photo booth, introductory quest, penny press, complimentary keepsake and smartphone, contextual staff lessons across districts, skip/revisit and Help app. Prototype lesson system in Stage B, build physical center in C/D arrival package, extend with every new mechanic/district. New ideas are added to permanent catalogs and scheduled by dependency, not simply tacked onto implementation order. Preserve all previous requirements and R41. No gameplay claimed.
 
 ## Read these project records together
 
