@@ -414,3 +414,7 @@ Current-tab capture can save a visible provider frame with metadata when browser
 ## Rotating educational presentation expansion
 
 [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md) maps two proposed educational presentation formats to every W-001–068 ID (136 formats, including existing retained talks/diver/ambassadors). Each needs stable sub-ID, time/weekday, educational source and welfare verification, physical animation/props, safe audience location, availability/fallback, ownership/reward and actual playtest evidence. Preserve every current exhibit, model requirement and genuine stream; simulated demonstrations are not live wildlife behavior. Existing source verification remains pending; no new exhibit or presentation claimed in this documentation pass. Extend future exhibits similarly.
+
+## Regional companions and wildlife expeditions
+
+[MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md) requires actual virtual companion adoption while preserving symbolic adoptions, exhibit individuals and authentic streams. Distinguish habitat companions, clearly fictional miniature/fantasy companions and ordinary pets. Lake/coast/submarine and proposed expedition/era environments need verified education and distinct simulated scenes; no real footage misrepresented as a different era or game-controlled wildlife. Existing IDs and sources retained.
