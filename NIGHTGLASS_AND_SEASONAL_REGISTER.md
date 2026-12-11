@@ -97,3 +97,7 @@ Maintain original working build, reconcile existing encounter and asset register
 ## Expanded secret catalog reference
 
 [SECRET_CATALOG.md](SECRET_CATALOG.md) adds 300 planned concepts, including dedicated astronomy and Nightglass groups, without replacing any existing SE, NG or Jewish-calendar requirements. Use the approved extensible [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) direction, original fictional story, spoiler controls, real-feed separation and item-level acceptance. Exact placements and rewards remain proposed.
+
+## Time-machine and expedition lore extension
+
+[MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md) and [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) introduce optional fictional anomaly links across HQ, underground city, submarine, observatory and alternate eras. Rare time machine subtly accounts for greasers, Lincoln and other period figures; not every oddity needs explanation. Preserve earlier NG/SE/J entries and authentic real feeds; fictional eras remain separate from real Hebrew calendar. No gameplay claimed.
