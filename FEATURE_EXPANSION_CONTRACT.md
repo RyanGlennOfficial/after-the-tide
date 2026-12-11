@@ -92,3 +92,7 @@ For each substantial region and era, fill applicable rows with named content IDs
 ## Tenfold integrated district expansion
 
 [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) active A–F sequencing controls: systems first, master geography second, integrated districts thereafter. [CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md), [WORLD_SCALE_EXPANSION.md](WORLD_SCALE_EXPANSION.md), and [MINIGAMES_AND_DATE_NIGHTS.md](MINIGAMES_AND_DATE_NIGHTS.md) extend all categories; keep EXF-01–42 and IX-01–20, add meaningful distributed games/date activities, local physical photo booths, actual NPC cross-district routing and distinct regional variants as each district is built. No exact tenfold release quota or repetitive filler, no loss of old completion. Specialized modules only where useful; common core and one canonical game remain mandatory.
+
+## Optional contextual tutorials with every expansion
+
+[VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) requires a reusable lesson framework and optional guidance at new mechanics/venues. In each district coverage package, include actual first-use instruction, staff or Help fallback, skip/revisit, accessibility, no secret spoilers, and independent solo/co-op progress. Use normal shared actions, no fake or farmable tutorial rewards. Preserve original entrance guide and R41.
