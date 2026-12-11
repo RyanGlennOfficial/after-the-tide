@@ -95,3 +95,7 @@ See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) f
 ## Hotel and rotating calendar encounter catalog
 
 [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md) adds 50 HT-R room concepts, 20 HT-S services, LV-E01–32 rotating encounter candidates and LV-W01–28 example weekly slots, plus venue/presentation formats. These supplement existing secret/encounter catalogs; exact timing, rewards, room assignment and implementation remain unverified/proposed. Register individual recurrence, safe location, actor prerequisites, occupancy/privacy, reward and test status when built, no public spoilers or fixed global secret count.
+
+## Persistent actor and rare departure reference
+
+[NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md) distinguishes regularly scheduled NPCs and rare event-only characters. EX-01 helicopter pickup and EX-02 cartoon pit exit/return are owner-requested; EX-03–08 are additional proposed gags. Track trigger, cooldown, exit, return, animation, actor identity and real playtest evidence. No public spoilers, no claim playable.
