@@ -140,3 +140,7 @@ Audit and preserve existing source IDs, saves and doc history. Establish shared 
 ## Existing-feature expansion coverage
 
 [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) applies EXF-01–42 to central lake, ocean, submarine, pets, hidden city, skytower, airport, HQ and future regions. Each substantial area needs relevant penny/stamp, camera/challenge, shops/merch, quest/NPC, transport, calendar, journal and other content, with documented N/A where unsuitable. No loss of original collections or symbolic adoptions; no farmable era clones. Preserve all earlier requirements.
+
+## Integrated megaregion bundles
+
+[PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) require relevant existing features to grow with new megaregions. Plan actual distinctive photography booths, region/era props and frames, local photo challenges, pressed pennies/stamps, NPC contacts, souvenirs that can decorate rooms, pet interactions, transport, schedules and quests as linked experiences. Apply action/input/ownership/VR-ready interfaces before large expansion. No new gameplay claimed.
