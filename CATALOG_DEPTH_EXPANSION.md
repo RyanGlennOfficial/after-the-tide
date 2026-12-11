@@ -149,3 +149,7 @@ Use active systems-first roadmap and complete EXF-01–42 and IX-01–20 plus lo
 ## Implementation checkpoint — cross-district venue matching, 3.15.22
 
 The game now has a reusable venue registry over the shared region graph. It matches actor capabilities, equipment, era/access, weekly hours and preferences, then returns the eligible graph route. Lantern Stage is the first runtime venue registration; a synthetic later-added connected region is covered by a focused smoke test. Capacity is metadata only. There is no reservation, travel-time planner, local route execution, NPC movement between regions, or new-district performance lifecycle yet. All future-venue and NPC-parity requirements above remain open.
+
+## Forward-compatible content activation (FC-01–05)
+
+[FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md) clarifies CE-SYS-02: planned capabilities can be referenced by profiles now without needing any implemented venue. Keep original weights intact, filter only runnable and reachable options and normalize by activity category before venue selection. Safe fallback for zero eligible options; new districts activate existing latent preferences without recoding actors or changing saves. Universal incomplete-content resilience covers every other system too. Stage B1/B2/B3 foundation; C–F actual content registration. Exact illustrative profile weights beyond Eddie's bowling example proposed, not a new mandatory schedule.
