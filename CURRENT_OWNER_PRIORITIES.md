@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.9 (candidate 3.15.10)
-**Current release status:** 3.15.9 has a browser-confirmed stale identity-module startup error; 3.15.10 cache-bust hotfix is in progress. D00 gameplay and two-client acceptance remain open
+**Current published game:** Ratlaw 3.15.10
+**Current release status:** 3.15.10 resolves the stale identity-module import; WebGL gameplay, save/reload, and two-client acceptance remain open
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 

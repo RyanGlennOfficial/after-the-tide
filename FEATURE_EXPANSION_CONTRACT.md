@@ -128,6 +128,6 @@ The `save-contract.js` compatibility adapter requires the existing game’s fini
 Existing sanctuary people created by `person()` now register as `npc.*` identities keyed from authored home region, legacy source seed and display name, with home region stored separately from current location. Relationship and conversation ledgers copy legacy `zone|name` values to stable identity keys without deleting old keys or overwriting an existing stable record. This advances EXF-25/39 and D02 identity compatibility; cross-district routing, persistent schedule/venue capability work, and browser/two-client acceptance remain open. The 3.15.9 browser check also exposed a cached-module export mismatch that blocked startup; 3.15.10 adds a cache-busted module URL and awaits browser verification.
 
 
-## Runtime progress — 3.15.10 cache-safe identity module loading (candidate)
+## Runtime progress — 3.15.10 cache-safe identity module loading
 
-The 3.15.9 browser run showed that a cached identity module did not contain `createNpcIdentity`, preventing startup before the world loaded. Candidate 3.15.10 versions the module URL in both import sites. This hotfix preserves the 3.15.9 NPC identity migration; verify module loading on the public site after deploy. WebGL gameplay, save migration and two-client acceptance remain open.
+The 3.15.9 browser run showed that a cached identity module did not contain `createNpcIdentity`, preventing startup before the world loaded. Candidate 3.15.10 versions the module URL in both import sites. This hotfix preserves the 3.15.9 NPC identity migration. Browser verification now reaches the WebGL context limitation rather than the missing-export failure; gameplay, save migration and two-client acceptance remain open.

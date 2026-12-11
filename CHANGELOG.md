@@ -1,8 +1,8 @@
-## 2026-12-11 UTC — Ratlaw 3.15.10 candidate: Cache-safe module loading
+## 2026-12-11 UTC — Ratlaw 3.15.10: Cache-safe module loading
 
 - The live 3.15.9 browser check exposed an import failure: `identity-contract.js` was loaded from a stale browser cache and lacked `createNpcIdentity`. This prevented park startup after the 3.15.9 title rendered.
 - Added a versioned identity-module URL to both import sites to force a fresh fetch of the matching module. This retains the NPC identity changes and does not alter save data.
-- Source identity/save/action/world/startup checks and syntax/diff checks pass. Verify that the public 3.15.10 page clears the import error; WebGL gameplay, save/reload and two-client acceptance remain open.
+- Source identity/save/action/world/startup checks and syntax/diff checks pass. The public 3.15.10 browser now passes the cached-export error and reaches `Error creating WebGL context`; the environment still cannot verify gameplay, save/reload or two-client acceptance.
 
 ## 2026-12-11 UTC — Ratlaw 3.15.9: Stable NPC identities (startup regression)
 
