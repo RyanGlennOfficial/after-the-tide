@@ -512,8 +512,8 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - All 18 repository smoke suites, population/dialogue module syntax checks, startup parsing and `git diff --check` pass. The live browser continues to report its WebGL context limitation, so in-world population and two-client behavior remain untested.
 
 
-## Ratlaw 3.15.37 — Complete Wildlands NPC spawn bounds repair
+## Ratlaw 3.15.37 — Wildlands ride-attendant spawn boundary follow-up
 
 - Follow-up to 3.15.36 after the owner’s second browser report identified the ride attendant at `(17.8, 200.4)`, beyond the existing Wildlands graph maximum of z=196. Expanded only the Wildlands graph maximum to z=208; the physical district extent, authored actor positions, identities, saves, and other districts remain unchanged.
 - Added an exact-coordinate world-boundary regression and an NPC-presence lifecycle check for the reported ride-attendant anchor, alongside startup source assertions.
-- Full repository smoke suites and syntax/diff checks are run before publishing. This correction is not browser-verified until the owner confirms the park starts.
+- All 19 repository smoke suites, module syntax, startup parsing and `git diff --check` pass. The canonical page now serves 3.15.37. The cloud browser still cannot create a WebGL context, so startup past scene construction and the owner-reported anchor cannot be verified there; owner-browser confirmation remains outstanding.
