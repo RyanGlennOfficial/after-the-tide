@@ -390,3 +390,11 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Routed the original regional $25, original-set $100, and expansion-set $20 pressed-penny bonuses through separate owner-scoped reward claims. Penny designs, prices, IDs, collector records, and amounts are unchanged.
 - Existing `pennyAwards` flags remain the compatibility gate and are not converted into retroactive claims. Matching claim records restore missing flags without another payout; conflicting claims grant no additional bonus.
 - Added reward smoke coverage for each bonus namespace and repeated claims; the smoke suite and full embedded module syntax check pass. GitHub Pages run #398 succeeded and the canonical page serves 3.15.20. This cloud browser cannot create a WebGL context, so penny play, old-save behavior, and two-client acceptance remain untested.
+
+
+## 2026-12-11 UTC — Ratlaw 3.15.21: Photography reward claims
+
+- Routed existing eligible photo-subject and challenge payouts through the shared owner-scoped reward transaction. Claim IDs are deterministically encoded from the old photo-ledger keys, including legacy behavior keys with spaces.
+- Preserved existing subject/challenge IDs, payout amounts, the personal `photoLedger`, saved progress, and gallery records. Existing ledger flags do not pay retroactively; matching claims restore absent legacy markers without paying twice. Conflicts skip only the mismatched claim and surface a notice.
+- Photo rewards are staged in two dependent batches so challenges evaluate the successfully recognized subject ledger; the existing localStorage save remains the commit point, with no in-memory state applied when the save fails.
+- Photo smoke checks and the embedded game module syntax check pass. Live submission, old-save/browser persistence, exploit resistance, and two-client acceptance remain untested pending a WebGL-capable browser.
