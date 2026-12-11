@@ -103,3 +103,8 @@ Remote visitors now use the existing procedural Three.js geometry/material palet
 ## Ratlaw 3.13.2 — expandable map projection
 
 No new imported assets, models, fonts or runtime dependencies. The canvas-based visitor brochure now computes its projection bounds from current district and attraction geometry; the physical held-map texture, detailed map and PDF share that drawing function. Click-to-destination uses the generated projection metadata. The actual connected/branched district map, elevation layers and path symbols have not yet been authored; real visual acceptance is pending.
+
+
+## Ratlaw 3.13.3 — route-network and letter-object pass
+
+No imported assets or dependencies added. Procedural end-wall gates and sloped walkway meshes now connect the left/right district promenades across all four existing seams; the map marks those connections and current elevation transitions. The existing folded notes use world-space interaction positions while remaining attached to benches. Mesh appearance, walking clearance, rendered map alignment and browser letter interaction remain unverified.

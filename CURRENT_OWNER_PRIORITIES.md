@@ -1,7 +1,9 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.13.0  
+**Current published game:** Ratlaw 3.13.0
+**Latest working build:** Ratlaw 3.13.3 (browser-first package; direct-file opening remains unverified here)
+
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
 ## Read these project records together
@@ -25,7 +27,7 @@ After the current 3.13.1 multiplayer-presence package, the next major developmen
 
 Use vertical space as real geography: distinguish ground paths from elevated overlooks, bridges or canopy routes and below-ground passages. Show how players actually reach each level with ramps, stairs, lifts or accessible alternative routes. The visitor map should communicate level changes and connections without flattening the park into one misleading plane. Keep undiscovered secrets off the map until discovery. Do not add broad empty land merely to imply future scale; expansions should arrive as useful, connected destinations.
 
-The immediate 3.13.2 pass makes map bounds and click-to-destination projection expand with the actual park coordinates. That is groundwork only: it does not redesign the current physical path network, add map levels, or claim that the eventual large-park layout is complete. Track those remaining changes as the first major workstream.
+The 3.13.2 pass made map bounds and click-to-destination projection expand with actual park coordinates. The 3.13.3 pass adds eight walkable side connectors across the four current district joins and depicts them on the map with existing ground/elevation changes. This is early route-network groundwork; internal branch/loop density and truly separate upper/lower routes remain the first major workstream.
 
 ## Owner’s latest gameplay corrections
 
@@ -75,3 +77,8 @@ Read [LIVING_WORLD_EXPANSION.md](LIVING_WORLD_EXPANSION.md) at the beginning of 
 ## Owner update — Jewish calendar and hidden conspiracy (December 10, 2026, owner local date)
 
 Read [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) every development session. SC-01–SC-04 are active owner requirements: exclusively Jewish holiday-themed seasonal content (neutral weather/seasons allowed); extensive genuinely hidden, rewarding secrets and Easter eggs; an optional dark fictional park conspiracy; and an X-Files-inspired alien investigation quest with functional flashlights and two original believer/skeptic detectives with fixed outfits. Preserve existing flashlight/camera, real livestreams, solo/co-op and NPC item parity. No non-Jewish holiday events. The proposed Project Nightglass narrative, character names, clues, equipment and festival catalog are creative candidates; retain and refine without claiming implementation.
+
+
+## Owner-reported blocker — hidden letters (December 11, 2026)
+
+The owner reports that hidden letters do not work in play and that a related error prevents the game from opening. The exact error text is not yet available. The 3.13.3 pass repairs the clear code-level cause found: letters sit under bench objects, but interaction distance was using their local child coordinates. Letter setup errors are now logged and caught so this optional feature cannot prevent the park from starting; all five districts have a bench fallback. Real browser startup and letter interaction still need verification. If the reported startup error persists, use its exact console/on-screen message to identify any remaining cause rather than treating the guard as proof it is resolved.

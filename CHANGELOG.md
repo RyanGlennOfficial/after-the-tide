@@ -1,5 +1,11 @@
 # Changelog — After the Tide
 
+## 2026-12-11 — Ratlaw 3.13.3 working pass: Connected routes and hidden letters
+
+- Added paired east/west gates and sloped connecting paths at all four district joins while preserving the continuous central route. The visitor map now shows those eight connections and labels current ground, lower gallery, cavern and hilltop changes. Full internal loops, separate vertical floors and accessible alternatives remain in development.
+- Fixed hidden-note targeting: attached paper objects now use world coordinates for prompts and distance checks. Placement falls back to an occupied bench when necessary. Letter setup errors are contained and logged so the optional feature cannot abort park startup. First-read field-guide rewards remain one-time.
+- Validation: embedded-module syntax, `git diff --check`, and focused mocks for route topology/walkability and five world-positioned letters pass. Actual startup, browser visuals, physical path navigation, letter prompts/read/save, cross-platform direct-file opening and two-client play remain unverified. The exact startup message is pending.
+
 ## 2026-12-11 — Ratlaw 3.13.2 working pass: Expandable park-map projection
 
 - Made the visitor-map frame derive its bounds from district widths/ranges and current exhibit, museum, amenity and landmark coordinates, with padding for the entrance and Starlight Walk. North/south expansion increases map height; wide expansion adjusts horizontal projection to fit the frame. The physical held map, detailed canvas and downloadable PDF still share one renderer.
