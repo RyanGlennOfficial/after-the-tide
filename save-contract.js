@@ -1,3 +1,4 @@
+import {createOwnershipRef} from './identity-contract.js';
 /** Compatibility boundary for the existing local Ratlaw save slot. */
 export const CURRENT_SAVE_SCHEMA = 1;
 export const SAVE_FORMAT = 'ratlaw.save';
@@ -15,9 +16,15 @@ function isSavePayload(value) {
  * Unsupported/corrupt records are explicitly rejected so callers can preserve
  * them instead of silently replacing progress with a new save.
  */
+function readOwner(owner) {
+  if (owner === undefined || owner === null) return null;
+  try { return createOwnershipRef(owner.id, owner.scope); }
+  catch { return false; }
+}
+
 export function decodeSaveRecord(raw) {
   if (raw === null || raw === undefined || raw === '') {
-    return {ok: true, kind: 'empty', schemaVersion: null, data: null};
+    return {ok: true, kind: 'empty', schemaVersion: null, owner: null, data: null};
   }
 
   let record;
@@ -36,17 +43,19 @@ export function decodeSaveRecord(raw) {
     if (record.schemaVersion > CURRENT_SAVE_SCHEMA) {
       return {ok: false, kind: 'unsupported', reason: 'newer-schema', schemaVersion: record.schemaVersion, data: null};
     }
-    if (record.schemaVersion !== CURRENT_SAVE_SCHEMA || !isSavePayload(record.data)) {
-      return {ok: false, kind: 'invalid', reason: 'invalid-envelope', schemaVersion: record.schemaVersion, data: null};
+    const owner = readOwner(record.owner);
+    if (record.schemaVersion !== CURRENT_SAVE_SCHEMA || !isSavePayload(record.data) || owner === false) {
+      return {ok: false, kind: 'invalid', reason: 'invalid-envelope', schemaVersion: record.schemaVersion, owner: null, data: null};
     }
-    return {ok: true, kind: 'envelope', schemaVersion: record.schemaVersion, data: record.data};
+    return {ok: true, kind: 'envelope', schemaVersion: record.schemaVersion, owner, data: record.data};
   }
 
   if (!isSavePayload(record)) return {ok: false, kind: 'invalid', reason: 'invalid-legacy-save', data: null};
-  return {ok: true, kind: 'legacy', schemaVersion: 0, data: record};
+  return {ok: true, kind: 'legacy', schemaVersion: 0, owner: null, data: record};
 }
 
-export function encodeSaveRecord(data) {
+export function encodeSaveRecord(data, {owner} = {}) {
   if (!isSavePayload(data)) throw new TypeError('Save data must be an object with a valid wallet balance');
-  return JSON.stringify({format: SAVE_FORMAT, schemaVersion: CURRENT_SAVE_SCHEMA, data});
+  const stableOwner = createOwnershipRef(owner?.id, owner?.scope || 'personal');
+  return JSON.stringify({format: SAVE_FORMAT, schemaVersion: CURRENT_SAVE_SCHEMA, owner: stableOwner, data});
 }

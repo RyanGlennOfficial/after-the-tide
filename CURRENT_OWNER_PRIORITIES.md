@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.7
-**Current release status:** B1 save compatibility hardening validates existing and enveloped payloads; real WebGL gameplay and two-client acceptance remain open
+**Current published game:** Ratlaw 3.15.7 (candidate 3.15.8)
+**Current release status:** B1 adds stable local player identity and personal save ownership metadata; real WebGL gameplay and two-client acceptance remain open
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -171,3 +171,8 @@ The existing local save key now accepts its legacy flat payload and writes a `ra
 ## B1 save payload validation release — 3.15.7
 
 The save adapter now requires the legacy game’s existing finite, nonnegative wallet field for both flat saves and schema-1 envelopes. Invalid, missing, nonnumeric, negative, and newer-schema records are blocked from overwrite. The payload remains intact. The canonical 3.15.7 page title and startup diagnostic were checked in browser, but WebGL is disabled there. Save/reload gameplay and two-client ownership tests remain open; continue the D00 acceptance lane alongside B1 identity, state ownership and save integration.
+
+
+## B1 player identity and save ownership update — 3.15.8 candidate
+
+`identity-contract.js` adds stable player IDs, actor/item identity registration, and validated personal/shared/cooperative/contextual ownership references. The current local player is registered under a `player.*` ID; that ID and its personal owner reference are stored in the existing save envelope on the next ordinary save and passed into desktop `world.interact` context. Identity-free legacy flat saves and 3.15.6–3.15.7 envelopes remain readable. This is not account authentication, cross-device sync, shared-room ownership, or NPC venue routing. Browser save/reload and two-client tests remain open.

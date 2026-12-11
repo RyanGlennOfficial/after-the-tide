@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.7, continuing the Ratlaw 3.10.1 repository lineage. 3.15.6 adds a versioned save compatibility envelope on the existing local save key; 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.7 (candidate 3.15.8), continuing the Ratlaw 3.10.1 repository lineage. 3.15.6 adds a versioned save compatibility envelope on the existing local save key; 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -859,3 +859,10 @@ Exact layout and example lesson mechanics proposed; no new gameplay or browser a
 
 - The compatibility adapter now validates the existing wallet field before accepting either legacy flat data or an envelope payload. Missing, nonnumeric, negative, malformed, unknown-format and newer-schema records are rejected and protected from writes; encoding also refuses invalid payloads.
 - `tests/save-contract-smoke.mjs` includes invalid wallet cases for both record formats. The canonical 3.15.7 title and startup diagnostic are browser-verified; WebGL gameplay, save migration/reload, and two-client ownership remain untested. Stage A/D00 stays open.
+
+
+## Stage B1 — 3.15.8 stable player identity and ownership contract (partial)
+
+- Added `identity-contract.js` for stable `player.*` IDs, extensible player/NPC/entity/item identity registration, duplicate and malformed ID checks, and explicit personal/shared/cooperative/contextual ownership references. The current local player receives a stable identity from the save owner metadata; older identity-free saves get an in-memory identity and persist it only on the next ordinary save.
+- The same player ID and personal owner reference are written into the existing schema-1 envelope and passed with desktop `world.interact` context. No save payload fields, legacy IDs, storage keys or rewards were removed. Existing identity-free envelopes remain readable.
+- Identity, save, action, world graph and startup smoke tests and syntax/diff checks pass. Real browser save/reload, identity persistence, NPC identity registration and dynamic future-district scheduling, network authority, and two-client ownership remain open. Stage A/D00 remains open.
