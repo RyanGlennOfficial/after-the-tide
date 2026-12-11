@@ -71,3 +71,7 @@ NPCs can converse in leisure, plan joint meals/rides/performances, and react to 
 4. Demonstrate ordinary guest walks to parking, boards car, drives off and later returns as same character; family/car group; day/night/weekend/24-7 availability and off-map reconciliation.
 5. Test two owner-specified rare exit gags and return without duplicated actor or lost inventory, no normal UI spoilers.
 6. Test real browser at midnight/week rollover, hotel skip, weather/closure, privacy, saves, paths, visible animations and performance; test two actual clients and reconnect. Preserve baseline features and all previous requirements. Documentation and mocks are not completion.
+
+## Player departure and shared transportation extension
+
+[RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md) extends transport to own-car save/drive-away/title exit, actual tram and other scheduled passenger services, and controllable vehicle proposals. NPCs physically use routes, reserve seats, board, ride, disembark and plan schedules around travel time. Keep persistent identity and independently saved co-op players; only own-car exit ends a player's visit.
