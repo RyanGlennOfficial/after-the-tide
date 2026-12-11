@@ -99,3 +99,7 @@ See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) f
 ## Persistent actor and rare departure reference
 
 [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md) distinguishes regularly scheduled NPCs and rare event-only characters. EX-01 helicopter pickup and EX-02 cartoon pit exit/return are owner-requested; EX-03–08 are additional proposed gags. Track trigger, cooldown, exit, return, animation, actor identity and real playtest evidence. No public spoilers, no claim playable.
+
+## Expanded quest and transport catalog
+
+[RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md) contains 100 proposed QX quests across ten categories, and connected district/transport concepts. Reconcile overlaps with prior encounters and secret IDs without deleting any approved requirements. Track specific trigger, objectives, schedule, reward, ownership and actual playtest evidence before claiming implementation.
