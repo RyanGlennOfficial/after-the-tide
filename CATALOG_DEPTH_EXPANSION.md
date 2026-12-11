@@ -144,3 +144,8 @@ Same rule for quests, events, items, phones, collections, pets, transport, minig
 
 ## CE-SYS-03 Content work package and ongoing growth
 Use active systems-first roadmap and complete EXF-01–42 and IX-01–20 plus local MG/DN integration. Every substantial district has a distinctive mix of public and hidden content, date activities distributed across geography, appropriate physical photo booths and collectible expansions, actual people with schedules, quests and activities. Document N/A when justified. No one district monopolizes all music, dining, romance, games or collectibles. Use shared venue/actor/capability registration before building massive geography; use modular feature packages and optional specialized engines only if technically justified. Scale with streaming, local high-fidelity and distant coarse simulation; maintain one world, canonical site, save and multiplayer identity. All earlier owner requirements and historical records preserved. 
+
+
+## Implementation checkpoint — cross-district venue matching, 3.15.22
+
+The game now has a reusable venue registry over the shared region graph. It matches actor capabilities, equipment, era/access, weekly hours and preferences, then returns the eligible graph route. Lantern Stage is the first runtime venue registration; a synthetic later-added connected region is covered by a focused smoke test. Capacity is metadata only. There is no reservation, travel-time planner, local route execution, NPC movement between regions, or new-district performance lifecycle yet. All future-venue and NPC-parity requirements above remain open.

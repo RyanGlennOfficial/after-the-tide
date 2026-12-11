@@ -957,3 +957,13 @@ Post-deployment D00 check: GitHub Pages run #398 succeeded for the 3.15.20 code 
 - Photo smoke checks cover stable key encoding, legacy suppression, subject and challenge rewards, missing-flag reconciliation, repeat claims, and conflict handling. Live camera/booth submission, existing-save reload, economy exploits, and two-client acceptance remain untested; D00 remains open.
 
 Post-deployment D00 check: GitHub Pages run #406 succeeded for the 3.15.21 code commit. The canonical page serves the 3.15.21 intro and module imports reach Three.js renderer initialization. The cloud browser reports `GL_VENDOR = Disabled` and `Error creating WebGL context`, so gameplay, photo submission, saved-progress testing, and two-client acceptance remain open.
+
+
+## 3.15.22 — Capability-based venue registry foundation
+
+- Added `venue-registry.js`, a reusable index over the existing stable world graph. Venue definitions carry stable IDs, region/era/access, capabilities, required equipment, weekly opening windows, preferences and capacity metadata. Actor matching checks capabilities, equipment, era/access, opening windows and a connected route, then ranks matches by preference and route cost.
+- Registered the existing Lantern Stage and assigned the existing trio only when each musician profile satisfies the venue requirements for both existing weekly performance windows. A synthetic future-region acceptance test confirms that a musician identity authored in an earlier region can discover a compatible newly registered connected stage without edits to that actor identity.
+- This is registry and route-eligibility groundwork only. It does not yet reserve capacity, calculate physical travel time, route an NPC through local paths, move the musician between districts, or execute a new-district performance. Schedules, existing story constraints and current event presentation remain unchanged.
+- Validation: venue-registry smoke suite passes 10 checks for future-region matching, region-graph routing, opening-hour boundaries, capability/equipment requirements, invalid references and duplicate IDs; venue module parses in Node. Canonical browser startup, live performances, saves and two-client state remain unverified in a WebGL-capable client; D00 remains open.
+
+Next: continue D00 browser acceptance; then add reservation and travel-buffer contracts before any NPC cross-district routing or newly authored content.

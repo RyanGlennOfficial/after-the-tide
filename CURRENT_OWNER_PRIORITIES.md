@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.21
-**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there.
+**Current published game:** Ratlaw 3.15.22
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there. 3.15.22 adds capability-based venue matching over the shared route graph and registers Lantern Stage; physical cross-district NPC travel, reservations and performance routing are not implemented.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 

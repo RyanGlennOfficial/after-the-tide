@@ -398,3 +398,11 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Preserved existing subject/challenge IDs, payout amounts, the personal `photoLedger`, saved progress, and gallery records. Existing ledger flags do not pay retroactively; matching claims restore absent legacy markers without paying twice. Conflicts skip only the mismatched claim and surface a notice.
 - Photo rewards are staged in two dependent batches so challenges evaluate the successfully recognized subject ledger; the existing localStorage save remains the commit point, with no in-memory state applied when the save fails.
 - Photo smoke checks and the embedded game module syntax check pass. GitHub Pages run #406 succeeded and the canonical page serves 3.15.21; module imports reach renderer initialization. The cloud browser reports `GL_VENDOR = Disabled` and cannot create a WebGL context, so live submission, old-save persistence, exploit resistance, and two-client acceptance remain untested.
+
+
+## 2026-12-11 — Ratlaw 3.15.22: Capability-based venue registry
+
+- Added a reusable region-graph-backed venue registry for stable venue IDs, actor capability/equipment matching, weekly opening windows, era/access boundaries, preference ranking and route eligibility.
+- Registered the existing Lantern Stage and resolve the trio through the same capability matcher for its Saturday and Sunday event windows. A synthetic newly added connected region demonstrates that an existing musician profile can find a compatible future stage without modifying the musician’s original definition.
+- Physical cross-district travel, time buffers, capacity reservations, actor replanning and performance lifecycle at future venues remain unimplemented. No current event schedule or actor route changed.
+- Focused Node smoke tests: 10 passed. Browser gameplay and two-client acceptance remain open because the available browser cannot create a WebGL context. D00 remains active.

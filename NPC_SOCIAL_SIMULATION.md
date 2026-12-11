@@ -48,3 +48,8 @@ Integrate [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) with charac
 ## Dynamic cross-district routing (CE-SYS-02)
 
 [CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md) mandates a shared venue/activity capability registry and route graph. Existing and future regular NPCs may book compatible stages, eat, shop, play, socialize and travel in districts constructed after their original identity definition. Match skills, preferences, hours, equipment, reservations and actual travel buffers; retain authored lore, privacy, secret and era access constraints. Test an earlier musician booking, reaching and performing at a newly registered venue and returning to hotel, with two real clients. No hardcoded home-district confinement.
+
+
+## Implementation checkpoint — 3.15.22
+
+A first runtime capability-registry slice now registers the existing Lantern Stage by stable venue ID, region, live-music capability, instrument requirement and weekday hours. Existing trio actors are matched against that registration through their stable NPC identities. A focused synthetic-region test confirms the same actor profile can match a compatible connected venue added after the actor was authored. Route eligibility is returned from the shared world graph; physical travel, reservations, schedule replanning, social life simulation and cross-district performance behavior are still open. This checkpoint records partial implementation evidence only; it does not reduce CE-SYS-02 or any later acceptance criteria.
