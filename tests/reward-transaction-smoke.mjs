@@ -33,3 +33,11 @@ assert.throws(() => applyRewardClaim({...grant, claimId: 'not a stable ID'}), /s
 assert.throws(() => applyRewardClaim({...grant, currency: Number.NaN}), /finite and nonnegative/);
 assert.throws(() => applyRewardClaim({...grant, items: {constructor: 1}}), /Invalid reward item/);
 console.log('Reward transaction checks passed: atomic result creation, stable owner claims, duplicate payout prevention, and tamper rejection.');
+
+
+const activityGrant = applyRewardClaim({wallet: 35, bag: {}, claims: {}, owner, claimId: 'activity.quiz-0.reward', currency: 4, items: {cap: 1}});
+assert.equal(activityGrant.applied, true);
+assert.equal(activityGrant.wallet, 39);
+assert.equal(activityGrant.bag.cap, 1);
+const repeatedActivityGrant = applyRewardClaim({wallet: activityGrant.wallet, bag: activityGrant.bag, claims: activityGrant.claims, owner, claimId: 'activity.quiz-0.reward', currency: 4, items: {cap: 1}});
+assert.equal(repeatedActivityGrant.reason, 'already-claimed');
