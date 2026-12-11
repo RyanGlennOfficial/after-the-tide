@@ -83,3 +83,7 @@ NPCs can converse in leisure, plan joint meals/rides/performances, and react to 
 ## Future district availability
 
 [CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md) requires persistent regular NPCs to discover compatible future venues/activities through shared capabilities, calendars and routes. An earlier musician may perform at a new district, eat, play, rest and return to lodging without edits to original identity. Preserve commitments, authored roles, hidden/private access, and real shared actor state.
+
+## Forward-compatible preference profiles (FC-01–05)
+
+[FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md) requires authored preferences for both current and planned semantic activities, contextual relative weights (weekday/weekend/time), availability filtering, normalized choice among runnable categories, then compatible venue selection. Eddie bowling 50 weekday / 90 weekend weights remain latent before bowling exists. Missing venues never invalidate actor profiles or require rewriting actors; no eligible options leads to supported safe idle/rest or reachable fallback. New venues become eligible at normal planning boundaries, not by cancelling valid existing commitments. Future job assignments may remain dormant; no temporary job required solely to satisfy the technical architecture. Shared deterministic decisions, bounded retry and zero/one/many tests required.
