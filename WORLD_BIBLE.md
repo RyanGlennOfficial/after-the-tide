@@ -117,3 +117,7 @@ The owner requires a fictional dark conspiracy beneath the otherwise welcoming p
 ## Time anomalies, megaregions and fictional history
 
 [MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), and [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) describe the owner's central lake, coast, true virtual companions, hidden 1950s-belief underground city, skytower, airport, HQ, submarine and rare time-machine gate to a different era of the same district. Time anomalies may explain anachronistic greasers, Abraham Lincoln and other period-specific figures without fully resolving their mystery. Proposed names, eras, locations and stories remain provisional; preserve earlier lore, fictional institutional mystery distinct from actual providers and religion, and no map spoilers.
+
+## Original Ratlaw as a historical era
+
+[FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) records owner-requested OG Version 13 map time-machine destination (provisional 3.13.0 source). Recreate familiar historical geography, characters and atmosphere with modern runtime; do not present current real feeds as historical. Vintage collectible and narrative ideas provisional; earlier lore intact.
