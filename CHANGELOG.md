@@ -1,8 +1,8 @@
-## 2026-12-11 UTC — Ratlaw 3.15.11 candidate: Owner-scoped inventory stacks
+## 2026-12-11 UTC — Ratlaw 3.15.11: Owner-scoped inventory stacks
 
 - Added deterministic owner-scoped item stacks to new versioned save writes while keeping the legacy `bag` object, item IDs and quantities unchanged for gameplay. Existing old saves gain stack metadata only on a normal save. Decoder checks the stack snapshot against the legacy bag and protects mismatched data.
 - Routed the special photo-research payout save path through the same envelope so it preserves wallet/ledger atomicity and cannot downgrade the format.
-- Validation: inventory, save, identity, action, world-graph and startup smoke suites, module syntax and diff checks. Public browser save/reload, purchase/reward flows and two-client ownership need further verification; no shared inventory transfer is claimed.
+- Validation: inventory, save, identity, action, world-graph and startup smoke suites, module syntax and diff checks. The public 3.15.11 page loads its modules and reaches the known WebGL context limitation; inventory save/reload, purchase/reward flows and two-client ownership remain unverified. No shared inventory transfer is claimed.
 
 ## 2026-12-11 UTC — Ratlaw 3.15.10: Cache-safe module loading
 
