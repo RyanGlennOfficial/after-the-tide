@@ -93,3 +93,8 @@ Three original procedural instruments, covered lantern stage, benches, education
 ## Ratlaw 3.9.1 assets
 
 Procedural parking lot, car models, gates, ticket counter and staff gestures; player mouth pose animation; nested bench transform correction. Existing map and jazz audio extended without new dependencies. Real visual and audio validation pending.
+
+
+## Ratlaw 3.13.1 cooperative avatar pass
+
+Remote visitors now use the existing procedural Three.js geometry/material palette to render their transmitted skin tone, hair color/style, shirt, trousers, selected hat/scarf/pin/backpack cosmetics and pose. Movement and heading use client-side easing between network updates. No downloaded models, new libraries, paid APIs or external media added. Actual browser rendering, two-client appearance, pose and network motion remain unverified; held-item appearance is not yet synchronized.

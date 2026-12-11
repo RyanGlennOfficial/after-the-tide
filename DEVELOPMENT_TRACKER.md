@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current implementation: Ratlaw 3.13.0, continuing the Ratlaw 3.10.1 repository lineage.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.13.0, continuing the Ratlaw 3.10.1 repository lineage. Local working pass: 3.13.1, not yet published.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -357,36 +357,36 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R90 | Postcards | Partially implemented | Simple PDF postcard; two-sided personalized photo card pending. |
 | R91 | Other Downloadable Documents | Partially implemented | Some PDF/PNG/JPEG exports; full artifact overhaul pending. |
 | R92 | Date Scrapbook | Partially implemented | 3.12.0 provides a visit scrapbook download from the physical journal, suitable to open and print to PDF; dedicated date-night theme and native PDF export remain pending. |
-| R93 | Multiplayer Is Now an Authorized Development Priority | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R94 | Free Multiplayer Infrastructure | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R95 | Private Multiplayer Rooms | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R96 | Independent Players | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R97 | Shared World Synchronization | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R98 | Shared Arrival Experience | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R99 | Player-to-Player Interactions | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R100 | Mandatory Player-to-Player Gifting System | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R101 | Inventory Item Exchanges | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R102 | Shared Shopping and Dining | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R103 | Shared Rides | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R104 | Shared Photography | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R105 | Two-Player Photo Booths | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R106 | Cooperative Quests | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R107 | Shared Discoveries and Random Encounters | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R108 | Multiplayer Dialogue | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R109 | Shared Morning-to-Night Progression | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R110 | Shared Scheduled Events | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R111 | Shared Observatory Experience | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R112 | Multiplayer Communication | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R113 | Shared Souvenirs and Scrapbooks | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R114 | Multiplayer Save and Ownership Integrity | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R115 | Reconnection and Session Recovery | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R93 | Multiplayer Is Now an Authorized Development Priority | Partially implemented | Multiplayer is active: 3.13.0 introduced private rooms, presence and text chat; this pass adds remote avatar appearance and eased movement. Cooperative world systems and two-client acceptance remain open. |
+| R94 | Free Multiplayer Infrastructure | Implemented but untested | PeerJS Cloud signaling and browser WebRTC data channels are loaded only when multiplayer opens; no account credential or paid service added. Current service availability, limits and real network behavior have not been verified. |
+| R95 | Private Multiplayer Rooms | Partially implemented | Host-generated room code, guest entry, one-guest cap, room status, capacity/error feedback, timeout and manual reconnect path. Invitation link, reliable recovery and two-client acceptance remain open. |
+| R96 | Independent Players | Partially implemented | Players move independently. Presence now transmits skin tone, hair color/style, shirt, trousers, selected visible accessories and pose; remote player rendering uses those choices and smooths position/heading updates. Held-item visuals, all cosmetic variants and two-client acceptance remain open. |
+| R97 | Shared World Synchronization | Partially implemented | Host relays participant positions, facing, zone and appearance. Animals, guests, weather, time, shows, attractions, encounters and other shared state remain local. |
+| R98 | Shared Arrival Experience | Not started | No co-arrival, shared admission transaction or second-player arrival routing. |
+| R99 | Player-to-Player Interactions | Partially implemented | Text chat and visible remote presence exist. In-world interaction, gifting, consent and transfer transactions remain unimplemented. |
+| R100 | Mandatory Player-to-Player Gifting System | Not started | No presented/accepted/declined gift flow or duplicate-safe transfer ledger. |
+| R101 | Inventory Item Exchanges | Not started | Inventories remain personal and cannot exchange items. |
+| R102 | Shared Shopping and Dining | Not started | Purchases and food interactions are single-player; no buy-for-partner, shared meal or seating flow. |
+| R103 | Shared Rides | Not started | Ferris wheel and swan boat are single-player rides; no passenger boarding or shared ride state. |
+| R104 | Shared Photography | Not started | Photo gallery and rewards remain personal; remote player is not yet captured in game photographs. |
+| R105 | Two-Player Photo Booths | Not started | No paired pose, booth capture or shared-copy handling. |
+| R106 | Cooperative Quests | Not started | Existing quests remain personal/local; no shared or cooperative objective ownership and payout rules. |
+| R107 | Shared Discoveries and Random Encounters | Partially implemented | Remote visitors can see presence together, but secrets, discoveries, ambient encounters and individual reward ledgers are not synchronized or shared. |
+| R108 | Multiplayer Dialogue | Partially implemented | Basic text chat is relayed. NPC dialogue remains local, with no speaker reservation or shared conversation state. |
+| R109 | Shared Morning-to-Night Progression | Not started | Each player’s journey clock advances independently. |
+| R110 | Shared Scheduled Events | Not started | Events and attendance state are not synchronized across players. |
+| R111 | Shared Observatory Experience | Not started | Telescope selection, orientation and observation records remain local. |
+| R112 | Multiplayer Communication | Partially implemented | Private room code, status, visible remote name and rate-limited text chat exist; invitation links, emotes/interaction and robust reconnect state remain open. |
+| R113 | Shared Souvenirs and Scrapbooks | Not started | No opt-in joint tickets, shared keepsakes or co-owned scrapbook. |
+| R114 | Multiplayer Save and Ownership Integrity | Partially implemented | Local saves, balance, inventory and quest state remain browser-local, which avoids cross-player overwrite. Shared room persistence, atomic transfers and two-client isolation testing remain open. |
+| R115 | Reconnection and Session Recovery | Partially implemented | A guest timeout or dropped connection now returns to a clear retry path; reconnect is manual by re-entering the room code. Seamless recovery and visit persistence are not implemented. |
 | R116 | Reset Progress | Partially implemented | Confirmed single-player reset exists; save export/recovery work remains. |
 | R117 | Persistent Progress | Partially implemented | 3.7.8 illustrated visual inventory uses unchanged inventory and equipment save data. Mock checks passed. |
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
 | R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.10.1 mocked startup/accessibility checks; 3.12.0 embedded-script syntax and focused mocked scrapbook/weather/bouquet checks. Browser launch unavailable in this environment, so actual gameplay, download, visual and audio checks remain pending. |
-| R120 | Mandatory Two-Client Multiplayer Testing | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R121 | REVISED DEVELOPMENT PRIORITY ORDER | Partially implemented | Current 2026-12-08 single-player sprint supersedes the older phase sequence; extensive world/content audit remains. |
-| R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development, docs and recovery branch; extensive remaining work. |
+| R120 | Mandatory Two-Client Multiplayer Testing | In development | User requires separate-client acceptance. This pass has not been tested with two actual clients; browser and network acceptance, including reconnect, remains explicitly unverified. |
+| R121 | REVISED DEVELOPMENT PRIORITY ORDER | Partially implemented | The latest date-night direction and active multiplayer directive guide the ongoing work; the extensive world/content and acceptance backlog remains. |
+| R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development and companion records are maintained; extensive implementation and acceptance work remains. |
 
 ## Ratlaw 3.7 — first correction increment
 
@@ -557,3 +557,19 @@ Authority: [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTE
 | SC-04 | Two original detectives and playable alien investigation | Not started (questline) | Reuse existing flashlight and camera; implement detective assets, investigations, evidence tools, NPC parity, solo solution, co-op roles, accessibility and actual two-client tests. |
 
 Candidate IDs J01–J10, NG-C01–02, NG-01–09, NG-T01–09 and SE-01–31 are documented in the linked register, not individually approved or playable. Reconcile overlapping existing entries; maintain item-level status as approved and built.
+
+## Ratlaw 3.13.1 working pass — cooperative avatar presence (2026-12-11)
+
+- Remote player packets now include skin tone, hair color/style, shirt, trousers, selected visible accessory slots and pose. A separate player-style model renders those choices, and position/heading are eased between packets. Held-item meshes are not yet transmitted.
+- Guest join now has a 12-second timeout; full-room and disconnect states identify the two-visitor limit and give a manual rejoin path. Local save ownership remains independent.
+- This is an un-published working pass. `DEVELOPMENT_TRACKER.md` multiplayer rows R93–R115 now report the actual partial/absent systems instead of the stale “postponed” status. The existing character customization choices are a baseline; broader customization is still open.
+- Validation: embedded-module syntax, `git diff --check`, and focused mocked checks for outgoing appearance payload, sanitized incoming style, and eased position/heading passed. An actual browser run was attempted, but the provided Chromium launcher points to a missing `/usr/lib/chromium/chromium`; no two-client browser or real network acceptance was performed. Remote visual quality, connection service availability, room recovery and all prior 3.13.0 acceptance limits remain open.
+
+### Next priorities
+
+1. Verify this pass with two actual clients: join, independent movement and appearance, disconnect, manual rejoin, leave, and save isolation.
+2. Adapt existing interactions into explicit personal, shared or cooperative rules, starting with encounter/dialogue ownership and co-presence at scheduled presentations.
+3. Add synchronized held-item appearance, group photography and participant-aware attraction boarding without sharing personal balances or saves.
+4. Verify the four Camera Room feeds and orientation in a real browser.
+5. Continue making secrets genuinely hidden and rewarding; audit photo payout exploit paths and item-level varied quest objectives.
+6. Continue the zoo-preserving date-night expansion with underwater viewing, dining, go-karts and more live music.

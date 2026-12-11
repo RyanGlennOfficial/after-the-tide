@@ -1,5 +1,13 @@
 # Changelog — After the Tide
 
+## 2026-12-11 — Ratlaw 3.13.1 working pass: Cooperative character presence
+
+- Remote visitors now render the appearance choices sent by their player: skin, hair color/style, shirt, trousers and selected visible accessories. Movement and facing ease toward received updates instead of snapping. Poses are included in presence and rendered remotely.
+- Added a 12-second guest-join timeout, clearer full-room and disconnect messages, and a manual rejoin path using the host room code. Corrected the capacity text to the two-visitor limit.
+- Kept local inventory, credits, quests and discoveries separate. This pass does not synchronize held-item models, world systems, interactions, or purchases.
+- Updated multiplayer status rows to remove the stale “postponed” state and reflect actual implementation gaps. Recorded character customization as a continuing requirement.
+- Validation: embedded-module syntax, `git diff --check`, and focused mocked checks for appearance payloads, inbound style validation, and eased movement/heading passed. The browser binary is unavailable (the provided Chromium launcher points to a missing `/usr/lib/chromium/chromium`), so two-client rendering/network behavior, reconnect and single-player browser regression remain unverified. This is an un-published working pass; Ratlaw 3.13.0 remains the current published build.
+
 ## 2026-12-07 — Master design baseline (documentation only)
 
 - Imported complete owner-provided master design; initialized six companion documents.
