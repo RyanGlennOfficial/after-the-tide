@@ -7177,3 +7177,7 @@ The owner also reports that hidden personal letters do not function and may be r
 ## Owner directive — autonomous NPC conversations and integrated attributes (December 10, 2026, owner local date)
 
 Both unique and non-unique NPCs must be able to initiate and participate in autonomous conversations with one another. Give NPCs structured personality attributes, compatible inventory and outfits, interests and contextual state that influence whom they talk to, how they respond and what they do. Maintain fixed intentional outfits for authored NPCs and varied wardrobes for procedural guests. Expand existing NPC personalities, memory, relationships and information networks (including sections 62, 63 and 69), not separate incompatible systems. See [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md) for active NS-01–03 and proposed social simulation architecture, example interactions, acceptance criteria and co-op requirements. Preserve prior requirements.
+
+## Proposed shared discovery and hidden-object engine
+
+[DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) extends existing letters, hidden rooms, secrets, investigation, collectibles and co-op requirements with a proposed common registry, validated world anchors and interaction bounds, safe initialization, distinct discovery/puzzle/reward state, optional partner surprises, developer diagnostics and phased migration preserving all current content. Repair existing letters first; review the proposed implementation details with the owner. No previous design requirement is superseded or removed.
