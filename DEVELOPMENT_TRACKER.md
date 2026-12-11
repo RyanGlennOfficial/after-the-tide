@@ -702,3 +702,16 @@ Authority: [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md). Existing routines
 | PL-05 | Physical parking-lot arrivals and car departures | Not started (NPC lifecycle) | Reuse current parking/arrival foundation, vehicles, boarding, routes, traffic, off-map state and return. |
 | PL-06 | Rare surreal departures and return | Not started | Owner examples helicopter pickup and cartoon pit fall/return; safe authored sequences, stable identity and controlled recurrence. |
 | PL-07 | Shared schedule, social/quest, save and co-op acceptance | Not started (full suite) | Validate all actors, real browser and two clients, clock skips/reconnect, preserve existing features and rewards. |
+
+## Resort transport, map and quest expansion
+
+Authority: [RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md). Existing requirements remain; preserve prior IDs and implemented content. Catalog entries are proposals, no new runtime acceptance.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| RX-01 | Own-car departure cinematic and end active visit | Not started | Existing arrival/parking foundation; intentional save, board, drive away, title, reentry, co-op independent exit. |
+| RX-02 | Player-controlled and scheduled passenger transportation | Partially implemented | Existing ride/boat foundation; actual tram and route/stop/vehicle registry, NPC usage, safe boarding and synchronized trips. TR-01–25 proposed. |
+| RX-03 | Large diverse extensible quest catalog | Partially implemented | Preserve existing requests; reusable objective graph, QX-001–100 proposed, varied actual objectives, recurring availability, persistence, solo/co-op. |
+| RX-04 | Expanding connected layered resort geography | Partially implemented | Existing district links/return trail; 25 GX concepts including existing anchors, graph/portals/vertical routes, expansion sockets, meaningful populated content. |
+| RX-05 | Cross-system integration and acceptance | Not started (full suite) | Shared calendar, item/NPC parity, vehicles, discovery, save compatibility, actual browser and two-client testing. |
+| RX-06 | Merge-safe requirements and historical preservation | Partially implemented | Existing backups/commits and restored sections; verify stable IDs/headings and linked registers before every release; merge latest remote, no silent backlog deletions. |
