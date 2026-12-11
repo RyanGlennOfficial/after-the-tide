@@ -96,3 +96,5 @@ For each substantial region and era, fill applicable rows with named content IDs
 ## Optional contextual tutorials with every expansion
 
 [VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) requires a reusable lesson framework and optional guidance at new mechanics/venues. In each district coverage package, include actual first-use instruction, staff or Help fallback, skip/revisit, accessibility, no secret spoilers, and independent solo/co-op progress. Use normal shared actions, no fake or farmable tutorial rewards. Preserve original entrance guide and R41.
+
+Owner clarification: the Welcome Center itself and its brief first-visit orientation are required before ordinary park access, not optional; returning visitors enter directly. Subsequent contextual and advanced tutorials remain optional. See VISITOR_WELCOME_AND_TUTORIALS.md WC-01–06.
