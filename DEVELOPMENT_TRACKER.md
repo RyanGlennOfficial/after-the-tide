@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.5, continuing the Ratlaw 3.10.1 repository lineage. 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.5, continuing the Ratlaw 3.10.1 repository lineage. Candidate 3.15.6 adds a versioned save compatibility envelope on the existing local save key; 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -845,3 +845,11 @@ Exact layout and example lesson mechanics proposed; no new gameplay or browser a
 - Added `action-registry.js` with stable action IDs, explicit `personal`/`shared`/`cooperative`/`contextual` state-ownership labels, source context, duplicate-ID validation and unknown-action results. The existing desktop E key interaction dispatches `world.interact` through this shared registry; the original interaction target selection, physical interactions, economy, saves and multiplayer paths remain unchanged.
 - `tests/action-registry-smoke.mjs` covers stable IDs, contextual ownership, the same action ID from desktop/phone/simulation source labels, validation and removal. These source-label checks do not mean phone or in-game simulation adapters are implemented. Startup, world-graph and action-registry smoke checks and syntax/diff checks pass.
 - Real WebGL startup, interaction behavior in browser, phone/simulation adapters, save migration and two-client action ownership/synchronization remain untested. Stage A remains open; this is only one D02 action-contract slice.
+
+
+## Stage B1 — 3.15.6 versioned save compatibility envelope (partial)
+
+- Added `save-contract.js` at the existing `after-the-tide-life-v1` storage boundary. It reads the full legacy flat object without mutation and writes subsequent saves as schema-versioned `ratlaw.save` envelopes under the same key. This is additive wrapping, not an inventory/reward ownership migration or shared multiplayer save system.
+- Malformed, unrecognized, or newer-schema data is rejected by the adapter and guarded against overwrite by the runtime. New empty slots remain writable. Existing localStorage keys, photo IndexedDB, legacy IDs, and payload fields remain in place.
+- `tests/save-contract-smoke.mjs` checks legacy and envelope round-trips, empty storage, invalid/future records, and no decode mutation. Startup, world graph, action registry and save contract checks, syntax checks and diff checks are recorded with this release.
+- Save/reload in a real browser, old player profiles, storage quota/error behavior, migration on an actual save event, multiplayer ownership/reconnect, and two-client isolation remain untested. The cloud browser still cannot create a WebGL context; Stage A and D00 remain open.

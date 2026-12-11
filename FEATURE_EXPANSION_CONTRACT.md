@@ -106,3 +106,8 @@ The shared `world-graph.js` registry assigns stable IDs and spatial bounds to th
 ## Runtime progress — 3.15.5 shared action contract
 
 `action-registry.js` introduces stable semantic action IDs and explicit state-ownership metadata; the current desktop E interaction is its first compatibility-preserving adapter. Phone and simulated-world action adapters, broader feature migration, identity and save ownership integration, and browser/two-client acceptance remain open.
+
+
+## Runtime progress — 3.15.6 versioned save compatibility envelope (candidate)
+
+`save-contract.js` wraps the existing `after-the-tide-life-v1` localStorage record with a schema-versioned envelope on subsequent writes. It reads legacy flat saves without mutation and refuses to overwrite invalid, unknown-format, or newer-schema records. The original payload and key are preserved. This is only an EXF-39/D02 compatibility boundary: no ownership separation, identity migration, atomic multiplayer transactions, export/recovery UI, or actual-browser reload acceptance is claimed. See `tests/save-contract-smoke.mjs` and the current tracker.
