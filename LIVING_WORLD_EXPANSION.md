@@ -97,3 +97,7 @@ A requirements LW-01 through LW-05 are active owner direction; status is open pe
 ## Subsequent owner clarification — seasonal policy and secret narrative
 
 A12 and R01 seasonal content must comply with [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md): exclusively Jewish holiday-themed celebrations; neutral winter activities/weather permitted, no Halloween, Christmas, Easter, Valentine's Day or other non-Jewish holiday-themed content. D07 Forgotten Park and R02 layered secrets now also support a mandatory optional dark fictional conspiracy and X-Files-inspired alien investigation. Read SC-01–SC-04 and the proposed Nightglass, Easter egg and Jewish festival catalogs together with this register. These requirements supersede any inconsistent brainstorm suggestions; no features are claimed implemented.
+
+## Subsequent owner clarification — autonomous NPC social simulation
+
+Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). NS-01–NS-03 extend LW-01–05: all procedural and authored NPCs can converse autonomously with one another, and their stats, inventory, outfits, interests and contextual state influence social and activity decisions. Preserve fixed outfits, full player/NPC item parity and solo/co-op consistency. Proposed detailed design includes meaningful conversation outcomes, relationships, dynamic needs and information networks. Do not confuse documentation with implementation.
