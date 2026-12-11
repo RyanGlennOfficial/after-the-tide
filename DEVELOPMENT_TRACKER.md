@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.1, continuing the Ratlaw 3.10.1 repository lineage. 3.15.1 fixes a startup temporal-dead-zone error in the new weekly schedule signs. Calendar gameplay and browser acceptance remain open; co-op remains partial, not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.3, continuing the Ratlaw 3.10.1 repository lineage. 3.15.3 adds the first shared world-graph foundation; WebGL gameplay and two-client acceptance remain open. Calendar gameplay remains partial; co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
