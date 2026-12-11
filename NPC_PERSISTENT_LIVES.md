@@ -79,3 +79,7 @@ NPCs can converse in leisure, plan joint meals/rides/performances, and react to 
 ## Era-displaced and expedition NPCs
 
 [MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), and [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) extend persistent NPC schedules to regional, expedition and period-layer residents. Recurring characters retain schedules and identities; genuinely rare time-machine visitors use authored arrival/exit triggers. Distinguish time-displaced characters, ancestors and fictional variants; no duplicate actor, lost memories or forced teleports. NPC crews work, rest, socialize and travel, and can own compatible regional companions.
+
+## Future district availability
+
+[CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md) requires persistent regular NPCs to discover compatible future venues/activities through shared capabilities, calendars and routes. An earlier musician may perform at a new district, eat, play, rest and return to lodging without edits to original identity. Preserve commitments, authored roles, hidden/private access, and real shared actor state.
