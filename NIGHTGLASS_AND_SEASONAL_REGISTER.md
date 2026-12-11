@@ -93,3 +93,7 @@ Maintain original working build, reconcile existing encounter and asset register
 ## Proposed reusable discovery architecture
 
 [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) proposes common clue objects, hidden entrance logic, evidence and reward state, tool-based interaction, co-op ownership, and developer diagnostics. Retain all SC/NG/SE/J requirements and candidates; new HD-E01–15 examples supplement the existing catalog. Existing hidden-letter repair must not be deferred.
+
+## Expanded secret catalog reference
+
+[SECRET_CATALOG.md](SECRET_CATALOG.md) adds 300 planned concepts, including dedicated astronomy and Nightglass groups, without replacing any existing SE, NG or Jewish-calendar requirements. Use the approved extensible [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) direction, original fictional story, spoiler controls, real-feed separation and item-level acceptance. Exact placements and rewards remain proposed.
