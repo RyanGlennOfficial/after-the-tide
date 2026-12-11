@@ -1,5 +1,11 @@
 # Changelog — After the Tide
 
+## 2026-12-11 UTC — Ratlaw 3.15.3: Extensible world graph foundation
+
+- Added a reusable shared world graph for stable region, era, level, route, access, and spatial-bound records, with duplicate/reference validation and route lookup. Registered the five existing districts without changing their legacy numeric zone indices, and connected their existing west/east walkable ramps to the graph.
+- Kept the current map, collision/navigation behavior, save keys, district content, and gameplay runtime intact. This is a B1 foundation slice; future-region registration is supported by the module but no new district or dynamic NPC venue routing is shipped here.
+- Validation: `tests/startup-smoke.mjs` and `tests/world-graph-smoke.mjs` pass; embedded game-module and world-graph syntax checks pass; `git diff --check` passes. The canonical site was inspected in an actual browser, but this cloud browser reports WebGL disabled and cannot create a context; the safe startup error and retry appeared as intended, and one retry reproduced the renderer limitation. Full gameplay, old-save reload, Camera Room, and two-client acceptance remain open.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.2: Stage A startup readiness
 
 - The Enter button remains disabled until the first actual 3D render returns successfully; initialization errors identify the startup phase and expose a safe reload action without deleting saves. Slow loads also offer retry; unrelated optional script resource errors do not automatically disable entry. Graphics context loss exposes the same retry path.

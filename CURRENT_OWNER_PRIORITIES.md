@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.0
-**Latest working release candidate:** Ratlaw 3.15.1 (browser-first; Mac/Windows and two-client acceptance remain open)
+**Current published game:** Ratlaw 3.15.2
+**Latest working release candidate:** Ratlaw 3.15.3 (world graph foundation; real WebGL and two-client acceptance remain open)
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -147,4 +147,8 @@ Read [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md). FX-01–06 
 
 ## Stage A implementation update — 3.15.2
 
-Startup now gates entry on first 3D render and offers phase-specific diagnostics/safe reload. Six mock controller checks passed during authoring; the repository Node smoke harness, actual browser startup and controls, old-save reload, Camera Room and two real clients remain unverified. No A–F stage is marked complete. Preserve all existing features; next validate the baseline before B1 spatial/action interfaces.
+Startup now gates entry on first 3D render and offers phase-specific diagnostics/safe reload. The repository startup smoke harness passes. The canonical site was opened in a real browser, where the cloud browser reports WebGL disabled; the diagnostic/retry screen works, but 3D startup, controls, old-save reload, Camera Room and two real clients remain unverified. Stage A is still open.
+
+## B1 implementation update — 3.15.3
+
+Added the first shared spatial contract as `world-graph.js`: stable region/era/level IDs, public or secret access, bounds, route links, accessible-route lookup, and registry validation. The existing five districts retain their legacy numeric indices and are registered with their current west/east ramps. A synthetic future-region test confirms a sixth region can join the graph without modifying the legacy district list. This does not yet implement full scene streaming, portal transitions, NPC venue routing, or the rest of D01/D02. Continue the D00 browser acceptance lane as a WebGL-enabled browser becomes available, then finish B1 action/identity/save interfaces in dependency order.
