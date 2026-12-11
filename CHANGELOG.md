@@ -1,5 +1,11 @@
 # Changelog — After the Tide
 
+## 2026-12-11 UTC — Ratlaw 3.15.5: Shared semantic interaction action
+
+- Added a renderer- and DOM-independent action registry with stable IDs, explicit state-ownership labels, source context, validation and safe unknown-action results. The existing desktop `E` interaction now dispatches `world.interact` through the registry and retains its existing target selection and behavior.
+- This is one D02/B1 action-contract slice. Phone and simulated-world adapters can dispatch the same action ID through the shared service, but those runtime adapters are not implemented here. No game interaction state, save format, ownership rules or multiplayer behavior changed.
+- Validation: startup, world-graph and action-registry smoke checks pass; embedded game-module and both shared modules pass syntax checks; `git diff --check` passes. Real WebGL gameplay and two-client action synchronization remain unverified because the available browser has WebGL disabled.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.4: Explicit route accessibility status
 
 - World-graph route definitions now distinguish `accessible`, `not-accessible`, and `unverified`; accessibility-filtered route lookup only considers routes explicitly verified as accessible. The existing eight district ramp paths are registered as `unverified` until their physical grade and approach are audited.

@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-11  
 **Current published game:** Ratlaw 3.15.4
-**Current release status:** Ratlaw 3.15.4 (B1 route accessibility metadata; real WebGL and two-client acceptance remain open)
+**Latest release candidate:** Ratlaw 3.15.5 (shared semantic interaction action; real WebGL and two-client acceptance remain open)
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -157,3 +157,7 @@ Added the first shared spatial contract as `world-graph.js`: stable region/era/l
 ## B1 route accessibility status — 3.15.4
 
 The current eight district ramp paths are tagged `unverified` for accessibility until their grades and approaches are checked; accessible-only route lookups will not claim them as accessible. Synthetic accessible route behavior is covered by the graph smoke check.
+
+## B1 shared action update — 3.15.5
+
+The existing desktop E interaction now routes through `action-registry.js` as the stable `world.interact` action. Its current target-selection and gameplay handler remain intact; contextual ownership is declared at dispatch. Phone and in-game simulation sources are accepted by the shared registry contract but their runtime adapters are not yet implemented. Continue the D00 browser acceptance lane and expand the action/identity/save contracts in dependency order.

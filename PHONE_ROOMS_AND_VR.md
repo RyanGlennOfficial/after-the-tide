@@ -2,6 +2,10 @@
 
 Owner direction, December 10, 2026 (local date). Additive to all existing registers, especially FEATURE_EXPANSION_CONTRACT.md, GRAND_HOTEL_AND_LIVING_CALENDAR.md, NPC_SOCIAL_SIMULATION.md, NPC_PERSISTENT_LIVES.md and TIME_AND_WEEKLY_CALENDAR.md. Implementation order is governed by DEVELOPMENT_ROADMAP.md. No runtime changes or tests claimed.
 
+## Runtime progress — 3.15.5 shared action contract
+
+`action-registry.js` now provides a DOM-independent semantic action service, and the existing desktop E interaction dispatches the stable `world.interact` ID through it. State ownership is marked contextual for this mixed set of current targets. The service accepts source context for phone or in-game simulated dispatch, but neither runtime adapter exists yet. No business logic, interaction result, phone UI, ownership, save or co-op behavior is claimed as migrated or tested in a real browser.
+
 ## Mandatory owner requirements (UX-01–08)
 - UX-01 A graphically integrated in-game smartphone, visible as a held physical device and usable via consistent accessible overlay/input. Consolidate unnecessary standalone digital menus into its app launcher and shared navigation. Preserve existing functionality, keyboard shortcuts/accessibility, physical handheld map/journal, physical camera/tools, physical object interactions, and essential title/pause/settings/recovery controls. Do not duplicate business logic or indiscriminately replace all physical interactions with phone screens.
 - UX-02 NPC contacts, fictional calls and text messages from encountered characters, tied to relationships, actual schedules, presence, events, quests, prior conversations and player preferences. No external calls, real contact data, permissions or paid services. Personal vs shared state explicit, opt-in contact, mute/quiet hours/decline/block, no spam or real-time obligations. NPCs use compatible phones where appropriate; period-era alternatives.

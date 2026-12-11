@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.4, continuing the Ratlaw 3.10.1 repository lineage. 3.15.4 makes route accessibility status explicit; current district ramps remain unverified for accessible grade. WebGL gameplay and two-client acceptance remain open. Calendar gameplay is partial; co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.4, continuing the Ratlaw 3.10.1 repository lineage. Latest candidate 3.15.5 routes desktop E interaction through the shared `world.interact` action registry. WebGL gameplay and two-client acceptance remain open; calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -839,3 +839,9 @@ Exact layout and example lesson mechanics proposed; no new gameplay or browser a
 
 - Route definitions distinguish `accessible`, `not-accessible`, and `unverified`; accessible-only queries exclude the latter two. The eight existing district ramp links are now `unverified` pending physical grade and approach checks. Current geometry, save data, legacy zone indices, and ordinary route behavior are unchanged.
 - Tests cover the filter using a synthetic verified route; they do not certify any current park route. WebGL gameplay and two-client acceptance remain open.
+
+## Stage B1 — 3.15.5 shared semantic interaction action (partial)
+
+- Added `action-registry.js` with stable action IDs, explicit `personal`/`shared`/`cooperative`/`contextual` state-ownership labels, source context, duplicate-ID validation and unknown-action results. The existing desktop E key interaction dispatches `world.interact` through this shared registry; the original interaction target selection, physical interactions, economy, saves and multiplayer paths remain unchanged.
+- `tests/action-registry-smoke.mjs` covers stable IDs, contextual ownership, the same action ID from desktop/phone/simulation source labels, validation and removal. These source-label checks do not mean phone or in-game simulation adapters are implemented. Startup, world-graph and action-registry smoke checks and syntax/diff checks pass.
+- Real WebGL startup, interaction behavior in browser, phone/simulation adapters, save migration and two-client action ownership/synchronization remain untested. Stage A remains open; this is only one D02 action-contract slice.

@@ -102,3 +102,7 @@ Owner clarification: the Welcome Center itself and its brief first-visit orienta
 ## Runtime progress — 3.15.4 world graph route access
 
 The shared `world-graph.js` registry assigns stable IDs and spatial bounds to the current five districts and registers the existing ramp paths as unverified for accessibility pending physical checks. Legacy numeric zone indices remain intact. This is a partial FX-03/D01 foundation only: existing fixed-index photo, penny, stamp, quest, schedule, and reward systems still require incremental migration; future-district content parity, per-expansion coverage, actual portal/scene transitions, and browser/co-op acceptance remain open.
+
+## Runtime progress — 3.15.5 shared action contract
+
+`action-registry.js` introduces stable semantic action IDs and explicit state-ownership metadata; the current desktop E interaction is its first compatibility-preserving adapter. Phone and simulated-world action adapters, broader feature migration, identity and save ownership integration, and browser/two-client acceptance remain open.
