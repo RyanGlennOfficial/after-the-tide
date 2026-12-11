@@ -7138,3 +7138,10 @@ Prioritize realism, charm, beauty, functionality, curiosity, humor, spontaneity,
 ## Owner layout addendum — purposeful aquarium space
 
 During all future geographic redesign and aquarium interior work, preserve navigable visitor paths, exhibit sightlines, accessibility and meaningful attraction spaces. Any residual empty gap between tanks that is neither a visitor route nor a deliberately useful or interesting space should be enclosed with believable finished walls, service-room façades or habitat architecture. Do not create vast empty halls merely because room bounds permit them. Prefer using existing open areas for attractions before expanding; retain sufficient circulation, queueing and viewing clearance. Do not cover actual camera screens or exhibit plaques. Audit each inter-tank gap individually during the geographic redesign and verify approach routes before enclosing it.
+
+
+## Owner product direction update — date-night attraction destination (2026-12-11)
+
+Ratlaw is evolving from a zoo-first park into a large, multi-attraction date-night destination. The zoo and its live animal experiences remain the primary anchor and must stay worth a full visit on their own. New rides and entertainment should add reasons to spend the whole evening together, including go-karts, more live music, restaurants, gardens, games, and other attractions. Plan future map space, progression, shared activities, atmosphere, and evening scheduling around this broader destination while protecting the quality and prominence of the animal sanctuary.
+
+The owner has reaffirmed multiplayer as an active priority. Continue the existing Phase XIV cooperative multiplayer directive; do not treat multiplayer as postponed. Preserve single-player when online services are unavailable, and do not claim the two-player experience is complete before testing two actual clients.
