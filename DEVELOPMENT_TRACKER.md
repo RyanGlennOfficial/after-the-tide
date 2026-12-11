@@ -783,3 +783,24 @@ Authority: [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADM
 | UX-08 | Dependency-ordered roadmap and modular vertical slices | Partially implemented (documentation only) | D00–D13 active order recorded; map each register and requirement, implement/verify interfaces and stage gates without regression. |
 
 Exact app names, decor, virtual-world themes and specific IX concepts remain proposals. Preserve all previous feature IDs, original achievements, current version and actual acceptance limitations.
+
+## Systems-first integrated district expansion and tenfold scope
+
+Authority: [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) active A–F order, [WORLD_SCALE_EXPANSION.md](WORLD_SCALE_EXPANSION.md), [CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md), [MINIGAMES_AND_DATE_NIGHTS.md](MINIGAMES_AND_DATE_NIGHTS.md). Original IDs, evidence and D00–D13 dependencies remain.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| WS-SYS-01 | Approximately tenfold long-term expansion of every category | Not started (expanded design only) | All older concepts retained; author unique new entries and track actual counts separately, no filler or exact release quota. |
+| WS-SYS-02 | Systems-first then master map and district-by-district production | Partially implemented (documentation only) | B representative systems, C master geography, D/E integrated district packages, relevant EXF/IX/MG/DN and actual tests. |
+| WS-SYS-03 | Conditional modular engine architecture | Proposed / architecture audit pending | Common runtime default; justified specialized simulation modules with adapters and shared identity, state, saves and co-op, not required separate engines. |
+| WS-SYS-04 | Expanded coherent geography | Partially implemented (existing map foundations) | 56 WS regional clusters include existing/proposed regions; connected topology, real activity and coverage gates. |
+| CE-SYS-01 | Expand every existing catalog without deleting ideas | Not started (formal growth ledger) | Preserve each ID, design meaningful new variants/entries as districts built; track all categories and distinct mechanic/content counts. |
+| CE-SYS-02 | Park-wide dynamic cross-district NPC/venue routing | Not started (full system) | Existing actor discovers newly registered venue by capabilities, plans route/reservation, performs/activity, returns, preserves save; two actual clients. |
+| CE-SYS-03 | Continuous integrated content packages | Not started (full workflow) | Apply previous and new checklists, distributed activities, cross-system links and actual acceptance. |
+| MG-SYS-01 | Shared varied minigame framework | Partially implemented (existing activities only) | 120 MG seeds, distinct mechanics, data-driven levels, NPC/solo/co-op, safe exits and nonfarmable rewards. |
+| MG-SYS-02 | Dynamic activity capability registry | Not started (formal registry) | Shared tags, routes, availability, roles, seat/equipment and NPC/player eligibility. |
+| MG-SYS-03 | Distributed date-night and minigame activities | Partially implemented (existing experiences only) | 100 DN seeds and existing dates, distributed local variants, unique regional experiences. |
+| MG-SYS-04 | Reusable game mechanics and distinct variants | Not started (full framework) | Shared mechanics, authored levels/rules, distinct counts and meaningful play. |
+| MG-SYS-05 | Integrated minigames and date memories | Not started (full integration) | Photo booths, collectible/room display, quests, contacts, calendar, companion and two-client integration. |
+
+No gameplay changed in this documentation pass. All proposed individual counts are planning targets/seed entries, not shipped features.
