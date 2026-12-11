@@ -1,5 +1,14 @@
 # Changelog — After the Tide
 
+## 2026-12-11 — Ratlaw 3.15.0: Repeating park calendar and Lantern Inn
+
+- Park time now advances independently of player travel. A full fictional day takes 60 real minutes; new calendars begin Monday at 8:00 AM, then repeat across a seven-day week. Time is saved and older saves migrate from their previous journey clock.
+- Scheduled presentations now reset by recurring calendar day. The existing Lantern Trio stage is scheduled for Saturday 8 PM jazz and Sunday 10 AM gospel-style brunch, using original synthesized instrumental arrangements and the same performers/stage. This is not recorded or vocal gospel music. The physical schedule board reads weekly slots.
+- Added The Lantern Inn as a procedural building/front-desk interaction. Solo visitors may rest one, two or four in-game hours or sleep until 7 AM. Personal inventory and progress are retained. Hotel time advance is blocked during co-op until the shared consent interaction exists.
+- Host snapshots include calendar day and time; guests follow the host clock and event transitions. Full co-op synchronization and two-client acceptance remain open. Regular NPC day/week lives, hotel lobby/interior and distinct room encounters are not implemented by this slice.
+- Validation: embedded JavaScript module syntax, focused calendar/event/snapshot source assertions and `git diff --check` pass. Live WebGL rendering, browser save migration, Mac/Windows behavior, actual two-client sync, hotel access and event audio remain unverified.
+
+
 ## 2026-12-11 — Ratlaw 3.14.0: Shared visit state and entrance bulletin board
 
 - Added a physical bulletin board by the entrance with readable notes for 3.14.0 and the three preceding repairs. Add a new note to this board with each subsequent release.

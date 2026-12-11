@@ -113,3 +113,8 @@ No imported assets or dependencies added. Procedural end-wall gates and sloped w
 ## Ratlaw 3.14.0 — shared visit and entrance bulletin board
 
 Procedural timber posts, framed board, paper face and canvas-textured release notes are built with existing Three.js geometry/material helpers. The board is placed beside the admission area and uses the existing interaction panel. No external model, texture, font, media, library or service was added. Host-authoritative clock/event/discovery data use the existing PeerJS/WebRTC path. Browser rendering, board legibility, and Mac/Windows two-client networking remain unverified.
+
+
+## Ratlaw 3.15.0 — calendar and Lantern Inn
+
+Procedural Three.js Lantern Inn shell, front-desk interaction point, lobby/bed decorative geometry, weekly stage signage and CanvasTexture schedule board. Saturday jazz and Sunday brunch music are generated through the existing Web Audio synthesizer and reuse the existing modeled trio/stage; no recordings or external assets were added. No new dependency or network service. Building placement, path clearance, actual interior access, signage readability, audio rendering, Mac/Windows rendering and two-client behavior remain unverified.

@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.14.0
-**Latest working build:** Ratlaw 3.14.0 (browser-first; cross-platform Mac/Windows and two-client acceptance remain open)
+**Current published game:** Ratlaw 3.15.0
+**Latest working build:** Ratlaw 3.15.0 (browser-first; Mac/Windows and two-client acceptance remain open)
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -94,22 +94,8 @@ The owner reports `lights is not defined` after the hidden-letter scope repair. 
 
 Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md) each session. NS-01–NS-03 require autonomous NPC-to-NPC conversations among both handcrafted and procedural characters (all pairing types), integrated personality attributes, items and outfits influencing interactions, and living behavior independent of the player. Extend existing dialogue, routines, relationships and NPC information networks; preserve all player/NPC interactions, item parity, authored wardrobes, solo and coherent co-op. Detailed stat values, needs, rumor and social activity mechanics in the register are proposed designs, not shipped features.
 
-## Owner directive — hundreds of secrets and continuing expansion
+## Owner update — repeating park calendar and hotel (December 11, 2026)
 
-Read [SECRET_CATALOG.md](SECRET_CATALOG.md) and [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md) each development session. Owner approved hundreds of genuine secrets and a reusable framework for indefinitely adding more. The 300 numbered RS-001–300 concepts are an initial planned catalog supplementing all previous encounter and Nightglass entries. Individual names, mechanics and rewards are creative implementation candidates; never claim they are already playable. Preserve all earlier requirements and historical IDs. Fix and verify current hidden letters first, then build a validated extensible discovery registry and incrementally populate it. Add new secrets alongside future attractions, districts, items and NPCs without a fixed upper limit; keep undiscovered secrets and global count hidden from players. Maintain item-level status and browser/solo/co-op acceptance evidence.
+The park needs a repeating 24-hour day/night cycle lasting about one real hour, a repeating seven-day week, and weekday/time-specific events. Regular recurring characters need persistent physical daily and weekly routines: travel to work and performances, eat, use rides, rest and sleep at the hotel; rare one-off visitors are exempt. Schedules must be visible in behavior and adapt to co-op. The hotel should contain many distinct rooms with meaningful, unique encounters and a way to rest and advance the shared calendar safely. Example programming: Saturday at 8 PM jazz; Sunday at 10 AM brunch gospel. Preserve the sanctuary as the central attraction within a much larger date-night park.
 
-## Owner directive — repeating day/night and weekly calendar, hotel
-
-Read [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) each development session. TC-01–06 are active: continuous approximately one-real-hour simulated days and weekdays/weeks, day/night-exclusive content, rotating weekly performers/keepers/rides/operations (Saturday 8 PM jazz, Sunday 10 AM gospel-style brunch as examples), physical hotel with intentional time advance, migration preserving existing content, and shared solo/co-op scheduling. This supersedes only geographic clock dependency and permanent finale, not earlier features, lighting, events or preservation rules. Fix and verify active blockers; integrate existing jazz/keeper/diver/weather/fountain/fireworks and Hanukkah instead of replacing. Proposed rates, venue names, lineups, exact mechanics and schedule times remain tunable. Jewish-only holiday-themed seasonal policy remains in force. No gameplay is claimed by this note.
-
-## Owner expansion — massive living calendar, distinctive hotel rooms and wildlife presentations
-
-Read [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md) alongside TIME_AND_WEEKLY_CALENDAR.md and all prior records. LV-01–05 extend the active owner direction: every hotel room has a meaningful unique encounter/interaction; species-appropriate rotating wildlife demonstrations; a large living calendar with venue, staff, guest and time-specific operations; indefinitely extensible content; actual solo/co-op acceptance. The 50 room concepts, 136 presentation formats tied to W-001–068, 20 hotel services, 12 venue programs, 28 weekly event slots and 32 rotating encounters are detailed planned examples, not a fixed ceiling or gameplay acceptance. Preserve all original content and existing clock migration/hidden letter blockers. Individual names, schedules, mechanics, counts and rewards are proposed refinements.
-
-## Owner directive — persistent NPC lives, availability, and departures
-
-Read [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md). PL-01–07 are mandatory: all regular authored/procedural NPCs have full schedules during their visits; actual sleeping/eating/rides/naps/work and off-duty lives; rare genuinely event-only Easter egg exceptions; day/night/24-7/weekend/weekday/multi-day availability; real parking-lot arrival, boarding and driving departures; rare helicopter pickup and cartoon bottomless-pit exit/return; shared clock, NPC identity and save/co-op continuity. Preserve all prior requirements. Exact named schedule examples and additional comedic exits remain proposed.
-
-## Owner directive — resort-scale transport, car departure and quests
-
-Read [RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md). RX-01–06 are active: own-car interaction saves and plays a departure animation before quitting active play (browser-safe title screen); player-controlled and scheduled passenger transit including trams; substantially more diverse quests; continually expanding connected multi-level map with zoo as anchor; NPC/item/calendar/co-op integration; merge-safe preservation of previous requirements. Proposed 25 transport concepts, 25 map district concepts (including existing anchors/reserves) and 100 additional QX quests are initial backlog, not shipped gameplay or fixed ceilings. Preserve earlier requirements, map/letter blockers, parking/arrival and all current content. Fetch latest main and merge rather than overwriting newer documentation; verify historical IDs/headings before release.
+Ratlaw 3.15.0 is a first calendar slice: the clock runs independently of player travel, saves a Monday-start repeating week, recurs registered events, sets the existing Lantern Stage for Saturday jazz/Sunday original gospel-style instrumental brunch, and adds solo rest choices at a procedural Lantern Inn front desk. It does not implement universal NPC schedules, the full hotel/interior/room catalog, a co-op rest-consent flow, or full simulation synchronization. These remain open and must not be marked accepted without browser and two-client testing.
