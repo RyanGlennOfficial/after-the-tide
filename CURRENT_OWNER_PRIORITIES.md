@@ -14,6 +14,10 @@
 
 [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) records active UX-01–08: integrated graphical smartphone, actual schedule/relationship-driven NPC calls and messages, customizable persistent hotel rooms, physical display cases, a designated in-game VR venue with fictional headsets and playable virtual worlds, continuing distinct physical regional photography/portrait booths, cross-system integration and dependency order. Preserve existing physical tools, booths, photo rewards/records, room encounters and all prior requirements. Use EXF-01–42 plus IX-01–20 as the expansion coverage and integration checklist; every major addition contributes to multiple gameplay systems, not disconnected geometry. Exact app lineup, room decor, virtual-world themes and examples remain proposed; no runtime acceptance claimed.
 
+## Owner-approved Welcome Center and lifelong tutorials
+
+[VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) specifies WC-01–06: optional entrance Welcome Center, hands-on introductory mechanics including character customization, actual practice photo booth, introductory quest, penny press, complimentary keepsake and smartphone, contextual staff lessons across districts, skip/revisit and Help app. Prototype lesson system in Stage B, build physical center in C/D arrival package, extend with every new mechanic/district. New ideas are added to permanent catalogs and scheduled by dependency, not simply tacked onto implementation order. Preserve all previous requirements and R41. No gameplay claimed.
+
 ## Read these project records together
 
 - `GAME_DESIGN.md` is the authoritative owner-approved feature specification, including the cooperative multiplayer directive and the original park, animal, attraction, and souvenir requirements.
