@@ -174,3 +174,8 @@ Owner browser evidence showed the old Wildlands graph bounds excluded existing e
 ## LW-06 / R136 follow-up — 3.15.37 spawn boundary
 
 The owner’s second screenshot found a ride-attendant anchor at `(17.8, 200.4)` beyond Wildlands’ graph maximum z=196 after the 3.15.36 forecourt-only fix. The 3.15.37 graph-only boundary extends to z=208 and includes an exact-anchor presence regression. The physical region and visible NPC stay unchanged. Browser startup is pending owner confirmation; the wider population/spawn lifecycle remains partial.
+
+
+## LW-07 / R135 follow-up — Ratlaw 3.15.38 ordinary conversations
+
+A reusable deterministic dialogue frame now applies across the existing NPC roster’s ordinary conversation and related local-advice, social-response and quest speech when no authored context-specific line fits. It reflects park daypart, current registered region/visible setting, current activity and a stable speaker personality, and preserves the original authored sentence exactly. Matching authored variants still take precedence. Current coordinates are resolved against the shared world graph for later region registration. Full LW-07 remains open: other ambient remarks, NPC-to-NPC and phone exchanges, current event/weather and memory, secrecy eligibility and broad real-play testing remain. Population density per new district is still a district-package task, not shipped here.

@@ -7271,3 +7271,8 @@ The owner’s browser exposed that entrance NPC spawn anchors at z=-41 through -
 ## Startup regression follow-up — Ratlaw 3.15.37
 
 The owner’s second live-browser screenshot showed a remaining NPC presence validation failure after the 3.15.36 forecourt fix. The ride attendant’s authored home point `(17.8, 200.4)` belongs to the Wildlands visit but was just outside its old graph maximum z=196. Ratlaw 3.15.37 extends only the Wildlands graph boundary to z=208, leaving the physical map, actor, save and prior features intact. Exact-boundary and NPC-presence tests were added. Real-browser startup remains unverified until confirmed by the owner.
+
+
+## B3 dialogue implementation — Ratlaw 3.15.38
+
+The shared ordinary-conversation panel now frames unmatched NPC lines with current time of day, graph-resolved physical region, local setting, current activity state and a stable personality voice. This applies across the existing NPC roster and includes local guidance, social responses and quest-related replies. The exact authored text remains, and matching character-specific contextual lines take precedence. The same factory captures each NPC’s personality once; region context uses current coordinates and registered graph bounds to prepare for future district registrations. This is not complete all-channel dialogue: ambient, NPC-to-NPC, phone, event/weather/memory, secret knowledge and contradiction-safe coverage remain open. No full district population is claimed. All 20 repository smoke suites and syntax/diff checks pass; WebGL gameplay, startup confirmation and two-client acceptance remain unverified.

@@ -109,3 +109,8 @@ The owner’s 3.15.35 screenshot showed home-anchor registration rejecting arriv
 ## 3.15.37 — Wildlands ride-attendant anchor follow-up
 
 A second owner screenshot showed the remaining bounded-presence startup error at the existing ride attendant’s home point `(17.8, 200.4)`. Wildlands graph bounds now extend to z=208 at the north end and -48 at the entrance; the physical zone still ends at z=196. Tests exercise this precise anchor without changing NPC placement or save state. Real-browser start is not yet confirmed.
+
+
+## 3.15.38 — Stable character voice and live conversation location
+
+NPC personality is now captured once when the actor is constructed, so a future district move will not silently change their voice. Ordinary conversation builds its context from the actor’s current coordinates and the shared world-graph region registry, not only their original home district. Unmatched authored lines receive a daypart-, setting-, activity- and personality-aware frame, with original text preserved. This prepares the dialogue/person identity foundation for future movement; current actors still do not physically travel between districts, persist current location, or synchronize presence with multiplayer.

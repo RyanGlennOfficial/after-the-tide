@@ -126,3 +126,8 @@ The existing arrival NPCs occupy the real entrance forecourt in front of the Wil
 ## 3.15.37 — Existing ride-attendant spawn included in Wildlands
 
 The follow-up to the owner-reported 3.15.36 failure adds the existing ride-attendant home anchor `(17.8, 200.4)` to the Wildlands graph-only extent (maximum z=208). This prevents bounded NPC registration from rejecting the character while keeping its current location, role, identity, visuals and save unchanged. Exact-anchor smoke coverage is added; owner-browser startup remains unverified.
+
+
+## 3.15.38 — Ordinary conversation framing for all current NPCs
+
+The shared talk panel now adds a voice-sensitive contextual lead for lines without an applicable authored contextual variant. It uses the actor’s present graph region, local public setting, current park daypart, activity state and stable personality. The exact authored speech remains at the end of the utterance; matching character-specific dialogue retains priority. Social replies, local guidance and quest speech in the same panel use this layer too. This does not yet resolve every NPC-to-NPC, ambient, phone, event/weather/memory or hidden-knowledge conversation. Existing dialogue is covered through the shared panel rather than mass replacement or rewriting of character lines.

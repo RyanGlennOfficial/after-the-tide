@@ -517,3 +517,11 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Follow-up to 3.15.36 after the owner’s second browser report identified the ride attendant at `(17.8, 200.4)`, beyond the existing Wildlands graph maximum of z=196. Expanded only the Wildlands graph maximum to z=208; the physical district extent, authored actor positions, identities, saves, and other districts remain unchanged.
 - Added an exact-coordinate world-boundary regression and an NPC-presence lifecycle check for the reported ride-attendant anchor, alongside startup source assertions.
 - All 19 repository smoke suites, module syntax, startup parsing and `git diff --check` pass. The canonical page now serves 3.15.37. The cloud browser still cannot create a WebGL context, so startup past scene construction and the owner-reported anchor cannot be verified there; owner-browser confirmation remains outstanding.
+
+
+## Ratlaw 3.15.38 — Context-aware dialogue for the current NPC roster
+
+- Added a reusable, deterministic dialogue framing module. The ordinary conversation panel applies it across the existing NPC roster and its greeting, local-advice, social-response and quest speech when no authored context-specific line already fits. The frame reflects time of day, the actor’s live registered region/visible setting, current activity state and stable character personality; authored lines remain exact and character-specific variants retain precedence.
+- Dialogue location now resolves against registered world-region bounds, so an actor’s context can follow a future region registration instead of remaining tied to its authored home district. Travel dialogue describes the current action without naming an undiscovered destination. NPC personality is fixed when the character is constructed, keeping their voice stable across future movement.
+- This does not complete every dialogue channel: ambient exchanges beyond the existing snack case, NPC-to-NPC talk, phone communications, weather/event memory and broad secret-knowledge checks remain open. The NPC population registry also does not yet create district populations.
+- All 20 repository smoke suites, inline startup syntax, module syntax and `git diff --check` pass. Real WebGL play, the 3.15.37 startup repair in the owner’s browser and two-client conversation synchronization remain unverified.
