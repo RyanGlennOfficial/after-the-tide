@@ -1,3 +1,9 @@
+## 2026-12-11 UTC — Ratlaw 3.15.44: Routine NPC routes continue across districts
+
+- Existing scheduled visitors and staff now advance their authored route paths and routine state in all five existing districts, whether or not that district contains the player. Movement uses the scaled fixed-step simulation, existing navigation paths, bounded movement per step, and the existing blocked-route recovery.
+- Added a readable three-entry change board beside the Wildlands entrance, retaining the recent 3.15.43 and 3.15.42 notes.
+- This is a bounded movement/runtime slice. It does not add full daily schedules or life plans to every NPC, expand the roster, or complete shared two-client NPC simulation. No automated or WebGL test was run for this candidate; browser and two-client acceptance remain open.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.43: Whole-world test speed controls (partial)
 
 - Added DEVMENU simulation rates of pause, 0.25×, 0.5×, 1×, 2×, 5× and 10×, plus one 25 ms step while paused. A bounded fixed-step clock limits catch-up work after long frames. Calendar time, player movement, active-district NPC movement/routines, scheduled event activity and migrated local activity timers advance through the selected simulation rate; rendering, interface response, streams and network services remain real-time.
