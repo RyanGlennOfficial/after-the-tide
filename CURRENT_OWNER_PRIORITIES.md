@@ -1,7 +1,9 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.13.0  
+**Current published game:** Ratlaw 3.13.0
+**Latest working build:** Ratlaw 3.13.3 (browser-first package; direct-file opening remains unverified here)
+
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
 ## Read these project records together
@@ -19,6 +21,14 @@ Ratlaw is evolving into a large, multi-attraction date-night destination. The zo
 
 Keep planned go-karts, more live music, restaurants and dining, park transportation, gardens, games, rides, and other attractions in the geographic and multiplayer plan. Add attractions without displacing or diminishing the animal exhibits. Favor meaningful use of existing space, preserve circulation and viewing, and keep the park’s time-of-day progression coherent.
 
+## Owner update — expandable, connected park map (December 11, 2026, owner local date)
+
+After the current 3.13.1 multiplayer-presence package, the next major development priority is a complete, expansion-ready redesign of the actual park geography and visitor map. The finished park is expected to become huge. Keep a clear overall journey through the zoo, but make it feel like a real park with many branches, loops, cross-connections and more than one way into and out of each district. Design district boundaries as modular connection points so later attractions can be woven into existing space and routes rather than appended as a long disconnected tail. The animal sanctuary remains the park’s primary anchor; planned go-karts, more live music and future attractions should connect naturally to it.
+
+Use vertical space as real geography: distinguish ground paths from elevated overlooks, bridges or canopy routes and below-ground passages. Show how players actually reach each level with ramps, stairs, lifts or accessible alternative routes. The visitor map should communicate level changes and connections without flattening the park into one misleading plane. Keep undiscovered secrets off the map until discovery. Do not add broad empty land merely to imply future scale; expansions should arrive as useful, connected destinations.
+
+The 3.13.2 pass made map bounds and click-to-destination projection expand with actual park coordinates. The 3.13.3 pass adds eight walkable side connectors across the four current district joins and depicts them on the map with existing ground/elevation changes. This is early route-network groundwork; internal branch/loop density and truly separate upper/lower routes remain the first major workstream.
+
 ## Owner’s latest gameplay corrections
 
 - **Secret areas must actually be secret.** Conceal entrances and map locations before discovery. Use subtle environmental clues, hidden mechanisms, disguised entrances, or other intentional discovery methods. A building that is simply visible beside a path is not a secret. Discovery should be surprising but fair, and every secret room, hidden area, letter, and easter egg should grant a meaningful one-time collectible, unlock, or other reward.
@@ -26,6 +36,7 @@ Keep planned go-karts, more live music, restaurants and dining, park transportat
 - **Quests need different gameplay.** Do not make a set of quests that only changes the dialogue or target name. Use genuinely different objectives, such as observation, scavenger hunts, creating or customizing an item, attending a scheduled event, helping a guest, discovering a secret, or completing an optional shared activity. Explain each objective and reward clearly, and track its completion and payout rules.
 - **The Camera Room needs actual streams on its screens.** Static monitor artwork or a list of links alone does not satisfy the requirement. Use configured wildlife feeds as visible in-world screen surfaces, provide a clear unavailable/retry state, and verify playback, embedding, orientation, and audio in a real browser. Do not describe unverified sources as working.
 - **Multiplayer is active again.** Do not describe it as postponed. The current 3.13.0 room code, remote position/avatar presence, and text chat are only a foundation; they do not yet make the existing game cooperative.
+- **Character customization remains an upcoming requirement.** Existing skin, hair, clothing and accessory choices are a starting point. Continue expanding meaningful personal appearance choices over time, and show each player’s own selected look to their partner in multiplayer.
 - **Development is ongoing.** There is no fixed two-run or two-pass limit. Continue implementation and acceptance work across sessions until the owner-approved feature list is complete. Do not stop after planning or after adding a second avatar.
 
 ## Retrofit the existing game for two real players
@@ -66,6 +77,10 @@ Read [LIVING_WORLD_EXPANSION.md](LIVING_WORLD_EXPANSION.md) at the beginning of 
 ## Owner update — Jewish calendar and hidden conspiracy (December 10, 2026, owner local date)
 
 Read [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) every development session. SC-01–SC-04 are active owner requirements: exclusively Jewish holiday-themed seasonal content (neutral weather/seasons allowed); extensive genuinely hidden, rewarding secrets and Easter eggs; an optional dark fictional park conspiracy; and an X-Files-inspired alien investigation quest with functional flashlights and two original believer/skeptic detectives with fixed outfits. Preserve existing flashlight/camera, real livestreams, solo/co-op and NPC item parity. No non-Jewish holiday events. The proposed Project Nightglass narrative, character names, clues, equipment and festival catalog are creative candidates; retain and refine without claiming implementation.
+
+## Owner-reported blocker — hidden letters (December 11, 2026)
+
+The owner reports that hidden letters do not work in play and that a related error prevents the game from opening. The exact error text is not yet available. The 3.13.3 pass repairs the clear code-level cause found: letters sit under bench objects, but interaction distance was using their local child coordinates. Letter setup errors are now logged and caught so this optional feature cannot prevent the park from starting; all five districts have a bench fallback. Real browser startup and letter interaction still need verification. If the reported startup error persists, use its exact console/on-screen message to identify any remaining cause rather than treating the guard as proof it is resolved.
 
 ## Owner update — autonomous NPC social simulation (December 10, 2026, owner local date)
 

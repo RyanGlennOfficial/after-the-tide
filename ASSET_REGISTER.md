@@ -93,3 +93,18 @@ Three original procedural instruments, covered lantern stage, benches, education
 ## Ratlaw 3.9.1 assets
 
 Procedural parking lot, car models, gates, ticket counter and staff gestures; player mouth pose animation; nested bench transform correction. Existing map and jazz audio extended without new dependencies. Real visual and audio validation pending.
+
+
+## Ratlaw 3.13.1 cooperative avatar pass
+
+Remote visitors now use the existing procedural Three.js geometry/material palette to render their transmitted skin tone, hair color/style, shirt, trousers, selected hat/scarf/pin/backpack cosmetics and pose. Movement and heading use client-side easing between network updates. No downloaded models, new libraries, paid APIs or external media added. Actual browser rendering, two-client appearance, pose and network motion remain unverified; held-item appearance is not yet synchronized.
+
+
+## Ratlaw 3.13.2 — expandable map projection
+
+No new imported assets, models, fonts or runtime dependencies. The canvas-based visitor brochure now computes its projection bounds from current district and attraction geometry; the physical held-map texture, detailed map and PDF share that drawing function. Click-to-destination uses the generated projection metadata. The actual connected/branched district map, elevation layers and path symbols have not yet been authored; real visual acceptance is pending.
+
+
+## Ratlaw 3.13.3 — route-network and letter-object pass
+
+No imported assets or dependencies added. Procedural end-wall gates and sloped walkway meshes now connect the left/right district promenades across all four existing seams; the map marks those connections and current elevation transitions. The existing folded notes use world-space interaction positions while remaining attached to benches. Mesh appearance, walking clearance, rendered map alignment and browser letter interaction remain unverified.

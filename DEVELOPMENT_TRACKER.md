@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current implementation: Ratlaw 3.13.0, continuing the Ratlaw 3.10.1 repository lineage.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.13.0, continuing the Ratlaw 3.10.1 repository lineage. Local working pass: 3.13.1, not yet published.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -98,7 +98,7 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 88 | Wishing Fountain | Partially implemented | 3.4 fountain interaction accepts private local written wish (120 characters), $1 coin toss, animated trajectory/splash cue, journal and persistent save (most recent 30). Scrapbook and real visual verification pending. |
 | 89 | Personalized Admission Tickets | Implemented but untested | 3.11.0 named day pass produces a branded personalized PNG with issue date and ticket ID; browser download not verified. |
 | 90 | Souvenir Photo Booths | Partially implemented | 3.6 two physical souvenir portrait booths (Ocean penguin and Observatory starlight), clone actual avatar with equipped cosmetics, three poses, three backdrops, three frames, optional caption, free preview and $3 saved JPEG. Existing photo storage and distinct filter, no research payout or multiplayer claim. Actual WebGL crop, visual quality and reload pending. |
-| 91 | Hidden Personal Messages | Partially implemented | 3.11.0 places five small handwritten-style notes at quiet, reachable benches. Messages personalize the salutation and save a discovery record; host-uploaded/personalized messages and downloadable letters remain pending. |
+| 91 | Hidden Personal Messages | In development | Owner reports that the current letters fail in play and may be related to startup failure. 3.13.3 fixes child-object world coordinates for proximity/targeting, guarantees a fallback to occupied benches if a district has no empty seat, and catches setup errors so optional letter placement cannot abort park startup. Mock checks place all five letters and confirm district lookup and the one-time saved reward. Actual startup, prompt visibility, reading UI, visual placement and save reload remain unverified in a real browser; the exact owner error message is pending. |
 | 92 | Jukeboxes and Music | Implemented but untested | 3.11.0 adds five physical, staffed district jukeboxes, four original synthesized instrumentals per cabinet, proximity-based playback and existing Music/master/mute controls. 3.11.0 also equips binoculars with a B-key magnified first-person wildlife view; actual browser visual acceptance remains outstanding. A T-key flashlight also equips a modeled hand prop and adjustable on/off spot light; browser light falloff remains unverified. Browser sound and placement remain unverified. |
 | 93 | Hanukkah Celebration | Implemented but untested | 3.11.0 seasonal Festival of Lights gathering appears during the Hebrew Hanukkah date window; modeled menorah, host, lighting sequence and synthesized cue. Browser rendering/audio pending. |
 | 94 | Scheduled Entertainment | Partially implemented | 3.2 keeper talks, diver, jazz plus 3.11.0 seasonal Hanukkah, fountain and fireworks events on the nightly schedule. Other events and browser acceptance remain. |
@@ -284,15 +284,15 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R17 | Player Reflections | Partially implemented | 3.7.7 five enclosed visitor washrooms with mirrors; simulated approach checked. |
 | R18 | Physical Held Items | Partially implemented | Food, camera, map, journal, flowers, souvenirs modeled; some equipment remains decorative. |
 | R19 | Functional Equipment | Partially implemented | Camera, scope and several machines functional; binoculars and other equipment functionality missing. |
-| R20 | Mandatory Geographic Redesign | Partially implemented | 3.9.1 parking extension adds land without displacing existing habitats. Owner authorizes further expansion, prefer open sites first. |
-| R21 | Suggested Geographic Organization | Partially implemented | Existing five districts and Willow Lake; eight-region geography and migration pending. |
+| R20 | Mandatory Geographic Redesign | In development | Owner makes the full, expansion-ready geography the first major workstream after 3.13.1. 3.13.3 adds two side gates and cross-district ramps at each existing district seam, alongside the continuous central route. The larger district/map redesign remains: create more internal branches/loops and cross-links, preserve multiple practical section entrances/exits, weave future attractions into the graph, and design real accessible upper/lower paths. |
+| R21 | Suggested Geographic Organization | In development | Five existing districts remain. 3.13.3 gives each of four joins paired east/west connector gates and sloped paths, so adjacent districts have alternate cross-park routes. Internal branch/loop depth, additional districts, migration and a truly modular route-graph format remain open. |
 | R22 | Eliminate Visible Voids | Untested in actual gameplay | Boundary walls/trees exist; elevated void audit pending. |
 | R23 | Comprehensive World Object Placement Audit | Partially implemented | 3.10.1 all 88 amenity approach positions checked in simulated world; 39 counter fronts and 52 bench exits passed. Actual mesh visibility and all loose items still need audit. |
 | R24 | Fill Empty Areas | Partially implemented | 3.10.1 new attraction placement requires routed access within existing open space; larger remap pending. |
 | R25 | Correct All Signs | Partially implemented | 3.9.1 removed all generated park/court directories and associated map boards; preserve meaningful signs. |
 | R26 | Appropriate Mirror Placement | Partially implemented | 3.7.7 relocated mirrors into visitor washrooms; actual visual check pending. |
 | R27 | Appropriate Glass Enclosures | Partially implemented | Pavilion glass planes present; enclosure geometry/reflective quality pending. |
-| R28 | Complete Map Redesign | Partially implemented | 3.9.1 parking included on handheld map; actual map alignment pending. |
+| R28 | Complete Map Redesign | In development | 3.13.2 made projection bounds dynamic; 3.13.3 draws the new eight side connectors on the same map and marks rising/descending joins and each district’s current ground/lower/cavern/hilltop level. Additional internal routes, true multi-level path networks, access lifts/ramps, full alignment and browser acceptance remain open. |
 | R29 | Physical Handheld Map | Partially implemented | Physical map default; detailed map toggle and separate depth rendering. Visual acceptance pending. |
 | R30 | Repair Journal Clipping | Partially implemented | Journal repositioned and rendered separately from world depth, flat pages, final-page guard. Real visual check pending. |
 | R31 | Preserve Toggleable Navigation Labels | Partially implemented | Quest-only overhead indicators and presets; individual conversation and other category controls pending. |
@@ -357,36 +357,37 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R90 | Postcards | Partially implemented | Simple PDF postcard; two-sided personalized photo card pending. |
 | R91 | Other Downloadable Documents | Partially implemented | Some PDF/PNG/JPEG exports; full artifact overhaul pending. |
 | R92 | Date Scrapbook | Partially implemented | 3.12.0 provides a visit scrapbook download from the physical journal, suitable to open and print to PDF; dedicated date-night theme and native PDF export remain pending. |
-| R93 | Multiplayer Is Now an Authorized Development Priority | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R94 | Free Multiplayer Infrastructure | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R95 | Private Multiplayer Rooms | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R96 | Independent Players | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R97 | Shared World Synchronization | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R98 | Shared Arrival Experience | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R99 | Player-to-Player Interactions | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R100 | Mandatory Player-to-Player Gifting System | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R101 | Inventory Item Exchanges | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R102 | Shared Shopping and Dining | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R103 | Shared Rides | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R104 | Shared Photography | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R105 | Two-Player Photo Booths | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R106 | Cooperative Quests | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R107 | Shared Discoveries and Random Encounters | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R108 | Multiplayer Dialogue | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R109 | Shared Morning-to-Night Progression | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R110 | Shared Scheduled Events | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R111 | Shared Observatory Experience | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R112 | Multiplayer Communication | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R113 | Shared Souvenirs and Scrapbooks | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R114 | Multiplayer Save and Ownership Integrity | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R115 | Reconnection and Session Recovery | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R93 | Multiplayer Is Now an Authorized Development Priority | Partially implemented | Multiplayer is active: 3.13.0 introduced private rooms, presence and text chat; this pass adds remote avatar appearance and eased movement. Cooperative world systems and two-client acceptance remain open. |
+| R94 | Free Multiplayer Infrastructure | Implemented but untested | PeerJS Cloud signaling and browser WebRTC data channels are loaded only when multiplayer opens; no account credential or paid service added. Current service availability, limits and real network behavior have not been verified. |
+| R95 | Private Multiplayer Rooms | Partially implemented | Host-generated room code, guest entry, one-guest cap, room status, capacity/error feedback, timeout and manual reconnect path. Invitation link, reliable recovery and two-client acceptance remain open. |
+| R96 | Independent Players | Partially implemented | Players move independently. Presence now transmits skin tone, hair color/style, shirt, trousers, selected visible accessories and pose; remote player rendering uses those choices and smooths position/heading updates. Held-item visuals, all cosmetic variants and two-client acceptance remain open. |
+| R97 | Shared World Synchronization | Partially implemented | Host relays participant positions, facing, zone and appearance. Animals, guests, weather, time, shows, attractions, encounters and other shared state remain local. |
+| R98 | Shared Arrival Experience | Not started | No co-arrival, shared admission transaction or second-player arrival routing. |
+| R99 | Player-to-Player Interactions | Partially implemented | Text chat and visible remote presence exist. In-world interaction, gifting, consent and transfer transactions remain unimplemented. |
+| R100 | Mandatory Player-to-Player Gifting System | Not started | No presented/accepted/declined gift flow or duplicate-safe transfer ledger. |
+| R101 | Inventory Item Exchanges | Not started | Inventories remain personal and cannot exchange items. |
+| R102 | Shared Shopping and Dining | Not started | Purchases and food interactions are single-player; no buy-for-partner, shared meal or seating flow. |
+| R103 | Shared Rides | Not started | Ferris wheel and swan boat are single-player rides; no passenger boarding or shared ride state. |
+| R104 | Shared Photography | Not started | Photo gallery and rewards remain personal; remote player is not yet captured in game photographs. |
+| R105 | Two-Player Photo Booths | Not started | No paired pose, booth capture or shared-copy handling. |
+| R106 | Cooperative Quests | Not started | Existing quests remain personal/local; no shared or cooperative objective ownership and payout rules. |
+| R107 | Shared Discoveries and Random Encounters | Partially implemented | Remote visitors can see presence together, but secrets, discoveries, ambient encounters and individual reward ledgers are not synchronized or shared. |
+| R108 | Multiplayer Dialogue | Partially implemented | Basic text chat is relayed. NPC dialogue remains local, with no speaker reservation or shared conversation state. |
+| R109 | Shared Morning-to-Night Progression | Not started | Each player’s journey clock advances independently. |
+| R110 | Shared Scheduled Events | Not started | Events and attendance state are not synchronized across players. |
+| R111 | Shared Observatory Experience | Not started | Telescope selection, orientation and observation records remain local. |
+| R112 | Multiplayer Communication | Partially implemented | Private room code, status, visible remote name and rate-limited text chat exist; invitation links, emotes/interaction and robust reconnect state remain open. |
+| R113 | Shared Souvenirs and Scrapbooks | Not started | No opt-in joint tickets, shared keepsakes or co-owned scrapbook. |
+| R114 | Multiplayer Save and Ownership Integrity | Partially implemented | Local saves, balance, inventory and quest state remain browser-local, which avoids cross-player overwrite. Shared room persistence, atomic transfers and two-client isolation testing remain open. |
+| R115 | Reconnection and Session Recovery | Partially implemented | A guest timeout or dropped connection now returns to a clear retry path; reconnect is manual by re-entering the room code. Seamless recovery and visit persistence are not implemented. |
 | R116 | Reset Progress | Partially implemented | Confirmed single-player reset exists; save export/recovery work remains. |
 | R117 | Persistent Progress | Partially implemented | 3.7.8 illustrated visual inventory uses unchanged inventory and equipment save data. Mock checks passed. |
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
 | R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.10.1 mocked startup/accessibility checks; 3.12.0 embedded-script syntax and focused mocked scrapbook/weather/bouquet checks. Browser launch unavailable in this environment, so actual gameplay, download, visual and audio checks remain pending. |
-| R120 | Mandatory Two-Client Multiplayer Testing | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R121 | REVISED DEVELOPMENT PRIORITY ORDER | Partially implemented | Current 2026-12-08 single-player sprint supersedes the older phase sequence; extensive world/content audit remains. |
-| R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development, docs and recovery branch; extensive remaining work. |
+| R120 | Mandatory Two-Client Multiplayer Testing | In development | User requires separate-client acceptance. This pass has not been tested with two actual clients; browser and network acceptance, including reconnect, remains explicitly unverified. |
+| R121 | REVISED DEVELOPMENT PRIORITY ORDER | In development | Owner makes the connected, expandable, vertically layered park geography/map the first major workstream after 3.13.1. This 3.13.2 pass adds expandable projection groundwork; actual topology redesign and the extensive gameplay/acceptance backlog remain. |
+| R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active implementation continues with companion records updated and current 3.13.2 package; extensive implementation and acceptance work remains. |
+| R123 | Connected, Expansion-Ready and Vertical Park Geography | In development | 3.13.3 opens paired side gates and adds eight sloped side paths across the four existing joins; the central route stays open, forming alternate cross-park paths. The current map shows these connectors and elevation changes. Internal branches/loops, extensible graph data, accessible vertical alternatives, true upper/lower floors and real-browser route acceptance remain open. |
 
 ## Ratlaw 3.7 — first correction increment
 
@@ -557,6 +558,54 @@ Authority: [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTE
 | SC-04 | Two original detectives and playable alien investigation | Not started (questline) | Reuse existing flashlight and camera; implement detective assets, investigations, evidence tools, NPC parity, solo solution, co-op roles, accessibility and actual two-client tests. |
 
 Candidate IDs J01–J10, NG-C01–02, NG-01–09, NG-T01–09 and SE-01–31 are documented in the linked register, not individually approved or playable. Reconcile overlapping existing entries; maintain item-level status as approved and built.
+
+## Ratlaw 3.13.1 working pass — cooperative avatar presence (2026-12-11)
+
+- Remote player packets now include skin tone, hair color/style, shirt, trousers, selected visible accessory slots and pose. A separate player-style model renders those choices, and position/heading are eased between packets. Held-item meshes are not yet transmitted.
+- Guest join now has a 12-second timeout; full-room and disconnect states identify the two-visitor limit and give a manual rejoin path. Local save ownership remains independent.
+- This is an un-published working pass. `DEVELOPMENT_TRACKER.md` multiplayer rows R93–R115 now report the actual partial/absent systems instead of the stale “postponed” status. The existing character customization choices are a baseline; broader customization is still open.
+- Validation: embedded-module syntax, `git diff --check`, and focused mocked checks for outgoing appearance payload, sanitized incoming style, and eased position/heading passed. An actual browser run was attempted, but the provided Chromium launcher points to a missing `/usr/lib/chromium/chromium`; no two-client browser or real network acceptance was performed. Remote visual quality, connection service availability, room recovery and all prior 3.13.0 acceptance limits remain open.
+
+### Next priorities
+
+1. Verify this pass with two actual clients: join, independent movement and appearance, disconnect, manual rejoin, leave, and save isolation.
+2. Adapt existing interactions into explicit personal, shared or cooperative rules, starting with encounter/dialogue ownership and co-presence at scheduled presentations.
+3. Add synchronized held-item appearance, group photography and participant-aware attraction boarding without sharing personal balances or saves.
+4. Verify the four Camera Room feeds and orientation in a real browser.
+5. Continue making secrets genuinely hidden and rewarding; audit photo payout exploit paths and item-level varied quest objectives.
+6. Continue the zoo-preserving date-night expansion with underwater viewing, dining, go-karts and more live music.
+
+
+## Ratlaw 3.13.2 — expandable map projection groundwork (2026-12-11)
+
+- Map projection bounds now derive from district dimensions and the current exhibit, museum, amenity and landmark coordinates, with padding for the entrance and Starlight Walk. The rendered visitor map grows vertically for north/south expansion and compresses its horizontal scale when the park widens beyond the original frame. The physical brochure map and PDF use the same drawing function.
+- Detailed-map clicks now invert the exact projection used to draw the current canvas; adding geography no longer leaves click-to-destination hard-coded to 1000×1930 and fixed origin/scales. Existing map icons, hidden-secret filtering, destinations and navigation state are retained.
+- Owner clarified the target: a huge but connected park with a legible overall zoo journey, frequent branches, loops, cross-links, multiple section entrances/exits and real upper/lower circulation, designed so future attractions can be woven into the network. This pass records that as first priority and is projection groundwork only; it does not redesign physical paths, add vertical routes or assert full map alignment.
+- Validation: embedded-module syntax and `git diff --check` pass; mocked north/south and wide expansion bounds plus projection/inverse round-trip pass. Visual appearance, canvas-click interaction, PDF/physical map, route graph and upper/lower navigation remain unverified in a real browser.
+
+### Next priorities
+
+1. Redesign the actual park route graph for branches, loops, cross-links and multiple entrances/exits while preserving every exhibit and the clear overall zoo journey.
+2. Design connected ground, elevated and below-ground routes, including accessible level changes, and give the visitor map clear layer/transition notation.
+3. Place future date-night attractions into the connected district plan rather than extending a single corridor; keep the animal sanctuary as the anchor.
+4. Verify map alignment, click projection and navigation with the complete layout in a real browser; test two clients after multiplayer access is available.
+5. Continue all open acceptance work: two-client co-op, camera-room feeds, secret rewards, photo anti-farming, varied quests, NPC life and preservation audits.
+
+
+## Ratlaw 3.13.3 — Cross-district routes and hidden-letter repair (2026-12-11)
+
+- Kept the continuous central visitor route and added paired east/west gates through the existing district end walls, plus sloped paths joining side promenades across all four district seams. The last seam connects into the observatory’s side entries. These eight alternate links let a visitor move between adjacent districts without returning to the central gate every time. Gap validation now follows the interpolated side path so the new routes are walkable.
+- Visitor-map artwork shows the new cross-links and marks existing elevation changes as ground level, lower gallery, lower caverns or hilltop, with rise/descent markers on changing-grade links. Existing secret filtering and attraction markers remain. This is the first route-network pass, not the completed multi-level park redesign: internal route loops, new district insertion, accessible grade alternatives and separately navigable upper/lower floors remain open.
+- Fixed hidden-letter targeting: letters are child meshes attached to benches, so their local position was being used for world-distance checks. The interaction object now resolves its world position for both proximity and aim checks. Placement prefers empty benches but still creates a letter if all seats in a district are occupied. Optional letter setup is isolated so an error is logged without preventing the sanctuary from starting. Reading rewards remain one-time.
+- Validation: embedded-module syntax and `git diff --check` pass. Focused mocks pass for eight cross-links, both side lanes, central and closed-gap walkability, five-letter placement in all districts, and letter world-coordinate/district lookup. Real game startup, rendered gates/ramps, browser map accuracy, actual letter interaction/read/save, Mac/Windows direct-file loading, and two-client play remain unverified; Chromium points to a missing system binary in this environment. The exact startup error has been requested.
+
+### Next priorities
+
+1. Verify the startup and hidden-letter fixes in a real browser; confirm prompts, reading, per-letter one-time rewards and save reload.
+2. Continue the park redesign with denser internal branches/loops and useful cross-links, keeping all existing habitats and the central arrival-to-observatory journey.
+3. Design real upper/lower route layers and accessible transitions; the current height values are existing district terrain changes, not separate navigable floors.
+4. Keep the expansion-ready map aligned to world routes and fit planned go-karts, more live music and future attractions into its connected graph.
+5. Continue two-client co-op verification and the remaining stream, secret, photo, quest, NPC and preservation acceptance work.
 
 ## NPC social simulation owner expansion — December 10, 2026 (owner local date)
 

@@ -1,5 +1,26 @@
 # Changelog — After the Tide
 
+## 2026-12-11 — Ratlaw 3.13.3 working pass: Connected routes and hidden letters
+
+- Added paired east/west gates and sloped connecting paths at all four district joins while preserving the continuous central route. The visitor map now shows those eight connections and labels current ground, lower gallery, cavern and hilltop changes. Full internal loops, separate vertical floors and accessible alternatives remain in development.
+- Fixed hidden-note targeting: attached paper objects now use world coordinates for prompts and distance checks. Placement falls back to an occupied bench when necessary. Letter setup errors are contained and logged so the optional feature cannot abort park startup. First-read field-guide rewards remain one-time.
+- Validation: embedded-module syntax, `git diff --check`, and focused mocks for route topology/walkability and five world-positioned letters pass. Actual startup, browser visuals, physical path navigation, letter prompts/read/save, cross-platform direct-file opening and two-client play remain unverified. The exact startup message is pending.
+
+## 2026-12-11 — Ratlaw 3.13.2 working pass: Expandable park-map projection
+
+- Made the visitor-map frame derive its bounds from district widths/ranges and current exhibit, museum, amenity and landmark coordinates, with padding for the entrance and Starlight Walk. North/south expansion increases map height; wide expansion adjusts horizontal projection to fit the frame. The physical held map, detailed canvas and downloadable PDF still share one renderer.
+- Detailed-map clicks now invert the exact projection used to draw the current canvas. New coordinates no longer rely on fixed canvas height/origin/scale assumptions.
+- Recorded the owner's new first-priority geography direction: a huge, believable park with a clear overall zoo journey, frequent branches, loops, cross-links, alternate district entrances/exits and real connected upper/lower routes. The code change is map groundwork only. The existing physical path network is still mostly linear; no multi-level geography has been added.
+- Validation: embedded-module syntax, `git diff --check`, mocked north/south and wide-expansion bounds, and projection/inverse round-trip passed. Actual map visuals, click acceptance, physical-map/PDF appearance, navigation, Mac/Windows launcher behavior and browser gameplay remain unverified; Chromium is unavailable in this environment. The two-client cooperative systems from 3.13.1 remain untested with real clients.
+
+## 2026-12-11 — Ratlaw 3.13.1 working pass: Cooperative character presence
+
+- Remote visitors now render the appearance choices sent by their player: skin, hair color/style, shirt, trousers and selected visible accessories. Movement and facing ease toward received updates instead of snapping. Poses are included in presence and rendered remotely.
+- Added a 12-second guest-join timeout, clearer full-room and disconnect messages, and a manual rejoin path using the host room code. Corrected the capacity text to the two-visitor limit.
+- Kept local inventory, credits, quests and discoveries separate. This pass does not synchronize held-item models, world systems, interactions, or purchases.
+- Updated multiplayer status rows to remove the stale “postponed” state and reflect actual implementation gaps. Recorded character customization as a continuing requirement.
+- Validation: embedded-module syntax, `git diff --check`, and focused mocked checks for appearance payloads, inbound style validation, and eased movement/heading passed. The browser binary is unavailable (the provided Chromium launcher points to a missing `/usr/lib/chromium/chromium`), so two-client rendering/network behavior, reconnect and single-player browser regression remain unverified. This is an un-published working pass; Ratlaw 3.13.0 remains the current published build.
+
 ## 2026-12-07 — Master design baseline (documentation only)
 
 - Imported complete owner-provided master design; initialized six companion documents.
