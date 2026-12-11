@@ -1,8 +1,13 @@
+## 2026-12-11 UTC — Ratlaw 3.15.43 source integrity repair
+
+- Recovered the missing middle of the large inline game module from its intact 3.15.42 ancestor while preserving the 3.15.43 developer-console changes. The live startup error was caused by a literal truncation marker in the checked-in JavaScript source.
+- The embedded module now passes Node's JavaScript syntax check. Publish this repair to canonical main and verify live startup before claiming gameplay acceptance. Full WebGL play and two-client behavior remain unverified.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.44 candidate rollback
 
 - The 3.15.44 NPC route-motion candidate failed before park entry in the live browser with `Unexpected identifier 'waiting'`. Investigation found that the oversized inline game file had been truncated during a source rewrite.
 - Restored the exact pre-change `index.html` blob. The routine movement and entrance board from the failed candidate are not retained.
-- Reconfirm the restored 3.15.43 page before proceeding. No full game acceptance is claimed.
+- The prior rollback restored a blob that still contained the damaged middle section. The source integrity repair is recorded above; no full game acceptance is claimed.
 
 ## 2026-12-11 UTC — Ratlaw 3.15.43: Whole-world test speed controls (partial)
 

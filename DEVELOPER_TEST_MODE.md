@@ -76,3 +76,8 @@ Status is partial: offscreen NPCs do not yet receive coarse schedule/time update
 ## 3.15.44 candidate rollback
 
 The route-motion candidate was removed after the live 3.15.44 page failed before park entry with `Unexpected identifier 'waiting'`. The cause was a truncated rewrite of the large inline game file. The exact pre-change `index.html` blob has been restored; offscreen NPC routine movement and the entrance board from that candidate are not retained. Confirm the restored 3.15.43 build before further implementation. Do not treat the candidate as accepted or deployed.
+
+
+## Source integrity recovery — 3.15.43
+
+The rollback copy still contained a literal truncation marker in the embedded JavaScript. Its missing span has been recovered from the intact 3.15.42 source while retaining the 3.15.43 console code. The embedded module passes Node syntax validation. Canonical Pages deployment and owner-browser startup confirmation are pending; no gameplay acceptance is claimed.
