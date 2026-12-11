@@ -58,3 +58,8 @@ A first local slice now provides a buffered hidden `DEVMENU` / `DEVMENU.` listen
 ## Input regression note — 3.15.41 candidate
 
 The activation recognizer must preserve ordinary movement: its initial `D` prefix is now observed without preventing or consuming the gameplay keydown; only later characters in a matching activation sequence are buffered. A live input check remains required in a WebGL-capable browser.
+
+
+## Spectator follow improvement — 3.15.42 candidate
+
+The current follow slice now separates spectator placement from player movement bounds, reveals the already-built district for the selected actor, and temporarily masks/restores scenery directly blocking the third-person view. It cycles registered actors with arrow keys and offers first/third-person views using `V` and an inspector button. The player’s position and interaction state remain untouched. Cross-scene streaming, a free camera, WebGL quality and two-client acceptance are still unverified; the owner must test following across the current NPC roster in a WebGL-capable browser.
