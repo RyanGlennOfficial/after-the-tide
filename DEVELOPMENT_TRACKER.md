@@ -357,34 +357,34 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | R90 | Postcards | Partially implemented | Simple PDF postcard; two-sided personalized photo card pending. |
 | R91 | Other Downloadable Documents | Partially implemented | Some PDF/PNG/JPEG exports; full artifact overhaul pending. |
 | R92 | Date Scrapbook | Partially implemented | 3.12.0 provides a visit scrapbook download from the physical journal, suitable to open and print to PDF; dedicated date-night theme and native PDF export remain pending. |
-| R93 | Multiplayer Is Now an Authorized Development Priority | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R94 | Free Multiplayer Infrastructure | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R95 | Private Multiplayer Rooms | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R96 | Independent Players | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R97 | Shared World Synchronization | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R98 | Shared Arrival Experience | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R99 | Player-to-Player Interactions | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R100 | Mandatory Player-to-Player Gifting System | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R101 | Inventory Item Exchanges | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R102 | Shared Shopping and Dining | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R103 | Shared Rides | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R104 | Shared Photography | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R105 | Two-Player Photo Booths | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R106 | Cooperative Quests | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R107 | Shared Discoveries and Random Encounters | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R108 | Multiplayer Dialogue | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R109 | Shared Morning-to-Night Progression | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R110 | Shared Scheduled Events | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R111 | Shared Observatory Experience | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R112 | Multiplayer Communication | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R113 | Shared Souvenirs and Scrapbooks | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R114 | Multiplayer Save and Ownership Integrity | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
-| R115 | Reconnection and Session Recovery | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R93 | Multiplayer Is Now an Authorized Development Priority | Partially implemented | Owner reauthorized multiplayer; 3.13.0 foundation; 3.14.0-dev branch advances cooperative systems. |
+| R94 | Free Multiplayer Infrastructure | Partially implemented | Existing PeerJS Cloud/WebRTC; no new paid service; service reachability and actual two-client behavior unverified. |
+| R95 | Private Multiplayer Rooms | Partially implemented | Two-person room, code, join/leave controls, capacity feedback and retry; private-room security and real connection tests pending. |
+| R96 | Independent Players | Implemented but untested | 3.14.0-dev uses shared articulated avatar builder; hair, clothing, equipment, food, poses, sitting and jumping transmitted; interpolation added. Real-client visual and animation tests pending. |
+| R97 | Shared World Synchronization | Partially implemented | Remote movement and telescope target synchronization only; clock, weather, NPCs, animals, rides and encounters open. |
+| R98 | Shared Arrival Experience | Not started | Separate admission remains; shared purchases and coordinated arrival not implemented. |
+| R99 | Player-to-Player Interactions | Partially implemented | Text chat and visible poses; proximity invitations and other interactions pending. |
+| R100 | Mandatory Player-to-Player Gifting System | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R101 | Inventory Item Exchanges | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R102 | Shared Shopping and Dining | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R103 | Shared Rides | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R104 | Shared Photography | Partially implemented | Remote avatar is in the scene for ordinary simulated photo rendering; joint photos, copies and real browser checks pending. |
+| R105 | Two-Player Photo Booths | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R106 | Cooperative Quests | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R107 | Shared Discoveries and Random Encounters | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R108 | Multiplayer Dialogue | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R109 | Shared Morning-to-Night Progression | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R110 | Shared Scheduled Events | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R111 | Shared Observatory Experience | Implemented but untested | 3.14.0-dev host serializes physical control commands; revisioned aim/zoom/target snapshots drive existing telescope motion and selected feed. Real two-client and playback checks pending. |
+| R112 | Multiplayer Communication | Partially implemented | Private text chat, visible poses; invitations and voice optional/pending. |
+| R113 | Shared Souvenirs and Scrapbooks | Not started | Active authorized backlog; not yet adapted for cooperative gameplay. |
+| R114 | Multiplayer Save and Ownership Integrity | Partially implemented | Personal saves and inventories stay isolated; no shared transaction or gift integrity yet. |
+| R115 | Reconnection and Session Recovery | Partially implemented | Manual leave/rejoin while host remains, stale callback guards and retryable library load; automatic recovery, position restore and host loss pending. |
 | R116 | Reset Progress | Partially implemented | Confirmed single-player reset exists; save export/recovery work remains. |
 | R117 | Persistent Progress | Partially implemented | 3.7.8 illustrated visual inventory uses unchanged inventory and equipment save data. Mock checks passed. |
 | R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
 | R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.10.1 mocked startup/accessibility checks; 3.12.0 embedded-script syntax and focused mocked scrapbook/weather/bouquet checks. Browser launch unavailable in this environment, so actual gameplay, download, visual and audio checks remain pending. |
-| R120 | Mandatory Two-Client Multiplayer Testing | Postponed by current single-player scope | Multiplayer is explicitly out of scope; no implementation planned. |
+| R120 | Mandatory Two-Client Multiplayer Testing | Not started | No two actual clients tested; all listed acceptance cases remain open. |
 | R121 | REVISED DEVELOPMENT PRIORITY ORDER | Partially implemented | Current 2026-12-08 single-player sprint supersedes the older phase sequence; extensive world/content audit remains. |
 | R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active development, docs and recovery branch; extensive remaining work. |
 
@@ -529,3 +529,17 @@ This matrix reconciles the concrete feature lists in the 2026-12-08 directive. �
 3. Remap secret-room entrances so their visual clues, routes and one-time keepsakes feel like real discoveries.
 4. Continue the date-night destination build with the underwater tunnel, butterfly conservatory, functional dining, go-karts and expanded live music, while maintaining animal exhibits as the park’s anchor.
 5. Implement and reconcile the individual encounter library rather than counting catalog rows as working interactions.
+
+## Ratlaw 3.14.0-dev — Cooperative character customization and shared telescope
+
+Development branch `development/ratlaw-3.14-coop-avatar`; game code commit `25490c4dde06861f0ac4e7273a1e5293eda520e1`. Published 3.13.0 remains unchanged pending acceptance.
+
+| System | Ownership | Implementation / acceptance |
+|---|---|---|
+| Appearance and cosmetics | Personal, visible to partner | Existing customization retained; same articulated avatar now used remotely, with sanitized style/equipment, hair, carried prop, custom bouquet and food bite count. Ordinary walking/turning interpolated; sitting, jumping and poses replicated. Implemented but untested in WebGL/two actual clients. |
+| Observatory | Shared instrument, personal observation journal | Host serializes/rate-limits commands; accepts guest requests near physical controls and sends revisioned aim, elevation, zoom and target. Existing motor/transition/feed selection reused; logs untouched. Implemented but untested in browser. |
+| Room/session | Shared live connection; personal save | Updated controls, two-visitor capacity feedback, stale callback checks, failed script retry and manual leave/rejoin. Automatic reconnect, host migration and persistent room recovery not implemented. |
+| Admission, money, inventory, quests, discoveries, photos | Personal unless explicitly shared | No cross-player mutation added. Gifting, shared rides, dining, cooperative quests, shared clock/events and photo copies remain open. |
+| Character creation | Personal | Owner clarified expanded customization is required. Current editor remains; broader options, accessible creation flow and visual polish remain open. |
+
+Checks performed: full embedded module syntax (static imports removed for parser), six focused packet checks covering appearance bounds, haircut, equipment validation, food bite bounds, location and malformed/spoofed inputs. These are not real gameplay tests. No actual clients or livestreams verified. Preserve 3.13.0 production until browser acceptance. Next: two-client join/appearance/telescope tests, shared clock and events, cooperative rides, gifting and varied quests; continue all exhibit, asset, and encounter register items.
