@@ -967,3 +967,15 @@ Post-deployment D00 check: GitHub Pages run #406 succeeded for the 3.15.21 code 
 - Validation: venue-registry smoke suite passes 10 checks for future-region matching, region-graph routing, opening-hour boundaries, capability/equipment requirements, invalid references and duplicate IDs; venue module parses in Node. Canonical browser startup, live performances, saves and two-client state remain unverified in a WebGL-capable client; D00 remains open.
 
 Next: continue D00 browser acceptance; then add reservation and travel-buffer contracts before any NPC cross-district routing or newly authored content.
+
+## Forward-compatible content and weighted NPC profiles
+
+Authority: [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md). Additive to CE-SYS-02; 3.15.22 venue registry groundwork remains preserved. No runtime changes in this specification pass.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| FC-01 | Planned capabilities independent of runnable content | Partially implemented (venue registry groundwork) | Planned ID validation, actual availability/handler checks, safe empty registries and compatibility. |
+| FC-02 | Authored future-compatible contextual NPC preference profiles | Not started (full weighted profiles) | Preserve latent activity weights, weekday/weekend/time, explicit defaults and exclusions; activate through new venue registration. |
+| FC-03 | Available-only selection, normalization and safe fallback/replanning | Not started (full scheduler) | Category weights then venue matching, zero/one/many, deterministic shared choice, reservation/travel failure recovery. |
+| FC-04 | Universal incomplete-content resilience | Not started (full acceptance) | Every system functions without optional future instances, no phantom tasks or crashes, preserve genuine prerequisites, IDs and saves. |
+| FC-05 | Foundation-stage tests and future activation | Not started (new acceptance suite) | B1 contracts, B2 shared decisions, B3 weighted scheduler; synthetic absent/one/many and new venue tests, real browser and two-client lifecycle; C–F register content. |
