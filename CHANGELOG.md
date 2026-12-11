@@ -389,4 +389,4 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 
 - Routed the original regional $25, original-set $100, and expansion-set $20 pressed-penny bonuses through separate owner-scoped reward claims. Penny designs, prices, IDs, collector records, and amounts are unchanged.
 - Existing `pennyAwards` flags remain the compatibility gate and are not converted into retroactive claims. Matching claim records restore missing flags without another payout; conflicting claims grant no additional bonus.
-- Added reward smoke coverage for each bonus namespace and repeated claims; the smoke suite and full embedded module syntax check pass. Browser penny pressing, old-save behavior, and two-client play remain untested; the supported browser needed for D00 acceptance is still outstanding.
+- Added reward smoke coverage for each bonus namespace and repeated claims; the smoke suite and full embedded module syntax check pass. GitHub Pages run #398 succeeded and the canonical page serves 3.15.20. This cloud browser cannot create a WebGL context, so penny play, old-save behavior, and two-client acceptance remain untested.
