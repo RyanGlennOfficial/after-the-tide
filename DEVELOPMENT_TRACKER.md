@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 33995)
-Total output lines: 657
-
 # Development Tracker — After the Tide
 
 Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.1, continuing the Ratlaw 3.10.1 repository lineage. 3.15.1 fixes a startup temporal-dead-zone error in the new weekly schedule signs. Calendar gameplay and browser acceptance remain open; co-op remains partial, not complete multiplayer.
@@ -259,7 +256,101 @@ Backup `backup/park-life-3.2-before-expansion`; final game commit `ecac1ec0e913c
 - Four skill-based carnival games: animated canvas aiming and release timing, claw position controls, three attempts per $2 entry, outcome-based inventory prizes. One hit earns postcard, two earns pin, three earns game-specific plush/cap/doll plus $3. Saved best scores/play counts, repeated fire/payment/completion guards. Ring and basketball props animate in physical booth. No direct first-person projectile physics; gameplay occurs in interaction panel.
 - Painted Paw: five designs (owl, sea otter, rabbit, penguin, moon), four editable color areas, plain/dot/stripe pattern, named artwork and instant 2D preview. $6 on save only, 40 persistent recipes, downloadable PNG from bag. No freehand brush or painted 3D carried figurines yet. Existing coffee menu label corrected from cocoa.
 - Penguin and Starlight Portraits: clone current actual avatar with equipped cosmetics, three poses, ocean/mascot, rose garden and star backdrops, vintage/date-night/winter frames, optional caption. Free preview, $3 on successful encode; saved JPEG in existing photo gallery with portrait filter, not eligible for wildlife rewards. Friendly Ocean guests can point to penguin booth. No second player or multiplayer representation.
-- 36 full mock startup/interaction checks on initial commit, eight focused game/collection checks after refinement, six focused preview/encoding checks. All passed after correcting a mock-only miss…3995 tokens truncated…format pending. |
+- 36 full mock startup/interaction checks on initial commit, eight focused game/collection checks after refinement, six focused preview/encoding checks. All passed after correcting a mock-only missing console object. Exact original wildlife/museum/sky/space sources and registry unchanged. No new streams or dependencies. Actual rendered pixels, browser interaction timing, pointer lock, IndexedDB reload, audio, physical model appearance and public deployment remain unverified. No full mesh audit yet. Priority 11 remains open.
+
+
+# Ratlaw continuation reconciliation — 3.7
+
+The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instructions. All 134 legacy section rows above remain in force where compatible. The table below tracks every numbered revised requirement separately (122 total). Source inspection is not actual gameplay testing; no new status implies actual visual or livestream verification. Prior owner observations of broken features override mock checks. This is an initial section-level reconciliation; individual 245/75/60 libraries and actual per-exhibit mesh/feed checks remain outstanding.
+
+| New § | Requirement | Status | Current evidence / gap |
+|---|---|---|---|
+| R1 | CURRENT DEVELOPMENT STATUS | Implemented but requiring refinement | Actual 3.6 baseline inspected; 3.7 correction commit. Counts derived from source, not gameplay. |
+| R2 | DEVELOPMENT RECONCILIATION | Partially implemented | Original 134 tracker rows retained and corrected where stale; this separate 122-row reconciliation. Individual encounter/exhibit concept audit still pending. |
+| R3 | ABSOLUTE FEATURE PRESERVATION | Implemented but requiring refinement | Recoverable branch and exact data/registry/space-source parity; runtime regression pending. |
+| R4 | Complete Sanctuary Rebranding | Implemented but requiring refinement | 3.7 replaced visible legacy branding and export filenames, preserved storage keys. Full artifact/logo and visual audit pending. |
+| R5 | Intro Screen Redesign | Partially implemented | 3.9.1 scenic parking/entrance view behind minimal intro; expanded menu and music pending. |
+| R6 | Opening Arrival Cutscene | Partially implemented | 3.9.1 skippable 6.5-second car arrival into parking; actual visual acceptance pending. |
+| R7 | Functional Parking Lot and Admission | Partially implemented | 3.9.1 parking and staffed $5 game-credit gate; old saves grandfathered; actual route acceptance pending. |
+| R8 | Remove Unnecessary Words and Clarifications | Partially implemented | Removed several intrusive camera disclaimers and stale intro copy; entire text corpus still needs editorial audit. |
+| R9 | Every Control Must Have a Keybinding | Partially implemented | 3.7.8 persistent Camera · K button and expanded control text; first-use permission prompt. Browser retest pending. |
+| R10 | Simplify the HUD | Implemented but requiring refinement | 3.7 persistent bottom instruction strip replaced by controls button; key labels added. Visual check pending. |
+| R11 | Absolute Mouse Handling Requirement | Untested in actual gameplay | Modal lock/unlock and resume fallback present; every interface needs browser test. |
+| R12 | Jumping | Partially implemented | Repeat jumps while held, no midair jump, stops on release after landing; simulation passed. |
+| R13 | Interaction Detection Overhaul | Partially implemented | Moderate size-based tolerance, actual counter-front anchors, distance and approximate obstruction retained; simulated checks passed. |
+| R14 | Physical Buttons Must Directly Operate Objects | Partially implemented | Repeat-use shops/booths, purchase-again, reset/cancel guards. Physical machine operation still partial. |
+| R15 | Exhibit Information Interaction | Implemented but requiring refinement | Physical plaque and separate liveview targets; real screen alignment/LOS untested. |
+| R16 | Third-Person Camera | Untested in actual gameplay | Existing three-state view cycle, avatar and camera clearance; rides first-person only. |
+| R17 | Player Reflections | Partially implemented | 3.7.7 five enclosed visitor washrooms with mirrors; simulated approach checked. |
+| R18 | Physical Held Items | Partially implemented | Food, camera, map, journal, flowers, souvenirs modeled; some equipment remains decorative. |
+| R19 | Functional Equipment | Partially implemented | Camera, scope and several machines functional; binoculars and other equipment functionality missing. |
+| R20 | Mandatory Geographic Redesign | In development | Owner makes the full, expansion-ready geography the first major workstream after 3.13.1. 3.13.3 adds two side gates and cross-district ramps at each existing district seam, alongside the continuous central route. The larger district/map redesign remains: create more internal branches/loops and cross-links, preserve multiple practical section entrances/exits, weave future attractions into the graph, and design real accessible upper/lower paths. |
+| R21 | Suggested Geographic Organization | In development | Five existing districts remain. 3.13.3 gives each of four joins paired east/west connector gates and sloped paths, so adjacent districts have alternate cross-park routes. Internal branch/loop depth, additional districts, migration and a truly modular route-graph format remain open. |
+| R22 | Eliminate Visible Voids | Untested in actual gameplay | Boundary walls/trees exist; elevated void audit pending. |
+| R23 | Comprehensive World Object Placement Audit | Partially implemented | 3.10.1 all 88 amenity approach positions checked in simulated world; 39 counter fronts and 52 bench exits passed. Actual mesh visibility and all loose items still need audit. |
+| R24 | Fill Empty Areas | Partially implemented | 3.10.1 new attraction placement requires routed access within existing open space; larger remap pending. |
+| R25 | Correct All Signs | Partially implemented | 3.9.1 removed all generated park/court directories and associated map boards; preserve meaningful signs. |
+| R26 | Appropriate Mirror Placement | Partially implemented | 3.7.7 relocated mirrors into visitor washrooms; actual visual check pending. |
+| R27 | Appropriate Glass Enclosures | Partially implemented | Pavilion glass planes present; enclosure geometry/reflective quality pending. |
+| R28 | Complete Map Redesign | In development | 3.13.2 made projection bounds dynamic; 3.13.3 draws the new eight side connectors on the same map and marks rising/descending joins and each district’s current ground/lower/cavern/hilltop level. Additional internal routes, true multi-level path networks, access lifts/ramps, full alignment and browser acceptance remain open. |
+| R29 | Physical Handheld Map | Partially implemented | Physical map default; detailed map toggle and separate depth rendering. Visual acceptance pending. |
+| R30 | Repair Journal Clipping | Partially implemented | Journal repositioned and rendered separately from world depth, flat pages, final-page guard. Real visual check pending. |
+| R31 | Preserve Toggleable Navigation Labels | Partially implemented | Quest-only overhead indicators and presets; individual conversation and other category controls pending. |
+| R32 | Comprehensive Animal and Mesh Regression Audit | Partially implemented | Removed coplanar water substrate, offset land tile; full mesh audit pending. |
+| R33 | Bat Cavern | Partially implemented | All three bat roost habitats shifted toward front and given subtle emissive fill; visibility not verified. |
+| R34 | Species-Appropriate Wildlife | Partially implemented | 139 procedural model instances and varied motion reported; visual species/behavior audit pending. |
+| R35 | Livestream Preservation | Untested in actual gameplay | 68 wildlife entries (67 embedded source configurations plus seasonal external link), 4 sky and 3 spacecraft configurations; exact preservation verified in source only. |
+| R36 | Species and Stream Consistency | Untested in actual gameplay | Registry species association present; each feed subject/model/audio requires actual inspection. |
+| R37 | Animal Stream Out-of-Order Behavior | Partially implemented | 3.7.7 unavailable YouTube camera signs, retry backoff and stall recovery; Twitch detection pending. |
+| R38 | Restore Spatial Livestream Audio | Partially implemented | 3.7.7 two nearest prioritized audible YouTube feeds, attenuation and volume cap; actual listening check pending. |
+| R39 | Preserve Existing Successful Audio | Partially implemented | 3.7.7 reduced continuous noise; real listening test pending. |
+| R40 | Calm Background Music | Partially implemented | Local café synthesized chords only; global background music and ducking missing. |
+| R41 | Natural In-World Tutorial | Partially implemented | 3.9.1 optional entrance guide; remaining distributed tutorials pending. |
+| R42 | Staff Every Service Desk and Kiosk | Partially implemented | 3.9.1 all 56 service counters assigned NPCs in mock runtime, working gestures added; visual check pending. |
+| R43 | NPC Attention Behavior | Partially implemented | 3.7 non-quest visitors no longer pause simply on approach; quest approach pause narrowed. Real walking/dialogue acceptance pending. |
+| R44 | Refine Branching Dialogue | Partially implemented | 3.8 contextual branching with generally <=4 responses, quest and emotional paths retained; real playtest pending. |
+| R45 | Preserve Emotional Reactions | Partially implemented | 3.9.1 temporary player smile/chewing and unsolicited witnessed snack concern with cooldown and temporary subtitle. |
+| R46 | Do Not Advertise Quest Rewards in Dialogue | Partially implemented | 3.8 removed upfront reward advertising in NPC response choices; earned reward notices retained. |
+| R47 | Escort and Follow Quests | Partially implemented | Escort routes and save exist; unrelated dialogue blocking and follow behavior pending. |
+| R48 | Quest Distribution | Partially implemented | 34 quest givers in existing districts; broader new geography distribution pending. |
+| R49 | Subtle NPC Indicators | Partially implemented | 3.8 contextual Met before text on ordinary visitor E prompt; no new floating labels. |
+| R50 | Organic Discoveries | Partially implemented | Physical ducks and independently existing penguin booth hints; true unlock state pending. |
+| R51 | Improve Progression-Based Time | Partially implemented | 3.8 show times rounded down to actual reachable progression-clock targets; monotonic clock unchanged. |
+| R52 | Scheduled Attractions Must Actually Occur | Partially implemented | 3.8 ten timed activities including five keeper encounters, three exhibit talks, diver and jazz; other requested presentations pending. |
+| R53 | Realistic Event Signage | Partially implemented | 3.8 printed timed district schedules and explicit optional encores; no proximity-trigger wording. |
+| R54 | Keeper-Led Animal Presentations | Partially implemented | 3.8 five detailed ambassador talks and three exhibit-based keeper talks with gestures, educational browse/fish props and optional questions; no actual live-animal manipulation. |
+| R55 | Armadillo and Ambassador Animal Encounters | Partially implemented | Five existing handlers hold models with return thresholds; armadillo/further presentation missing. |
+| R56 | Falconry Demonstration | Missing | No falconry demonstration. |
+| R57 | Live Music | Partially implemented | 3.10.1 louder jazz synthesis, 48 m range, physical instrument set-down, routed stage departure and encore reset. Actual sound/render pending. |
+| R58 | Preserve the Existing Observatory | Untested in actual gameplay | Existing observatory retained; four sky sources and spacecraft configurations unchanged. |
+| R59 | Simplify Telescope Controls | Partially implemented | 3.7.7 two physical previous/next buttons. |
+| R60 | Correct Control Placement | Partially implemented | 3.7.7 low rotated console, sign moved aside; real visual test pending. |
+| R61 | Physical Telescope Movement | Partially implemented | 3.7.7 sector-specific elevation and azimuth. |
+| R62 | Telescope Screen Transitions | Untested in actual gameplay | Animated sky/static transition code present, visual verification pending. |
+| R63 | Unavailable Astronomical Streams | Partially implemented | 3.7.7 illustrated unavailable sky fallback, explicitly not live; licensed image fallback pending. |
+| R64 | Nighttime Observatory Experience | Partially implemented | Observatory terrace, lamps, training records; staff, events and astronomical fallback pending. |
+| R65 | Preserve Wildlife Photography | Partially implemented | 3.7.8 first-camera permission prompt and clear retry/stop controls. Actual livestream photography unverified. |
+| R66 | Photography Submission Booths | Partially implemented | Five photo labs and dedup ledger; staffing and real payout walkthrough pending. |
+| R67 | Preserve the Physical Wildlife Journal | Partially implemented | Physical journal, photos and facts; clipping and taxonomy content gaps. |
+| R68 | Pressed Penny Collecting | Partially implemented | Ten machines, 44 designs, album and PNG; physical operation/embossing and secret seasonal designs pending. |
+| R69 | Achievement Booth | Missing | No staffed achievement booth. |
+| R70 | Continue From Existing Willow Lake Development | Partially implemented | Willow Lake, 3 boats (one rentable), café and docking code preserved. Three rentable and third-person rides not yet implemented. |
+| R71 | Complete Outstanding Date-Night Attractions | Partially implemented | Repeatable booth interactions and lifecycle checks added; other attractions pending. |
+| R72 | Wildlife Documentary Cinema | Missing | No authorized documentary cinema. |
+| R73 | Expand Museum Information | Partially implemented | 34 displays, mostly short labels; substantive text/art expansion pending. |
+| R74 | Continue Creative Exhibit Expansion | Partially implemented | Four additional habitats plus existing designs; 60 concept-by-concept audit and expansion pending. |
+| R75 | Reconcile Original Encounter Libraries | Partially implemented | Original libraries retained; no individual concept audit completed. |
+| R76 | Living Employee Routines | Partially implemented | Five groundskeepers and local routines; more staff tasks and visible supplies pending. |
+| R77 | Aquarium Diver Encounters | Partially implemented | 3.8 diver begins on scheduled park clock and can replay on explicit request; other underwater tasks pending. |
+| R78 | Hidden Driveable Jeep | Missing | No driveable keeper Jeep. |
+| R79 | Secret Monitoring Room | Implemented but untested | 3.11.1 adds a walk-in camera room with labeled fictional internal monitors and optional configured wildlife-feed viewing; room placement, feed playback and browser interaction remain unverified. |
+| R80 | Functional Gag Items | Missing | Duck discoveries are not functional inventory gag items. |
+| R81 | Continue Cute and Funny Encounters | Partially implemented | Five hidden duck encounters and some gifts; broad library pending. |
+| R82 | Continue Secret Locations | Partially implemented | 3.11.1 adds five collision-enclosed, walk-in themed rooms (retired carriage, glasshouse, photo darkroom, sanctuary archives and camera room) with unique interiors and discovery-journal/reward handling. Additional listed spaces and browser access/visual acceptance remain pending. |
+| R83 | Encounter Technical Requirements | Partially implemented | Some stable IDs/cooldowns/discovery rewards; general encounter architecture pending. |
+| R84 | Fundamental Downloadable Document Overhaul | Partially implemented | 3.12.0 adds a print-ready HTML visit scrapbook with escaped personalized text, saved discoveries, completed requests, attended shows, wishes and up to six saved images; the user can print it to PDF. Native multipage PDF and the remaining document catalog remain pending. |
+| R85 | Admission Tickets | Implemented but untested | 3.11.0 named day pass, branded PNG preview/download, issue date and ticket identifier; actual download and reload unverified. |
+| R86 | Adoption Certificates | Partially implemented | Personalized adoption PNG exists; actual photo/seal/signatures and realistic format pending. |
 | R87 | Wildlife Field Journals | Partially implemented | Physical journal and simple guide; full downloadable naturalist journal pending. |
 | R88 | Astronomy Documents | Partially implemented | Star keepsake and observation records; authentic astronomy documents pending. |
 | R89 | Pressed Penny Albums | Partially implemented | Numbered collector PNG export; authentic booklet art pending. |
@@ -564,3 +655,99 @@ Detailed proposed designs and example numeric stats are in the linked register. 
 | R130 | Hotel Rooms and Encounter Catalog | Not started | Owner requires a substantial hotel with meaningful, distinct room encounters and rest integrated with the recurring calendar. Current inn is only a procedural exterior/front-desk time-skip slice; planned room count/content and room-specific events remain open. |
 
 | R131 | Calendar Initialization Before Startup Builders | Implemented; static-checked | 3.15.1 moves `parkWeekdays` above startup construction; `buildScheduledExperiences()` draws weekly schedule signs before the later calendar helper definitions. Source-order assertion and embedded module syntax pass. Actual WebGL startup remains unverified in the cloud browser. |
+
+## Owner-approved large-scale secrets expansion
+
+See [SECRET_CATALOG.md](SECRET_CATALOG.md) (RS-001–300) and [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md). Preserve all existing requirements, HD candidate detail and SC/NG/SE entries. Owner has approved the broad framework and hundreds-of-secrets direction; detailed content designs remain proposals. Existing letter blocker is still active.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| RS-SYS-01 | Extensible discovery registry and authoring workflow | Not started (full framework) | Reusable typed definitions, stable IDs, validated world anchors, common interaction/reveal/ledger, safe optional failure, debug and regression tooling; migrate incrementally preserving saves. |
+| RS-SYS-02 | Hundreds of distinct functional secrets | Not started (new catalog) | RS-001–300 are individually enumerated planned concepts, not shipped content; reconcile overlaps with previous catalogs; implement in batches and record actual acceptance per ID. |
+| RS-SYS-03 | Continuous secret expansion without a fixed ceiling | Not started (formal workflow) | Add permanent IDs starting RS-301, validate data and links, preserve historical records, avoid repetitive filler, add secrets with new content; no player-facing total. |
+| RS-SYS-04 | Solo/co-op and discovery regression acceptance | Not started (full suite) | Verify actual browser paths, triggers, prompts, rewards, save/reload, two clients, reconnect, secrecy and old feature preservation. |
+
+Do not remove completed entries; update status and evidence in catalog or linked item-level status ledger. No code or runtime acceptance in this documentation pass.
+
+## Owner-approved continuous day/night, weekly calendar and hotel expansion
+
+Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Original sections 27–30, R51 and related event/weather/multiplayer rows remain historical and track existing code; the geographic time dependency and permanent finale are superseded, not deleted. All existing events and gameplay preserved. Source inspection only; no new implementation.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| TC-01 | Continuous repeating day/night and weekday/week | Partially implemented (3.15.0–3.15.1 slice) | Replace geographic clock dependency, preserve route progress, approximately 60 real minutes/day, absolute clock save/migration, rollover, lighting and HUD. |
+| TC-02 | Time-specific events, characters, encounters, quests, secrets | Partially implemented (old time predicates only) | Recurring predicates, day/night/weekday windows, fair reavailability, no permanent misses, hidden disclosure. |
+| TC-03 | Rotating weekly stages, performers, staff, rides and operations | Partially implemented (existing one-time shows and staff routines) | Recurrence/occurrence IDs, venues/actors, weekly schedules, physical signs and calendar, opening/closing and replay fallback; preserve current shows. |
+| TC-04 | Physical hotel and intentional rest/time advance | Partially implemented (3.15.0 slice) | Physical accessible lobby/rooms, rest targets and preview, safe transition, consent for co-op, no farming or save loss. |
+| TC-05 | Migrate existing time-dependent systems | Partially implemented (3.15.0 slice) | Retain lighting, weather/rainbow, keeper/diver/jazz/encore/animation, fountain/fireworks/Hanukkah, rides, quest/attendance/journal timestamps and legacy save progress. |
+| TC-06 | Extensible calendar and shared time acceptance | Partially implemented (3.15.0 slice) | Shared room clock, weather, occurrences, closure and actor states, two-client skip/pause/reconnect, solo fallback, future data-driven schedules and regression suite. |
+
+Exact sample schedules, phase boundaries, hotel name/rooms and new acts remain creative proposals. Test actual browser and two real clients; no feature completion inferred from tables.
+
+## Deep living-calendar and hotel expansion
+
+Authority: [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md). All previous TC/LW/NS/SC/RS requirements remain; preserve existing exhibit presentation and hotel time advance requirements. New detailed concepts are planned, not implemented.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| LV-01 | Distinctive physical hotel rooms and encounters | Not started | Proposed 50 individual HT-R rooms, 20 HT-S services/encounters; unique gameplay, safe visits, guest privacy, NPC use, rest, solo/co-op. |
+| LV-02 | Diverse wildlife presentations by exhibit | Partially implemented | Existing keeper talks, diver and ambassadors retained; 136 proposed formats across W-001–068 include current retained formats; research, implement, verify each and rotate. |
+| LV-03 | Massive daily/weekly operations and entertainment | Partially implemented | Preserve existing stage/acts/routines; add 12 venue programs, 28 weekly slots, 32 rotating encounters, staff shifts and real time-specific actions. |
+| LV-04 | Ongoing data-driven content depth | Not started (formal workflow) | Unique room/exhibit/venue records, conflict/placement validation, extend indefinitely, maintain IDs and per-entry status. |
+| LV-05 | Real browser and co-op living-calendar acceptance | Not started (full suite) | Clock/skip, schedules, occupancy/privacy, event/quest access, animal education/stream integrity, performance and two clients. |
+
+Individual entries remain planned unless existing separate implementation evidence says otherwise. No new gameplay in this documentation update.
+
+## Persistent NPC lives and arrival/departure expansion
+
+Authority: [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md). Existing routines are foundations only; no new gameplay in this documentation update.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| PL-01 | Every regular NPC has valid daily/weekly schedule | Partially implemented | Audit all actors and classify, assign residence/arrival, schedule, persistent identity and commitments. |
+| PL-02 | Actual full-day activities outside jobs | Partially implemented | Existing patrols and performance exit retained; hotel sleep, meals, rides, naps, clothing and return to show through real actions. |
+| PL-03 | Rare Easter egg character exception | Not started (formal classification) | Trigger, encounter, departure, cooldown and return; no full routine or public spoilers for genuinely rare event-only characters. |
+| PL-04 | Day/night/weekend/weekday/24-7 and multi-day presence | Not started (full model) | Recurring windows, private rest, arrival/departure, identity continuity and quest alternatives. |
+| PL-05 | Physical parking-lot arrivals and car departures | Not started (NPC lifecycle) | Reuse current parking/arrival foundation, vehicles, boarding, routes, traffic, off-map state and return. |
+| PL-06 | Rare surreal departures and return | Not started | Owner examples helicopter pickup and cartoon pit fall/return; safe authored sequences, stable identity and controlled recurrence. |
+| PL-07 | Shared schedule, social/quest, save and co-op acceptance | Not started (full suite) | Validate all actors, real browser and two clients, clock skips/reconnect, preserve existing features and rewards. |
+
+## Resort transport, map and quest expansion
+
+Authority: [RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md). Existing requirements remain; preserve prior IDs and implemented content. Catalog entries are proposals, no new runtime acceptance.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| RX-01 | Own-car departure cinematic and end active visit | Not started | Existing arrival/parking foundation; intentional save, board, drive away, title, reentry, co-op independent exit. |
+| RX-02 | Player-controlled and scheduled passenger transportation | Partially implemented | Existing ride/boat foundation; actual tram and route/stop/vehicle registry, NPC usage, safe boarding and synchronized trips. TR-01–25 proposed. |
+| RX-03 | Large diverse extensible quest catalog | Partially implemented | Preserve existing requests; reusable objective graph, QX-001–100 proposed, varied actual objectives, recurring availability, persistence, solo/co-op. |
+| RX-04 | Expanding connected layered resort geography | Partially implemented | Existing district links/return trail; 25 GX concepts including existing anchors, graph/portals/vertical routes, expansion sockets, meaningful populated content. |
+| RX-05 | Cross-system integration and acceptance | Not started (full suite) | Shared calendar, item/NPC parity, vehicles, discovery, save compatibility, actual browser and two-client testing. |
+| RX-06 | Merge-safe requirements and historical preservation | Partially implemented | Existing backups/commits and restored sections; verify stable IDs/headings and linked registers before every release; merge latest remote, no silent backlog deletions. |
+
+## Megaregions, companion animals, expeditions and era-layer expansion
+
+Authority: [MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md). Retain all existing features, catalogs and latest game status; 3.15.0–3.15.1 is a limited calendar slice, not full hotel/NPC acceptance.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| MW-01 | Giant central lake | Partially implemented (Willow Lake only) | Expand shoreline/islands and water activities, preserve swan boats. |
+| MW-02 | Ocean coast and beach | Not started | Ocean activities, coastal settlement and transport. |
+| MW-03 | Actual persistent animal companions | Not started | Regional and zoo-inspired companions, ownership, care, follow, housing, NPC parity, preserve symbolic adoption. |
+| MW-04 | Hidden underground city | Not started | Original fictional 1950s-belief civilization with schedules, stories and hidden entry. |
+| MW-05 | Functional skytower | Not started | Multi-level accessible landmark, lifts, activities. |
+| MW-06 | Functional airport | Not started | Passenger flights, schedules, civilian virtual flight gameplay. |
+| MW-07 | Ratlaw HQ | Not started | Offices, public operations, employee routines, archives, optional mystery. |
+| MW-08 | Continuing megaregions | Not started (full expansion) | Modular regions, travel, quests, pets, calendars, secrets. |
+| MW-09 | Controllable research submarine | Not started | Physical vessel, multi-station simulated controls, underwater missions, NPC crew and meaningful two-player roles. |
+| EP-SYS-01 | Reusable expedition architecture | Proposed / not started | Station, role, vehicle, world and mission registries; EP-001–042 concepts. |
+| EP-SYS-02 | Multi-objective expeditions | Proposed / not started | Free exploration, varied missions, safe recovery, crew, nonfarmable progression. |
+| EP-SYS-03 | Shared expedition simulation | Proposed / not started | Solo NPC crew, co-op role ownership, persistence and reconnect. |
+| TM-01 | Rare physical time machine | Not started | Discoverable gate, fair recurrence and hidden disclosure. |
+| TM-02 | Alternate era of same district | Not started | Distinct period assets, geometry, NPCs, quests, activities and return portal. |
+| TM-03 | Anachronistic character lore | Not started | Subtle links to greasers, Lincoln and other period characters; preserve identities. |
+| TM-04 | Safe era return and persistence | Not started | Return anchor, save/reload, recall, no duplicated rewards. |
+| TM-05 | Solo/co-op time travel | Not started | Consent, shared era state, independent saves and reconnect. |
+| TM-06 | Extensible region-era registry | Not started | TE-01–16 proposals, integrate calendar, travel, quests, pets and real browser/two-client acceptance. |
+
+Restore historical missing tracker material from the last intact owner-backlog commit while retaining later 3.15.1 updates. Never write tool-truncated content into the repository. Exact creative proposals are not shipped features.
