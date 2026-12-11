@@ -17,6 +17,10 @@ The owner approved this revised hybrid strategy on December 10, 2026 (local date
 | E | Expand one district at a time | D09–D12 are a dependency pool, not separate world-wide production passes. Select next district, develop its coherent full content package and newly needed reusable mechanics, test and release; then repeat. Central lake and coast, major facilities, hidden/era/expedition and fictional in-game VR venues follow appropriate dependencies. Submarine is first owner-specified complex expedition. |
 | F | Continuous tenfold growth | D13: all prior and new catalogs, more rooms, pets, presentations, NPCs, quests, secrets, minigames, dates, booths, collections, worlds and missions. Extend systems incrementally, no fixed pass count or artificial ceiling. |
 
+## Welcome Center, tutorial and new-idea intake
+
+[VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) extends R41 with WC-01–06. Stage B3 prototypes shared optional lesson/help framework in existing entrance; Stage C reserves a public Welcome Center near admission/transport and first wildlife route; Stage D builds it in the arrival district package; Stage E/F adds context-sensitive tutorials with each new mechanic/district. Keep existing guide and controls; no mandatory intro, returning-player interruption or secret spoilers. New ideas are appended to permanent catalogs, assigned stable IDs, and placed into the active A–F dependency order and appropriate district package (not automatically last). If a new system is foundational, validate a small reusable slice before dependent content.
+
 ## Mandatory district-by-district release cycle
 1. Choose a district or bounded subdistrict, record existing content affected, dependency map and stable world/venue IDs. Complete design for actual geography, connections, elevation, scene loading and accessible routes.
 2. Audit shared capabilities and build missing ones as reusable modules: if coast needs swimming, make swimming usable at lake, pools and future regions; if airport needs luggage, make luggage usable by hotel, railway and ships. Do not hardcode district-specific alternatives unless truly unique.
