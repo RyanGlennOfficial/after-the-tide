@@ -46,3 +46,7 @@ One vertical slice: machine actually appears, discover, enter same district in d
 ## Owner addition — OG Version 13 time capsule
 
 [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) requires a rare gate to the original Version 13 park. TE-17 / FX-01: provisional reference 3.13.0 corrected source cccd237e27a11e25500ae6516c9ddd07e1ba5e2e before connected map changes. Recreate geography, signage and atmosphere via modern era manifest, not an old executable or second canonical deployment. Preserve saves, original IDs and collection rewards, modern return/accessibility/co-op, authentic current feed labeling. Proposed vintage pennies, stamps, photo challenges, documents and souvenirs; expand all relevant features via EXF matrix. Confirm exact snapshot if owner specifies another. Earlier era candidates remain intact.
+
+## Era-specific integration
+
+Apply [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md): distinctive era photo booths, frames, photographs, collectible display items, period-compatible communication flavor while preserving core accessible tools, stable shared action/state and safe return. Keep older sets and existing OG map requirements intact.
