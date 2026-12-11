@@ -4872,6 +4872,10 @@ Players should be able to ask questions, decline explanations, or revisit inform
 
 Tutorial NPCs should have personalities and natural dialogue.
 
+### Owner-approved Welcome Center and ongoing tutorials
+
+[VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md) extends this requirement with WC-01–06 and 20 proposed lessons. Build a physical optional entrance Welcome Center near parking/admission/transport: actual practice photo booth, penny press, complimentary one-time souvenir, introductory quest, customization, navigation and smartphone. Retain original six teaching roles and provide distributed new-system guidance, skip/revisit via staff and phone Help, personal persistent lesson state, normal NPC schedules, safe solo/co-op and no secret spoilers. Prototype shared lesson framework before full map redesign; build entrance center with arrival district; add context lessons with every expansion. Exact layout and sample lessons are proposals, no gameplay acceptance.
+
 ## 42. Staff Every Service Desk and Kiosk
 
 All visitor-service counters should have an appropriate NPC employee.
