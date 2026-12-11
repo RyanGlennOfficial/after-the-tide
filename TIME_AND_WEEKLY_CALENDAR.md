@@ -87,3 +87,7 @@ All original/authorized music. Start times fictional, acts can rotate on one ven
 ## Detailed living calendar expansion
 
 [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md) extends TC-01–06 with LV-01–05 and detailed room, exhibit presentation, stage, weekly programming and encounter catalogs. Every hotel room must have distinct meaningful content, wildlife presentations must vary by exhibit, and new content uses shared recurrence and NPC systems. Preserve the rest consent/time skip rules, old feature migration and Jewish-only holiday policy. Names and sample schedules are proposals, not shipped features.
+
+## Actor availability and persistent schedules
+
+Integrate [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md): regular NPCs have full daily/weekly lives, day/night/weekend/resident and other availability, actual arrival/departure via cars and hotel, and coherent time skip/room state. Rare genuinely event-only Easter egg NPCs use trigger/exit/cooldown rather than full routines. Preserve quests, IDs, shared clock and earlier requirements.
