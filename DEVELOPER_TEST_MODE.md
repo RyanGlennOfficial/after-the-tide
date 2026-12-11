@@ -53,3 +53,8 @@ Current context: repository 3.15.39 is developing contextual NPC dialogue and po
 ## Implementation checkpoint — 3.15.40 candidate (partial, not acceptance)
 
 A first local slice now provides a buffered hidden `DEVMENU` / `DEVMENU.` listener that ignores text-entry targets, a clearly labeled memory-only session, persistence/photo/network write guards, forward-only exact park-day/time controls with routine/event reconciliation, calendar-only freeze, an inspector for existing live actor fields and a same-scene follow camera. Session entry is denied when connected to a shared multiplayer peer; exit reloads while the write guard is still active. This is not authentication and is not a separate save namespace. Whole-simulation rate/pause/step, backward-time restore, complete weekly schedules, independent camera navigation, scenario harness and diagnostic reports are still outstanding. Do not mark DEV-01–08 complete from this checkpoint; see DEVELOPMENT_TRACKER.md.
+
+
+## Input regression note — 3.15.41 candidate
+
+The activation recognizer must preserve ordinary movement: its initial `D` prefix is now observed without preventing or consuming the gameplay keydown; only later characters in a matching activation sequence are buffered. A live input check remains required in a WebGL-capable browser.
