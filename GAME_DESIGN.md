@@ -7290,3 +7290,8 @@ The first hidden developer console slice provides memory-only local testing, for
 ## DEVMENU movement input fix — 3.15.41 candidate
 
 The hidden code recognizer observes the initial `D` without preventing ordinary game input. Additional activation characters remain buffered; failed sequence fragments are replayed. This addresses a real movement-input regression without changing save or gameplay state. Live WebGL interaction remains unverified.
+
+
+## DEVMENU spectator camera checkpoint — 3.15.42 candidate
+
+The existing NPC inspector now supports arrow-key cycling across registered actors, first/third-person follow, an active-target hint, already-built district visibility, and camera occlusion masking that restores scenery on exit. It never moves the player avatar or triggers game interactions. This is a developer observation tool, not autonomous schedule coverage: complete daily/weekly lives, varied routes, jobs, meals, recreation, sleep, arrivals and departures for every regular NPC remain required by `NPC_PERSISTENT_LIVES.md`. Real camera quality and co-op acceptance remain unverified without WebGL.
