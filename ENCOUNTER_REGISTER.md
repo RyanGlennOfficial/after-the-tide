@@ -103,3 +103,7 @@ See [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md) f
 ## Expanded quest and transport catalog
 
 [RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md) contains 100 proposed QX quests across ten categories, and connected district/transport concepts. Reconcile overlaps with prior encounters and secret IDs without deleting any approved requirements. Track specific trigger, objectives, schedule, reward, ownership and actual playtest evidence before claiming implementation.
+
+## Megaregion, expedition and time machine encounter reference
+
+[MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), and [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md) supplement prior RS/SE/NG/QX and encounter IDs. MW-01–09 and TM-01–06 are owner requirements, EP-001–042 and TE-01–16 are planned concepts including requested submarine and era portals. Track appearance, actual objectives, region/era, crew/actor, rewards, return, recurrence and browser/two-client evidence. No undiscovered map spoilers, no silent deletion or double counting.
