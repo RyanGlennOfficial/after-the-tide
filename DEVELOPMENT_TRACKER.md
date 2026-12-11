@@ -1,6 +1,6 @@
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.23, continuing the Ratlaw 3.10.1 repository lineage. Versioned save compatibility, stable player/NPC identity, owner-scoped inventory stacks, quest/activity progress snapshots and an idempotent owner-scoped reward ledger for quests, quizzes, stamps, discoveries, keeper encounters, penny collections and photo payouts is present in the existing save boundary. A graph-backed venue registry distinguishes declared capabilities from runnable handlers; weighted NPC choice and cross-district travel remain open. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay, payout/reload and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.24, continuing the Ratlaw 3.10.1 repository lineage. Versioned save compatibility, stable player/NPC identity, owner-scoped inventory stacks, quest/activity progress snapshots and an idempotent owner-scoped reward ledger for quests, quizzes, stamps, discoveries, keeper encounters, penny collections and photo payouts is present in the existing save boundary. A graph-backed venue registry distinguishes declared capabilities from runnable handlers; weighted NPC choice and cross-district travel remain open. The canonical page/version and startup safety screen were browser-verified; this cloud browser has WebGL disabled, so gameplay, payout/reload and two-client acceptance remain open. Calendar gameplay is partial and co-op is not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -984,7 +984,7 @@ Authority: [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md). Addit
 
 | ID | Requirement | Status | Remaining work |
 |---|---|---|---|
-| TC-07 | Slower continuous park clock and coarse HUD display | Not started (new design clarification) | Change default from 60 to 120 real active minutes/day, keep exact simulation minutes continuous, floor HUD to 15-minute steps, precise clock detail and event times. Preserve saved day/time, synchronized clock, rest and recurring events. Validate scheduling, travel buffers, rollover, save/reload and real two-client play. |
+| TC-07 | Slower continuous park clock and coarse HUD display | Partially implemented (3.15.24 source; browser unverified) | Source rate is 0.2 game-minute/active real second, exact calendar remains continuous, HUD floors to 15-minute steps and labels the value approximate. Verify rollover, event start/end and duration, schedules, travel, rest, save/reload, WebGL browser and two real clients. |
 
 Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Historical 3.15.0 60-minute implementation record remains unchanged; this is a new target, not a shipped rate. B2 calendar foundation; no gameplay changed.
 
@@ -998,3 +998,14 @@ Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Historica
 - Clock audit: current source advances the park calendar at 0.4 simulated minute per active real second (about 60 real minutes per full game day at 60 fps), while the approved TC-07 target is 120 real active minutes/day and a 15-minute HUD. 3.15.23 does not change the clock; implement the time-scale adapter next in B2 while preserving saved times and exact event timing.
 
 Next: complete D00 browser acceptance where possible; implement the approved continuous 120-minute/day clock rate and coarse HUD display in B2, then build deterministic shared activity choices before B3 weighted NPC scheduling.
+
+
+## 3.15.24 — Two-hour game day and approximate quarter-hour HUD
+
+- Added a shared calendar contract with the approved 0.2 simulated-minute per active real second rate and 15-minute HUD floor. At normal active frame cadence, the 1,440-minute day takes 120 real minutes and each in-game hour takes five real minutes. Existing long-frame cap remains in place.
+- The park clock keeps advancing continuously; the HUD shows a marked approximate time floored to the prior quarter hour. Exact calendar values remain in save state, scheduling checks and contextual schedule details. No save migration or event IDs changed. The host remains the only co-op clock authority.
+- Existing live presentation elapsed timers still advance in real seconds. This release does not retime animation/show durations; event start/end alignment, weather, hotel rest, reconnect and two-client pacing remain to be tested and reconciled where needed.
+- Eddie is only an illustrative FC-02 profile, not a required or hard-coded game character. The latent-preference system is intended for any authored NPC; no Eddie actor is added or claimed.
+- Validation: calendar-contract smoke suite passes 16 checks, including full-day math, frame clamp and 15-minute floor. Canonical browser serves 3.15.24 but cannot create a WebGL context; in-game clock progression, old-save reload and two-client behavior remain untested. D00 and TC-07 acceptance stay open.
+
+Next: validate clock/event behavior in a WebGL-capable browser and two clients; continue FC-01/02 foundation with shared deterministic activity decisions and latent actor profiles.

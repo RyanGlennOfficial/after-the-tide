@@ -39,3 +39,8 @@ Minimum deterministic test coverage (report actual results):
 ## Implementation checkpoint — 3.15.23 (FC-01 partial)
 
 The adapted 3.15.22 venue registry now declares stable semantic capability IDs separately from executable handler instances. Capability declarations retain catalog references (including MG-031/MG-032 and DN-051/DN-052), so a profile can reference a valid activity while its venue or handler is absent. Actor-profile validation reports unknown IDs and malformed weights; venue eligibility requires an enabled handler with an implementation reference and required asset tags, plus capability/equipment fit, hours and a reachable permitted graph route. The current Lantern Stage is bound to its existing event record and performance-stage asset tag. Synthetic checks validate the latent Eddie preference profile and future connected venue activation. FC-02 weighted choice, FC-03 fallback/replanning, runtime NPC movement, browser save behavior and two-client acceptance remain open. The approved 120-real-minute day/15-minute HUD clock target is not implemented in 3.15.23.
+
+
+## Owner clarification — example character
+
+Eddie is an illustrative FC-02 preference profile, not a required or hard-coded Ratlaw character. The latent capability and preference system applies generically to any authored NPC. Bowling preferences remain dormant until actual compatible content is registered; no profile should require that Eddie exist or that bowling be built for the foundational systems to function.

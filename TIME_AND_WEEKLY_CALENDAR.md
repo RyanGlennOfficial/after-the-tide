@@ -104,3 +104,8 @@ Default full in-game day: 120 real active minutes (two hours), replacing the ear
 ## Source pacing audit — 3.15.23
 
 The approved target above is still pending in runtime. The current source adds 0.4 simulated minute per active real second, or about a 60-real-minute full game day at 60 fps. The next B2 implementation should change the rate to the approved 120-real-minute day (0.2 simulated minute per real second), retain continuous exact internal time, and floor only the normal HUD to 15-minute intervals. Saved times, event triggers, weekly slots, intentional rest and co-op authority must remain exact; browser/save/two-client acceptance has not been completed.
+
+
+## Implementation checkpoint — 3.15.24 (partial TC-07)
+
+The runtime now advances by 0.2 simulated minute per active real second, retaining the pre-existing long-frame clamp. The normal HUD floors the continuous minute to the preceding 15-minute mark and visibly marks it approximate; its accessible label/title and existing schedule details expose the exact minute. Event start checks and saved calendar values still use the unrounded clock, and no save migration was introduced. This rate is mathematically a 120-real-minute full day under normal active frame cadence. Browser play, rollover, shared reconnect, weather, intentional rest, event-duration alignment and two-client timing are unverified. Existing presentation elapsed timers remain real-second counters in this slice. Do not mark TC-07 accepted until these cases are tested and any mismatch resolved.

@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.23
-**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.18 removes stale text outside the HTML document. Cloud-browser gameplay, save/reload, and two-client acceptance remain open because WebGL initialization is unavailable there. 3.15.22 added capability-based venue matching; 3.15.23 separates planned capabilities from runnable venue handlers. Weighted scheduling, safe activity fallback, reservations and NPC travel remain unimplemented.
+**Current published game:** Ratlaw 3.15.24
+**Current release status:** Owner-scoped reward claims cover quests, quizzes, stamps, hidden rooms, letters, Easter eggs, keeper hand-back encounters, penny collection completion bonuses, and photography subject/challenge payouts. 3.15.22 added capability-based venue matching; 3.15.23 separates planned capabilities from runnable venue handlers. 3.15.24 implements the approved continuous two-hour game day and approximate quarter-hour HUD in source. WebGL gameplay, saved-time progression, event-duration alignment and two-client acceptance remain unverified. Weighted NPC scheduling, fallback, reservations and travel remain unimplemented.
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -247,3 +247,10 @@ The existing one-time wildlife subject, behavior, enclosure, museum/attraction, 
 The venue registry now separates declared future activity capabilities from runnable instances. The existing Lantern Stage has an enabled handler/asset binding; planned bowling, mini-golf, wildlife-watching and garden-rest IDs can be referenced by a validated profile without creating placeholder gameplay. In 22 synthetic checks, the Eddie example’s documented weights remain latent while venues/handlers are absent, then the connected bowling venue becomes eligible only after a runnable handler and required asset are registered. This does not implement probabilistic scheduling, safe fallbacks, reservation/travel, or a runtime Eddie actor. Browser game startup and two-client acceptance remain blocked by WebGL initialization.
 
 The approved clock target remains 120 active real minutes per game day with exact continuous time and a 15-minute HUD. The current source is still about 60 real minutes per game day at 60 fps; 3.15.23 does not change it. Implement the clock rate/display adapter in B2 next, preserving saved times and existing exact event starts.
+
+
+## Implementation update — 3.15.24
+
+The game clock now advances at the approved rate of five real seconds per simulated minute; the displayed HUD time is rounded down to a marked approximate 15-minute interval. Internal calendar time, event-start comparisons and saved values remain continuous. This is a source-level implementation, not browser-accepted tuning: the available browser cannot create a WebGL context, and live show elapsed timers still use real seconds pending schedule-duration testing.
+
+Eddie is an illustrative example for future-compatible preferences, not a required actor and not hard-coded into the game. The same dormant preference profile framework is intended for any NPC who can exist before a preferred activity is built.
