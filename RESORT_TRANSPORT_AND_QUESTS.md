@@ -249,3 +249,7 @@ All planned concepts, not implemented. Cross-link overlapping previous quests an
 ## Universal feature expansion contract
 
 [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) requires new districts, transport, quests, eras and attractions to expand applicable existing systems (EXF-01–42). Use stable registry IDs instead of fixed zone arrays; preserve previous collectibles, photo sets, stamps, quests, maps, inventories and rewards. Record per-region coverage and actual evidence. Legacy 3.13 map time capsule is additive.
+
+## Integrated region packages and dependency sequence
+
+[DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) is the active implementation order. Apply [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) UX/IX and existing EXF coverage to each substantial expansion: distinct physical photo booths, photo challenges, souvenirs, quests, NPC contacts, transport/phone calendar, room displays and other applicable systems. Use shared controls/input and state for future XR; no disconnected showcase content or lost prior features.
