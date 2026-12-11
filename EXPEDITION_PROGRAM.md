@@ -85,3 +85,7 @@ Add permanent IDs EP-043 onward; each needs several actual distinct objectives a
 ## Expedition feature coverage
 
 Apply [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md) EXF-01–42 to each program and destination: meaningful regional photo subjects and nonfarmable mission challenges, keepsakes, journal and tickets, NPC crew and equipment, time/transport, companions where suitable, secret/quest hooks and safe solo/co-op. Preserve old sets; no repetitive filler or forced penny press inside every vehicle.
+
+## Integrated expedition rewards and interfaces
+
+[PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) extends mission integrations: crew contacts and invitations, actual mission photography plus themed physical portrait booths at appropriate terminals/bases, gallery/scrapbook/room display, souvenir and mission patch models, accessible shared UI and future VR-compatible controls. [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) sequences reusable vehicle/mission/action interfaces before mass expedition content.
