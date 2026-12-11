@@ -56,3 +56,11 @@ for (const [claimId, currency, items] of [['discovery.room-archive.reward', 1, {
   const repeat = applyRewardClaim({wallet: discovery.wallet, bag: discovery.bag, claims: discovery.claims, owner, claimId, currency, items});
   assert.equal(repeat.reason, 'already-claimed', claimId);
 }
+
+
+const keeperGrant = applyRewardClaim({wallet: 10, bag: {}, claims: {}, owner, claimId: 'encounter.keeper-0.reward', currency: 3, items: {badge: 1}});
+assert.equal(keeperGrant.applied, true);
+assert.equal(keeperGrant.wallet, 13);
+assert.deepEqual(keeperGrant.bag, {badge: 1});
+const repeatedKeeperGrant = applyRewardClaim({wallet: keeperGrant.wallet, bag: keeperGrant.bag, claims: keeperGrant.claims, owner, claimId: 'encounter.keeper-0.reward', currency: 3, items: {badge: 1}});
+assert.equal(repeatedKeeperGrant.reason, 'already-claimed');
