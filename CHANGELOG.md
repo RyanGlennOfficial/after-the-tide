@@ -368,3 +368,10 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Kept all existing discovery IDs, shared multiplayer discovery visibility, journal records and legacy completed discoveries. Previously saved discoveries do not receive retroactive payouts; a matching claim can restore missing discovery metadata without paying twice. Claim conflicts leave new discovery progress unchanged.
 - Updated the entrance bulletin board and test coverage for the discovery claim namespace.
 - Validation: embedded module syntax and focused reward-claim smoke checks pass. The live site displays 3.15.17; park startup is blocked in the cloud browser by "Error creating WebGL context." Gameplay, save/reload, supported-browser rendering and two-client acceptance remain untested. D00 stays active; next priority is supported-browser acceptance and the remaining one-time award audit.
+
+
+## 2026-12-11 UTC — Ratlaw 3.15.18: HTML document boundary cleanup
+
+- Removed stale source text appended after the complete document. The browser had parsed that fragment as page text; it was outside the executable module and was not active gameplay code.
+- Kept the live game module, existing feature content, saved progress and all historical commits intact. Added a startup smoke assertion to keep the document boundary clean.
+- Validation: source boundary assertion and embedded-module syntax pass. The cloud browser displays the 3.15.18 entry page but cannot create a WebGL context. Actual park play and two-client acceptance remain untested.
