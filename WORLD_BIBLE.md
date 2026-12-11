@@ -109,3 +109,7 @@ The owner requires a fictional dark conspiracy beneath the otherwise welcoming p
 ## Proposed Grand Hotel and recurring park life
 
 [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md) contains the provisional Lantern Grand Hotel layout, fifty distinctive room concepts, twenty shared services, rotating performer/venue proposals and daily/weekly encounter concepts. These are not confirmed in-game locations or fixed canon names. Respect player/NPC room privacy, public encounter alternatives, existing lore and hidden Nightglass disclosure. Keep real religious calendar separate from fictional weekdays.
+
+## Proposed resort geography and transportation
+
+[RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md) defines a connected expandable resort graph and proposed GX-01–25 districts/anchors, TR-01–25 transport modes, QX-001–100 quests. Zoo remains primary; retain existing regions and map owner requirements. Exact names, routes and new geography are provisional; no gameplay availability inferred.
