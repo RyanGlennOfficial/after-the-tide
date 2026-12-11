@@ -766,3 +766,20 @@ Authority: [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md). Retai
 | FX-06 | Expansion regression and documentation preservation | Partially implemented | Historical backups and restoration exist; enforce complete-content reads, ID comparison, actual browser and two-client acceptance. |
 
 No catalog entry proves implementation. Exact version reference and vintage items remain provisional.
+
+## Integrated phone, rooms, VR and ordered development
+
+Authority: [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md). D00–D13 is active dependency order; all earlier requirements and status evidence remain. No new runtime work in this documentation pass.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| UX-01 | Graphically integrated smartphone and unified app navigation | Not started | Shared action/router adapters for existing digital tools, held device, preserve physical tools and accessibility. |
+| UX-02 | NPC contacts, calls and texts | Not started | Persistent opt-in relationship/schedule-based fictional communication, actual invitations and quest consequences, privacy and quiet mode. |
+| UX-03 | Customizable persistent personal hotel rooms | Not started | Physical interior, occupancy, editable furniture/decor, save/ownership, shared consent, unique authored encounters retained. Existing inn exterior/rest is not completion. |
+| UX-04 | Physical display cases and collection decoration | Not started | Stable item-instance placement, functional shelves/frames/cases, retrieval and storage, actual photos, ownership and persistence. |
+| UX-05 | VR-compatible world and actual immersive mode | Not started | Early action/input/render abstraction; later actual headset slice, comfort, desktop interoperability and real testing. |
+| UX-06 | Continued distinct regional photo/portrait booth expansion | Partially implemented (original booths only) | Preserve existing Penguin and Starlight Portraits, add actual local booths, frames/props/poses, partner/pet support and gallery/export across expansions. |
+| UX-07 | Multi-system integration across all expansions | Partially implemented (existing foundations) | EXF-01–42 coverage and IX-01–20 integration paths, cross-system state/ownership, actual meaningful links and testing. |
+| UX-08 | Dependency-ordered roadmap and modular vertical slices | Partially implemented (documentation only) | D00–D13 active order recorded; map each register and requirement, implement/verify interfaces and stage gates without regression. |
+
+Exact app names, decor, XR hardware and specific IX concepts remain proposals. Preserve all previous feature IDs, original achievements, current version and actual acceptance limitations.
