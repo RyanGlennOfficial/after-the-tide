@@ -1,8 +1,8 @@
 # Current Owner Priorities & Development Handoff
 
 **Updated:** 2026-12-11  
-**Current published game:** Ratlaw 3.15.11
-**Current release status:** B1 owner-scoped inventory stacks are published; browser gameplay, inventory save/reload, and two-client acceptance remain open
+**Current published game:** Ratlaw 3.15.12
+**Current release status:** B1 owner-scoped quest and activity progress snapshots are published; browser gameplay, save/reload and two-client acceptance remain open
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -186,3 +186,7 @@ The actual 3.15.9 browser check found a cached `identity-contract.js` without th
 ## B1 owner-scoped inventory migration — 3.15.11 candidate
 
 The existing count-based `bag` now gains a deterministic stack snapshot in the versioned save envelope. Each item stack carries its unchanged legacy item ID, exact quantity, stable stack ID, and personal player owner ID; current gameplay still reads the same bag shape. Identity-free and pre-inventory envelopes remain readable and gain the stack snapshot only on a normal save. The special photo-research payout writer now uses the same envelope so it cannot demote the save format. This does not add item transfers, shared inventory, transactions, or a cloud save. The public 3.15.11 browser reaches the WebGL context diagnostic without the previous module import error; inventory save/reload and two-client tests remain open.
+
+## B1 owner-scoped quest and activity progress — 3.15.12
+
+The save envelope now mirrors the existing stable completion IDs and active journal quest IDs into a deterministic owner-scoped progress snapshot. Completion flags include stamps, secrets and other existing activity progress; no mixed `completed` keys were reinterpreted as quest reward claims. Active quest objective state remains keyed by the existing quest IDs. The exact legacy maps stay in the game payload and are checked against the snapshot when loading; legacy flat saves and earlier schema-1 envelopes remain readable and migrate only on a subsequent normal save. This is save ownership metadata and integrity checking, not a new quest/reward flow, reward deduplication ledger, cross-device sync or shared co-op authority. Browser gameplay/save reload and two-client acceptance remain open due to the WebGL limitation.
