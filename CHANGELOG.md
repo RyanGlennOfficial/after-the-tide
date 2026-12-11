@@ -1,3 +1,8 @@
+## 2026-12-11 UTC — Ratlaw 3.15.41: DEVMENU movement-key fix
+
+- Fixed a regression where the activation recognizer swallowed the first `D` key for up to 720 ms, preventing the normal right-movement handler from receiving it. The initial `D` now passes through immediately while the recognizer watches for the remaining sequence; subsequent activation characters continue to be buffered and replayed when the sequence does not match.
+- Added a behavior-level smoke assertion using the live key-capture function and updated the entrance bulletin. All repository smoke suites pass; real-game input remains unverified because the available browser cannot create a WebGL context.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.40: Memory-only DEVMENU first slice
 
 - Added a hidden, buffered `DEVMENU` / `DEVMENU.` activation and a clearly labeled developer session. It is a local testing convenience, not authentication. The console is unavailable while connected to a shared multiplayer peer.
