@@ -6,6 +6,10 @@ function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+function isSavePayload(value) {
+  return isRecord(value) && Number.isFinite(value.wallet) && value.wallet >= 0;
+}
+
 /**
  * Decode the legacy flat save or a versioned envelope without mutating it.
  * Unsupported/corrupt records are explicitly rejected so callers can preserve
@@ -32,17 +36,17 @@ export function decodeSaveRecord(raw) {
     if (record.schemaVersion > CURRENT_SAVE_SCHEMA) {
       return {ok: false, kind: 'unsupported', reason: 'newer-schema', schemaVersion: record.schemaVersion, data: null};
     }
-    if (record.schemaVersion !== CURRENT_SAVE_SCHEMA || !isRecord(record.data)) {
+    if (record.schemaVersion !== CURRENT_SAVE_SCHEMA || !isSavePayload(record.data)) {
       return {ok: false, kind: 'invalid', reason: 'invalid-envelope', schemaVersion: record.schemaVersion, data: null};
     }
     return {ok: true, kind: 'envelope', schemaVersion: record.schemaVersion, data: record.data};
   }
 
-  if (!Object.hasOwn(record, 'wallet')) return {ok: false, kind: 'invalid', reason: 'unrecognized-legacy-save', data: null};
+  if (!isSavePayload(record)) return {ok: false, kind: 'invalid', reason: 'invalid-legacy-save', data: null};
   return {ok: true, kind: 'legacy', schemaVersion: 0, data: record};
 }
 
 export function encodeSaveRecord(data) {
-  if (!isRecord(data)) throw new TypeError('Save data must be an object');
+  if (!isSavePayload(data)) throw new TypeError('Save data must be an object with a valid wallet balance');
   return JSON.stringify({format: SAVE_FORMAT, schemaVersion: CURRENT_SAVE_SCHEMA, data});
 }

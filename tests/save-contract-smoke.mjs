@@ -29,11 +29,15 @@ assert.equal(decodedEnvelope.kind, 'envelope');
 assert.deepEqual(decodedEnvelope.data, legacy);
 
 assert.equal(decodeSaveRecord(null).kind, 'empty');
-for (const raw of ['{bad json', 'null', '[]', '{}']) {
+for (const raw of ['{bad json', 'null', '[]', '{}', '{"wallet":"42"}', '{"wallet":-1}']) {
   assert.equal(decodeSaveRecord(raw).ok, false, `reject ${raw}`);
 }
 const future = JSON.stringify({format: SAVE_FORMAT, schemaVersion: CURRENT_SAVE_SCHEMA + 1, data: legacy});
 assert.equal(decodeSaveRecord(future).ok, false);
 assert.equal(decodeSaveRecord(future).reason, 'newer-schema');
-assert.throws(() => encodeSaveRecord([]), /must be an object/);
-console.log('Save contract checks passed: legacy round-trip, envelope round-trip, empty slot, invalid and future-save preservation.');
+for (const data of [{}, {wallet: '42'}, {wallet: -1}]) {
+  assert.equal(decodeSaveRecord(JSON.stringify({format: SAVE_FORMAT, schemaVersion: CURRENT_SAVE_SCHEMA, data})).ok, false);
+  assert.throws(() => encodeSaveRecord(data), /valid wallet balance/);
+}
+assert.throws(() => encodeSaveRecord([]), /valid wallet balance/);
+console.log('Save contract checks passed: legacy round-trip, envelope round-trip, empty slot, invalid, missing-wallet and future-save preservation.');
