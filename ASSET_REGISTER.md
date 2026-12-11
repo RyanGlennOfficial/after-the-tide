@@ -118,3 +118,8 @@ Procedural timber posts, framed board, paper face and canvas-textured release no
 ## Ratlaw 3.15.0 — calendar and Lantern Inn
 
 Procedural Three.js Lantern Inn shell, front-desk interaction point, lobby/bed decorative geometry, weekly stage signage and CanvasTexture schedule board. Saturday jazz and Sunday brunch music are generated through the existing Web Audio synthesizer and reuse the existing modeled trio/stage; no recordings or external assets were added. No new dependency or network service. Building placement, path clearance, actual interior access, signage readability, audio rendering, Mac/Windows rendering and two-client behavior remain unverified.
+
+
+## Ratlaw 3.15.1 — calendar startup repair
+
+No new assets or dependencies. Moved the existing seven-day string table into early game-state initialization so the already-authored schedule-board canvas can render without a temporal-dead-zone error. Runtime startup and rendering remain unverified in a WebGL-enabled browser.

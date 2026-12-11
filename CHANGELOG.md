@@ -1,5 +1,12 @@
 # Changelog — After the Tide
 
+## 2026-12-11 — Ratlaw 3.15.1: Calendar startup repair
+
+- Fixed the owner-reported `Cannot access 'parkWeekdays' before initialization` startup failure. `parkWeekdays` is now initialized with the early game state, before startup builds weekly schedule signs. Preserved the 3.15.0 repeating calendar, Lantern Inn, recurring events and bulletin board.
+- Updated the entrance bulletin with the 3.15.1 repair note.
+- Validation: embedded JavaScript syntax, a focused source-order regression assertion and `git diff --check` pass. Actual WebGL startup, browser rendering, Mac/Windows and two-client play remain unverified in this environment.
+
+
 ## 2026-12-11 — Ratlaw 3.15.0: Repeating park calendar and Lantern Inn
 
 - Park time now advances independently of player travel. A full fictional day takes 60 real minutes; new calendars begin Monday at 8:00 AM, then repeat across a seven-day week. Time is saved and older saves migrate from their previous journey clock.

@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-11  
 **Current published game:** Ratlaw 3.15.0
-**Latest working build:** Ratlaw 3.15.0 (browser-first; Mac/Windows and two-client acceptance remain open)
+**Latest working release candidate:** Ratlaw 3.15.1 (browser-first; Mac/Windows and two-client acceptance remain open)
 
 **Purpose:** Carry the owner’s latest direction into future development sessions. This supplements the complete game specification; it does not replace or narrow it.
 
@@ -99,3 +99,8 @@ Read [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md) each session. NS-01–
 The park needs a repeating 24-hour day/night cycle lasting about one real hour, a repeating seven-day week, and weekday/time-specific events. Regular recurring characters need persistent physical daily and weekly routines: travel to work and performances, eat, use rides, rest and sleep at the hotel; rare one-off visitors are exempt. Schedules must be visible in behavior and adapt to co-op. The hotel should contain many distinct rooms with meaningful, unique encounters and a way to rest and advance the shared calendar safely. Example programming: Saturday at 8 PM jazz; Sunday at 10 AM brunch gospel. Preserve the sanctuary as the central attraction within a much larger date-night park.
 
 Ratlaw 3.15.0 is a first calendar slice: the clock runs independently of player travel, saves a Monday-start repeating week, recurs registered events, sets the existing Lantern Stage for Saturday jazz/Sunday original gospel-style instrumental brunch, and adds solo rest choices at a procedural Lantern Inn front desk. It does not implement universal NPC schedules, the full hotel/interior/room catalog, a co-op rest-consent flow, or full simulation synchronization. These remain open and must not be marked accepted without browser and two-client testing.
+
+
+## Owner-reported blocker — calendar startup temporal-dead-zone error (December 11, 2026)
+
+The owner reports `Cannot access 'parkWeekdays' before initialization`. Ratlaw 3.15.1 initializes the weekday list beside early calendar state, before `buildScheduledExperiences()` renders weekly schedule signs. The code-order regression assertion and module syntax pass; a WebGL-enabled runtime startup check remains open.

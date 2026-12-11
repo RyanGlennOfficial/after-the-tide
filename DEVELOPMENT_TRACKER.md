@@ -1,9 +1,9 @@
-Warning: truncated output (original token count: 33918)
-Total output lines: 655
+Warning: truncated output (original token count: 33995)
+Total output lines: 657
 
 # Development Tracker — After the Tide
 
-Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.0, continuing the Ratlaw 3.10.1 repository lineage. This release adds an independently advancing saved 60-minute day, repeating seven-day calendar, recurring weekly stage slots and the Lantern Inn solo rest interaction. Browser acceptance remains open; co-op remains partial, not complete multiplayer.
+Historical baseline: December 7, 2026 • Park Life 2.3 • source commit `88b999b03468c0f10da2974a63380c3dd5b1771e`. Current published implementation: Ratlaw 3.15.1, continuing the Ratlaw 3.10.1 repository lineage. 3.15.1 fixes a startup temporal-dead-zone error in the new weekly schedule signs. Calendar gameplay and browser acceptance remain open; co-op remains partial, not complete multiplayer.
 
 Authority: [GAME_DESIGN.md](GAME_DESIGN.md). The owner authorizes each gameplay phase separately. This baseline is a source audit, not real-browser acceptance testing. No feature is marked Tested and functioning solely because code or simulated tests exist.
 
@@ -259,9 +259,7 @@ Backup `backup/park-life-3.2-before-expansion`; final game commit `ecac1ec0e913c
 - Four skill-based carnival games: animated canvas aiming and release timing, claw position controls, three attempts per $2 entry, outcome-based inventory prizes. One hit earns postcard, two earns pin, three earns game-specific plush/cap/doll plus $3. Saved best scores/play counts, repeated fire/payment/completion guards. Ring and basketball props animate in physical booth. No direct first-person projectile physics; gameplay occurs in interaction panel.
 - Painted Paw: five designs (owl, sea otter, rabbit, penguin, moon), four editable color areas, plain/dot/stripe pattern, named artwork and instant 2D preview. $6 on save only, 40 persistent recipes, downloadable PNG from bag. No freehand brush or painted 3D carried figurines yet. Existing coffee menu label corrected from cocoa.
 - Penguin and Starlight Portraits: clone current actual avatar with equipped cosmetics, three poses, ocean/mascot, rose garden and star backdrops, vintage/date-night/winter frames, optional caption. Free preview, $3 on successful encode; saved JPEG in existing photo gallery with portrait filter, not eligible for wildlife rewards. Friendly Ocean guests can point to penguin booth. No second player or multiplayer representation.
-- 36 full mock startup/interaction checks on initial commit, eight focused game/collection checks after refinement, six focused prev…3918 tokens truncated… and the remaining document catalog remain pending. |
-| R85 | Admission Tickets | Implemented but untested | 3.11.0 named day pass, branded PNG preview/download, issue date and ticket identifier; actual download and reload unverified. |
-| R86 | Adoption Certificates | Partially implemented | Personalized adoption PNG exists; actual photo/seal/signatures and realistic format pending. |
+- 36 full mock startup/interaction checks on initial commit, eight focused game/collection checks after refinement, six focused preview/encoding checks. All passed after correcting a mock-only miss…3995 tokens truncated…format pending. |
 | R87 | Wildlife Field Journals | Partially implemented | Physical journal and simple guide; full downloadable naturalist journal pending. |
 | R88 | Astronomy Documents | Partially implemented | Star keepsake and observation records; authentic astronomy documents pending. |
 | R89 | Pressed Penny Albums | Partially implemented | Numbered collector PNG export; authentic booklet art pending. |
@@ -564,3 +562,5 @@ Detailed proposed designs and example numeric stats are in the linked register. 
 | R128 | Shared Clock and Scheduled Presentation State | Partially implemented | Host snapshot now includes calendar weekday/day and updates at the existing 700 ms world-state interval; guest follows host time/event state. No two-client test; weather, NPC routines, attractions, rides, quests and transactions are still not comprehensively synchronized. |
 | R129 | Recurring NPC Daily and Weekly Lives | Not started | Owner requires regular recurring characters to follow physical daily/weekly schedules, visibly travel, work, perform, eat, rest, sleep and use attractions/vehicles. One rotating band schedule is not acceptance for general NPC lives. |
 | R130 | Hotel Rooms and Encounter Catalog | Not started | Owner requires a substantial hotel with meaningful, distinct room encounters and rest integrated with the recurring calendar. Current inn is only a procedural exterior/front-desk time-skip slice; planned room count/content and room-specific events remain open. |
+
+| R131 | Calendar Initialization Before Startup Builders | Implemented; static-checked | 3.15.1 moves `parkWeekdays` above startup construction; `buildScheduledExperiences()` draws weekly schedule signs before the later calendar helper definitions. Source-order assertion and embedded module syntax pass. Actual WebGL startup remains unverified in the cloud browser. |
