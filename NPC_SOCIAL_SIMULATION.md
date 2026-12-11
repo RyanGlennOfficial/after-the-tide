@@ -36,3 +36,7 @@ Owner direction, December 10, 2026 (local date). Read with GAME_DESIGN.md, CURRE
 ## Recurring schedules and staff/guest shifts
 
 Integrate [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md) with character profiles, needs, actor reservations and social activity planning. NPCs arrive, work, attend activities, take breaks, leave/rest and return by weekday/time; authored shifts, performer rotation, off-duty outfits where intentionally designed, quest handoffs and coherent shared room state. Preserve stable identities and active quests across midnight and hotel skip; no duplicate actor instances, impossible double bookings or reset of durable relationships.
+
+## Mandatory persistent lives and departures
+
+[NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md) defines PL-01–07. Every regular NPC has actual daily/weekly actions, off-duty leisure, meals, sleep and presence windows; ordinary arrivals and departures via parking/cars; rare event-only exception with special authored entry/exit, including helicopter and cartoon pit return. Social plans, wardrobe, items, relationships and memories influence actual activity choices and persist across departures. No duplicate actors or forced visible teleporting.
