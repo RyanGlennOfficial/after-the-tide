@@ -91,3 +91,7 @@ All original/authorized music. Start times fictional, acts can rotate on one ven
 ## Actor availability and persistent schedules
 
 Integrate [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md): regular NPCs have full daily/weekly lives, day/night/weekend/resident and other availability, actual arrival/departure via cars and hotel, and coherent time skip/room state. Rare genuinely event-only Easter egg NPCs use trigger/exit/cooldown rather than full routines. Preserve quests, IDs, shared clock and earlier requirements.
+
+## Transport operating schedule extension
+
+Integrate [RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md) with shared calendar: actual scheduled trips, route/stop and opening/closure state, safe time advance, NPC travel buffers, departure/resume and co-op synchronization. Preserve earlier events and hotel rest rules.
