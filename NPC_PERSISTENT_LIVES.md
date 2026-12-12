@@ -1,3 +1,7 @@
+## Role-level schedule coverage diagnostic — 3.15.61 (partial)
+
+The developer roster audit groups schedule status by the actor's existing role, including template coverage and roles still needing schedule authoring or classification. This is diagnostic support for adding templates in sensible groups; it does not automatically create runnable behavior for uncovered roles.
+
 ## NPC-role template matching — 3.15.60 (partial)
 
 The schedule registry can now resolve a shared template from the NPC's existing role label. Visitors and Groundskeepers inherit their templates through that mapping; district builders do not need to add schedule-specific tags. Explicit stable role IDs remain available for scoped groups, and authored actor schedules still override templates. Other roles remain unscheduled until a suitable shared template and runnable behavior exist.

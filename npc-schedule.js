@@ -308,7 +308,8 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
       if (schedule && declared && schedule.classification !== declared) throw new Error(`Schedule classification conflicts with NPC audit record for ${actorId}`);
       const classification = declared || schedule?.classification || null;
       const status = schedule ? 'scheduled' : classification === 'rare-event' ? 'rare-event-lifecycle-unverified' : classification ? 'schedule-required' : 'classification-required';
-      return Object.freeze({ actorId, classification, status, source: resolved.source, templateId: resolved.templateId });
+      const role = typeof actor.role === 'string' && actor.role.trim() ? actor.role.trim() : null;
+      return Object.freeze({ actorId, role, classification, status, source: resolved.source, templateId: resolved.templateId });
     }).sort((a, b) => a.actorId.localeCompare(b.actorId));
     const counts = Object.freeze({
       total: actors.length,
@@ -318,7 +319,18 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
       classificationRequired: actors.filter(actor => actor.status === 'classification-required').length,
       rareEventLifecycleUnverified: actors.filter(actor => actor.status === 'rare-event-lifecycle-unverified').length
     });
-    return Object.freeze({ complete: counts.scheduleRequired === 0 && counts.classificationRequired === 0 && counts.rareEventLifecycleUnverified === 0, revision, counts, actors: Object.freeze(actors) });
+    const grouped = new Map();
+    for (const actor of actors) {
+      const role = actor.role || 'Unlabeled role';
+      const group = grouped.get(role) || { role, total: 0, scheduled: 0, templateScheduled: 0, scheduleRequired: 0, classificationRequired: 0, rareEventLifecycleUnverified: 0 };
+      group.total++;
+      const bucket = actor.status === 'schedule-required' ? 'scheduleRequired' : actor.status === 'classification-required' ? 'classificationRequired' : actor.status === 'rare-event-lifecycle-unverified' ? 'rareEventLifecycleUnverified' : 'scheduled';
+      group[bucket]++;
+      if (actor.status === 'scheduled' && actor.source === 'template') group.templateScheduled++;
+      grouped.set(role, group);
+    }
+    const byRole = Object.freeze([...grouped.values()].sort((a, b) => a.role.localeCompare(b.role)).map(group => Object.freeze(group)));
+    return Object.freeze({ complete: counts.scheduleRequired === 0 && counts.classificationRequired === 0 && counts.rareEventLifecycleUnverified === 0, revision, counts, byRole, actors: Object.freeze(actors) });
   }
 
   return Object.freeze({ registerSchedule, replaceSchedule, removeSchedule, registerTemplate, replaceTemplate, removeTemplate, getTemplate: id => templates.get(id) || null, getSchedule, resolveSchedule, inspect, validate, auditCoverage, snapshot, templateSnapshot, count: () => schedules.size, templateCount: () => templates.size });

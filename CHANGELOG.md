@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.61: Schedule coverage by NPC role (partial)
+
+The schedule audit now includes a role-by-role breakdown with scheduled, shared-template, and uncovered counts. DEVMENU shows the largest role gaps, helping prioritize new shared templates as the roster and park expand. Existing template matching and schedule execution are unchanged.
+
+Validation: implementation smoke suites and browser gameplay were not run for this slice.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.60: Automatic NPC-role schedule matching (partial)
 
 Schedule templates now map directly to an NPC's existing role label as well as stable schedule-role IDs. Visitor and Groundskeeper routine gating, the DEVMENU inspector and schedule coverage audit resolve through that same mapping. Actors created later with those roles inherit the template without schedule-specific district-builder edits; explicit per-actor schedules and stable role IDs still work. Other NPC roles and complete daily lives remain open.

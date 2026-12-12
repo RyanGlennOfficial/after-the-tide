@@ -7365,3 +7365,7 @@ The current weighted activity planner is applied to route-based visitors across 
 ## Personality-shaped visitor preferences — Ratlaw 3.15.50 (partial)
 
 Existing routine-based visitors now receive a stable weekday/weekend leisure preference template from their pre-existing personality label. Four templates preserve latent semantic interests for bowling, mini-golf and garden rest while the runtime planner continues to select only registered, runnable local activities. Actor identity and planning-window inputs still produce deterministic decisions. The original Wildlands demonstration visitor keeps its 3.15.49 weights. No schedules, classifications or new activities are implied; this remains a partial B3 preference slice.
+
+## NPC schedule coverage by role — Ratlaw 3.15.61 (partial)
+
+The DEVMENU schedule audit now groups the current NPC roster by existing role labels and reports schedule-template coverage and unresolved classifications. The inspector surfaces the largest uncovered role groups to guide template authoring as the roster and districts grow. It does not assign schedules, create activities, or claim full NPC-life coverage; all existing NPC requirements remain in force.

@@ -1,3 +1,7 @@
+## Schedule coverage by NPC role — Ratlaw 3.15.61 (partial)
+
+The schedule coverage audit now groups actors by role and highlights roles with missing templates or classifications. This gives the authoring workflow a roster-wide feedback loop while preserving latent future activities and safe runtime availability checks. No schedule is fabricated for an uncovered role.
+
 ## Role-based schedule execution — Ratlaw 3.15.59 (partial)
 
 The schedule gate now controls both Visitor leisure and Groundskeeper maintenance. Each actor role resolves a shared template, while the current activity planner/routine still requires an executable local handler and target. New actors using either established role path inherit schedules automatically. Adding new activity types or roles still requires registering their capabilities, handlers, role templates and applicable geography/access rules; no universal schedule is claimed.

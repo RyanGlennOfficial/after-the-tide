@@ -1,3 +1,7 @@
+## Schedule coverage by actor role — Ratlaw 3.15.61 (partial)
+
+The NPC schedule audit now aggregates actor-level coverage by role and the DEVMENU surfaces the largest gaps. This keeps missing coverage visible as district and character populations grow. It is an authoring aid and does not claim every role has a schedule.
+
 ## NPC-role schedule template matching — Ratlaw 3.15.60 (partial)
 
 Shared templates may match either stable schedule-role IDs or an NPC's existing role label. This removes the need for schedule-specific assignment code in each district builder for already-mapped roles. The live routine gate and inspector resolve the same template; unregistered roles still remain visibly unscheduled. This is schedule assignment automation only and does not satisfy full schedule coverage or NPC life simulation.

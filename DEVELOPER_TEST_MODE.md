@@ -2,6 +2,10 @@
 
 Owner directive, December 11, 2026 (local date). HIGH PRIORITY: implement a usable first slice immediately after any urgent startup repair, before further broad NPC behavior/content expansion. This is a permanent in-game testing facility for the owner, not a separate game or website, and not a replacement for automated tests or actual browser/two-client acceptance. Extend incrementally with each system and district. The requested time controls, NPC schedule inspection, follow camera and accelerated movement are first-slice priorities. All other proposed tools below are additive testing infrastructure; stage those that depend on future systems, never fake availability. Preserve the entire A–F roadmap and all previous requirements.
 
+## Schedule coverage grouped by role — Ratlaw 3.15.61 (partial)
+
+The live NPC schedule audit now reports per-role totals and unresolved classifications, and the inspector displays the largest schedule gaps. This helps direct incremental template coverage work; it does not fill a missing template or claim full NPC-life acceptance.
+
 ## Groundskeeper schedule execution — Ratlaw 3.15.59 (partial)
 
 The schedule-window gate now also controls the existing Groundskeeper sweep/inspection routine during its daily shared shift. Its active schedule and routine events appear in the existing inspector/history/report. This is not complete staff scheduling or whole-roster schedule acceptance.

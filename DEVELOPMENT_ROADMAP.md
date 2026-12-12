@@ -1,3 +1,7 @@
+## Ratlaw 3.15.61 — Role-level schedule coverage diagnostics (partial)
+
+The schedule audit now aggregates its roster by NPC role, distinguishing scheduled actors, template inheritance and uncovered classifications. The DEVMENU displays the largest schedule gaps by role to guide the next shared-template additions. This adds coverage visibility only; it does not change which activities execute or claim that uncovered roles are scheduled.
+
 ## Ratlaw 3.15.60 — NPC-role schedule template resolution (partial)
 
 Schedule templates now resolve against the actor's existing role label or an explicit stable schedule-role ID. Visitor and Groundskeeper templates use this registry mapping, and the routine gate plus DEVMENU inspector resolve the same actor record. New actors of those roles inherit schedules across district builders without a new per-district schedule branch. Stable schedule-role IDs remain supported for the Lantern Stage. This is a reusable mapping foundation; only currently registered templates have schedules, and other roles and full lives remain open.
