@@ -1,3 +1,7 @@
+## Observed NPC district activation — 3.15.51 (partial)
+
+Following an NPC in an unvisited built district activates that district for local observation. All actors there continue the existing route/life update; service carts, wildlife and decor also animate within the active view. The player's own district remains active while the player stays put. This does not implement complete schedules, cross-district travel or every NPC's persistent life.
+
 ## Personality-shaped leisure preference profiles — 3.15.50 (partial)
 
 The existing visitor leisure routine now chooses its immutable weekday/weekend interest weights from the stable personality already assigned to each visitor: cheerful, curious, reserved or thoughtful. Stable actor identity and the planning window continue to seed choice, so matching a personality template does not clone decisions. The first Wildlands demonstration NPC retains its earlier profile. Bowling, mini-golf and garden rest remain latent interests until a compatible venue, handler, target and route exist. This is a small B3 preference-authoring slice, not daily schedule execution, a complete life profile or behavior for staff and event NPCs.

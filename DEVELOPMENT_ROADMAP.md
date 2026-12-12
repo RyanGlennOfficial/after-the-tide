@@ -1,3 +1,7 @@
+## Ratlaw 3.15.51 — Observed district simulation scope (partial)
+
+A stable observation-scope contract now includes the player district and a followed NPC's district for full local simulation, plus adjacent districts for presentation. It is integrated with following, life updates, service cart updates, and wildlife/decor animation. This repairs the reported still scene when observing a character in an unvisited built district. It activates authored geography already present in the game and does not create districts or supply complete daily/weekly lives.
+
 # Ratlaw — Dependency-Ordered Development Roadmap (active implementation order)
 
 Owner direction, December 10, 2026 (local date): order the complete feature backlog to minimize avoidable backwork, and expand existing systems (including physical photography booths) alongside new content. This roadmap is the controlling implementation sequence, not a replacement for the feature requirements, acceptance tracker, catalogs or historical development orders. It supersedes older priority sequences only where they conflict with this dependency order; all older features and evidence remain preserved. Actual owner reprioritization and urgent fixes may override order; document rationale and dependency impact. No fixed number of development passes. Work incrementally on the canonical playable main build; no separate public version. Do not mark implementation or testing complete because this file exists.

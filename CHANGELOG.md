@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.51: Load the observed district for live simulation (partial)
+
+Following an NPC in a district the player has not visited now activates that district in the observation scope. The followed NPC and the rest of that district use the existing normal-rate NPC life simulation; service carts update in both the player's and observed districts, and wildlife/decor animate in the visible district neighborhoods. The player stays in place. This activates the existing built scene; it does not add runtime-generated geography, full NPC schedules or multiplayer authority.
+
+Validation: all 25 repository smoke suites, embedded-module syntax validation, and whitespace checks pass. Live 3.15.51 page title was confirmed. WebGL gameplay and two-client acceptance remain unverified.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.50: Personality-shaped visitor preferences (partial)
 
 Eligible route-based visitors now receive a stable preference template based on their existing cheerful, curious, reserved or thoughtful personality. Profiles keep the same five semantic interests with weekday/weekend weights; the original Wildlands example retains its exact 3.15.49 baseline. Decisions remain seeded by stable actor identity and planning window, so actors with the same personality can still make different choices. Only currently registered wildlife-viewing and refreshment routines can run. Bowling, mini-golf and garden-rest preferences stay latent until compatible venues and actions exist. This adds no schedules, classifications, venues or new activity behavior.

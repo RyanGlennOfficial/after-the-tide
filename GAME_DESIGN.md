@@ -1,3 +1,7 @@
+## Observed-district activation — Ratlaw 3.15.51 (partial)
+
+The developer NPC observer now uses an explicit district scope containing the player district and the followed actor's district for local simulation, with adjoining districts included in presentation visibility. NPC life, service carts, wildlife and decor update for the observed area. This is activation of existing authored scene content, not a streaming geography system, completed NPC schedule simulation or multiplayer authority.
+
 # VIRTUAL ZOO & AQUARIUM
 ## MASTER GAME DESIGN & DEVELOPMENT DOCUMENT
 

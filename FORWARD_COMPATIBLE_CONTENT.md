@@ -1,3 +1,7 @@
+## Observed-district simulation scope — 3.15.51 (partial)
+
+The observer scope is a reusable district contract: active simulation includes the player's current district plus the followed actor's district, while presentation visibility includes neighboring districts around both. Existing scene groups remain the content source; preference, schedule and population contracts are unchanged. This supplies a testable foundation for future streaming geography without claiming generated/unbuilt districts are implemented.
+
 # Ratlaw — Forward-Compatible Content and NPC Preference Profiles
 
 Owner approved December 11, 2026 (local date). Binding additive architecture clarification, not a new chronological phase or removal of any earlier requirement. Read DEVELOPMENT_ROADMAP.md, CATALOG_DEPTH_EXPANSION.md (CE-SYS-02), NPC_PERSISTENT_LIVES.md, NPC_SOCIAL_SIMULATION.md, FEATURE_EXPANSION_CONTRACT.md and DEVELOPMENT_TRACKER.md. The current 3.15.22 capability-based venue registry is useful groundwork; this specification does not claim the new preference or fallback system is implemented.
