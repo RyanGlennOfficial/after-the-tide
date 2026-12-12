@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.50: Personality-shaped visitor preferences (partial)
+
+Eligible route-based visitors now receive a stable preference template based on their existing cheerful, curious, reserved or thoughtful personality. Profiles keep the same five semantic interests with weekday/weekend weights; the original Wildlands example retains its exact 3.15.49 baseline. Decisions remain seeded by stable actor identity and planning window, so actors with the same personality can still make different choices. Only currently registered wildlife-viewing and refreshment routines can run. Bowling, mini-golf and garden-rest preferences stay latent until compatible venues and actions exist. This adds no schedules, classifications, venues or new activity behavior.
+
+Validation: all 24 repository smoke suites, embedded-module syntax validation, and whitespace checks pass. WebGL gameplay and two-client acceptance remain unverified.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.49: Shared leisure profiles for routine visitors (partial)
 
 Existing route-based visitor routines across the five built districts now use the existing weighted activity planner whenever at least two local, registered routine targets are available. Each eligible visitor chooses among currently runnable wildlife-viewing and refreshment venues, then uses the existing route, reservation, arrival and activity lifecycle. Stable identity and planning-window inputs keep choices reproducible. Latent bowling, mini-golf and garden-rest preferences remain dormant without compatible venues and handlers. The first Wildlands visitor keeps its authored contextual dialogue; no weekly schedules, actor classifications or other NPC behaviors were invented. This broadens an existing slice; it is not full daily/weekly lives, cross-district travel, or complete multiplayer NPC authority.
