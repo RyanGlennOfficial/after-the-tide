@@ -1,3 +1,7 @@
+## Shared activity planner for existing visitor routines — 3.15.49 (partial)
+
+The first planner-backed Wildlands visitor routine is now generalized to existing route-based visitors in all five built districts when at least two local routine venues are registered. Stable actor identity and park-day/hour planning windows feed the existing weighted planner; choices must pass current venue/handler capability checks and use existing local routes, capacity reservations, arrival checks and activity completion. The existing shared-world activity snapshot includes these planner-backed actors, with the host retaining routine authority. The DEVMENU rate controls now reach the bounded simulation clock, including one queued 25 ms step while paused. Only existing wildlife-viewing and refreshment actions run today; bowling, mini-golf and garden-rest preferences remain dormant until implemented venues exist. This is a broader leisure slice, not a complete daily schedule, cross-district journey, persistent life record or validated full-roster multiplayer simulation.
+
 # Ratlaw — Persistent NPC Lives, Schedules, Arrivals and Departures
 
 Owner directives, December 10, 2026 (local date). Read with NPC_SOCIAL_SIMULATION.md, TIME_AND_WEEKLY_CALENDAR.md, GRAND_HOTEL_AND_LIVING_CALENDAR.md, LIVING_WORLD_EXPANSION.md, GAME_DESIGN.md and DEVELOPMENT_TRACKER.md. No new gameplay is claimed.

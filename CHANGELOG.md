@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.49: Shared leisure profiles for routine visitors (partial)
+
+Existing route-based visitor routines across the five built districts now use the existing weighted activity planner whenever at least two local, registered routine targets are available. Each eligible visitor chooses among currently runnable wildlife-viewing and refreshment venues, then uses the existing route, reservation, arrival and activity lifecycle. Stable identity and planning-window inputs keep choices reproducible. Latent bowling, mini-golf and garden-rest preferences remain dormant without compatible venues and handlers. The first Wildlands visitor keeps its authored contextual dialogue; no weekly schedules, actor classifications or other NPC behaviors were invented. This broadens an existing slice; it is not full daily/weekly lives, cross-district travel, or complete multiplayer NPC authority.
+
+The DEVMENU simulation-rate buttons and paused single-step control are now connected to the bounded clock; a focused handler check confirms rate changes, pause-only stepping and one queued 25 ms step. Source and repository smoke checks pass; WebGL gameplay and two-client acceptance remain unverified.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.48: Observed NPC district and schedule audit (partial)
 
 - Following an NPC now activates the character's built district at full local simulation cadence so the visible NPC population continues its existing routes, idle/service animation and applicable event animation. The player remains in place; other remote districts remain coarse.

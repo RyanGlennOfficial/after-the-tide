@@ -7320,3 +7320,8 @@ The three existing Lantern Stage musicians register two recurring activity windo
 ## NPC spectator district activation and schedule audit — Ratlaw 3.15.48 (partial)
 
 The developer spectator now activates the followed character's built district at local simulation fidelity so the visible NPC population continues its existing movement and relevant event animation. The player remains in their own location; other districts keep coarse offscreen updates. DEVMENU exposes roster schedule coverage and unclassified actors without inventing schedules or rare-event exceptions. This does not complete NPC lives, population coverage, runtime district streaming or shared multiplayer actor simulation.
+
+
+## Shared visitor leisure planning — Ratlaw 3.15.49 (partial)
+
+The current weighted activity planner is applied to route-based visitors across the five built districts when at least two registered local targets are available. It uses the existing deterministic planning inputs, capability filters, route and reservation lifecycle, and host activity snapshots. Runnable actions remain local wildlife viewing and refreshment. Bowling, mini-golf and garden-rest interests remain dormant until supported by real venues and actions. The first Wildlands visitor retains its authored dialogue candidates. No new schedule classifications or weekly commitments are inferred. DEVMENU speed-rate and paused step controls are wired to the bounded simulation clock. Complete D05 lives, travel between districts, and full multiplayer actor authority are still open.

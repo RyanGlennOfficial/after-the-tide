@@ -148,7 +148,7 @@ The shared framing module now supplies current daypart, graph-resolved live regi
 DEVMENU follow-up 3.15.41 candidate: the initial D-prefix listener no longer consumes ordinary movement input. A behavior-level handler regression check passes; actual browser gameplay remains unverified due to unavailable WebGL in the test browser.
 
 
-DEVMENU follow usability follow-up — 3.15.42 candidate: add a spectator view independent of player movement bounds, scene-aware follow for existing registered NPCs, temporary camera-occlusion masking with restoration, arrow-key roster cycling and first/third-person view. Automated tests pass; WebGL camera and multi-client acceptance remain open. DEV-03 whole-simulation speed/pause/step remains the next P0 systems task.
+DEVMENU follow usability follow-up — 3.15.42 candidate: add a spectator view independent of player movement bounds, scene-aware follow for existing registered NPCs, temporary camera-occlusion masking with restoration, arrow-key roster cycling and first/third-person view. Automated tests pass; WebGL camera and multi-client acceptance remain open. The speed/pause/step controls now reach the bounded simulation clock in source; live browser acceptance is still the next P0 verification task.
 
 
 ## DEVMENU simulation controls checkpoint — 3.15.43 candidate
@@ -180,3 +180,7 @@ The three Lantern Stage musicians now register the exact Saturday jazz and Sunda
 ## 3.15.48 — Observed-district simulation and schedule coverage audit (partial)
 
 The DEVMENU spectator now promotes the followed NPC's existing district from coarse offscreen simulation to the normal local NPC update path, including other NPCs in that district and applicable event animations. Other remote districts stay coarse; the player does not move. All district scenes are currently constructed during startup, so this is full-fidelity activation of an already-built district, not a new streaming loader. The schedule registry now audits the live NPC roster and separates registered schedules, required schedules, missing classifications and rare-event lifecycle follow-up. No classifications are inferred. Full NPC lives, district streaming and two-client acceptance remain open.
+
+## Ratlaw 3.15.49 — Shared leisure profiles and simulation controls (partial)
+
+3.15.49 extends the existing B3 deterministic visitor leisure slice across the route-based visitor cohort in all five built districts when they have at least two registered local routine targets. It reuses capability checks, local routes, reservations, arrival and activity completion; unsupported latent interests remain dormant. No schedule classifications or weekly commitments are inferred. This remains a bounded foundation slice; D05 complete daily lives, venue discovery across future districts, full co-op roster authority and browser acceptance remain open. The DEVMENU rate and single-step buttons are connected to the bounded simulation clock and pass a focused handler check; real WebGL presentation and two-client behavior remain unverified.
