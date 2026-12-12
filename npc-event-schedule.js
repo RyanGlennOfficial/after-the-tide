@@ -16,30 +16,37 @@ function eventOccurrences(event) {
 }
 
 /** Projects already-authored recurring events into inspectable NPC schedules. It never executes events. */
-export function registerNpcEventSchedules({ events, scheduleRegistry, activityId, role = 'Keeper', gameMinutesPerRealSecond = 1 }) {
+export function registerNpcEventSchedules({ events, scheduleRegistry, activityId, role = null, gameMinutesPerRealSecond = 1 }) {
   if (!Array.isArray(events) || !scheduleRegistry || typeof scheduleRegistry.registerSchedule !== 'function') throw new TypeError('Events and a schedule registry are required');
-  if (typeof activityId !== 'string' || !ID_PATTERN.test(activityId)) throw new TypeError('A stable event activity ID is required');
+  if (activityId != null && (typeof activityId !== 'string' || !ID_PATTERN.test(activityId))) throw new TypeError('The fallback event activity ID must be stable');
   if (!Number.isFinite(gameMinutesPerRealSecond) || gameMinutesPerRealSecond <= 0) throw new TypeError('A positive park-minute scale is required');
 
   const byActor = new Map();
   for (const event of events) {
-    const actor = event?.keeper || event?.handler?.keeper;
-    if (!actor?.identityId || actor.role !== role || !event.id) continue;
+    if (!event?.id) continue;
+    const actors = Array.isArray(event.scheduleActors)
+      ? event.scheduleActors
+      : [event.keeper || event.handler?.keeper].filter(Boolean);
+    const eventActivityId = event.scheduleActivityId || activityId;
+    if (typeof eventActivityId !== 'string' || !ID_PATTERN.test(eventActivityId)) continue;
     const occurrences = eventOccurrences(event);
     if (!occurrences.length) continue;
-    const actorEntries = byActor.get(actor.identityId) || [];
-    for (const { day, minute, duration } of occurrences) actorEntries.push({
-      id: `event.${stablePart(event.id)}.${day}.presentation`,
-      activityId,
-      days: [day],
-      startMinute: minute,
-      durationMinutes: Math.max(1, Math.ceil(duration * gameMinutesPerRealSecond)),
-      commitment: 'hard',
-      priority: 100,
-      venueId: null,
-      fallbackActivityId: null
-    });
-    byActor.set(actor.identityId, actorEntries);
+    for (const actor of actors) {
+      if (!actor?.identityId || (role && actor.role !== role)) continue;
+      const actorEntries = byActor.get(actor.identityId) || [];
+      for (const { day, minute, duration } of occurrences) actorEntries.push({
+        id: `event.${stablePart(event.id)}.${day}.presentation`,
+        activityId: eventActivityId,
+        days: [day],
+        startMinute: minute,
+        durationMinutes: Math.max(1, Math.ceil(duration * gameMinutesPerRealSecond)),
+        commitment: 'hard',
+        priority: 100,
+        venueId: event.scheduleVenueId || null,
+        fallbackActivityId: null
+      });
+      byActor.set(actor.identityId, actorEntries);
+    }
   }
 
   const registered = [];

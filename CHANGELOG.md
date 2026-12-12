@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.71: Derive NPC schedules from assigned recurring events (partial)
+
+The shared event-to-schedule adapter now accepts an event’s assigned cast, activity and venue, so recurring performer commitments are projected directly from event content. Lantern Stage musician schedules now come from the existing Saturday jazz and Sunday brunch definitions rather than a separate hard-coded role template. Keeper event projection remains supported. Future event builders can register their cast once and let the same post-build pass create inspectable schedules without per-NPC schedule entries.
+
+Validation: `git diff --check` and JavaScript syntax checks passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.70: Restore complete gallery source in the published build (partial)
 
 The published page has been rebuilt from the intact 3.15.68 source with the 3.15.69 test-session gallery controls reapplied. This preserves the existing camera, gallery, field-lab and photo-submission code while keeping test-session deletion and reward controls disabled. The source repair is not a substitute for WebGL gameplay acceptance.

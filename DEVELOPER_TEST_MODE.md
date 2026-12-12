@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Event-cast schedule projection — Ratlaw 3.15.71 (partial)
+
+The weekly schedule inspector now receives stage musician commitments projected from the same recurring event definition that drives the set. The event-to-schedule adapter accepts any event-declared cast/activity/venue assignment and preserves the existing Keeper fallback. It does not execute the event or establish the full life of performers.
+
 ## Published source integrity repair — Ratlaw 3.15.70 (partial)
 
 The canonical page source was reconstructed from the intact 3.15.68 file and the 3.15.69 gallery UI changes, preserving prior gallery and camera functions. WebGL gameplay and action-level acceptance remain unverified.
