@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.59: Shared visitor and groundskeeper schedules (partial)
+
+The active schedule gate now applies to two existing routine families. Visitor-role actors share the flexible 9:00 AM–6:00 PM leisure window; Groundskeeper-role actors share an 8:00 AM–5:00 PM daily shift that gates their existing sweep/inspection routine. Both templates resolve by stable role, and the groundskeeping capability is backed by the existing maintenance routine handler. No per-actor schedule copies were added. Other staff, performers, rare-event lifecycles, arrivals/departures, cross-district movement, meals/sleep and complete NPC lives remain open.
+
+Validation: 32 repository smoke suites, embedded-module syntax and whitespace checks pass. Live deployment and WebGL gameplay are pending.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.58: Shared visitor leisure schedule (partial)
 
 All NPCs created with the regular Visitor role now inherit one shared weekly schedule template for a flexible local leisure block from 9:00 AM to 6:00 PM daily. The existing routine planner executes only while the inherited window is active; inside it, each visitor still chooses among currently runnable interests and registered local targets. No individual schedules are copied. New Visitor-role actors inherit the same template through the shared person/profile path. Staff shifts, arrivals/departures, meals/sleep, runtime-created geography, cross-district movement and complete NPC lives remain open.

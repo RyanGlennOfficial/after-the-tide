@@ -1,3 +1,7 @@
+## Shared role schedules — Ratlaw 3.15.59 (partial)
+
+The existing Visitor leisure routine and Groundskeeper sweep/inspection routine now check the shared NPC schedule registry before starting work. Visitor roles inherit a flexible daily leisure window; Groundskeepers inherit a daily maintenance shift. A reusable schedule-intent resolver accepts runnable entries and fallbacks, and stable role matching avoids per-actor schedule copies. This is partial runtime coverage for two roles; full-roster schedules and lives remain requirements.
+
 ## Shared Visitor schedule execution — Ratlaw 3.15.58 (partial)
 
 Regular Visitor actors receive the shared `role.visitor.general-leisure` template from the existing actor-creation path. Its flexible daily window gates new local leisure routine plans from 9:00 AM to 6:00 PM; during the window, the existing weighted planner still selects only runnable activities and targets in the actor's current built district. Per-character schedule overrides remain possible through the schedule registry. This is a reusable visitor schedule slice, not all-NPC daily-life, staff shifts, transit, or cross-district execution.

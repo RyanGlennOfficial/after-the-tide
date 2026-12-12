@@ -1,3 +1,7 @@
+## Ratlaw 3.15.59 — Shared role schedule execution (partial)
+
+The common schedule gate now drives both regular Visitor leisure and the existing Groundskeeper sweep/inspection routine. Stable role templates give visitors a flexible daytime activity window and groundskeepers a daily work shift; actors inherit the template through the person-creation role path, with no schedule copies per NPC. Runtime activity selection still relies on existing targets and handlers. This remains representative role coverage: other staff, performers, event lifecycles, arrival/departure, needs, transit and cross-district execution are open.
+
 ## Ratlaw 3.15.58 — Visitor schedule execution (partial)
 
 The schedule registry now drives one actual behavior slice: actors created with the regular Visitor role inherit a single shared flexible daily leisure window, and the visitor activity routine planner only starts new local leisure during that window. The planner continues to choose among executable district targets using the actor's existing preference profile. This demonstrates role-level schedule reuse across existing and later-created Visitor actors without one schedule definition per actor. It does not cover staff shifts, transient/rare-event lifecycles, arrivals/departures, other daily needs, cross-district travel or unbuilt runtime geography.

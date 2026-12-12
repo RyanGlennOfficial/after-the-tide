@@ -1,3 +1,7 @@
+## Shared Visitor and Groundskeeper schedules — 3.15.59 (partial)
+
+Visitor leisure and Groundskeeper work now run only within their shared role-based schedule windows. Groundkeeping uses the existing sweep/inspection route and runnable maintenance handler. Role templates apply without individual schedule copies. Other employee shifts, arrival/departure, rest, meals, sleep, social plans and cross-district life continuity remain open.
+
 ## Shared Visitor leisure window — 3.15.58 (partial)
 
 The regular Visitor role now inherits a shared daily 9:00 AM–6:00 PM flexible leisure window, and local routine planning checks that schedule before starting. The shared template applies to existing and later-created Visitor-role actors without per-actor copies. It does not implement their arrivals/departures, work shifts, meals, sleep, persistent off-duty lives, or cross-district travel.

@@ -1,3 +1,7 @@
+## Shared routine schedules — Ratlaw 3.15.59 (partial)
+
+Role templates now gate the existing Visitor leisure and Groundskeeper sweep/inspection routines. Visitors inherit a flexible daily activity window; Groundskeepers inherit a daily maintenance shift. The schedule registry is now connected to multiple actual routine families, but no autonomous NPC-to-NPC social behavior or full schedule coverage is claimed.
+
 ## Shared Visitor schedule execution — Ratlaw 3.15.58 (partial)
 
 The shared weekly schedule service now affects one runtime path: regular Visitor actors inherit a flexible daily local-leisure window, and their existing activity planner runs only during that window. Role matching supplies the same template to existing and later-created Visitors; unique actor schedules can still override it. This does not implement social conversations, staff/performer schedules, arrivals/departures or cross-region routes.

@@ -1,3 +1,7 @@
+## Role-based schedule execution — Ratlaw 3.15.59 (partial)
+
+The schedule gate now controls both Visitor leisure and Groundskeeper maintenance. Each actor role resolves a shared template, while the current activity planner/routine still requires an executable local handler and target. New actors using either established role path inherit schedules automatically. Adding new activity types or roles still requires registering their capabilities, handlers, role templates and applicable geography/access rules; no universal schedule is claimed.
+
 ## Role-based visitor schedule execution — Ratlaw 3.15.58 (partial)
 
 A reusable Visitor role template supplies a flexible daily local-leisure window, and the routine planner observes the active schedule before acting. The actor's stable personality weights and local registry-backed target set still determine the runnable activity. New actors using the regular Visitor role path inherit the same schedule without schedule copies. A future district still needs its geography, routes, venues, handlers and target registration, and this slice does not move NPCs between regions.
