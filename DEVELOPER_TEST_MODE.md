@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Event projection overlays — Ratlaw 3.15.77 (partial)
+
+Event-derived cast entries remain in a distinct actor-keyed layer. If the actor also matches a role template, the inspector composes both sources while retaining the template link; a later shared-template edit flows into that actor's schedule. The event schedule layer appears in snapshots and validates for unavailable activities and hard-time collisions.
+
 ## Event-hold history follows the planning window — Ratlaw 3.15.76 (partial)
 
 Routine planning now exits immediately when its current deterministic planning window was already handled. This keeps an event-hold diagnostic to one record per window instead of duplicating it on every simulation update.

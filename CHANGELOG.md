@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.77: Keep event schedules layered over role templates (partial)
+
+Recurring event commitments now live in a separate actor-keyed projection layer. When an assigned performer also inherits a shared role schedule, inspection composes the entries without copying the template into a permanent actor override. Template replacements continue flowing through the composed schedule; event-only actors still resolve to `event-projection`, and combined actors to `mixed`. Projected entries and their stable actor-role lookup metadata are included in registry snapshots.
+
+Validation: JavaScript syntax checks and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.76: Bound event-hold routine history by planning window (partial)
 
 Visitor routine planning now checks its deterministic planning-window ID before evaluating an active event or schedule. A cast member's blocked-leisure event is therefore recorded once per planning window, rather than once on each routine update tick. Existing event and routine behavior is unchanged.

@@ -1,3 +1,7 @@
+## Ratlaw 3.15.77 — Preserve shared templates under event projections (partial)
+
+The schedule registry now stores event-cast commitments in a separate projection layer. An actor with a role template resolves to a composed `mixed` view while retaining its template ID, so later template replacements still flow through without per-actor copied base entries. Event-only actors resolve to `event-projection`; event overlays remain bounded, removable and snapshot-visible. Validation checks projected activity availability and composed hard-time collisions. This is schedule composition, not complete life execution or WebGL acceptance.
+
 ## Ratlaw 3.15.76 — Bound event-hold history to the planning window (partial)
 
 The schedule/routine planner now checks its stable planning-window ID before event or schedule inspection. The event-active guard no longer appends the same routine-history record on every tick during a show; at most one planning attempt is recorded per actor per leisure window. Movement, show state, reservation rules and event authority are unchanged. Full schedule execution, complete NPC lives and WebGL acceptance remain open.

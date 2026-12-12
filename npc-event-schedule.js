@@ -83,10 +83,15 @@ export function registerNpcEventSchedules({ events, scheduleRegistry, activityId
       registered.push(Object.freeze({ actorId, entryCount: 0, conflictCount: conflicts.length, conflicts: Object.freeze(conflicts) }));
       continue;
     }
-    const source = existing ? (resolved.source === 'event-projection' ? 'event-projection' : 'mixed') : 'event-projection';
-    const definition = { classification: existing?.classification || 'regular', source, entries: [...(existing?.entries || []), ...accepted] };
-    if (scheduleRegistry.getSchedule({ id: actorId })) scheduleRegistry.replaceSchedule(actorId, definition);
-    else scheduleRegistry.registerSchedule(actorId, definition);
+    const classification = existing?.classification || 'regular';
+    if (typeof scheduleRegistry.mergeEventProjection === 'function') {
+      scheduleRegistry.mergeEventProjection(actor, { classification, entries: accepted });
+    } else {
+      const source = existing ? (resolved.source === 'event-projection' ? 'event-projection' : 'mixed') : 'event-projection';
+      const definition = { classification, source, entries: [...(existing?.entries || []), ...accepted] };
+      if (scheduleRegistry.getSchedule({ id: actorId })) scheduleRegistry.replaceSchedule(actorId, definition);
+      else scheduleRegistry.registerSchedule(actorId, definition);
+    }
     registered.push(Object.freeze({ actorId, entryCount: accepted.length, conflictCount: conflicts.length, conflicts: Object.freeze(conflicts) }));
   }
   return Object.freeze(registered);
