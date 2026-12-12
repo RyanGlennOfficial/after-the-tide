@@ -7315,3 +7315,8 @@ A reusable schedule-data contract is now available for stable NPC identities and
 ## Calendar-backed performer schedule checkpoint — Ratlaw 3.15.47 (partial)
 
 The three existing Lantern Stage musicians register two recurring activity windows using the already-authored event calendar: Saturday jazz and Sunday gospel-style brunch. The DEVMENU validates availability through the live activity-handler registry. This does not change existing performance timing, author new behavior, or complete full NPC schedules/lives. All existing NPC and future-district requirements remain active.
+
+
+## NPC spectator district activation and schedule audit — Ratlaw 3.15.48 (partial)
+
+The developer spectator now activates the followed character's built district at local simulation fidelity so the visible NPC population continues its existing movement and relevant event animation. The player remains in their own location; other districts keep coarse offscreen updates. DEVMENU exposes roster schedule coverage and unclassified actors without inventing schedules or rare-event exceptions. This does not complete NPC lives, population coverage, runtime district streaming or shared multiplayer actor simulation.

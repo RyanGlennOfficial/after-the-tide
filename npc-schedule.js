@@ -196,5 +196,32 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
     return Object.freeze({ schema: 1, revision, schedules: Object.freeze([...schedules.values()]) });
   }
 
-  return Object.freeze({ registerSchedule, replaceSchedule, removeSchedule, getSchedule, inspect, validate, snapshot, count: () => schedules.size });
+  function auditCoverage(actorValues) {
+    if (!Array.isArray(actorValues) || actorValues.length > maxActors) throw new TypeError(`NPC audit roster must be an array of at most ${maxActors} actors`);
+    const seen = new Set();
+    const actors = actorValues.map(value => {
+      const actor = typeof value === 'string' ? { id: value } : value;
+      if (!actor || typeof actor !== 'object' || Array.isArray(actor)) throw new TypeError('Each NPC audit record must be an ID or actor record');
+      const actorId = stableId(actor.id, 'NPC actor ID');
+      if (seen.has(actorId)) throw new Error(`Duplicate NPC in schedule audit: ${actorId}`);
+      seen.add(actorId);
+      const schedule = schedules.get(actorId);
+      const declared = actor.classification ?? null;
+      if (declared !== null && !CLASSIFICATIONS.has(declared)) throw new TypeError(`Unsupported audit classification for ${actorId}: ${declared}`);
+      if (schedule && declared && schedule.classification !== declared) throw new Error(`Schedule classification conflicts with NPC audit record for ${actorId}`);
+      const classification = declared || schedule?.classification || null;
+      const status = schedule ? 'scheduled' : classification === 'rare-event' ? 'rare-event-lifecycle-unverified' : classification ? 'schedule-required' : 'classification-required';
+      return Object.freeze({ actorId, classification, status });
+    }).sort((a, b) => a.actorId.localeCompare(b.actorId));
+    const counts = Object.freeze({
+      total: actors.length,
+      scheduled: actors.filter(actor => actor.status === 'scheduled').length,
+      scheduleRequired: actors.filter(actor => actor.status === 'schedule-required').length,
+      classificationRequired: actors.filter(actor => actor.status === 'classification-required').length,
+      rareEventLifecycleUnverified: actors.filter(actor => actor.status === 'rare-event-lifecycle-unverified').length
+    });
+    return Object.freeze({ complete: counts.scheduleRequired === 0 && counts.classificationRequired === 0 && counts.rareEventLifecycleUnverified === 0, revision, counts, actors: Object.freeze(actors) });
+  }
+
+  return Object.freeze({ registerSchedule, replaceSchedule, removeSchedule, getSchedule, inspect, validate, auditCoverage, snapshot, count: () => schedules.size });
 }

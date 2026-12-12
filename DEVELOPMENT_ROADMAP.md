@@ -175,3 +175,8 @@ The existing local waypoint routes and their routine planner/timers now advance 
 ## 3.15.47 — First existing NPCs use weekly schedule data (partial)
 
 The three Lantern Stage musicians now register the exact Saturday jazz and Sunday brunch commitments already defined by the recurring park event and venue windows. This demonstrates registry integration using established game data without inventing routines. DEVMENU checks the live activity capability. Current event logic continues to run performances; the weekly registry is not yet an NPC scheduler. Extend this through existing, evidenced activity/event data before authoring additional NPC routines. Full roster coverage, daily lives and cross-district schedule execution remain open.
+
+
+## 3.15.48 — Observed-district simulation and schedule coverage audit (partial)
+
+The DEVMENU spectator now promotes the followed NPC's existing district from coarse offscreen simulation to the normal local NPC update path, including other NPCs in that district and applicable event animations. Other remote districts stay coarse; the player does not move. All district scenes are currently constructed during startup, so this is full-fidelity activation of an already-built district, not a new streaming loader. The schedule registry now audits the live NPC roster and separates registered schedules, required schedules, missing classifications and rare-event lifecycle follow-up. No classifications are inferred. Full NPC lives, district streaming and two-client acceptance remain open.

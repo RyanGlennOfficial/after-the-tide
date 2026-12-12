@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may follow the complete HTML document');
-assert.ok(html.includes('Desktop Park · 3.15.47'),'the canonical playable page identifies the current release');
+assert.ok(html.includes('Desktop Park · 3.15.48'),'the canonical playable page identifies the current release');
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');

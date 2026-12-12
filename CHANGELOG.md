@@ -1,3 +1,10 @@
+## 2026-12-12 UTC — Ratlaw 3.15.48: Observed NPC district and schedule audit (partial)
+
+- Following an NPC now activates the character's built district at full local simulation cadence so the visible NPC population continues its existing routes, idle/service animation and applicable event animation. The player remains in place; other remote districts remain coarse.
+- DEVMENU now audits weekly schedule coverage and separates registered, missing-schedule, unclassified and rare-event-lifecycle-unverified actors without guessing classifications.
+- The five existing district scenes are built at startup, so this activates an existing district rather than adding on-demand streaming. Full NPC lives, broad authored schedules, WebGL gameplay and co-op observation remain open.
+- Embedded-module and schedule-module syntax plus `git diff --check` pass; smoke suites were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.47: Existing performer weekly schedules (partial)
 
 - Registered the Lantern Stage trio's actual recurring Saturday 8:00 PM jazz and Sunday 10:00 AM brunch commitments in the weekly NPC schedule registry, matching their existing event/venue windows.

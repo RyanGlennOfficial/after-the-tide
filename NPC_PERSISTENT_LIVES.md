@@ -129,3 +129,10 @@ In single-player, existing NPCs in another built district continue their already
 ## First calendar-backed NPC schedules — 3.15.47 (partial)
 
 The existing Lantern Stage trio now has registry-backed recurring commitments for the park's Saturday 8:00 PM jazz and Sunday 10:00 AM brunch performances. These times, durations, activity and venue are drawn from the existing recurring event and opening windows. The current event system still drives the performances; the schedule registry only describes and exposes the intent. This does not imply daily lives or completed schedule coverage for other regular NPCs. PL-01/PL-02 and all broad roster, continuity and co-op criteria remain open.
+
+
+## Observed-district NPC continuity and roster audit — 3.15.48 (partial)
+
+When DEVMENU follows an NPC into another district, that observed district uses normal local NPC route, idle and applicable routine/presentation animation updates for the full visible roster. Other remote districts keep their bounded coarse update. The player stays in the original game location, and multiplayer remains blocked from this local test session. Existing districts are constructed at startup; no on-demand geometry/asset stream loader is claimed.
+
+A registry audit now accounts for each live `people` actor as scheduled, missing a schedule (only if explicitly classed regular/transient), unclassified, or rare-event with an unverified encounter lifecycle. The current audit intentionally reports unknown classifications instead of assigning every current NPC a guessed status. PL-01 acceptance still requires a complete verified classification/schedule set and PL-02 actual full-day behavior.

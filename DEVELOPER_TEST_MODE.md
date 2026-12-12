@@ -96,3 +96,10 @@ The existing-NPC inspector now reads `npc-schedule.js` by the selected actor's s
 ## Existing recurring performer schedules — 3.15.47 (partial)
 
 The three existing Lantern Stage musicians have authored recurring entries for Saturday 8:00 PM jazz (180 minutes) and Sunday 10:00 AM brunch (150 minutes), matching the event and venue calendar already in the game. DEVMENU shows those registry entries and whether `performance.live-music` has an enabled runtime handler. The existing event scheduler still drives the performance; these records do not independently start or move NPCs. The remaining NPC roster has no weekly schedule coverage yet.
+
+
+## NPC observation loads the district — 3.15.48 (partial)
+
+Selecting/following a character in another built district activates that district for full local NPC simulation while the camera observes it. All NPCs in the observed district use regular route, idle, service, routine and applicable presentation animation updates; NPCs in other remote districts continue their existing coarse solo updates. The player's location and interactions are not moved with the spectator camera. District scene groups are already constructed at startup in the current game, so this activates/reveals an existing district rather than providing new on-demand asset streaming. Multiplayer observation is still unavailable in the isolated DEVMENU.
+
+The same release adds a roster coverage audit: registered schedules, classified regular/transient actors missing schedules, actors needing classification, and rare-event lifecycles still needing verification are counted separately. Unknown actors remain unknown; rare classification does not count as complete lifecycle acceptance.
