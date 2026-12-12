@@ -1,3 +1,7 @@
+## Weekly schedule diagnostics — Ratlaw 3.15.64 (partial)
+
+The selected-actor inspector now exposes the full current-week schedule projection. Its coverage summary clarifies that registration presence is not equivalent to a complete daily life; dialogue and social behavior coverage are unchanged.
+
 ## Live schedule eligibility updates — Ratlaw 3.15.63 (partial)
 
 The base-patrol schedule cache now follows the revisions of both schedule intent and activity-handler availability. A same-minute template change or newly enabled handler is reflected at the next update while ordinary frames avoid repeated schedule inspection. This is runtime plumbing only; NPC social coverage is unchanged.

@@ -1,3 +1,7 @@
+## Full-week schedule projection in DEVMENU — 3.15.64 (partial)
+
+The inspector now shows all weekly occurrences for the selected actor, including day, time, duration, commitment and handler availability. The roster count is labeled as schedule registration coverage only; a registered schedule may still cover just one event and is not proof of a full persistent life.
+
 ## Revision-aware patrol schedule cache — 3.15.63 (partial)
 
 Patrol eligibility is cached per actor and park minute but invalidated when schedule definitions or runnable capability/handler state changes. This lets a currently loaded NPC respond to in-session schedule edits and late activity activation without waiting for a minute boundary. It does not provide additional role schedules or a full daily life.

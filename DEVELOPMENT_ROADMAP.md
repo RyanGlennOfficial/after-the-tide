@@ -1,3 +1,7 @@
+## Ratlaw 3.15.64 — Expose complete weekly schedule projections (partial)
+
+DEVMENU schedule details now include every occurrence in the current week, with its activity, time, duration, hard/flexible commitment and runnable state. The audit labels schedule presence separately from complete life coverage. This improves B3 schedule authoring/diagnostics without adding actor behaviors.
+
 ## Ratlaw 3.15.63 — Invalidate patrol schedule cache on registry revisions (partial)
 
 The route-patrol schedule cache now tracks schedule-registry and capability-handler revisions alongside park minute. Current-session role-template replacement and activity enable/disable changes are applied on the next simulation update without per-frame schedule inspection. This improves dynamic content activation; it does not add additional schedules or claim full NPC lives.

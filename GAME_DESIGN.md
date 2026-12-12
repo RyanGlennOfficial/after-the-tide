@@ -7378,3 +7378,8 @@ Existing Park guide route patrols now observe one shared 8:00 AM–5:00 PM work 
 ## Revision-aware patrol schedule cache — Ratlaw 3.15.63 (partial)
 
 Route-patrol eligibility is cached by park minute and invalidated by schedule-registry or activity-handler revisions. In-session schedule edits and runnable-content activation therefore apply on the next simulation update while normal frames avoid full schedule inspection. This adds no new NPC schedule or life activity.
+
+
+## Full-week NPC schedule inspection — Ratlaw 3.15.64 (partial)
+
+The developer inspector now displays every occurrence in the selected NPC's current weekly schedule, alongside today's list and the next item. Coverage counts indicate registered schedule presence only; they do not establish that the character's full daily life is implemented.

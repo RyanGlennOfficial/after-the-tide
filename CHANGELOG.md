@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.64: Show full weekly NPC schedule projections (partial)
+
+The DEVMENU now exposes all occurrences in the selected NPC's current week, including weekday, start, duration, commitment, runnable state and fallback/reason details, alongside today's entries and the next occurrence. The roster summary now says it counts actors with at least one registered schedule and explicitly distinguishes that from complete daily-life coverage.
+
+Validation: implementation smoke suites and browser gameplay were not run for this slice. `git diff --check` is the only validation run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.63: Invalidate patrol schedules on live registry changes (partial)
 
 The cached route-patrol schedule decision now keys off both park minute and the live schedule/capability revisions. Replacing/removing a role schedule or registering/enabling/disabling its activity handler takes effect on the next simulation update, even within the same minute. The revision reads are constant-time; schedule inspection remains cached between changes.

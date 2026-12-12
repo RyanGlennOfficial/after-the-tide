@@ -1,3 +1,7 @@
+## Full-week schedule inspection — Ratlaw 3.15.64 (partial)
+
+The developer inspector now serializes all current-week schedule occurrences for a selected actor, including runnable/fallback status and commitment details. Schedule-coverage counts are explicitly scoped to registration presence, not completeness of the actor's life or future content.
+
 ## Live schedule cache invalidation — Ratlaw 3.15.63 (partial)
 
 Route schedule eligibility now tracks schedule-template and runnable-capability revisions. Adding, replacing, or removing schedule content, and registering/enabling/disabling activity handlers, refreshes the patrol decision on the next update. The schedule inspection itself remains skipped until the park minute or relevant registry revision changes, preserving a cheap live-content path.

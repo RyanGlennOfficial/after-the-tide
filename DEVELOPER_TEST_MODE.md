@@ -2,6 +2,10 @@
 
 Owner directive, December 11, 2026 (local date). HIGH PRIORITY: implement a usable first slice immediately after any urgent startup repair, before further broad NPC behavior/content expansion. This is a permanent in-game testing facility for the owner, not a separate game or website, and not a replacement for automated tests or actual browser/two-client acceptance. Extend incrementally with each system and district. The requested time controls, NPC schedule inspection, follow camera and accelerated movement are first-slice priorities. All other proposed tools below are additive testing infrastructure; stage those that depend on future systems, never fake availability. Preserve the entire A–F roadmap and all previous requirements.
 
+## Full-week schedule projection — Ratlaw 3.15.64 (partial)
+
+The inspector now shows every current-week occurrence, including day, time, duration, commitment, runnable status and any fallback/block reason. The coverage summary explicitly reports registered-schedule presence; it does not assert full daily-life completion.
+
 ## Live route schedule cache invalidation — Ratlaw 3.15.63 (partial)
 
 The patrol loop now invalidates its per-minute result when schedule templates/actor schedules or activity capability-handler availability changes. Inspector updates can observe a same-minute schedule edit on the next simulation tick. No browser movement acceptance was run.
