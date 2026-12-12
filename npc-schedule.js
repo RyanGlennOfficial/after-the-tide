@@ -254,7 +254,8 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
       }
     }
     occurrences.sort((a, b) => a.startMinute - b.startMinute || b.entry.priority - a.entry.priority || a.entry.id.localeCompare(b.entry.id));
-    const active = occurrences.filter(item => item.startMinute <= absoluteMinute && absoluteMinute < item.endMinute);
+    const active = occurrences.filter(item => item.startMinute <= absoluteMinute && absoluteMinute < item.endMinute)
+      .sort((a, b) => b.entry.priority - a.entry.priority || b.startMinute - a.startMinute || a.entry.id.localeCompare(b.entry.id));
     const current = active[0] || null;
     const next = occurrences.find(item => item.startMinute > absoluteMinute) || null;
     const today = occurrences.filter(item => item.day === absoluteDay);

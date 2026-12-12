@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.74: Resolve active NPC schedule by priority (partial)
+
+When schedule windows overlap, the current-window resolver now selects the highest-priority active commitment, using the most recently started window as a tie-breaker. This lets a specific scheduled performance take precedence over a broad flexible visitor/leisure window while leaving the weekly agenda chronological. It also improves routine gating for any future priority-based schedule layers.
+
+Validation: JavaScript syntax checks and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.73: Merge recurring events into existing NPC schedules (partial)
 
 Recurring event cast projections now compose with schedules an actor already inherits or owns instead of dropping event commitments whenever a schedule exists. The merged actor schedule preserves its prior entries and reports `mixed` provenance; actors whose schedule consists only of projected events remain `event-projection`. Hard-time collisions are returned as explicit conflict records and are not silently inserted. The event runtime remains authoritative, and projected schedules remain descriptive.

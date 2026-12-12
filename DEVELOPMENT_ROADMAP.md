@@ -1,3 +1,7 @@
+## Ratlaw 3.15.74 — Resolve simultaneous schedule windows by priority (partial)
+
+The current schedule intent is now selected from overlapping active windows by descending entry priority, then latest start and stable ID. The weekly agenda remains chronological. This allows specific event commitments to override flexible background windows in inspection and schedule-window gating, while hard-time conflicts between hard commitments continue to be rejected by the registry. Full routine execution, complete NPC lives and WebGL acceptance remain open.
+
 ## Ratlaw 3.15.73 — Compose event commitments with existing NPC schedules (partial)
 
 The recurring-event adapter now merges its event-derived entries into an actor's current schedule when one exists, including an inherited role template. It preserves prior entries, labels combined records `mixed`, deduplicates stable entry IDs and returns any hard-time conflicts as records instead of silently replacing a schedule. This composes schedule intent only; recurring event runtime remains authoritative. Next work should use the merge seam for more cast-bearing recurring events and build actual schedule execution/replanning incrementally. Full NPC lives and WebGL acceptance remain open.

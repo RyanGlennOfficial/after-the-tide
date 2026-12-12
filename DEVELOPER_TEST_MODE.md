@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Active schedule priority — Ratlaw 3.15.74 (partial)
+
+If schedule windows overlap, the current intent now resolves to the highest-priority active entry, with the latest start time breaking ties. Weekly rows stay in chronological order. A priority-100 recurring performance therefore appears as the current commitment during its slot even if it overlaps a visitor's broad flexible leisure window.
+
 ## Composed event schedules — Ratlaw 3.15.73 (partial)
 
 Recurring cast commitments now merge with an actor's existing authored or role-template schedule instead of being omitted. Mixed records are labeled `mixed`; event-only records remain `event-projection`. Event projections report hard-time conflicts rather than overwriting existing commitments. The event runtime still controls presentation state.
