@@ -2,7 +2,7 @@
 
 The weekly schedule registry now supports shared role templates that resolve for multiple NPCs, with stable actor-specific occurrence IDs. Authored per-actor schedules override a template; edited templates update all matched actors; ambiguous role matches are rejected. The Lantern Trio's Saturday jazz and Sunday brunch windows now live in one shared template rather than three copied weekly schedules. This is a reusable authoring foundation, not automatic complete schedules for every NPC or district.
 
-Validation: all 26 repository smoke suites, embedded-module syntax validation, and whitespace checks pass. Live version confirmation is pending after publish; in-world schedule execution remains unverified because this environment cannot create WebGL.
+Validation: all 26 repository smoke suites, embedded-module syntax validation, and whitespace checks pass. Live 3.15.52 title confirmed; in-world schedule execution remains unverified because this environment cannot create WebGL.
 
 ## 2026-12-12 UTC — Ratlaw 3.15.51: Load the observed district for live simulation (partial)
 
