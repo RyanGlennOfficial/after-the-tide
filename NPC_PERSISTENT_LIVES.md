@@ -119,3 +119,8 @@ NPC personality is now captured once when the actor is constructed, so a future 
 ## Coarse offscreen route continuity — 3.15.45 (partial)
 
 In single-player, existing NPCs in another built district continue their already-authored local waypoint route, and the existing routine planner/timers continue to run. Updates are low-frequency for offscreen characters and full-step for the NPC currently followed by DEVMENU. Active escort quest actors wait for the player. Multiplayer pauses this offscreen movement because the full NPC roster is not synchronized. This does not implement the PL-01 schedule registry or the PL-02 full daily-life behavior; meals, sleep, arrival/departure, needs/stats, transport, persistent schedule history and cross-district travel remain open. No character receives invented schedule data.
+
+
+## Weekly schedule data contract — 3.15.46 (foundation only)
+
+`npc-schedule.js` now provides stable actor/entry/activity IDs, weekday recurring windows, hard/flexible commitment labels, bounded duration, optional venue and fallback IDs, overlap validation for hard commitments (including overnight/week wrap), and absolute-minute occurrence inspection. The DEVMENU exposes current, next and same-day authored entries when present. No regular NPC has an authored schedule in the registry yet, and the module does not execute activities, change location, persist schedule history, or synchronize co-op state. PL-01/PL-02 and all full-life acceptance criteria remain open.

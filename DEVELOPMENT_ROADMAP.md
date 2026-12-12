@@ -165,3 +165,8 @@ The route-motion candidate was reverted after the live page failed before park e
 ## 3.15.45 — Coarse offscreen route continuity
 
 The existing local waypoint routes and their routine planner/timers now advance for built-district NPCs in solo play while the player explores elsewhere. This is a low-frequency same-route update, not full persistent schedules or off-map coarse simulation. A followed actor runs at the normal simulation step; active escort quest actors wait; networked visits skip offscreen updates until actor authority is shared. Continue with real-browser follow/movement acceptance, then grow authored schedules and stats without fabricating current behaviors.
+
+
+## 3.15.46 — Weekly NPC schedule registry foundation (partial)
+
+`npc-schedule.js` adds a reusable weekly-intent registry keyed by stable NPC IDs. It validates weekday masks, start times, durations including overnight windows, hard/flexible commitments and optional fallback activity IDs; inspection maps authored entries to the absolute park calendar and reports current/next/today/week occurrences plus runtime availability when a checker is supplied. DEVMENU displays only registry-backed schedule information. No NPC schedules are authored, no actor movement or activity execution is driven by this contract, and full daily lives and multiplayer synchronization remain open. This is a B3 foundation slice; all referenced catalogs and expansion scope remain active.

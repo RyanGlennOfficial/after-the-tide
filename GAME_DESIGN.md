@@ -7305,3 +7305,8 @@ The local offline developer console now offers pause, 0.25×, 0.5×, 1×, 2×, 5
 ## Coarse offscreen NPC route checkpoint — 3.15.45 (partial)
 
 Already-authored local routes and routine timers continue in single-player for NPCs outside the current player district. Offscreen route advancement is bounded and low-frequency; the selected followed NPC advances at the normal simulation step. Active player-escort quest actors wait until the player returns. Multiplayer skips these offscreen updates while full actor authority is absent. This is not full NPC schedule/life simulation, does not create new routes or destinations, and does not complete any NPC or district acceptance requirements.
+
+
+## Weekly NPC schedule registry checkpoint — Ratlaw 3.15.46 (partial)
+
+A reusable schedule-data contract is now available for stable NPC identities and weekly recurring activity windows. It supports hard/flexible commitments, optional venue/fallback references, overnight intervals, hard-overlap validation and runtime availability assessment. The developer inspector reports current/next/today schedule state from actual registered data. Current roster schedules are still unregistered. This contract does not synthesize schedules or move/animate NPCs, and it does not complete daily-life, cross-district or multiplayer requirements.

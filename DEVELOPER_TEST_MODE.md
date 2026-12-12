@@ -69,7 +69,7 @@ The current follow slice now separates spectator placement from player movement 
 
 Implemented locally in the DEVMENU: 0× pause, 0.25×, 0.5×, 1×, 2×, 5× and 10× plus one 25 ms step while paused. A 25 ms maximum quantum, 50 ms real-frame clamp and bounded substep count prevent unbounded catch-up. The current local loop scales calendar time, player movement, loaded-district NPC movement/routines, event activity and supported local timers. UI, renderer/camera response, media streams and network services remain real-time. The memory-only local session denies multiplayer entry and persistent save/photo/network writes.
 
-Status is partial: 3.15.45 now advances existing single-player offscreen routes and routine timers coarsely; full offscreen schedules, multiplayer speed/state sync and older timer/animation audits remain open. The repository smoke suites pass, but the actual speed controls, movement, pause/step visuals and browser startup have not been verified in a WebGL-capable browser, and two-client behavior is untested. See DEVELOPMENT_TRACKER.md for evidence and next dependency.
+Status is partial: 3.15.45 advances existing single-player offscreen routes and routine timers coarsely. Ratlaw 3.15.46 adds a weekly schedule registry and actual registry inspection, but no NPC schedules are authored and the registry does not execute activities. Full NPC schedules, multiplayer speed/state sync and older timer/animation audits remain open. The repository smoke suites pass, but the actual speed controls, movement, pause/step visuals and browser startup have not been verified in a WebGL-capable browser, and two-client behavior is untested. See DEVELOPMENT_TRACKER.md for evidence and next dependency.
 
 
 
@@ -86,3 +86,8 @@ The rollback copy still contained a literal truncation marker in the embedded Ja
 ## Coarse offscreen NPC step — 3.15.45 (partial)
 
 Single-player simulation now continues the already-authored local routes and routine planner/timers for built-district NPCs when they are outside the player’s current district. Offscreen movement updates every 0.25 simulated seconds; the actor under DEVMENU follow uses the regular simulation step. Active escort quest actors wait for the player. Multiplayer skips these offscreen updates to avoid creating unsynchronized guest movement. No full schedule, cross-district travel, new destination or daily-life behavior is added. Actual WebGL camera/movement and two-client verification remain open.
+
+
+## Weekly schedule registry inspection — 3.15.46 (foundation only)
+
+The existing-NPC inspector now reads `npc-schedule.js` by the selected actor's stable ID and the current absolute fictional minute. If a schedule is registered, it reports classification, current and next occurrence and today's entries, including whether the activity is runnable, fallback-ready, dormant or not runtime-checked. The registry validates stable IDs, weekly day/time windows, duration, and overlapping hard commitments; optional fallback IDs remain authored data. No existing NPC has been assigned a weekly schedule in this release. The registry is not connected to movement or activity execution, so it does not complete DEV-05 or the living-NPC requirements.

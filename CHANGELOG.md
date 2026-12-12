@@ -1,3 +1,10 @@
+## 2026-12-12 UTC — Ratlaw 3.15.46: Weekly NPC schedule registry foundation (partial)
+
+- Added a reusable weekly NPC schedule registry with stable IDs, weekday/time windows, overnight durations, hard/flexible commitments, overlap validation, optional venue/fallback references, and absolute-calendar inspection.
+- The DEVMENU now reports only authored registry entries for the selected NPC, including current/next/today entries and runnable/fallback/dormant status when a runtime checker is available. No current NPC schedules are registered and none were fabricated.
+- This registry does not move actors or execute routines. Full authored lives, cross-district travel and co-op synchronization remain open.
+- JavaScript syntax and diff checks are the intended source checks; repository smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-11 UTC — Ratlaw 3.15.45: Coarse offscreen NPC route continuity
 
 - Existing single-player NPCs now keep progressing along their already-authored local route points when the player explores another district. Offscreen steps run every 0.25 simulated seconds; the NPC currently under developer follow updates at each simulation step, including basic walking motion. Existing routine selection, reservation and work timers now run for all built districts in solo play.
