@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.60: Automatic NPC-role schedule matching (partial)
+
+Schedule templates now map directly to an NPC's existing role label as well as stable schedule-role IDs. Visitor and Groundskeeper routine gating, the DEVMENU inspector and schedule coverage audit resolve through that same mapping. Actors created later with those roles inherit the template without schedule-specific district-builder edits; explicit per-actor schedules and stable role IDs still work. Other NPC roles and complete daily lives remain open.
+
+Validation: implementation smoke suites and browser gameplay were not run for this slice.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.59: Shared visitor and groundskeeper schedules (partial)
 
 The active schedule gate now applies to two existing routine families. Visitor-role actors share the flexible 9:00 AM–6:00 PM leisure window; Groundskeeper-role actors share an 8:00 AM–5:00 PM daily shift that gates their existing sweep/inspection routine. Both templates resolve by stable role, and the groundskeeping capability is backed by the existing maintenance routine handler. No per-actor schedule copies were added. Other staff, performers, rare-event lifecycles, arrivals/departures, cross-district movement, meals/sleep and complete NPC lives remain open.

@@ -1,3 +1,7 @@
+## NPC-role template matching — 3.15.60 (partial)
+
+The schedule registry can now resolve a shared template from the NPC's existing role label. Visitors and Groundskeepers inherit their templates through that mapping; district builders do not need to add schedule-specific tags. Explicit stable role IDs remain available for scoped groups, and authored actor schedules still override templates. Other roles remain unscheduled until a suitable shared template and runnable behavior exist.
+
 ## Shared Visitor and Groundskeeper schedules — 3.15.59 (partial)
 
 Visitor leisure and Groundskeeper work now run only within their shared role-based schedule windows. Groundkeeping uses the existing sweep/inspection route and runnable maintenance handler. Role templates apply without individual schedule copies. Other employee shifts, arrival/departure, rest, meals, sleep, social plans and cross-district life continuity remain open.

@@ -1,3 +1,7 @@
+## NPC-role schedule template matching — Ratlaw 3.15.60 (partial)
+
+Shared templates may match either stable schedule-role IDs or an NPC's existing role label. This removes the need for schedule-specific assignment code in each district builder for already-mapped roles. The live routine gate and inspector resolve the same template; unregistered roles still remain visibly unscheduled. This is schedule assignment automation only and does not satisfy full schedule coverage or NPC life simulation.
+
 ## Shared routine schedules — Ratlaw 3.15.59 (partial)
 
 Role templates now gate the existing Visitor leisure and Groundskeeper sweep/inspection routines. Visitors inherit a flexible daily activity window; Groundskeepers inherit a daily maintenance shift. The schedule registry is now connected to multiple actual routine families, but no autonomous NPC-to-NPC social behavior or full schedule coverage is claimed.

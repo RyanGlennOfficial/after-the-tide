@@ -1,3 +1,7 @@
+## Ratlaw 3.15.60 — NPC-role schedule template resolution (partial)
+
+Schedule templates now resolve against the actor's existing role label or an explicit stable schedule-role ID. Visitor and Groundskeeper templates use this registry mapping, and the routine gate plus DEVMENU inspector resolve the same actor record. New actors of those roles inherit schedules across district builders without a new per-district schedule branch. Stable schedule-role IDs remain supported for the Lantern Stage. This is a reusable mapping foundation; only currently registered templates have schedules, and other roles and full lives remain open.
+
 ## Ratlaw 3.15.59 — Shared role schedule execution (partial)
 
 The common schedule gate now drives both regular Visitor leisure and the existing Groundskeeper sweep/inspection routine. Stable role templates give visitors a flexible daytime activity window and groundskeepers a daily work shift; actors inherit the template through the person-creation role path, with no schedule copies per NPC. Runtime activity selection still relies on existing targets and handlers. This remains representative role coverage: other staff, performers, event lifecycles, arrival/departure, needs, transit and cross-district execution are open.
