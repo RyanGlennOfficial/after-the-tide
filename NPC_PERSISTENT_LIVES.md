@@ -1,3 +1,7 @@
+## Live presentation context in NPC dialogue — 3.15.67 (partial)
+
+During an active Keeper talk or stage performance, conversation context now identifies the event activity and dialogue framing describes the speaker accordingly. When the event ends, framing returns to the NPC's actual routine, route or idle state. The state is read from the running event, not inferred from schedule intent. This adds one contextual channel; full dialogue and persistent-life acceptance remain open.
+
 ## Scheduled NPC event history — 3.15.66 (partial)
 
 When a Keeper presentation or Lantern Stage performance starts, finishes or is interrupted by a day/reset transition, each assigned NPC receives a bounded in-memory activity-history record. DEVMENU shows the active assigned event and the diagnostic export includes its current name/state. This helps compare authored commitments with event execution. Records are not persisted or synchronized as NPC histories; the event system still owns actual presentation state.

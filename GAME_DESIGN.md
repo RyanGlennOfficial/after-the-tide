@@ -7380,6 +7380,10 @@ Existing Park guide route patrols now observe one shared 8:00 AM–5:00 PM work 
 Route-patrol eligibility is cached by park minute and invalidated by schedule-registry or activity-handler revisions. In-session schedule edits and runnable-content activation therefore apply on the next simulation update while normal frames avoid full schedule inspection. This adds no new NPC schedule or life activity.
 
 
+## Dialogue reflects active presentation events — Ratlaw 3.15.67 (partial)
+
+During live Keeper talks and Lantern Stage sets, NPC conversation context describes the active animal presentation or music performance. After the event ends, the speaker's underlying activity context resumes. This is a small extension to contextual dialogue, not complete dialogue coverage.
+
 ## Scheduled NPC presentation activity history — Ratlaw 3.15.66 (partial)
 
 Assigned Keeper presentations and Lantern Stage performances now write start, completion and interruption events into bounded in-memory NPC history. DEVMENU identifies the active presentation and includes its basic current state in the diagnostic report. This is instrumentation for observing existing event behavior, not a persistent life-memory or co-op synchronization feature.

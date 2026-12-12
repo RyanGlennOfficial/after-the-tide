@@ -1,7 +1,7 @@
 const ID_PATTERN = /^[a-z0-9][a-z0-9._:-]*$/;
 const DAYPARTS = new Set(['morning', 'afternoon', 'evening', 'night']);
 const PERSONALITIES = new Set(['cheerful', 'curious', 'reserved', 'thoughtful']);
-const ACTIVITY_STATES = new Set(['idle', 'waiting', 'waiting-slot', 'travel', 'working', 'observing']);
+const ACTIVITY_STATES = new Set(['idle', 'waiting', 'waiting-slot', 'travel', 'working', 'observing', 'presenting']);
 
 function validText(value, label, maximum = 120) {
   if (typeof value !== 'string' || !value.trim() || value.length > maximum) throw new TypeError(`${label} must be a non-empty bounded string`);

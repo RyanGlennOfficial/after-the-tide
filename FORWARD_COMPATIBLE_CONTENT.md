@@ -1,3 +1,7 @@
+## Live-event context for NPC dialogue — Ratlaw 3.15.67 (partial)
+
+Actors assigned to Keeper or Lantern Stage events receive current presentation context while those existing events are running. The shared resolver uses actor-to-event assignment and live state, so later matching presentations can use the same dialogue framing without hard-coded lines per actor. Inactive events leave the actor's other context untouched.
+
 ## Scheduled event activity evidence — Ratlaw 3.15.66 (partial)
 
 Existing event definitions can now be associated with actor history when the assigned Keeper or stage musician starts, completes or is interrupted during an event. The inspector resolves the active event from stable actor identity and the diagnostic report stores a bounded event summary. Event state remains with the existing runtime; history persistence and network replication remain future work.

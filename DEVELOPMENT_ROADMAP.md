@@ -1,3 +1,7 @@
+## Ratlaw 3.15.67 — Live event context in NPC dialogue (partial)
+
+The existing dialogue context now follows active assigned presentation events. Continue extending context to the other existing dialogue channels with safe fallbacks and current runtime facts; schedule registration alone must not imply that an NPC is performing.
+
 ## Ratlaw 3.15.66 — Scheduled event activity evidence (partial)
 
 NPC diagnostics now connect existing assigned stage/presentation events to the bounded actor activity history. Keep the event runtime authoritative; continue with actual shift/routine execution and schedule reconciliation, not parallel event execution. Records remain session-local and do not satisfy persistence or multiplayer acceptance.

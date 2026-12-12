@@ -1,3 +1,7 @@
+## Dialogue context for active Keeper talks and music sets — 3.15.67 (partial)
+
+Conversation framing now identifies whether an assigned Keeper is leading an animal presentation or a Lantern Stage musician is playing a set, but only while the corresponding park event is actively running. Event completion naturally returns the speaker to the underlying routine/route/idle context. Other ambient, NPC-to-NPC, phone and broader scheduled dialogue channels remain incomplete.
+
 ## Scheduled presentation activity history — 3.15.66 (partial)
 
 Keeper and Lantern Stage NPCs now record start, completion and interruption of their assigned event activity in the existing bounded session history. The inspector and privacy-limited diagnostic export expose current presentation state. History remains local and ephemeral; it does not implement saved NPC memory, social propagation or complete schedules.

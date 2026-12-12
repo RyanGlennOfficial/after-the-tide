@@ -19,12 +19,13 @@ function textOrEmpty(value, maximum = 120) {
 }
 
 /** Describe what an NPC is doing without assuming a future venue or naming an undiscovered destination. */
-export function describeNpcActivity({ activityState = 'idle', task = '', role = 'Visitor', venueName = '', serviceName = '', presentation = false, handler = false, hasRoute = false } = {}) {
+export function describeNpcActivity({ activityId = '', activityState = 'idle', task = '', role = 'Visitor', venueName = '', serviceName = '', presentation = false, handler = false, hasRoute = false } = {}) {
   const venue = textOrEmpty(venueName);
   const service = textOrEmpty(serviceName);
   const normalizedRole = textOrEmpty(role, 60) || 'Visitor';
   const normalizedTask = textOrEmpty(task, 60).toLowerCase();
 
+  if (activityState === 'presenting') return activityId === 'performance.live-music' ? 'playing a scheduled music set' : activityId === 'animal.education.presentation' ? 'leading an animal presentation' : 'taking part in a scheduled presentation';
   if (activityState === 'travel') return 'making my way between park activities';
   if (activityState === 'working') return ACTIVITY_BY_TASK[normalizedTask] || (venue ? `working at ${venue}` : 'working through my routine');
   if (service) return `helping visitors at ${service}`;

@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.67: Reflect live presentations in NPC conversations (partial)
+
+NPC dialogue context now resolves whether the speaker is assigned to a currently active Keeper presentation or Lantern Stage performance. Conversation framing describes that live activity, with distinct wording for animal talks and music sets; once the event ends, the existing routine, route or idle context resumes. Event state is read from the existing runtime, so schedules alone never make an NPC claim to be presenting.
+
+Validation: implementation smoke suites and browser gameplay were not run for this slice. `git diff --check` is the only validation run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.66: Record scheduled NPC presentation activity (partial)
 
 The bounded NPC activity history now records when assigned Keepers and Lantern Stage musicians begin, complete, or have an active event interrupted by a day/reset transition. The DEVMENU shows the selected NPC's active scheduled event, classifies presenters under a dedicated activity filter, and includes that event in the privacy-limited diagnostic report. History remains in-memory and local to each client; park events continue to own presentation execution and multiplayer event state.
