@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.69: Make test-session gallery limits visible (partial)
+
+The photo gallery now labels memory-only DEVMENU behavior. Saved-photo deletion and research submission controls are visibly disabled while the session is active; gallery edits and new captures are identified as temporary. The existing runtime guards remain in place as a second protection layer.
+
+Validation: `git diff --check` and inline-module syntax validation passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.68: Protect the saved photo gallery in DEVMENU (partial)
 
 The DEVMENU memory-only session now blocks deleting photos from the player's regular IndexedDB gallery. The gallery stays readable during inspection, while photo capture, reward submission, persistent saving and deletion remain unable to write normal player progress. This closes a path that bypassed the existing save/photo-storage guards.

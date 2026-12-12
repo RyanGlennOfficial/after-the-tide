@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Gallery controls in memory-only tests — Ratlaw 3.15.69 (partial)
+
+The photo gallery identifies that test-session edits and captures are temporary, and visibly disables saved-photo deletion and research reward submission. The function-level persistence guards remain active as defense in depth. Gallery state is not yet cloned to a separate test namespace.
+
 ## Saved photo gallery protection — Ratlaw 3.15.68 (partial)
 
 In the local memory-only session, the normal photo gallery can be inspected but cannot be deleted. The deletion guard runs before changing the in-memory list, clearing photo-linked settings or opening an IndexedDB write transaction. It complements the existing blocked photo capture/storage, reward submission, normal save and shared-room writes. Photo library cloning into a separate temporary test namespace and full normal-save isolation acceptance remain open.
