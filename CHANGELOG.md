@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.53: Registry-backed routine targets (partial)
+
+Flexible visitor routines now resolve their venue movement targets from a shared district target registry at planning time instead of copied per-actor target lists. District content registers each venue/handler and concrete target once; every eligible route-based visitor in that district can consider it on its next planning window. Removed the previous four-visitor cap and allow a single runnable target. Existing routines are preserved, and targets must match registered venue/activity/region IDs. This is district-local: NPC transfers and cross-district movement remain open.
+
+Validation: 27 repository smoke suites, embedded-module syntax and whitespace checks pass. Live deployment and WebGL gameplay are pending.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.52: Shared role-based schedule templates (partial)
 
 The weekly schedule registry now supports shared role templates that resolve for multiple NPCs, with stable actor-specific occurrence IDs. Authored per-actor schedules override a template; edited templates update all matched actors; ambiguous role matches are rejected. The Lantern Trio's Saturday jazz and Sunday brunch windows now live in one shared template rather than three copied weekly schedules. This is a reusable authoring foundation, not automatic complete schedules for every NPC or district.

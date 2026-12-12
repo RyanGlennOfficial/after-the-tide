@@ -1,3 +1,7 @@
+## District-scoped dynamic activity targets — 3.15.53 (partial)
+
+Each runnable venue can register one stable movement target with its district. Existing eligible visitor planners look up those targets dynamically on the next normal planning boundary; adding a target does not require editing each visitor. A new district still needs its geometry, routes, venues, handlers and actor presence integration registered. Cross-district NPC travel and dynamic expansion while a session is already running remain open.
+
 ## Shared weekly schedule templates — 3.15.52 (partial)
 
 Stable role-based schedule templates separate recurring weekly intent from individual actor identity. Multiple actors can inherit the same template; explicit hard commitments can override it. Activity IDs remain semantic, so venue availability is checked at runtime and missing optional content can remain dormant. New districts still register their actual regions, routes, venues and handlers. The current Lantern performer template names a fixed venue; dynamically selecting later venues for existing schedules, flexible cross-district execution and full life schedules remain open. Role templates are an authoring foundation, not complete schedule automation.

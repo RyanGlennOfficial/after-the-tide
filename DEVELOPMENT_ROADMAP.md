@@ -1,3 +1,7 @@
+## Ratlaw 3.15.53 — Shared district routine targets (partial)
+
+Flexible visitor routines resolve movement targets through a shared venue-target registry keyed by region and stable venue ID. District builders register target geometry once; all eligible route-based visitors in that district use the registry on their next deterministic planner window. The prior four-visitor cap and two-target minimum are removed. Target validation requires a matching registered venue, activity and region. Cross-district actor transfer, dynamic newly built districts at runtime and staff/performer schedule execution remain open.
+
 ## Ratlaw 3.15.52 — Shared role-based schedule templates (partial)
 
 The weekly schedule service now resolves shared immutable templates by stable role ID, preserves explicit per-actor override priority, supports live template replacement/removal, and rejects ambiguous matches. The existing Lantern Trio's Saturday/Sunday commitments now share one role template. This begins reusable schedule authoring; full generated routines, schedule execution for every NPC, daily needs and automatic population in new districts remain open.

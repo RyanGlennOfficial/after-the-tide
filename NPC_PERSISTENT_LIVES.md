@@ -1,3 +1,7 @@
+## Registry-backed visitor activities — 3.15.53 (partial)
+
+Eligible route-based visitors now resolve leisure targets from a shared district registry rather than carrying independent copied target arrays. New venue targets become available to visitors already planned in that district on a later decision window. This removes an arbitrary four-visitor ceiling, preserves actors with existing routines, and keeps selection deterministic. It does not yet give staff full shifts, make NPCs travel between districts or complete persistent lives.
+
 ## Shared schedule template foundation — 3.15.52 (partial)
 
 The existing weekly schedule registry now supports stable role templates that multiple actors can share. The Lantern Trio's recurring Saturday and Sunday stage commitments are defined once; unique actor schedules still take precedence. This does not mean every NPC has an implemented daily life yet. Generic visitor, staff, performer and rare-event routines still need their role templates and executable activity integrations; new districts must register content once so compatible schedules can discover it.

@@ -1,3 +1,7 @@
+## Shared visitor activity targets — Ratlaw 3.15.53 (partial)
+
+The visitor planner now queries a region-scoped movement-target registry at each decision window. District content registers a concrete target once; eligible route-based visitors in that district can reuse it without copying the target into each actor's routine. New target registration takes effect on later planning windows and remains bounded by venue, activity, region, equipment, handler and route eligibility. This does not implement inter-district movement or all-NPC schedules.
+
 ## Role-based weekly schedule templates — Ratlaw 3.15.52 (partial)
 
 NPC schedules can now be authored once for a stable schedule role and resolved for all matching actors. Per-actor authored entries override the shared pattern; replacement updates all template users; ambiguous role matches are rejected. The Lantern Trio demonstrates the shared pattern. This is a schedule authoring service only: broad schedule execution, recurring life needs, transient/rare-event lifecycles and all-district population coverage remain future work.
