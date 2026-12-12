@@ -1,3 +1,7 @@
+## Ratlaw 3.15.54 — Late-bound visitor routine enrollment (partial)
+
+Routine enrollment now runs alongside the existing activity planner. Visitors already present before a compatible target is registered, and visitors created later, can join automatically when they have a route and no conflicting job, seat or routine. Enrollment is idempotent because only unassigned eligible actors are selected. This makes activity registration extensible inside the built regions; runtime district streaming, cross-region movement, non-visitor schedules and full NPC lives remain open.
+
 ## Ratlaw 3.15.53 — Shared district routine targets (partial)
 
 Flexible visitor routines resolve movement targets through a shared venue-target registry keyed by region and stable venue ID. District builders register target geometry once; all eligible route-based visitors in that district use the registry on their next deterministic planner window. The prior four-visitor cap and two-target minimum are removed. Target validation requires a matching registered venue, activity and region. Cross-district actor transfer, dynamic newly built districts at runtime and staff/performer schedule execution remain open.

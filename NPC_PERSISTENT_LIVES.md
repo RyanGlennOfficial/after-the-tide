@@ -1,3 +1,7 @@
+## Late-bound visitor routine enrollment — 3.15.54 (partial)
+
+Eligible route-based visitors can now join the shared routine planner after their local target becomes available, including actors created after the first world build. Existing work, seating and routines take precedence. This provides a reusable enrollment hook inside built districts, not arrivals/departures, cross-district life continuity, sleep/meals, or all-NPC schedules.
+
 ## Registry-backed visitor activities — 3.15.53 (partial)
 
 Eligible route-based visitors now resolve leisure targets from a shared district registry rather than carrying independent copied target arrays. New venue targets become available to visitors already planned in that district on a later decision window. This removes an arbitrary four-visitor ceiling, preserves actors with existing routines, and keeps selection deterministic. It does not yet give staff full shifts, make NPCs travel between districts or complete persistent lives.

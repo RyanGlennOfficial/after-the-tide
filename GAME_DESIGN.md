@@ -1,3 +1,7 @@
+## Late-bound visitor activity enrollment — Ratlaw 3.15.54 (partial)
+
+The shared routine tick now finds eligible route-based visitors who have no conflicting job, seat or routine and enrolls them once their district exposes at least one registered movement target. The same rule covers visitor actors created after initial park construction. Routine actors query the shared target registry directly instead of receiving copies of every target. This does not spawn visitors into unbuilt districts, move NPCs between districts, or provide complete schedules.
+
 ## Shared visitor activity targets — Ratlaw 3.15.53 (partial)
 
 The visitor planner now queries a region-scoped movement-target registry at each decision window. District content registers a concrete target once; eligible route-based visitors in that district can reuse it without copying the target into each actor's routine. New target registration takes effect on later planning windows and remains bounded by venue, activity, region, equipment, handler and route eligibility. This does not implement inter-district movement or all-NPC schedules.

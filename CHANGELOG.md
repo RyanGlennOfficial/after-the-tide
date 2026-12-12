@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.54: Late-bound visitor routine enrollment
+
+The runtime now rechecks eligible route-based visitors against the shared district target registry. A compatible target added after initial park construction can enroll already-present visitors; later-created visitors can join too. Newly enrolled actors use the planner's shared target lookup and do not receive copied target arrays. Existing jobs, seats, and routines are preserved. This covers activity targets in already-built districts; it does not create districts or enable cross-district movement.
+
+Validation: 28 repository smoke suites, embedded-module syntax and whitespace checks pass. Live deployment and WebGL gameplay are pending.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.53: Registry-backed routine targets (partial)
 
 Flexible visitor routines now resolve their venue movement targets from a shared district target registry at planning time instead of copied per-actor target lists. District content registers each venue/handler and concrete target once; every eligible route-based visitor in that district can consider it on its next planning window. Removed the previous four-visitor cap and allow a single runnable target. Existing routines are preserved, and targets must match registered venue/activity/region IDs. This is district-local: NPC transfers and cross-district movement remain open.
