@@ -1,3 +1,7 @@
+## Shared Visitor schedule execution — Ratlaw 3.15.58 (partial)
+
+Regular Visitor actors receive the shared `role.visitor.general-leisure` template from the existing actor-creation path. Its flexible daily window gates new local leisure routine plans from 9:00 AM to 6:00 PM; during the window, the existing weighted planner still selects only runnable activities and targets in the actor's current built district. Per-character schedule overrides remain possible through the schedule registry. This is a reusable visitor schedule slice, not all-NPC daily-life, staff shifts, transit, or cross-district execution.
+
 ## Selected NPC diagnostic export — Ratlaw 3.15.57 (partial)
 
 The local developer session can download a JSON record for its selected NPC, including stable ID, role/personality, location, routine state, activity profile, weekly schedule projection, reservation and bounded routine history. The exporter omits player-specific relationship and dialogue-context data, validates stable identifiers and remains outside persistent saves. Other diagnostic and co-op reporting requirements remain.

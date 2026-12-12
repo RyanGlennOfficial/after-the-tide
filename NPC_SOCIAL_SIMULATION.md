@@ -1,3 +1,7 @@
+## Shared Visitor schedule execution — Ratlaw 3.15.58 (partial)
+
+The shared weekly schedule service now affects one runtime path: regular Visitor actors inherit a flexible daily local-leisure window, and their existing activity planner runs only during that window. Role matching supplies the same template to existing and later-created Visitors; unique actor schedules can still override it. This does not implement social conversations, staff/performer schedules, arrivals/departures or cross-region routes.
+
 # NPC Social Simulation — Ratlaw
 
 Owner direction, December 10, 2026 (local date). Read with GAME_DESIGN.md, CURRENT_OWNER_PRIORITIES.md, DEVELOPMENT_TRACKER.md, LIVING_WORLD_EXPANSION.md, WORLD_BIBLE.md, ENCOUNTER_REGISTER.md and NIGHTGLASS_AND_SEASONAL_REGISTER.md. No implementation is claimed.

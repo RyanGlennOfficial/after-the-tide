@@ -1,3 +1,7 @@
+## Ratlaw 3.15.58 — Visitor schedule execution (partial)
+
+The schedule registry now drives one actual behavior slice: actors created with the regular Visitor role inherit a single shared flexible daily leisure window, and the visitor activity routine planner only starts new local leisure during that window. The planner continues to choose among executable district targets using the actor's existing preference profile. This demonstrates role-level schedule reuse across existing and later-created Visitor actors without one schedule definition per actor. It does not cover staff shifts, transient/rare-event lifecycles, arrivals/departures, other daily needs, cross-district travel or unbuilt runtime geography.
+
 ## Ratlaw 3.15.57 — Privacy-limited NPC report export (partial)
 
 The selected-NPC inspector can download a structured JSON record containing current actor/routine state, location, interests, schedule projection, reservation and recent routine history. The report builder validates and bounds data, and omits player-specific relationships and dialogue context. Export is local and explicit; saving game progress is unaffected. Full diagnostic bundle, event log coverage and multiplayer evidence remain open.

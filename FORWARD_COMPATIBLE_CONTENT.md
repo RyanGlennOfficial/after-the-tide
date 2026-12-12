@@ -1,3 +1,7 @@
+## Role-based visitor schedule execution — Ratlaw 3.15.58 (partial)
+
+A reusable Visitor role template supplies a flexible daily local-leisure window, and the routine planner observes the active schedule before acting. The actor's stable personality weights and local registry-backed target set still determine the runnable activity. New actors using the regular Visitor role path inherit the same schedule without schedule copies. A future district still needs its geography, routes, venues, handlers and target registration, and this slice does not move NPCs between regions.
+
 ## Late-bound visitor enrollment — Ratlaw 3.15.54 (partial)
 
 A runtime reconciliation pass discovers eligible route-based visitors without routines and enrolls them when their current built district has a runnable registered target. That handles visitors created after initial world construction and actors who were waiting for content registration. The target registry remains the source of venue choices, so no per-actor list is copied. Future districts still require their geography, routes, activity handlers, target registration, and actor transfer/loading integration.

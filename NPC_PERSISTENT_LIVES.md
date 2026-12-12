@@ -1,3 +1,7 @@
+## Shared Visitor leisure window — 3.15.58 (partial)
+
+The regular Visitor role now inherits a shared daily 9:00 AM–6:00 PM flexible leisure window, and local routine planning checks that schedule before starting. The shared template applies to existing and later-created Visitor-role actors without per-actor copies. It does not implement their arrivals/departures, work shifts, meals, sleep, persistent off-duty lives, or cross-district travel.
+
 ## Late-bound visitor routine enrollment — 3.15.54 (partial)
 
 Eligible route-based visitors can now join the shared routine planner after their local target becomes available, including actors created after the first world build. Existing work, seating and routines take precedence. This provides a reusable enrollment hook inside built districts, not arrivals/departures, cross-district life continuity, sleep/meals, or all-NPC schedules.

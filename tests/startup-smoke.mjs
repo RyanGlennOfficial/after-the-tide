@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import {createSimulationClock} from '../simulation-clock.js';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may follow the complete HTML document');
-assert.ok(html.includes('Desktop Park · 3.15.57'),'the canonical playable page identifies the current release');
+assert.ok(html.includes('Desktop Park · 3.15.58'),'the canonical playable page identifies the current release');
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');
@@ -19,6 +19,10 @@ assert.ok(moduleCode.includes("import {selectRoutineEligibleVisitors} from './np
 assert.ok(moduleCode.includes("import {filterNpcRoster} from './npc-inspector-filter.js?v=3.15.55';"),'the live module imports reusable NPC roster filtering');
 assert.ok(moduleCode.includes("import {createNpcActivityHistory} from './npc-activity-history.js?v=3.15.56';"),'the live module imports bounded NPC routine history');
 assert.ok(moduleCode.includes("import {buildNpcDiagnosticRecord} from './npc-diagnostic-report.js?v=3.15.57';"),'the live module imports privacy-limited NPC reports');
+assert.ok(moduleCode.includes("import {resolveNpcScheduleWindow} from './npc-schedule-execution.js?v=3.15.58';"),'the live module executes registered schedule windows');
+assert.ok(moduleCode.includes("id:'template.schedule.visitor-general-leisure',roleIds:['role.visitor.general-leisure']"),'visitors share one daily leisure schedule template by role');
+assert.ok(moduleCode.includes("o.scheduleRoleIds=['role.visitor.general-leisure'];o.npcScheduleClass='regular'"),'new visitor actors inherit the shared role schedule automatically');
+assert.ok(moduleCode.includes('intent=resolveNpcScheduleWindow(inspected);if(!intent.active)'),'routine planning is gated by the actor’s active registered schedule window');
 assert.ok(html.includes('id="devNpcExport"')&&moduleCode.includes('devDownloadNpcReport'),'the DEVMENU provides a selected-NPC report download');
 assert.ok(moduleCode.includes('Recent routine history (this session, in memory):'),'the DEVMENU exposes the selected actor’s current-session history');
 assert.ok(moduleCode.includes("recordRoutineEvent(o,'activity-started')")&&moduleCode.includes("recordRoutineEvent(o,'activity-completed')"),'routine activity lifecycle events feed the live history');
@@ -99,7 +103,7 @@ assert.match(moduleCode,/function npcDialogueLine\(o,lineIndex,fallback\)/,'NPC 
 assert.match(moduleCode,/return frameNpcDialogueLine\(\{actorId:o\.identityId,lineIndex,daypart:context\.daypart,personality:context\.personality,activityState:context\.activityState/,'every unmatched existing NPC conversation gets a live context frame while authored candidates keep precedence');
 assert.match(moduleCode,/say=t=>\{let text=framedDialogue\.has\(t\)\?t:frameNpcDialogueLine/,'conversation replies, local guidance, social responses and quest speech use the same framing layer');
 assert.match(moduleCode,/worldGraph\.regions\(\)\.find\(region=>region\.access!=='secret'&&pos\.x>=region\.bounds\.minX/,'NPC dialogue resolves the present location through registered world regions, including later expansions');
-assert.match(moduleCode,/o\.personality=personality\(o\);people\.push\(o\)/,'NPC personality remains stable if later route systems move the actor');
+assert.match(moduleCode,/o\.personality=personality\(o\);if\(role==='Visitor'\)\{o\.scheduleRoleIds=\['role\.visitor\.general-leisure'\];o\.npcScheduleClass='regular'\}people\.push\(o\)/,'visitor role schedules are inherited while NPC personality stays attached to stable actor data');
 assert.match(moduleCode,/function npcDialogueContext\(o,overrides=\{\}\)/,'all dialogue channels share a current actor context');
 assert.match(moduleCode,/npcQuestDialogueLine\(o,'available',''\)/,'quest introductions use the shared dialogue resolver');
 assert.match(moduleCode,/npcQuestDialogueLine\(o,state,''\)/,'quest reminders use the shared dialogue resolver');
