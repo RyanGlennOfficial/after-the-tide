@@ -1,3 +1,7 @@
+## Selected NPC diagnostic export — Ratlaw 3.15.57 (partial)
+
+The local developer session can download a JSON record for its selected NPC, including stable ID, role/personality, location, routine state, activity profile, weekly schedule projection, reservation and bounded routine history. The exporter omits player-specific relationship and dialogue-context data, validates stable identifiers and remains outside persistent saves. Other diagnostic and co-op reporting requirements remain.
+
 ## DEVMENU routine event history — Ratlaw 3.15.56 (partial)
 
 The live inspector shows a bounded current-session history for the selected actor's routine lifecycle: enrollment, plan selection/idle, route and reservation failures, arrival, activity start/completion and recovery. Events carry the stable actor ID and relevant activity/venue/reason values. The history is intentionally in memory only and is not shared to co-op guests; broader NPC history is still a requirement.

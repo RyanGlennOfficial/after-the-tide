@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.57: Downloadable NPC diagnostics (partial)
+
+The DEVMENU can export a selected NPC report as JSON with stable identity, role/personality, current and home region, position/presence, current routine and planner status, activity preferences, schedule projection, reservation and bounded recent routine history. The report intentionally excludes player relationship and dialogue-context data. Downloading is an explicit local developer action; the report does not modify game saves.
+
+Validation: 31 repository smoke suites, embedded-module syntax and whitespace checks pass. Live deployment and WebGL interaction are pending.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.56: Bounded NPC routine history (partial)
 
 The shared routine lifecycle now records visitor/worker routine enrollment, planner outcomes, venue/route failures, reservations, arrival, activity start, completion and recovery in a bounded in-memory history keyed by stable NPC identity. The DEVMENU inspector displays the latest ten events for the selected actor, including relevant activity, venue and reason fields. This is diagnostic session data only; it is not saved or synchronized to co-op guests, and it does not log every movement frame or every NPC dialogue.

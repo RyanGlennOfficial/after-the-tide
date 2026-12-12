@@ -1,3 +1,7 @@
+## Ratlaw 3.15.57 — Privacy-limited NPC report export (partial)
+
+The selected-NPC inspector can download a structured JSON record containing current actor/routine state, location, interests, schedule projection, reservation and recent routine history. The report builder validates and bounds data, and omits player-specific relationships and dialogue context. Export is local and explicit; saving game progress is unaffected. Full diagnostic bundle, event log coverage and multiplayer evidence remain open.
+
 ## Ratlaw 3.15.56 — Bounded routine history (partial)
 
 Routine planning and execution now emit bounded, stable-identity events for enrollment, selected/idle plans, route and reservation failures, arrival, activity start/completion and recovery. The DEVMENU inspector shows the recent events for the selected NPC. History is memory-only, diagnostic rather than persistent world state, and currently not replicated to co-op guests. Dialogue, cross-district travel, all movement frames and broader schedule execution remain outside this slice.

@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import {createSimulationClock} from '../simulation-clock.js';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may follow the complete HTML document');
-assert.ok(html.includes('Desktop Park · 3.15.56'),'the canonical playable page identifies the current release');
+assert.ok(html.includes('Desktop Park · 3.15.57'),'the canonical playable page identifies the current release');
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');
@@ -18,6 +18,8 @@ assert.ok(moduleCode.includes("import {createActivityTargetRegistry} from './act
 assert.ok(moduleCode.includes("import {selectRoutineEligibleVisitors} from './npc-routine-enrollment.js?v=3.15.54';"),'the live module imports late-bound visitor enrollment');
 assert.ok(moduleCode.includes("import {filterNpcRoster} from './npc-inspector-filter.js?v=3.15.55';"),'the live module imports reusable NPC roster filtering');
 assert.ok(moduleCode.includes("import {createNpcActivityHistory} from './npc-activity-history.js?v=3.15.56';"),'the live module imports bounded NPC routine history');
+assert.ok(moduleCode.includes("import {buildNpcDiagnosticRecord} from './npc-diagnostic-report.js?v=3.15.57';"),'the live module imports privacy-limited NPC reports');
+assert.ok(html.includes('id="devNpcExport"')&&moduleCode.includes('devDownloadNpcReport'),'the DEVMENU provides a selected-NPC report download');
 assert.ok(moduleCode.includes('Recent routine history (this session, in memory):'),'the DEVMENU exposes the selected actor’s current-session history');
 assert.ok(moduleCode.includes("recordRoutineEvent(o,'activity-started')")&&moduleCode.includes("recordRoutineEvent(o,'activity-completed')"),'routine activity lifecycle events feed the live history');
 assert.ok(html.includes('id="devNpcRegionFilter"')&&html.includes('id="devNpcActivityFilter"')&&html.includes('id="devNpcPresenceFilter"'),'the DEVMENU exposes district, activity and presence filters');
