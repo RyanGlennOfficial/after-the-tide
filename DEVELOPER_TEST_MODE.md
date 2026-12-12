@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Composed event schedules — Ratlaw 3.15.73 (partial)
+
+Recurring cast commitments now merge with an actor's existing authored or role-template schedule instead of being omitted. Mixed records are labeled `mixed`; event-only records remain `event-projection`. Event projections report hard-time conflicts rather than overwriting existing commitments. The event runtime still controls presentation state.
+
 ## Schedule provenance in the inspector — Ratlaw 3.15.72 (partial)
 
 Actor schedules now expose their source: direct authored entry or recurring-event projection. Role-inherited schedules continue to show as templates. The inspector and diagnostic report present that field so users can tell how the schedule was supplied; it does not change schedule execution or claim full life coverage.

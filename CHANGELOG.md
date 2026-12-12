@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.73: Merge recurring events into existing NPC schedules (partial)
+
+Recurring event cast projections now compose with schedules an actor already inherits or owns instead of dropping event commitments whenever a schedule exists. The merged actor schedule preserves its prior entries and reports `mixed` provenance; actors whose schedule consists only of projected events remain `event-projection`. Hard-time collisions are returned as explicit conflict records and are not silently inserted. The event runtime remains authoritative, and projected schedules remain descriptive.
+
+Validation: JavaScript syntax checks and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.72: Show schedule provenance in NPC diagnostics (partial)
 
 The schedule registry now retains whether an actor-specific schedule was authored directly or projected from recurring event content. The DEVMENU inspector and privacy-limited NPC export already report the registry source, so event-derived cast schedules are now labeled `event-projection` instead of appearing as manually authored entries. Shared role schedules continue to identify as templates.

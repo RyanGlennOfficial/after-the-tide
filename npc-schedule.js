@@ -1,7 +1,7 @@
 const ID_PATTERN = /^[a-z0-9][a-z0-9._:-]*$/;
 const CLASSIFICATIONS = new Set(['regular', 'transient', 'rare-event']);
 const COMMITMENTS = new Set(['hard', 'flexible']);
-const SCHEDULE_SOURCES = new Set(['authored', 'event-projection']);
+const SCHEDULE_SOURCES = new Set(['authored', 'event-projection', 'mixed']);
 const MINUTES_PER_DAY = 1440;
 const MINUTES_PER_WEEK = 7 * MINUTES_PER_DAY;
 const MAX_ACTORS = 2048;

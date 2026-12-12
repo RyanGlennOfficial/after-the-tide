@@ -1,3 +1,7 @@
+## Ratlaw 3.15.73 — Compose event commitments with existing NPC schedules (partial)
+
+The recurring-event adapter now merges its event-derived entries into an actor's current schedule when one exists, including an inherited role template. It preserves prior entries, labels combined records `mixed`, deduplicates stable entry IDs and returns any hard-time conflicts as records instead of silently replacing a schedule. This composes schedule intent only; recurring event runtime remains authoritative. Next work should use the merge seam for more cast-bearing recurring events and build actual schedule execution/replanning incrementally. Full NPC lives and WebGL acceptance remain open.
+
 ## Ratlaw 3.15.72 — Expose schedule provenance to DEVMENU (partial)
 
 Concrete actor schedules now retain a validated provenance value, defaulting to `authored` and marking recurring-event projections as `event-projection`. The existing inspector and privacy-limited report show this source; shared role-inherited records continue to report `template`. This makes schedule automation observable without changing intent or execution behavior. JavaScript/diff checks pass; WebGL acceptance remains open.

@@ -1,4 +1,6 @@
 const DAY_COUNT = 7;
+const MINUTES_PER_DAY = 1440;
+const MINUTES_PER_WEEK = DAY_COUNT * MINUTES_PER_DAY;
 const ID_PATTERN = /^[a-z0-9][a-z0-9._:-]*$/;
 
 function stablePart(value) {
@@ -15,6 +17,19 @@ function eventOccurrences(event) {
   return Number.isInteger(event.minute) && event.minute >= 0 && event.minute < 1440 && Number.isFinite(event.duration) && event.duration > 0 ? days.map(day => ({ day, minute: event.minute, duration: event.duration })) : [];
 }
 
+function hardOverlap(a, b) {
+  if (a.commitment !== 'hard' || b.commitment !== 'hard') return false;
+  for (const day of a.days) for (const otherDay of b.days) {
+    const aStart = (day * MINUTES_PER_DAY + a.startMinute) % MINUTES_PER_WEEK;
+    const bStart = (otherDay * MINUTES_PER_DAY + b.startMinute) % MINUTES_PER_WEEK;
+    const aEnd = aStart + a.durationMinutes, bEnd = bStart + b.durationMinutes;
+    const aSegments = aEnd <= MINUTES_PER_WEEK ? [[aStart, aEnd]] : [[aStart, MINUTES_PER_WEEK], [0, aEnd - MINUTES_PER_WEEK]];
+    const bSegments = bEnd <= MINUTES_PER_WEEK ? [[bStart, bEnd]] : [[bStart, MINUTES_PER_WEEK], [0, bEnd - MINUTES_PER_WEEK]];
+    if (aSegments.some(([start, end]) => bSegments.some(([otherStart, otherEnd]) => start < otherEnd && otherStart < end))) return true;
+  }
+  return false;
+}
+
 /** Projects already-authored recurring events into inspectable NPC schedules. It never executes events. */
 export function registerNpcEventSchedules({ events, scheduleRegistry, activityId, role = null, gameMinutesPerRealSecond = 1 }) {
   if (!Array.isArray(events) || !scheduleRegistry || typeof scheduleRegistry.registerSchedule !== 'function') throw new TypeError('Events and a schedule registry are required');
@@ -22,6 +37,7 @@ export function registerNpcEventSchedules({ events, scheduleRegistry, activityId
   if (!Number.isFinite(gameMinutesPerRealSecond) || gameMinutesPerRealSecond <= 0) throw new TypeError('A positive park-minute scale is required');
 
   const byActor = new Map();
+  const actorProfiles = new Map();
   for (const event of events) {
     if (!event?.id) continue;
     const actors = Array.isArray(event.scheduleActors)
@@ -33,6 +49,7 @@ export function registerNpcEventSchedules({ events, scheduleRegistry, activityId
     if (!occurrences.length) continue;
     for (const actor of actors) {
       if (!actor?.identityId || (role && actor.role !== role)) continue;
+      if (!actorProfiles.has(actor.identityId)) actorProfiles.set(actor.identityId, { ...actor, id: actor.identityId });
       const actorEntries = byActor.get(actor.identityId) || [];
       for (const { day, minute, duration } of occurrences) actorEntries.push({
         id: `event.${stablePart(event.id)}.${day}.presentation`,
@@ -51,9 +68,26 @@ export function registerNpcEventSchedules({ events, scheduleRegistry, activityId
 
   const registered = [];
   for (const [actorId, entries] of byActor) {
-    if (scheduleRegistry.getSchedule({ id: actorId })) continue;
-    scheduleRegistry.registerSchedule(actorId, { classification: 'regular', source: 'event-projection', entries });
-    registered.push(Object.freeze({ actorId, entryCount: entries.length }));
+    const actor = actorProfiles.get(actorId) || { id: actorId };
+    const resolved = typeof scheduleRegistry.resolveSchedule === 'function' ? scheduleRegistry.resolveSchedule(actor) : { schedule: scheduleRegistry.getSchedule(actor), source: null };
+    const existing = resolved.schedule;
+    const occupied = new Set(existing?.entries.map(entry => entry.id) || []);
+    const candidateEntries = entries.filter(entry => !occupied.has(entry.id));
+    const accepted = [], conflicts = [];
+    for (const entry of candidateEntries) {
+      const overlap = (existing?.entries || []).concat(accepted).find(prior => hardOverlap(prior, entry));
+      if (overlap) conflicts.push(Object.freeze({ entryId: entry.id, conflictsWith: overlap.id, reason: 'hard-time-overlap' }));
+      else accepted.push(entry);
+    }
+    if (!accepted.length) {
+      registered.push(Object.freeze({ actorId, entryCount: 0, conflictCount: conflicts.length, conflicts: Object.freeze(conflicts) }));
+      continue;
+    }
+    const source = existing ? (resolved.source === 'event-projection' ? 'event-projection' : 'mixed') : 'event-projection';
+    const definition = { classification: existing?.classification || 'regular', source, entries: [...(existing?.entries || []), ...accepted] };
+    if (scheduleRegistry.getSchedule({ id: actorId })) scheduleRegistry.replaceSchedule(actorId, definition);
+    else scheduleRegistry.registerSchedule(actorId, definition);
+    registered.push(Object.freeze({ actorId, entryCount: accepted.length, conflictCount: conflicts.length, conflicts: Object.freeze(conflicts) }));
   }
   return Object.freeze(registered);
 }
