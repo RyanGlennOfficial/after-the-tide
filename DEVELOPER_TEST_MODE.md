@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Event-hold history follows the planning window — Ratlaw 3.15.76 (partial)
+
+Routine planning now exits immediately when its current deterministic planning window was already handled. This keeps an event-hold diagnostic to one record per window instead of duplicating it on every simulation update.
+
 ## Hard schedule commitments gate leisure planning — Ratlaw 3.15.75 (partial)
 
 When the visitor leisure planner encounters an active hard schedule entry, it records the commitment and does not create a competing activity plan during that planning window. It also checks live event cast membership, so a schedule-projection collision cannot enable leisure during a show. If an assigned presentation begins while the actor is traveling to or using a leisure venue, the routine releases its reservation, clears the leisure route, and records the interruption. Cast members pause ordinary patrol-route movement until the presentation ends. Event and work handlers remain responsible for carrying out the commitment.

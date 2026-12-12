@@ -1,3 +1,7 @@
+## Ratlaw 3.15.76 — Bound event-hold history to the planning window (partial)
+
+The schedule/routine planner now checks its stable planning-window ID before event or schedule inspection. The event-active guard no longer appends the same routine-history record on every tick during a show; at most one planning attempt is recorded per actor per leisure window. Movement, show state, reservation rules and event authority are unchanged. Full schedule execution, complete NPC lives and WebGL acceptance remain open.
+
 ## Ratlaw 3.15.75 — Let hard schedule commitments gate leisure planning (partial)
 
 The visitor routine planner now yields when the active highest-priority schedule window is a hard commitment and directly checks live event cast membership while a show is active. This keeps hard-time projection conflicts from re-enabling competing leisure. When an assigned show begins, the runtime releases any in-progress leisure reservation, stops the leisure route and pauses ordinary cast patrol movement; event execution remains authoritative. This does not yet interrupt every other activity type or provide general schedule execution, complete NPC lives or WebGL acceptance.
