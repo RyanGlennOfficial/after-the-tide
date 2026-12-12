@@ -66,6 +66,10 @@ The weekly schedule service now resolves shared immutable templates by stable ro
 
 A stable observation-scope contract now includes the player district and a followed NPC's district for full local simulation, plus adjacent districts for presentation. It is integrated with following, life updates, service cart updates, and wildlife/decor animation. This repairs the reported still scene when observing a character in an unvisited built district. It activates authored geography already present in the game and does not create districts or supply complete daily/weekly lives.
 
+## Ratlaw 3.15.70 — Restore intact gallery source in published build (partial)
+
+The canonical page was rebuilt from the intact 3.15.68 source, then the 3.15.69 temporary-gallery notice and disabled deletion/reward controls were reapplied. Existing photo capture, gallery browsing, field-lab submission and camera observation functions remain in the source. Syntax/diff checks pass; WebGL gameplay remains blocked in the available browser.
+
 ## Ratlaw 3.15.69 — Make temporary gallery actions clear in DEVMENU (partial)
 
 The photo gallery now tells the owner that edits and captures in a memory-only test session are temporary, and disables saved-photo deletion and research reward submission controls. Function-level guards remain authoritative. This improves the visible P0 testing boundary without implying a separate gallery namespace. Inline module and diff checks pass; WebGL/manual acceptance remains open.

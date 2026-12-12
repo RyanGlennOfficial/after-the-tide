@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Published source integrity repair — Ratlaw 3.15.70 (partial)
+
+The canonical page source was reconstructed from the intact 3.15.68 file and the 3.15.69 gallery UI changes, preserving prior gallery and camera functions. WebGL gameplay and action-level acceptance remain unverified.
+
 ## Gallery controls in memory-only tests — Ratlaw 3.15.69 (partial)
 
 The photo gallery identifies that test-session edits and captures are temporary, and visibly disables saved-photo deletion and research reward submission. The function-level persistence guards remain active as defense in depth. Gallery state is not yet cloned to a separate test namespace.

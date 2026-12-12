@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.70: Restore complete gallery source in the published build (partial)
+
+The published page has been rebuilt from the intact 3.15.68 source with the 3.15.69 test-session gallery controls reapplied. This preserves the existing camera, gallery, field-lab and photo-submission code while keeping test-session deletion and reward controls disabled. The source repair is not a substitute for WebGL gameplay acceptance.
+
+Validation: `git diff --check` and inline-module syntax validation passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.69: Make test-session gallery limits visible (partial)
 
 The photo gallery now labels memory-only DEVMENU behavior. Saved-photo deletion and research submission controls are visibly disabled while the session is active; gallery edits and new captures are identified as temporary. The existing runtime guards remain in place as a second protection layer.
