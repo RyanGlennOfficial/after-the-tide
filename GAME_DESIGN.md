@@ -1,3 +1,7 @@
+## DEVMENU routine event history — Ratlaw 3.15.56 (partial)
+
+The live inspector shows a bounded current-session history for the selected actor's routine lifecycle: enrollment, plan selection/idle, route and reservation failures, arrival, activity start/completion and recovery. Events carry the stable actor ID and relevant activity/venue/reason values. The history is intentionally in memory only and is not shared to co-op guests; broader NPC history is still a requirement.
+
 ## DEVMENU roster filtering — Ratlaw 3.15.55 (partial)
 
 The developer NPC inspector now filters the actual registered roster by search text, current built district, activity state and simulation presence. Matching counts update with the selection and existing stable-ID selection/follow remain intact. It is a read-only inspector improvement, not proof of behavior acceptance or a replacement for full schedule/activity diagnostics.

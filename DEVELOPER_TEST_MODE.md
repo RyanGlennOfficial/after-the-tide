@@ -2,6 +2,10 @@
 
 Owner directive, December 11, 2026 (local date). HIGH PRIORITY: implement a usable first slice immediately after any urgent startup repair, before further broad NPC behavior/content expansion. This is a permanent in-game testing facility for the owner, not a separate game or website, and not a replacement for automated tests or actual browser/two-client acceptance. Extend incrementally with each system and district. The requested time controls, NPC schedule inspection, follow camera and accelerated movement are first-slice priorities. All other proposed tools below are additive testing infrastructure; stage those that depend on future systems, never fake availability. Preserve the entire A–F roadmap and all previous requirements.
 
+## NPC routine event history — Ratlaw 3.15.56 (partial)
+
+The DEVMENU inspector now shows the latest ten in-memory routine events for the selected NPC. The current event sources include routine enrollment, planner selection/idle, route failure, reservation lifecycle, arrival, activity start/completion and recovery. This does not persist history or replicate it to multiplayer guests; full DEV-04 route history, event log and export requirements remain open.
+
 ## NPC roster filters — Ratlaw 3.15.55 (partial)
 
 The live inspector now filters the current registered NPC roster by district, routine/activity state and simulation presence, in addition to name, role and stable ID search. It reports matching counts and keeps selection when the actor remains in the filtered results. This does not provide event history/export, prove routine execution, load unbuilt geography, or satisfy full DEV-04 acceptance.

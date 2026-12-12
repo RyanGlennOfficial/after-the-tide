@@ -1,3 +1,7 @@
+## Ratlaw 3.15.56 — Bounded routine history (partial)
+
+Routine planning and execution now emit bounded, stable-identity events for enrollment, selected/idle plans, route and reservation failures, arrival, activity start/completion and recovery. The DEVMENU inspector shows the recent events for the selected NPC. History is memory-only, diagnostic rather than persistent world state, and currently not replicated to co-op guests. Dialogue, cross-district travel, all movement frames and broader schedule execution remain outside this slice.
+
 ## Ratlaw 3.15.55 — DEVMENU roster filtering (partial)
 
 The live NPC inspector adds district, activity-state and active-simulation-presence filters alongside name/role/ID search. Filter resolution is a bounded read-only helper over the current actor roster; selection and follow behavior remain on the same registered NPC. Schedule history, event logs, export, dynamic geography navigation and real-browser acceptance remain open.

@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.56: Bounded NPC routine history (partial)
+
+The shared routine lifecycle now records visitor/worker routine enrollment, planner outcomes, venue/route failures, reservations, arrival, activity start, completion and recovery in a bounded in-memory history keyed by stable NPC identity. The DEVMENU inspector displays the latest ten events for the selected actor, including relevant activity, venue and reason fields. This is diagnostic session data only; it is not saved or synchronized to co-op guests, and it does not log every movement frame or every NPC dialogue.
+
+Validation: 30 repository smoke suites, embedded-module syntax and whitespace checks pass. Live deployment and WebGL gameplay are pending.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.55: DEVMENU NPC roster filters (partial)
 
 The hidden test console can now filter registered NPCs by built district, current routine/activity state and simulation presence (player district, observed district or offscreen), as well as its existing name/role/ID search. Results show the matching count and preserve the selected actor when possible. Filtering is read-only and uses the live roster; it does not imply schedule execution or cross-district travel.
