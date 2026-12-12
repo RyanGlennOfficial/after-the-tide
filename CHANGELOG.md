@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.55: DEVMENU NPC roster filters (partial)
+
+The hidden test console can now filter registered NPCs by built district, current routine/activity state and simulation presence (player district, observed district or offscreen), as well as its existing name/role/ID search. Results show the matching count and preserve the selected actor when possible. Filtering is read-only and uses the live roster; it does not imply schedule execution or cross-district travel.
+
+Validation: 29 repository smoke suites, embedded-module syntax and whitespace checks pass. Live deployment and WebGL gameplay are pending.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.54: Late-bound visitor routine enrollment
 
 The runtime now rechecks eligible route-based visitors against the shared district target registry. A compatible target added after initial park construction can enroll already-present visitors; later-created visitors can join too. Newly enrolled actors use the planner's shared target lookup and do not receive copied target arrays. Existing jobs, seats, and routines are preserved. This covers activity targets in already-built districts; it does not create districts or enable cross-district movement.

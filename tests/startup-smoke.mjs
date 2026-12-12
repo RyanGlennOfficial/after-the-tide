@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import {createSimulationClock} from '../simulation-clock.js';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may follow the complete HTML document');
-assert.ok(html.includes('Desktop Park · 3.15.54'),'the canonical playable page identifies the current release');
+assert.ok(html.includes('Desktop Park · 3.15.55'),'the canonical playable page identifies the current release');
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');
@@ -16,6 +16,8 @@ assert.ok(moduleCode.includes("import {createObservedDistrictScope} from './obse
 assert.ok(moduleCode.includes("import {createNpcScheduleRegistry} from './npc-schedule.js?v=3.15.52';"),'the live module imports reusable role-based schedule templates');
 assert.ok(moduleCode.includes("import {createActivityTargetRegistry} from './activity-targets.js?v=3.15.53';"),'the live module imports shared venue-to-routine targets');
 assert.ok(moduleCode.includes("import {selectRoutineEligibleVisitors} from './npc-routine-enrollment.js?v=3.15.54';"),'the live module imports late-bound visitor enrollment');
+assert.ok(moduleCode.includes("import {filterNpcRoster} from './npc-inspector-filter.js?v=3.15.55';"),'the live module imports reusable NPC roster filtering');
+assert.ok(html.includes('id="devNpcRegionFilter"')&&html.includes('id="devNpcActivityFilter"')&&html.includes('id="devNpcPresenceFilter"'),'the DEVMENU exposes district, activity and presence filters');
 assert.ok(moduleCode.includes('function activityTargetsForActor(o){return activityTargets.forRegion(zones[o.zone]?.id||o.homeRegionId)'), 'flexible visitors resolve targets from the current district registry');
 assert.ok(moduleCode.includes(`registerRoutineVenue({id:venueId,name:e.name+' viewing point',regionId:v.id,activityId:'leisure.wildlife-watching',assetTag:'habitat-viewpoint',target:{districtIndex:i,task:'camera',point:p,face:[e.x,e.z]}})`), 'each venue binds one stable district target for reuse');
 assert.ok(moduleCode.includes("o.zone===i&&o.role==='Visitor'&&!o.job&&!o.seated&&!o.routine&&o.route.length"), 'the expanded visitor cohort preserves any actor with an existing routine');

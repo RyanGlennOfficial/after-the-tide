@@ -1,3 +1,7 @@
+## DEVMENU roster filtering — Ratlaw 3.15.55 (partial)
+
+The developer NPC inspector now filters the actual registered roster by search text, current built district, activity state and simulation presence. Matching counts update with the selection and existing stable-ID selection/follow remain intact. It is a read-only inspector improvement, not proof of behavior acceptance or a replacement for full schedule/activity diagnostics.
+
 ## Late-bound visitor activity enrollment — Ratlaw 3.15.54 (partial)
 
 The shared routine tick now finds eligible route-based visitors who have no conflicting job, seat or routine and enrolls them once their district exposes at least one registered movement target. The same rule covers visitor actors created after initial park construction. Routine actors query the shared target registry directly instead of receiving copies of every target. This does not spawn visitors into unbuilt districts, move NPCs between districts, or provide complete schedules.

@@ -1,3 +1,7 @@
+## Ratlaw 3.15.55 — DEVMENU roster filtering (partial)
+
+The live NPC inspector adds district, activity-state and active-simulation-presence filters alongside name/role/ID search. Filter resolution is a bounded read-only helper over the current actor roster; selection and follow behavior remain on the same registered NPC. Schedule history, event logs, export, dynamic geography navigation and real-browser acceptance remain open.
+
 ## Ratlaw 3.15.54 — Late-bound visitor routine enrollment (partial)
 
 Routine enrollment now runs alongside the existing activity planner. Visitors already present before a compatible target is registered, and visitors created later, can join automatically when they have a route and no conflicting job, seat or routine. Enrollment is idempotent because only unassigned eligible actors are selected. This makes activity registration extensible inside the built regions; runtime district streaming, cross-region movement, non-visitor schedules and full NPC lives remain open.
