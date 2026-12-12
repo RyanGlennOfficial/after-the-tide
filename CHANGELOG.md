@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.68: Protect the saved photo gallery in DEVMENU (partial)
+
+The DEVMENU memory-only session now blocks deleting photos from the player's regular IndexedDB gallery. The gallery stays readable during inspection, while photo capture, reward submission, persistent saving and deletion remain unable to write normal player progress. This closes a path that bypassed the existing save/photo-storage guards.
+
+Validation: `git diff --check` and inline-module syntax validation passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.67: Reflect live presentations in NPC conversations (partial)
 
 NPC dialogue context now resolves whether the speaker is assigned to a currently active Keeper presentation or Lantern Stage performance. Conversation framing describes that live activity, with distinct wording for animal talks and music sets; once the event ends, the existing routine, route or idle context resumes. Event state is read from the existing runtime, so schedules alone never make an NPC claim to be presenting.

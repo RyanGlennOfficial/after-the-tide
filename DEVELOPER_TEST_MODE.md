@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Saved photo gallery protection — Ratlaw 3.15.68 (partial)
+
+In the local memory-only session, the normal photo gallery can be inspected but cannot be deleted. The deletion guard runs before changing the in-memory list, clearing photo-linked settings or opening an IndexedDB write transaction. It complements the existing blocked photo capture/storage, reward submission, normal save and shared-room writes. Photo library cloning into a separate temporary test namespace and full normal-save isolation acceptance remain open.
+
 Owner directive, December 11, 2026 (local date). HIGH PRIORITY: implement a usable first slice immediately after any urgent startup repair, before further broad NPC behavior/content expansion. This is a permanent in-game testing facility for the owner, not a separate game or website, and not a replacement for automated tests or actual browser/two-client acceptance. Extend incrementally with each system and district. The requested time controls, NPC schedule inspection, follow camera and accelerated movement are first-slice priorities. All other proposed tools below are additive testing infrastructure; stage those that depend on future systems, never fake availability. Preserve the entire A–F roadmap and all previous requirements.
 
 ## Live event-aware dialogue context — Ratlaw 3.15.67 (partial)
