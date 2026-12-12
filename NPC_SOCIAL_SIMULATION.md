@@ -1,3 +1,7 @@
+## Event-derived Keeper schedule commitments — 3.15.65 (partial)
+
+The five existing Keeper encounter presentations and three exhibit talks now appear in each assigned Keeper's weekly schedule projection. A reusable post-build adapter reads the same event definitions and converts event duration to park-clock minutes, including weekly day variants. The existing event scheduler still executes presentations. This does not provide care rounds, social plans, breaks, meals, departures, or complete character lives.
+
 ## Weekly schedule diagnostics — Ratlaw 3.15.64 (partial)
 
 The selected-actor inspector now exposes the full current-week schedule projection. Its coverage summary clarifies that registration presence is not equivalent to a complete daily life; dialogue and social behavior coverage are unchanged.

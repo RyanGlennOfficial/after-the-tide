@@ -1,3 +1,7 @@
+## Keeper presentation schedules projected from events — 3.15.65 (partial)
+
+The existing recurring Keeper encounters and exhibit talks now project their weekday, start and event duration into the shared weekly NPC schedule registry, making those commitments visible in the inspector. The original event definitions remain authoritative and the existing event system still starts and animates each presentation. Future Keeper presentations are included by the same post-build projection. This is not a complete Keeper shift or daily life: animal care routines, breaks, meals, travel, handoffs and overnight states remain open.
+
 ## Full-week schedule projection in DEVMENU — 3.15.64 (partial)
 
 The inspector now shows all weekly occurrences for the selected actor, including day, time, duration, commitment and handler availability. The roster count is labeled as schedule registration coverage only; a registered schedule may still cover just one event and is not proof of a full persistent life.

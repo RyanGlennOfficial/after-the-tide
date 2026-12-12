@@ -1,3 +1,7 @@
+## Ratlaw 3.15.65 — Keeper presentation schedule projection (partial)
+
+Keeper presentation schedules are now derived after existing event content is built. Continue turning actual authored commitments and registered routines into reusable schedule inputs; keep event execution authoritative and do not treat a presentation-only schedule as a complete life. Full Keeper workdays, care rounds, meals, rest, travel, arrivals/departures and whole-roster life coverage remain open.
+
 ## Ratlaw 3.15.64 — Expose complete weekly schedule projections (partial)
 
 DEVMENU schedule details now include every occurrence in the current week, with its activity, time, duration, hard/flexible commitment and runnable state. The audit labels schedule presence separately from complete life coverage. This improves B3 schedule authoring/diagnostics without adding actor behaviors.

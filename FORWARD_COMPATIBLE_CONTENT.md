@@ -1,3 +1,7 @@
+## Event-derived NPC schedule inputs — Ratlaw 3.15.65 (partial)
+
+The reusable event-to-schedule adapter projects assigned Keeper event commitments after authored park events are built, including weekday-specific time and duration variants. Future Keeper presentation content participates by assigning the actor to its event definition; no individual schedule edit or second event runner is needed. Event execution remains with the existing park event runtime. The adapter does not cover non-event work or complete NPC lives.
+
 ## Full-week schedule inspection — Ratlaw 3.15.64 (partial)
 
 The developer inspector now serializes all current-week schedule occurrences for a selected actor, including runnable/fallback status and commitment details. Schedule-coverage counts are explicitly scoped to registration presence, not completeness of the actor's life or future content.

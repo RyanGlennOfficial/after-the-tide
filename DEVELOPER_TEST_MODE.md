@@ -2,6 +2,10 @@
 
 Owner directive, December 11, 2026 (local date). HIGH PRIORITY: implement a usable first slice immediately after any urgent startup repair, before further broad NPC behavior/content expansion. This is a permanent in-game testing facility for the owner, not a separate game or website, and not a replacement for automated tests or actual browser/two-client acceptance. Extend incrementally with each system and district. The requested time controls, NPC schedule inspection, follow camera and accelerated movement are first-slice priorities. All other proposed tools below are additive testing infrastructure; stage those that depend on future systems, never fake availability. Preserve the entire A–F roadmap and all previous requirements.
 
+## Keeper schedule projection — Ratlaw 3.15.65 (partial)
+
+The inspector's weekly schedule projection now includes assigned Keeper presentations derived from existing park event definitions. The current event system remains authoritative. This does not establish full Keeper lives or overall NPC schedule completeness, and browser verification remains open.
+
 ## Full-week schedule projection — Ratlaw 3.15.64 (partial)
 
 The inspector now shows every current-week occurrence, including day, time, duration, commitment, runnable status and any fallback/block reason. The coverage summary explicitly reports registered-schedule presence; it does not assert full daily-life completion.

@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.65: Project Keeper presentations into weekly schedules (partial)
+
+The five existing Keeper encounters and three exhibit talks now produce schedule entries directly from the same park-event definitions that drive them. Weekday-specific event variants and presentation durations are projected using park-clock time. The event runtime still owns presentation timing and animation; the schedule registry only describes and exposes those commitments. This does not add care rounds, feeding shifts, breaks, meals, travel, or complete Keeper lives.
+
+Validation: implementation smoke suites and browser gameplay were not run for this slice. `git diff --check` is the only validation run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.64: Show full weekly NPC schedule projections (partial)
 
 The DEVMENU now exposes all occurrences in the selected NPC's current week, including weekday, start, duration, commitment, runnable state and fallback/reason details, alongside today's entries and the next occurrence. The roster summary now says it counts actors with at least one registered schedule and explicitly distinguishes that from complete daily-life coverage.
