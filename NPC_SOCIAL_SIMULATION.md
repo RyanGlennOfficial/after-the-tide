@@ -1,3 +1,7 @@
+## Existing guide routes follow role schedules — Ratlaw 3.15.62 (partial)
+
+The shared role template now gates existing uncommitted Park guide route patrols during an 8:00 AM–5:00 PM shift, including coarse offscreen movement. The guide pauses in place after the shift and resumes the retained route at its next active window; quest and event audience routing is preserved. Other staff schedules and complete NPC lives remain open.
+
 ## Schedule coverage by actor role — Ratlaw 3.15.61 (partial)
 
 The NPC schedule audit now aggregates actor-level coverage by role and the DEVMENU surfaces the largest gaps. This keeps missing coverage visible as district and character populations grow. It is an authoring aid and does not claim every role has a schedule.

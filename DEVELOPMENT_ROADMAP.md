@@ -1,3 +1,7 @@
+## Ratlaw 3.15.62 — Gate existing Park guide patrols by schedule (partial)
+
+A shared `Park guide` role template now registers a daily 8:00 AM–5:00 PM guidance shift backed by the existing route-patrol behavior. Schedule eligibility is cached at park-minute precision. Existing job/quest routes, routine-owned movement and the Lantern Stage jazz audience remain eligible outside base patrol hours. Off-duty guides retain their current position and route index. This remains one role slice; other staff, needs, arrival/departure and full life cycles are open.
+
 ## Ratlaw 3.15.61 — Role-level schedule coverage diagnostics (partial)
 
 The schedule audit now aggregates its roster by NPC role, distinguishing scheduled actors, template inheritance and uncovered classifications. The DEVMENU displays the largest schedule gaps by role to guide the next shared-template additions. This adds coverage visibility only; it does not change which activities execute or claim that uncovered roles are scheduled.

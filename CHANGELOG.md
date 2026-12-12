@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.62: Schedule route-based patrols by role (partial)
+
+Park guide patrol routes now run within one shared 8:00 AM–5:00 PM work shift selected from the existing `Park guide` role. Existing uncommitted Visitor routes follow their 9:00 AM–6:00 PM leisure window. Quest routes, active routine travel, and the scheduled jazz audience keep priority. The schedule decision is cached to the current park minute for bounded per-actor cost.
+
+Validation: implementation smoke suites and browser gameplay were not run for this slice.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.61: Schedule coverage by NPC role (partial)
 
 The schedule audit now includes a role-by-role breakdown with scheduled, shared-template, and uncovered counts. DEVMENU shows the largest role gaps, helping prioritize new shared templates as the roster and park expand. Existing template matching and schedule execution are unchanged.

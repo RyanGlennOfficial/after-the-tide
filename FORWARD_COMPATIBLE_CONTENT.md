@@ -1,3 +1,7 @@
+## Scheduled Park guide patrol — Ratlaw 3.15.62 (partial)
+
+The existing Park guide route behavior now follows a shared role template and checks its runnable guidance handler during local and offscreen updates. This demonstrates role-scheduled use of an existing patrol; no placeholder venue or future activity is made runnable. Job and event routes preserve precedence.
+
 ## Schedule coverage by NPC role — Ratlaw 3.15.61 (partial)
 
 The schedule coverage audit now groups actors by role and highlights roles with missing templates or classifications. This gives the authoring workflow a roster-wide feedback loop while preserving latent future activities and safe runtime availability checks. No schedule is fabricated for an uncovered role.

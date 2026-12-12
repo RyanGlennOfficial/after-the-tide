@@ -1,3 +1,7 @@
+## Scheduled Park guide patrol — 3.15.62 (partial)
+
+The existing route patrol for `Park guide` actors runs during one shared daily work window and pauses outside it without relocating or resetting the route. Active job, quest, routine and event-audience routes retain priority. This does not model guide breaks, meals or departures.
+
 ## Role-level schedule coverage diagnostic — 3.15.61 (partial)
 
 The developer roster audit groups schedule status by the actor's existing role, including template coverage and roles still needing schedule authoring or classification. This is diagnostic support for adding templates in sensible groups; it does not automatically create runnable behavior for uncovered roles.

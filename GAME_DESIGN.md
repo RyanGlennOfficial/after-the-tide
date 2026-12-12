@@ -7369,3 +7369,7 @@ Existing routine-based visitors now receive a stable weekday/weekend leisure pre
 ## NPC schedule coverage by role — Ratlaw 3.15.61 (partial)
 
 The DEVMENU schedule audit now groups the current NPC roster by existing role labels and reports schedule-template coverage and unresolved classifications. The inspector surfaces the largest uncovered role groups to guide template authoring as the roster and districts grow. It does not assign schedules, create activities, or claim full NPC-life coverage; all existing NPC requirements remain in force.
+
+## Role-scheduled Park guide patrol — Ratlaw 3.15.62 (partial)
+
+Existing Park guide route patrols now observe one shared 8:00 AM–5:00 PM work window. Their position and route index persist across off-duty periods; active routine travel, quest routes and scheduled event audience paths retain priority. This is one role-based route slice, not a complete staff life schedule or departure simulation.
