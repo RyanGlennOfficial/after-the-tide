@@ -333,5 +333,5 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
     return Object.freeze({ complete: counts.scheduleRequired === 0 && counts.classificationRequired === 0 && counts.rareEventLifecycleUnverified === 0, revision, counts, byRole, actors: Object.freeze(actors) });
   }
 
-  return Object.freeze({ registerSchedule, replaceSchedule, removeSchedule, registerTemplate, replaceTemplate, removeTemplate, getTemplate: id => templates.get(id) || null, getSchedule, resolveSchedule, inspect, validate, auditCoverage, snapshot, templateSnapshot, count: () => schedules.size, templateCount: () => templates.size });
+  return Object.freeze({ registerSchedule, replaceSchedule, removeSchedule, registerTemplate, replaceTemplate, removeTemplate, getTemplate: id => templates.get(id) || null, getSchedule, resolveSchedule, inspect, validate, auditCoverage, snapshot, templateSnapshot, getRevision: () => revision, count: () => schedules.size, templateCount: () => templates.size });
 }

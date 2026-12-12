@@ -1,3 +1,7 @@
+## Live schedule eligibility updates — Ratlaw 3.15.63 (partial)
+
+The base-patrol schedule cache now follows the revisions of both schedule intent and activity-handler availability. A same-minute template change or newly enabled handler is reflected at the next update while ordinary frames avoid repeated schedule inspection. This is runtime plumbing only; NPC social coverage is unchanged.
+
 ## Existing guide routes follow role schedules — Ratlaw 3.15.62 (partial)
 
 The shared role template now gates existing uncommitted Park guide route patrols during an 8:00 AM–5:00 PM shift, including coarse offscreen movement. The guide pauses in place after the shift and resumes the retained route at its next active window; quest and event audience routing is preserved. Other staff schedules and complete NPC lives remain open.

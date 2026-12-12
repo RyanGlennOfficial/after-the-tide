@@ -1,3 +1,7 @@
+## Ratlaw 3.15.63 — Invalidate patrol schedule cache on registry revisions (partial)
+
+The route-patrol schedule cache now tracks schedule-registry and capability-handler revisions alongside park minute. Current-session role-template replacement and activity enable/disable changes are applied on the next simulation update without per-frame schedule inspection. This improves dynamic content activation; it does not add additional schedules or claim full NPC lives.
+
 ## Ratlaw 3.15.62 — Gate existing Park guide patrols by schedule (partial)
 
 A shared `Park guide` role template now registers a daily 8:00 AM–5:00 PM guidance shift backed by the existing route-patrol behavior. Schedule eligibility is cached at park-minute precision. Existing job/quest routes, routine-owned movement and the Lantern Stage jazz audience remain eligible outside base patrol hours. Off-duty guides retain their current position and route index. This remains one role slice; other staff, needs, arrival/departure and full life cycles are open.

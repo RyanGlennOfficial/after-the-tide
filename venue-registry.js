@@ -56,6 +56,7 @@ export function createVenueRegistry({ worldGraph } = {}) {
   const capabilities = new Map();
   const handlers = new Map();
   const venues = new Map();
+  let capabilityRevision = 0;
 
   function declareCapability(definition) {
     if (!definition || typeof definition !== 'object') throw new TypeError('A capability definition is required');
@@ -66,6 +67,7 @@ export function createVenueRegistry({ worldGraph } = {}) {
     const catalogRefs = Object.freeze([...new Set((definition.catalogRefs || []).map(String))].sort());
     const capability = Object.freeze({ id, name: definition.name.trim(), category, catalogRefs });
     capabilities.set(id, capability);
+    capabilityRevision++;
     return capability;
   }
 
@@ -85,6 +87,7 @@ export function createVenueRegistry({ worldGraph } = {}) {
       implementation: definition.implementation
     });
     handlers.set(id, handler);
+    capabilityRevision++;
     return handler;
   }
 
@@ -93,8 +96,10 @@ export function createVenueRegistry({ worldGraph } = {}) {
     if (typeof enabled !== 'boolean') throw new TypeError('Handler enabled flag must be boolean');
     const current = handlers.get(id);
     if (!current) throw new Error(`Activity handler is not registered: ${id}`);
+    if (current.enabled === enabled) return current;
     const next = Object.freeze({ ...current, enabled });
     handlers.set(id, next);
+    capabilityRevision++;
     return next;
   }
 
@@ -202,6 +207,7 @@ export function createVenueRegistry({ worldGraph } = {}) {
     setActivityHandlerEnabled,
     getActivityHandler,
     isCapabilityRunnable,
+    getCapabilityRevision: () => capabilityRevision,
     validateActorProfile,
     registerVenue,
     getVenue,

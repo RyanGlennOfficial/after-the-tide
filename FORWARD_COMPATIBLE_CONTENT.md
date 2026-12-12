@@ -1,3 +1,7 @@
+## Live schedule cache invalidation — Ratlaw 3.15.63 (partial)
+
+Route schedule eligibility now tracks schedule-template and runnable-capability revisions. Adding, replacing, or removing schedule content, and registering/enabling/disabling activity handlers, refreshes the patrol decision on the next update. The schedule inspection itself remains skipped until the park minute or relevant registry revision changes, preserving a cheap live-content path.
+
 ## Scheduled Park guide patrol — Ratlaw 3.15.62 (partial)
 
 The existing Park guide route behavior now follows a shared role template and checks its runnable guidance handler during local and offscreen updates. This demonstrates role-scheduled use of an existing patrol; no placeholder venue or future activity is made runnable. Job and event routes preserve precedence.

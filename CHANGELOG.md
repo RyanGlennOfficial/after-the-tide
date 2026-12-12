@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.63: Invalidate patrol schedules on live registry changes (partial)
+
+The cached route-patrol schedule decision now keys off both park minute and the live schedule/capability revisions. Replacing/removing a role schedule or registering/enabling/disabling its activity handler takes effect on the next simulation update, even within the same minute. The revision reads are constant-time; schedule inspection remains cached between changes.
+
+Validation: implementation smoke suites and browser gameplay were not run for this slice. `git diff --check` is the only validation run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.62: Schedule route-based patrols by role (partial)
 
 Park guide patrol routes now run within one shared 8:00 AM–5:00 PM work shift selected from the existing `Park guide` role. Existing uncommitted Visitor routes follow their 9:00 AM–6:00 PM leisure window. Quest routes, active routine travel, and the scheduled jazz audience keep priority. The schedule decision is cached to the current park minute for bounded per-actor cost.

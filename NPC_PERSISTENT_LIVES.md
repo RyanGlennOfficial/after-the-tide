@@ -1,3 +1,7 @@
+## Revision-aware patrol schedule cache — 3.15.63 (partial)
+
+Patrol eligibility is cached per actor and park minute but invalidated when schedule definitions or runnable capability/handler state changes. This lets a currently loaded NPC respond to in-session schedule edits and late activity activation without waiting for a minute boundary. It does not provide additional role schedules or a full daily life.
+
 ## Scheduled Park guide patrol — 3.15.62 (partial)
 
 The existing route patrol for `Park guide` actors runs during one shared daily work window and pauses outside it without relocating or resetting the route. Active job, quest, routine and event-audience routes retain priority. This does not model guide breaks, meals or departures.

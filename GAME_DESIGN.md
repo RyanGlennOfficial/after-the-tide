@@ -7373,3 +7373,8 @@ The DEVMENU schedule audit now groups the current NPC roster by existing role la
 ## Role-scheduled Park guide patrol — Ratlaw 3.15.62 (partial)
 
 Existing Park guide route patrols now observe one shared 8:00 AM–5:00 PM work window. Their position and route index persist across off-duty periods; active routine travel, quest routes and scheduled event audience paths retain priority. This is one role-based route slice, not a complete staff life schedule or departure simulation.
+
+
+## Revision-aware patrol schedule cache — Ratlaw 3.15.63 (partial)
+
+Route-patrol eligibility is cached by park minute and invalidated by schedule-registry or activity-handler revisions. In-session schedule edits and runnable-content activation therefore apply on the next simulation update while normal frames avoid full schedule inspection. This adds no new NPC schedule or life activity.
