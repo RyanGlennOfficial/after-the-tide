@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Hard schedule commitments gate leisure planning — Ratlaw 3.15.75 (partial)
+
+When the visitor leisure planner encounters an active hard schedule entry, it records the commitment and does not create a competing activity plan during that planning window. It also checks live event cast membership, so a schedule-projection collision cannot enable leisure during a show. If an assigned presentation begins while the actor is traveling to or using a leisure venue, the routine releases its reservation, clears the leisure route, and records the interruption. Cast members pause ordinary patrol-route movement until the presentation ends. Event and work handlers remain responsible for carrying out the commitment.
+
 ## Active schedule priority — Ratlaw 3.15.74 (partial)
 
 If schedule windows overlap, the current intent now resolves to the highest-priority active entry, with the latest start time breaking ties. Weekly rows stay in chronological order. A priority-100 recurring performance therefore appears as the current commitment during its slot even if it overlaps a visitor's broad flexible leisure window.

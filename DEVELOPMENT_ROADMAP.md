@@ -1,3 +1,7 @@
+## Ratlaw 3.15.75 — Let hard schedule commitments gate leisure planning (partial)
+
+The visitor routine planner now yields when the active highest-priority schedule window is a hard commitment and directly checks live event cast membership while a show is active. This keeps hard-time projection conflicts from re-enabling competing leisure. When an assigned show begins, the runtime releases any in-progress leisure reservation, stops the leisure route and pauses ordinary cast patrol movement; event execution remains authoritative. This does not yet interrupt every other activity type or provide general schedule execution, complete NPC lives or WebGL acceptance.
+
 ## Ratlaw 3.15.74 — Resolve simultaneous schedule windows by priority (partial)
 
 The current schedule intent is now selected from overlapping active windows by descending entry priority, then latest start and stable ID. The weekly agenda remains chronological. This allows specific event commitments to override flexible background windows in inspection and schedule-window gating, while hard-time conflicts between hard commitments continue to be rejected by the registry. Full routine execution, complete NPC lives and WebGL acceptance remain open.

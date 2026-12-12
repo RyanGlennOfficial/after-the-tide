@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.75: Keep hard commitments from launching flexible leisure (partial)
+
+The visitor leisure planner now yields when the selected current schedule entry is a hard commitment and checks live cast membership while a show is active. Thus a hard-time collision in the descriptive schedule cannot re-enable leisure during the actual event. When a presentation begins, an in-progress visitor leisure route or reservation is interrupted and released, and cast members stop following ordinary patrol routes during the show. The event/runtime handler remains responsible for executing the commitment; the schedule registry is not an event runner.
+
+Validation: JavaScript syntax checks and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.74: Resolve active NPC schedule by priority (partial)
 
 When schedule windows overlap, the current-window resolver now selects the highest-priority active commitment, using the most recently started window as a tie-breaker. This lets a specific scheduled performance take precedence over a broad flexible visitor/leisure window while leaving the weekly agenda chronological. It also improves routine gating for any future priority-based schedule layers.
