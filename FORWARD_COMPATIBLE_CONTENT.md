@@ -1,3 +1,7 @@
+## Shared weekly schedule templates — 3.15.52 (partial)
+
+Stable role-based schedule templates separate recurring weekly intent from individual actor identity. Multiple actors can inherit the same template; explicit hard commitments can override it. Activity IDs remain semantic, so venue availability is checked at runtime and missing optional content can remain dormant. New districts still register their actual regions, routes, venues and handlers. The current Lantern performer template names a fixed venue; dynamically selecting later venues for existing schedules, flexible cross-district execution and full life schedules remain open. Role templates are an authoring foundation, not complete schedule automation.
+
 ## Observed-district simulation scope — 3.15.51 (partial)
 
 The observer scope is a reusable district contract: active simulation includes the player's current district plus the followed actor's district, while presentation visibility includes neighboring districts around both. Existing scene groups remain the content source; preference, schedule and population contracts are unchanged. This supplies a testable foundation for future streaming geography without claiming generated/unbuilt districts are implemented.

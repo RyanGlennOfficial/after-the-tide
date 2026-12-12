@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.52: Shared role-based schedule templates (partial)
+
+The weekly schedule registry now supports shared role templates that resolve for multiple NPCs, with stable actor-specific occurrence IDs. Authored per-actor schedules override a template; edited templates update all matched actors; ambiguous role matches are rejected. The Lantern Trio's Saturday jazz and Sunday brunch windows now live in one shared template rather than three copied weekly schedules. This is a reusable authoring foundation, not automatic complete schedules for every NPC or district.
+
+Validation: all 26 repository smoke suites, embedded-module syntax validation, and whitespace checks pass. Live version confirmation is pending after publish; in-world schedule execution remains unverified because this environment cannot create WebGL.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.51: Load the observed district for live simulation (partial)
 
 Following an NPC in a district the player has not visited now activates that district in the observation scope. The followed NPC and the rest of that district use the existing normal-rate NPC life simulation; service carts update in both the player's and observed districts, and wildlife/decor animate in the visible district neighborhoods. The player stays in place. This activates the existing built scene; it does not add runtime-generated geography, full NPC schedules or multiplayer authority.

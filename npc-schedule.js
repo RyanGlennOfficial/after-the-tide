@@ -5,6 +5,8 @@ const MINUTES_PER_DAY = 1440;
 const MINUTES_PER_WEEK = 7 * MINUTES_PER_DAY;
 const MAX_ACTORS = 2048;
 const MAX_ENTRIES = 256;
+const MAX_TEMPLATES = 128;
+const MAX_ROLES_PER_TEMPLATE = 32;
 
 function stableId(value, label) {
   if (typeof value !== 'string' || !ID_PATTERN.test(value)) throw new TypeError(`${label} must be a stable lowercase ID`);
@@ -94,7 +96,82 @@ function assessRunnable(entry, isRunnable) {
 export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
   if (!Number.isInteger(maxActors) || maxActors < 1 || maxActors > MAX_ACTORS) throw new TypeError(`maxActors must be an integer from 1 through ${MAX_ACTORS}`);
   const schedules = new Map();
+  const templates = new Map();
+  const templateRoles = new Map();
   let revision = 0;
+
+  function normalizeTemplate(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('An NPC schedule template is required');
+    const templateId = stableId(value.id, 'Schedule template ID');
+    if (!Array.isArray(value.roleIds) || !value.roleIds.length) throw new TypeError('Schedule templates need one or more stable role IDs');
+    if (value.roleIds.length > MAX_ROLES_PER_TEMPLATE) throw new TypeError(`Schedule templates support at most ${MAX_ROLES_PER_TEMPLATE} role IDs`);
+    const roleIds = [...new Set(value.roleIds.map(roleId => stableId(roleId, 'Schedule role ID')))].sort();
+    const definition = normalizeDefinition(templateId, value);
+    return Object.freeze({ id: templateId, roleIds: Object.freeze(roleIds), classification: definition.classification, entries: definition.entries });
+  }
+
+  function registerTemplate(value) {
+    const template = normalizeTemplate(value);
+    if (templates.has(template.id)) throw new Error(`A schedule template is already registered for ${template.id}`);
+    if (templates.size >= MAX_TEMPLATES) throw new RangeError('NPC schedule template registry is full');
+    for (const roleId of template.roleIds) if (templateRoles.has(roleId)) throw new Error(`A schedule template already owns role ${roleId}`);
+    templates.set(template.id, template);
+    for (const roleId of template.roleIds) templateRoles.set(roleId, template.id);
+    revision++;
+    return template;
+  }
+
+  function replaceTemplate(templateValue, value) {
+    const templateId = stableId(templateValue, 'Schedule template ID');
+    const current = templates.get(templateId);
+    if (!current) throw new Error(`No schedule template is registered for ${templateId}`);
+    const template = normalizeTemplate({ ...value, id: templateId });
+    for (const roleId of template.roleIds) {
+      const owner = templateRoles.get(roleId);
+      if (owner && owner !== templateId) throw new Error(`A schedule template already owns role ${roleId}`);
+    }
+    for (const roleId of current.roleIds) if (!template.roleIds.includes(roleId)) templateRoles.delete(roleId);
+    templates.set(templateId, template);
+    for (const roleId of template.roleIds) templateRoles.set(roleId, templateId);
+    revision++;
+    return template;
+  }
+
+  function removeTemplate(value) {
+    const templateId = stableId(value, 'Schedule template ID');
+    const template = templates.get(templateId);
+    if (!template) return false;
+    templates.delete(templateId);
+    for (const roleId of template.roleIds) if (templateRoles.get(roleId) === templateId) templateRoles.delete(roleId);
+    revision++;
+    return true;
+  }
+
+  function actorRef(value) {
+    const actor = typeof value === 'string' ? { id: value } : value;
+    if (!actor || typeof actor !== 'object' || Array.isArray(actor)) throw new TypeError('An NPC ID or actor schedule profile is required');
+    const actorId = stableId(actor.id, 'NPC actor ID');
+    const roleIds = actor.scheduleRoleIds ?? actor.roleIds ?? [];
+    if (!Array.isArray(roleIds) || roleIds.length > MAX_ROLES_PER_TEMPLATE || roleIds.some(roleId => typeof roleId !== 'string')) throw new TypeError(`Actor schedule role IDs must be an array of at most ${MAX_ROLES_PER_TEMPLATE} stable IDs`);
+    const roles = [...new Set(roleIds.map(roleId => stableId(roleId, 'Schedule role ID')))];
+    return { actor, actorId, roles };
+  }
+
+  function resolveSchedule(value) {
+    const { actor, actorId, roles } = actorRef(value);
+    const authored = schedules.get(actorId);
+    if (authored) return Object.freeze({ schedule: authored, source: 'authored', templateId: null });
+    if (actor.scheduleTemplateId !== undefined) {
+      const templateId = stableId(actor.scheduleTemplateId, 'Schedule template ID');
+      const template = templates.get(templateId);
+      return Object.freeze(template ? { schedule: template, source: 'template', templateId } : { schedule: null, source: null, templateId: null });
+    }
+    const matchingTemplateIds = [...new Set(roles.map(roleId => templateRoles.get(roleId)).filter(Boolean))];
+    if (matchingTemplateIds.length > 1) throw new Error(`Actor ${actorId} matches multiple schedule templates; assign one explicit scheduleTemplateId`);
+    const templateId = matchingTemplateIds[0] || null;
+    const template = templateId ? templates.get(templateId) : null;
+    return Object.freeze(template ? { schedule: template, source: 'template', templateId } : { schedule: null, source: null, templateId: null });
+  }
 
   function registerSchedule(actorValue, definition) {
     const actorId = stableId(actorValue, 'NPC actor ID');
@@ -123,14 +200,14 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
   }
 
   function getSchedule(actorValue) {
-    const actorId = stableId(actorValue, 'NPC actor ID');
-    return schedules.get(actorId) || null;
+    return resolveSchedule(actorValue).schedule;
   }
 
   function inspect(actorValue, absoluteMinute, { isRunnable } = {}) {
-    const actorId = stableId(actorValue, 'NPC actor ID');
+    const { actorId } = actorRef(actorValue);
     if (!Number.isSafeInteger(absoluteMinute) || absoluteMinute < 0) throw new TypeError('Absolute schedule minute must be a nonnegative safe integer');
-    const schedule = schedules.get(actorId);
+    const resolved = resolveSchedule(actorValue);
+    const schedule = resolved.schedule;
     if (!schedule) return Object.freeze({ status: 'unregistered', actorId, absoluteMinute, current: null, next: null, today: Object.freeze([]), week: Object.freeze([]) });
 
     const absoluteDay = Math.floor(absoluteMinute / MINUTES_PER_DAY);
@@ -168,6 +245,8 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
       status: current ? current.status === 'dormant' ? 'dormant-current' : 'active' : 'between-activities',
       actorId,
       classification: schedule.classification,
+      source: resolved.source,
+      templateId: resolved.templateId,
       absoluteMinute,
       weekday,
       minuteOfDay: absoluteMinute % MINUTES_PER_DAY,
@@ -181,41 +260,45 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
 
   function validate({ isRunnable } = {}) {
     const issues = [];
-    for (const schedule of schedules.values()) {
+    for (const schedule of [...schedules.values(), ...templates.values()]) {
       for (const entry of schedule.entries) {
         if (typeof isRunnable === 'function') {
           const assessment = assessRunnable(entry, isRunnable);
-          if (assessment.status === 'dormant') issues.push(Object.freeze({ actorId: schedule.actorId, entryId: entry.id, code: 'activity-unavailable', reason: assessment.reason }));
+          if (assessment.status === 'dormant') issues.push(Object.freeze({ actorId: schedule.actorId || null, templateId: schedule.id || null, entryId: entry.id, code: 'activity-unavailable', reason: assessment.reason }));
         }
       }
     }
-    return Object.freeze({ valid: issues.length === 0, revision, scheduleCount: schedules.size, issues: Object.freeze(issues) });
+    return Object.freeze({ valid: issues.length === 0, revision, scheduleCount: schedules.size, templateCount: templates.size, issues: Object.freeze(issues) });
   }
 
   function snapshot() {
     return Object.freeze({ schema: 1, revision, schedules: Object.freeze([...schedules.values()]) });
   }
 
+  function templateSnapshot() {
+    return Object.freeze({ schema: 1, revision, templates: Object.freeze([...templates.values()]) });
+  }
+
   function auditCoverage(actorValues) {
     if (!Array.isArray(actorValues) || actorValues.length > maxActors) throw new TypeError(`NPC audit roster must be an array of at most ${maxActors} actors`);
     const seen = new Set();
     const actors = actorValues.map(value => {
-      const actor = typeof value === 'string' ? { id: value } : value;
-      if (!actor || typeof actor !== 'object' || Array.isArray(actor)) throw new TypeError('Each NPC audit record must be an ID or actor record');
-      const actorId = stableId(actor.id, 'NPC actor ID');
+      const { actor, actorId } = actorRef(value);
       if (seen.has(actorId)) throw new Error(`Duplicate NPC in schedule audit: ${actorId}`);
       seen.add(actorId);
-      const schedule = schedules.get(actorId);
+      const resolved = resolveSchedule(actor);
+      const schedule = resolved.schedule;
       const declared = actor.classification ?? null;
       if (declared !== null && !CLASSIFICATIONS.has(declared)) throw new TypeError(`Unsupported audit classification for ${actorId}: ${declared}`);
       if (schedule && declared && schedule.classification !== declared) throw new Error(`Schedule classification conflicts with NPC audit record for ${actorId}`);
       const classification = declared || schedule?.classification || null;
       const status = schedule ? 'scheduled' : classification === 'rare-event' ? 'rare-event-lifecycle-unverified' : classification ? 'schedule-required' : 'classification-required';
-      return Object.freeze({ actorId, classification, status });
+      return Object.freeze({ actorId, classification, status, source: resolved.source, templateId: resolved.templateId });
     }).sort((a, b) => a.actorId.localeCompare(b.actorId));
     const counts = Object.freeze({
       total: actors.length,
       scheduled: actors.filter(actor => actor.status === 'scheduled').length,
+      templateScheduled: actors.filter(actor => actor.status === 'scheduled' && actor.source === 'template').length,
       scheduleRequired: actors.filter(actor => actor.status === 'schedule-required').length,
       classificationRequired: actors.filter(actor => actor.status === 'classification-required').length,
       rareEventLifecycleUnverified: actors.filter(actor => actor.status === 'rare-event-lifecycle-unverified').length
@@ -223,5 +306,5 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
     return Object.freeze({ complete: counts.scheduleRequired === 0 && counts.classificationRequired === 0 && counts.rareEventLifecycleUnverified === 0, revision, counts, actors: Object.freeze(actors) });
   }
 
-  return Object.freeze({ registerSchedule, replaceSchedule, removeSchedule, getSchedule, inspect, validate, auditCoverage, snapshot, count: () => schedules.size });
+  return Object.freeze({ registerSchedule, replaceSchedule, removeSchedule, registerTemplate, replaceTemplate, removeTemplate, getTemplate: id => templates.get(id) || null, getSchedule, resolveSchedule, inspect, validate, auditCoverage, snapshot, templateSnapshot, count: () => schedules.size, templateCount: () => templates.size });
 }

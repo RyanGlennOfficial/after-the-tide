@@ -1,3 +1,7 @@
+## Shared schedule template foundation — 3.15.52 (partial)
+
+The existing weekly schedule registry now supports stable role templates that multiple actors can share. The Lantern Trio's recurring Saturday and Sunday stage commitments are defined once; unique actor schedules still take precedence. This does not mean every NPC has an implemented daily life yet. Generic visitor, staff, performer and rare-event routines still need their role templates and executable activity integrations; new districts must register content once so compatible schedules can discover it.
+
 ## Observed NPC district activation — 3.15.51 (partial)
 
 Following an NPC in an unvisited built district activates that district for local observation. All actors there continue the existing route/life update; service carts, wildlife and decor also animate within the active view. The player's own district remains active while the player stays put. This does not implement complete schedules, cross-district travel or every NPC's persistent life.

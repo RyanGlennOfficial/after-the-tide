@@ -1,3 +1,7 @@
+## Ratlaw 3.15.52 — Shared role-based schedule templates (partial)
+
+The weekly schedule service now resolves shared immutable templates by stable role ID, preserves explicit per-actor override priority, supports live template replacement/removal, and rejects ambiguous matches. The existing Lantern Trio's Saturday/Sunday commitments now share one role template. This begins reusable schedule authoring; full generated routines, schedule execution for every NPC, daily needs and automatic population in new districts remain open.
+
 ## Ratlaw 3.15.51 — Observed district simulation scope (partial)
 
 A stable observation-scope contract now includes the player district and a followed NPC's district for full local simulation, plus adjacent districts for presentation. It is integrated with following, life updates, service cart updates, and wildlife/decor animation. This repairs the reported still scene when observing a character in an unvisited built district. It activates authored geography already present in the game and does not create districts or supply complete daily/weekly lives.

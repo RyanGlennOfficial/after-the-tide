@@ -1,3 +1,7 @@
+## Role-based weekly schedule templates — Ratlaw 3.15.52 (partial)
+
+NPC schedules can now be authored once for a stable schedule role and resolved for all matching actors. Per-actor authored entries override the shared pattern; replacement updates all template users; ambiguous role matches are rejected. The Lantern Trio demonstrates the shared pattern. This is a schedule authoring service only: broad schedule execution, recurring life needs, transient/rare-event lifecycles and all-district population coverage remain future work.
+
 ## Observed-district activation — Ratlaw 3.15.51 (partial)
 
 The developer NPC observer now uses an explicit district scope containing the player district and the followed actor's district for local simulation, with adjoining districts included in presentation visibility. NPC life, service carts, wildlife and decor update for the observed area. This is activation of existing authored scene content, not a streaming geography system, completed NPC schedule simulation or multiplayer authority.
