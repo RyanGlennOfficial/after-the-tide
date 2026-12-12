@@ -1,5 +1,9 @@
 # Ratlaw — DEVMENU Developer Testing Console
 
+## Schedule provenance in the inspector — Ratlaw 3.15.72 (partial)
+
+Actor schedules now expose their source: direct authored entry or recurring-event projection. Role-inherited schedules continue to show as templates. The inspector and diagnostic report present that field so users can tell how the schedule was supplied; it does not change schedule execution or claim full life coverage.
+
 ## Event-cast schedule projection — Ratlaw 3.15.71 (partial)
 
 The weekly schedule inspector now receives stage musician commitments projected from the same recurring event definition that drives the set. The event-to-schedule adapter accepts any event-declared cast/activity/venue assignment and preserves the existing Keeper fallback. It does not execute the event or establish the full life of performers.

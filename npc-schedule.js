@@ -1,6 +1,7 @@
 const ID_PATTERN = /^[a-z0-9][a-z0-9._:-]*$/;
 const CLASSIFICATIONS = new Set(['regular', 'transient', 'rare-event']);
 const COMMITMENTS = new Set(['hard', 'flexible']);
+const SCHEDULE_SOURCES = new Set(['authored', 'event-projection']);
 const MINUTES_PER_DAY = 1440;
 const MINUTES_PER_WEEK = 7 * MINUTES_PER_DAY;
 const MAX_ACTORS = 2048;
@@ -72,12 +73,14 @@ function normalizeDefinition(actorId, value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('An NPC schedule definition is required');
   const classification = value.classification || 'regular';
   if (!CLASSIFICATIONS.has(classification)) throw new TypeError(`Unsupported schedule classification: ${classification}`);
+  const source = value.source || 'authored';
+  if (!SCHEDULE_SOURCES.has(source)) throw new TypeError(`Unsupported schedule source: ${source}`);
   if (!Array.isArray(value.entries) || !value.entries.length || value.entries.length > MAX_ENTRIES) throw new TypeError(`A schedule needs 1 through ${MAX_ENTRIES} entries`);
   const entries = value.entries.map(normalizeEntry).sort((a, b) => a.id.localeCompare(b.id));
   if (new Set(entries.map(entry => entry.id)).size !== entries.length) throw new TypeError(`Schedule entry IDs must be unique for ${actorId}`);
   const issues = overlappingHardEntries(entries);
   if (issues.length) throw new RangeError(`Hard schedule entries overlap for ${actorId}: ${issues.map(issue => issue.entryIds.join(' / ')).join(', ')}`);
-  return Object.freeze({ actorId, classification, entries: Object.freeze(entries) });
+  return Object.freeze({ actorId, classification, source, entries: Object.freeze(entries) });
 }
 
 function assessRunnable(entry, isRunnable) {
@@ -174,7 +177,7 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
   function resolveSchedule(value) {
     const { actor, actorId, roles } = actorRef(value);
     const authored = schedules.get(actorId);
-    if (authored) return Object.freeze({ schedule: authored, source: 'authored', templateId: null });
+    if (authored) return Object.freeze({ schedule: authored, source: authored.source || 'authored', templateId: null });
     if (actor.scheduleTemplateId !== undefined) {
       const templateId = stableId(actor.scheduleTemplateId, 'Schedule template ID');
       const template = templates.get(templateId);

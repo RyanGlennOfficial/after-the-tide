@@ -1,3 +1,7 @@
+## Ratlaw 3.15.72 — Expose schedule provenance to DEVMENU (partial)
+
+Concrete actor schedules now retain a validated provenance value, defaulting to `authored` and marking recurring-event projections as `event-projection`. The existing inspector and privacy-limited report show this source; shared role-inherited records continue to report `template`. This makes schedule automation observable without changing intent or execution behavior. JavaScript/diff checks pass; WebGL acceptance remains open.
+
 ## Ratlaw 3.15.71 — Derive schedules from assigned recurring event casts (partial)
 
 The event-to-schedule projection now supports an event-declared cast and per-event activity/venue IDs. Lantern Stage musicians receive weekly commitments from the stage event’s own slots and validated cast, replacing the separate one-off performer role template. Existing Keeper projection remains intact. New recurring events can supply the same assignment metadata to the shared post-build pass, with no per-character schedule entries; schedules remain descriptive and do not execute the events. Browser acceptance and complete NPC lives remain open.

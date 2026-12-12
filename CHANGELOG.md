@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.72: Show schedule provenance in NPC diagnostics (partial)
+
+The schedule registry now retains whether an actor-specific schedule was authored directly or projected from recurring event content. The DEVMENU inspector and privacy-limited NPC export already report the registry source, so event-derived cast schedules are now labeled `event-projection` instead of appearing as manually authored entries. Shared role schedules continue to identify as templates.
+
+Validation: `git diff --check` and JavaScript syntax checks passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.71: Derive NPC schedules from assigned recurring events (partial)
 
 The shared event-to-schedule adapter now accepts an event’s assigned cast, activity and venue, so recurring performer commitments are projected directly from event content. Lantern Stage musician schedules now come from the existing Saturday jazz and Sunday brunch definitions rather than a separate hard-coded role template. Keeper event projection remains supported. Future event builders can register their cast once and let the same post-build pass create inspectable schedules without per-NPC schedule entries.

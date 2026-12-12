@@ -52,7 +52,7 @@ export function registerNpcEventSchedules({ events, scheduleRegistry, activityId
   const registered = [];
   for (const [actorId, entries] of byActor) {
     if (scheduleRegistry.getSchedule({ id: actorId })) continue;
-    scheduleRegistry.registerSchedule(actorId, { classification: 'regular', entries });
+    scheduleRegistry.registerSchedule(actorId, { classification: 'regular', source: 'event-projection', entries });
     registered.push(Object.freeze({ actorId, entryCount: entries.length }));
   }
   return Object.freeze(registered);
