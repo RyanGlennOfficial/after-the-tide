@@ -1,3 +1,10 @@
+## 2026-12-12 UTC — Ratlaw 3.15.47: Existing performer weekly schedules (partial)
+
+- Registered the Lantern Stage trio's actual recurring Saturday 8:00 PM jazz and Sunday 10:00 AM brunch commitments in the weekly NPC schedule registry, matching their existing event/venue windows.
+- The DEVMENU now reports these authored entries and checks whether the live performance capability has an enabled handler. The established event system still drives the performance; the registry does not move actors or execute routines.
+- No additional NPC behavior was invented. The rest of the roster still needs authored schedules, and full NPC lives, cross-district travel and co-op sync remain open.
+- Source syntax and diff checks only; smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.46: Weekly NPC schedule registry foundation (partial)
 
 - Added a reusable weekly NPC schedule registry with stable IDs, weekday/time windows, overnight durations, hard/flexible commitments, overlap validation, optional venue/fallback references, and absolute-calendar inspection.

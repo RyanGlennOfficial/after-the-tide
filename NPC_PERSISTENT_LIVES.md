@@ -124,3 +124,8 @@ In single-player, existing NPCs in another built district continue their already
 ## Weekly schedule data contract — 3.15.46 (foundation only)
 
 `npc-schedule.js` now provides stable actor/entry/activity IDs, weekday recurring windows, hard/flexible commitment labels, bounded duration, optional venue and fallback IDs, overlap validation for hard commitments (including overnight/week wrap), and absolute-minute occurrence inspection. The DEVMENU exposes current, next and same-day authored entries when present. No regular NPC has an authored schedule in the registry yet, and the module does not execute activities, change location, persist schedule history, or synchronize co-op state. PL-01/PL-02 and all full-life acceptance criteria remain open.
+
+
+## First calendar-backed NPC schedules — 3.15.47 (partial)
+
+The existing Lantern Stage trio now has registry-backed recurring commitments for the park's Saturday 8:00 PM jazz and Sunday 10:00 AM brunch performances. These times, durations, activity and venue are drawn from the existing recurring event and opening windows. The current event system still drives the performances; the schedule registry only describes and exposes the intent. This does not imply daily lives or completed schedule coverage for other regular NPCs. PL-01/PL-02 and all broad roster, continuity and co-op criteria remain open.

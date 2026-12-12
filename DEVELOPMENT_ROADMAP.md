@@ -170,3 +170,8 @@ The existing local waypoint routes and their routine planner/timers now advance 
 ## 3.15.46 — Weekly NPC schedule registry foundation (partial)
 
 `npc-schedule.js` adds a reusable weekly-intent registry keyed by stable NPC IDs. It validates weekday masks, start times, durations including overnight windows, hard/flexible commitments and optional fallback activity IDs; inspection maps authored entries to the absolute park calendar and reports current/next/today/week occurrences plus runtime availability when a checker is supplied. DEVMENU displays only registry-backed schedule information. No NPC schedules are authored, no actor movement or activity execution is driven by this contract, and full daily lives and multiplayer synchronization remain open. This is a B3 foundation slice; all referenced catalogs and expansion scope remain active.
+
+
+## 3.15.47 — First existing NPCs use weekly schedule data (partial)
+
+The three Lantern Stage musicians now register the exact Saturday jazz and Sunday brunch commitments already defined by the recurring park event and venue windows. This demonstrates registry integration using established game data without inventing routines. DEVMENU checks the live activity capability. Current event logic continues to run performances; the weekly registry is not yet an NPC scheduler. Extend this through existing, evidenced activity/event data before authoring additional NPC routines. Full roster coverage, daily lives and cross-district schedule execution remain open.

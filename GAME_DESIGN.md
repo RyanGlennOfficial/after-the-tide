@@ -7310,3 +7310,8 @@ Already-authored local routes and routine timers continue in single-player for N
 ## Weekly NPC schedule registry checkpoint — Ratlaw 3.15.46 (partial)
 
 A reusable schedule-data contract is now available for stable NPC identities and weekly recurring activity windows. It supports hard/flexible commitments, optional venue/fallback references, overnight intervals, hard-overlap validation and runtime availability assessment. The developer inspector reports current/next/today schedule state from actual registered data. Current roster schedules are still unregistered. This contract does not synthesize schedules or move/animate NPCs, and it does not complete daily-life, cross-district or multiplayer requirements.
+
+
+## Calendar-backed performer schedule checkpoint — Ratlaw 3.15.47 (partial)
+
+The three existing Lantern Stage musicians register two recurring activity windows using the already-authored event calendar: Saturday jazz and Sunday gospel-style brunch. The DEVMENU validates availability through the live activity-handler registry. This does not change existing performance timing, author new behavior, or complete full NPC schedules/lives. All existing NPC and future-district requirements remain active.
