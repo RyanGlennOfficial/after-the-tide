@@ -1,3 +1,7 @@
+## Ratlaw 3.15.66 — Scheduled event activity evidence (partial)
+
+NPC diagnostics now connect existing assigned stage/presentation events to the bounded actor activity history. Keep the event runtime authoritative; continue with actual shift/routine execution and schedule reconciliation, not parallel event execution. Records remain session-local and do not satisfy persistence or multiplayer acceptance.
+
 ## Ratlaw 3.15.65 — Keeper presentation schedule projection (partial)
 
 Keeper presentation schedules are now derived after existing event content is built. Continue turning actual authored commitments and registered routines into reusable schedule inputs; keep event execution authoritative and do not treat a presentation-only schedule as a complete life. Full Keeper workdays, care rounds, meals, rest, travel, arrivals/departures and whole-roster life coverage remain open.

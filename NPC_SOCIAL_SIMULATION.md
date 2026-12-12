@@ -1,3 +1,7 @@
+## Scheduled presentation activity history — 3.15.66 (partial)
+
+Keeper and Lantern Stage NPCs now record start, completion and interruption of their assigned event activity in the existing bounded session history. The inspector and privacy-limited diagnostic export expose current presentation state. History remains local and ephemeral; it does not implement saved NPC memory, social propagation or complete schedules.
+
 ## Event-derived Keeper schedule commitments — 3.15.65 (partial)
 
 The five existing Keeper encounter presentations and three exhibit talks now appear in each assigned Keeper's weekly schedule projection. A reusable post-build adapter reads the same event definitions and converts event duration to park-clock minutes, including weekly day variants. The existing event scheduler still executes presentations. This does not provide care rounds, social plans, breaks, meals, departures, or complete character lives.

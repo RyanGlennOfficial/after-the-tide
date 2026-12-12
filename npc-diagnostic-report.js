@@ -36,7 +36,7 @@ function occurrence(value) {
 }
 
 /** Creates a JSON-safe, bounded NPC report without player relationship/dialogue data. */
-export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, location, routine, activityProfile, schedule, reservation, history = [] } = {}) {
+export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, location, routine, activityProfile, schedule, reservation, scheduledEvent = null, history = [] } = {}) {
   if (typeof build !== 'string' || !/^\d+\.\d+\.\d+$/.test(build)) throw new TypeError('A semantic Ratlaw build version is required');
   if (!Number.isFinite(capturedMinute) || capturedMinute < 0) throw new TypeError('Captured park minute must be nonnegative and finite');
   if (!actor || typeof actor !== 'object' || Array.isArray(actor)) throw new TypeError('A selected NPC actor is required');
@@ -98,6 +98,12 @@ export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, locatio
       reservationId: optionalId(routine?.reservationId, 'Reservation ID'),
       routeIndex: Number.isInteger(routine?.routeIndex) ? routine.routeIndex : null
     }),
+    scheduledEvent: scheduledEvent ? Object.freeze({
+      id: optionalId(scheduledEvent.id, 'Scheduled event ID'),
+      name: text(scheduledEvent.name, 'Scheduled event', 120),
+      activityId: optionalId(scheduledEvent.activityId, 'Scheduled event activity ID'),
+      state: text(scheduledEvent.state)
+    }) : null,
     activityProfile: Object.freeze({ id: optionalId(activityProfile?.id, 'Activity profile ID'), interests: safeInterests }),
     schedule: safeSchedule,
     reservation: reservation ? Object.freeze({

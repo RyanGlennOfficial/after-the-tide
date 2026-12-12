@@ -1,3 +1,9 @@
+## 2026-12-12 UTC — Ratlaw 3.15.66: Record scheduled NPC presentation activity (partial)
+
+The bounded NPC activity history now records when assigned Keepers and Lantern Stage musicians begin, complete, or have an active event interrupted by a day/reset transition. The DEVMENU shows the selected NPC's active scheduled event, classifies presenters under a dedicated activity filter, and includes that event in the privacy-limited diagnostic report. History remains in-memory and local to each client; park events continue to own presentation execution and multiplayer event state.
+
+Validation: implementation smoke suites and browser gameplay were not run for this slice. `git diff --check` is the only validation run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.65: Project Keeper presentations into weekly schedules (partial)
 
 The five existing Keeper encounters and three exhibit talks now produce schedule entries directly from the same park-event definitions that drive them. Weekday-specific event variants and presentation durations are projected using park-clock time. The event runtime still owns presentation timing and animation; the schedule registry only describes and exposes those commitments. This does not add care rounds, feeding shifts, breaks, meals, travel, or complete Keeper lives.

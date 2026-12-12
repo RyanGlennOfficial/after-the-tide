@@ -7380,6 +7380,10 @@ Existing Park guide route patrols now observe one shared 8:00 AM–5:00 PM work 
 Route-patrol eligibility is cached by park minute and invalidated by schedule-registry or activity-handler revisions. In-session schedule edits and runnable-content activation therefore apply on the next simulation update while normal frames avoid full schedule inspection. This adds no new NPC schedule or life activity.
 
 
+## Scheduled NPC presentation activity history — Ratlaw 3.15.66 (partial)
+
+Assigned Keeper presentations and Lantern Stage performances now write start, completion and interruption events into bounded in-memory NPC history. DEVMENU identifies the active presentation and includes its basic current state in the diagnostic report. This is instrumentation for observing existing event behavior, not a persistent life-memory or co-op synchronization feature.
+
 ## Keeper presentation schedule projection — Ratlaw 3.15.65 (partial)
 
 Existing Keeper event definitions now feed the weekly NPC schedule inspector automatically. The schedule view is a projection for visibility; the existing event system continues to start and animate each presentation. It covers the current five Keeper encounter presentations and three exhibit talks, not complete work shifts or daily lives.

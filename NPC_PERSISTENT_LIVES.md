@@ -1,3 +1,7 @@
+## Scheduled NPC event history — 3.15.66 (partial)
+
+When a Keeper presentation or Lantern Stage performance starts, finishes or is interrupted by a day/reset transition, each assigned NPC receives a bounded in-memory activity-history record. DEVMENU shows the active assigned event and the diagnostic export includes its current name/state. This helps compare authored commitments with event execution. Records are not persisted or synchronized as NPC histories; the event system still owns actual presentation state.
+
 ## Keeper presentation schedules projected from events — 3.15.65 (partial)
 
 The existing recurring Keeper encounters and exhibit talks now project their weekday, start and event duration into the shared weekly NPC schedule registry, making those commitments visible in the inspector. The original event definitions remain authoritative and the existing event system still starts and animates each presentation. Future Keeper presentations are included by the same post-build projection. This is not a complete Keeper shift or daily life: animal care routines, breaks, meals, travel, handoffs and overnight states remain open.

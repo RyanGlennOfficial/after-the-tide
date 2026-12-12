@@ -1,3 +1,7 @@
+## Scheduled event activity evidence — Ratlaw 3.15.66 (partial)
+
+Existing event definitions can now be associated with actor history when the assigned Keeper or stage musician starts, completes or is interrupted during an event. The inspector resolves the active event from stable actor identity and the diagnostic report stores a bounded event summary. Event state remains with the existing runtime; history persistence and network replication remain future work.
+
 ## Event-derived NPC schedule inputs — Ratlaw 3.15.65 (partial)
 
 The reusable event-to-schedule adapter projects assigned Keeper event commitments after authored park events are built, including weekday-specific time and duration variants. Future Keeper presentation content participates by assigning the actor to its event definition; no individual schedule edit or second event runner is needed. Event execution remains with the existing park event runtime. The adapter does not cover non-event work or complete NPC lives.

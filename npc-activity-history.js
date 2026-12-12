@@ -8,7 +8,7 @@ function stableId(value, label) {
   return value;
 }
 
-/** Bounded, in-memory evidence of routine planning and execution. */
+/** Bounded, in-memory evidence of NPC routine and scheduled-event activity. */
 export function createNpcActivityHistory({ maxActors = MAX_ACTORS, maxEventsPerActor = 24, maxEventsTotal = 4096 } = {}) {
   if (!Number.isInteger(maxActors) || maxActors < 1 || maxActors > MAX_ACTORS) throw new TypeError(`maxActors must be an integer from 1 through ${MAX_ACTORS}`);
   if (!Number.isInteger(maxEventsPerActor) || maxEventsPerActor < 1 || maxEventsPerActor > MAX_EVENTS_PER_ACTOR) throw new TypeError(`maxEventsPerActor must be an integer from 1 through ${MAX_EVENTS_PER_ACTOR}`);
