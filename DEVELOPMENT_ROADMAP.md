@@ -1,3 +1,7 @@
+## Ratlaw 3.15.78 — Reconcile event projections from the authored event set (partial)
+
+Recurring-event schedule projections now refresh from the complete post-build event collection. A changed slot replaces the prior event commitment, removed assignments clear their stale event-only entries, and hard conflicts compare against the underlying actor or role schedule. This keeps reusable event projection data aligned with content rebuilds; event runtime still owns presentation execution, and complete NPC lives remain open.
+
 ## Ratlaw 3.15.77 — Preserve shared templates under event projections (partial)
 
 The schedule registry now stores event-cast commitments in a separate projection layer. An actor with a role template resolves to a composed `mixed` view while retaining its template ID, so later template replacements still flow through without per-actor copied base entries. Event-only actors resolve to `event-projection`; event overlays remain bounded, removable and snapshot-visible. Validation checks projected activity availability and composed hard-time collisions. This is schedule composition, not complete life execution or WebGL acceptance.

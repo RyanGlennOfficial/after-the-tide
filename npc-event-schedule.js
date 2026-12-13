@@ -50,49 +50,58 @@ export function registerNpcEventSchedules({ events, scheduleRegistry, activityId
     for (const actor of actors) {
       if (!actor?.identityId || (role && actor.role !== role)) continue;
       if (!actorProfiles.has(actor.identityId)) actorProfiles.set(actor.identityId, { ...actor, id: actor.identityId });
-      const actorEntries = byActor.get(actor.identityId) || [];
-      for (const { day, minute, duration } of occurrences) actorEntries.push({
-        id: `event.${stablePart(event.id)}.${day}.presentation`,
-        activityId: eventActivityId,
-        days: [day],
-        startMinute: minute,
-        durationMinutes: Math.max(1, Math.ceil(duration * gameMinutesPerRealSecond)),
-        commitment: 'hard',
-        priority: 100,
-        venueId: event.scheduleVenueId || null,
-        fallbackActivityId: null
-      });
+      const actorEntries = byActor.get(actor.identityId) || new Map();
+      for (const { day, minute, duration } of occurrences) {
+        const entry = {
+          id: `event.${stablePart(event.id)}.${day}.presentation`,
+          activityId: eventActivityId,
+          days: [day],
+          startMinute: minute,
+          durationMinutes: Math.max(1, Math.ceil(duration * gameMinutesPerRealSecond)),
+          commitment: 'hard',
+          priority: 100,
+          venueId: event.scheduleVenueId || null,
+          fallbackActivityId: null
+        };
+        actorEntries.set(entry.id, entry);
+      }
       byActor.set(actor.identityId, actorEntries);
     }
   }
 
+  const projectionSnapshot = typeof scheduleRegistry.snapshot === 'function' ? scheduleRegistry.snapshot() : null;
+  const priorProjectionActors = new Set(Array.isArray(projectionSnapshot?.eventProjectionActors)
+    ? projectionSnapshot.eventProjectionActors.map(actor => actor.id)
+    : []);
   const registered = [];
-  for (const [actorId, entries] of byActor) {
+  for (const [actorId, entryMap] of byActor) {
     const actor = actorProfiles.get(actorId) || { id: actorId };
-    const resolved = typeof scheduleRegistry.resolveSchedule === 'function' ? scheduleRegistry.resolveSchedule(actor) : { schedule: scheduleRegistry.getSchedule(actor), source: null };
+    const resolved = typeof scheduleRegistry.resolveBaseSchedule === 'function'
+      ? scheduleRegistry.resolveBaseSchedule(actor)
+      : typeof scheduleRegistry.resolveSchedule === 'function' ? scheduleRegistry.resolveSchedule(actor) : { schedule: scheduleRegistry.getSchedule(actor), source: null };
     const existing = resolved.schedule;
-    const occupied = new Set(existing?.entries.map(entry => entry.id) || []);
-    const candidateEntries = entries.filter(entry => !occupied.has(entry.id));
+    const candidateEntries = [...entryMap.values()];
     const accepted = [], conflicts = [];
     for (const entry of candidateEntries) {
       const overlap = (existing?.entries || []).concat(accepted).find(prior => hardOverlap(prior, entry));
       if (overlap) conflicts.push(Object.freeze({ entryId: entry.id, conflictsWith: overlap.id, reason: 'hard-time-overlap' }));
       else accepted.push(entry);
     }
-    if (!accepted.length) {
-      registered.push(Object.freeze({ actorId, entryCount: 0, conflictCount: conflicts.length, conflicts: Object.freeze(conflicts) }));
-      continue;
-    }
     const classification = existing?.classification || 'regular';
-    if (typeof scheduleRegistry.mergeEventProjection === 'function') {
+    if (typeof scheduleRegistry.replaceEventProjection === 'function') {
+      scheduleRegistry.replaceEventProjection(actor, { classification, entries: accepted });
+    } else if (accepted.length && typeof scheduleRegistry.mergeEventProjection === 'function') {
       scheduleRegistry.mergeEventProjection(actor, { classification, entries: accepted });
-    } else {
+    } else if (accepted.length) {
       const source = existing ? (resolved.source === 'event-projection' ? 'event-projection' : 'mixed') : 'event-projection';
       const definition = { classification, source, entries: [...(existing?.entries || []), ...accepted] };
       if (scheduleRegistry.getSchedule({ id: actorId })) scheduleRegistry.replaceSchedule(actorId, definition);
       else scheduleRegistry.registerSchedule(actorId, definition);
     }
     registered.push(Object.freeze({ actorId, entryCount: accepted.length, conflictCount: conflicts.length, conflicts: Object.freeze(conflicts) }));
+  }
+  if (typeof scheduleRegistry.replaceEventProjection === 'function' && typeof scheduleRegistry.removeEventProjection === 'function') {
+    for (const actorId of priorProjectionActors) if (!byActor.has(actorId)) scheduleRegistry.removeEventProjection(actorId);
   }
   return Object.freeze(registered);
 }

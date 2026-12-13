@@ -96,7 +96,7 @@ function assessRunnable(entry, isRunnable) {
   return Object.freeze({ status: 'dormant', resolvedActivityId: null, reason });
 }
 
-/** Registry for authored weekly intent. It does not move actors or execute activities. */
+/** Registry for authored weekly intent and event projections. It does not move actors or execute activities. */
 export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
   if (!Number.isInteger(maxActors) || maxActors < 1 || maxActors > MAX_ACTORS) throw new TypeError(`maxActors must be an integer from 1 through ${MAX_ACTORS}`);
   const schedules = new Map();
@@ -176,7 +176,7 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
     return { actor, actorId, roles };
   }
 
-  function resolveSchedule(value) {
+  function resolveBaseSchedule(value) {
     let { actor, actorId, roles } = actorRef(value);
     const storedProfile = eventProjectionActors.get(actorId);
     if (storedProfile && actor.role === undefined && actor.scheduleRoleIds === undefined && actor.roleIds === undefined && actor.scheduleTemplateId === undefined) {
@@ -198,6 +198,12 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
       base = templateId ? templates.get(templateId) || null : null;
       if (base) source = 'template';
     }
+    return Object.freeze({ schedule: base, source, templateId, actor, actorId });
+  }
+
+  function resolveSchedule(value) {
+    const resolved = resolveBaseSchedule(value);
+    const { actorId, schedule: base, source, templateId } = resolved;
     const projection = eventProjections.get(actorId);
     if (!projection) return Object.freeze({ schedule: base, source, templateId });
     if (!base) return Object.freeze({ schedule: projection, source: 'event-projection', templateId: null });
@@ -242,33 +248,42 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
     return removed;
   }
 
-  function mergeEventProjection(actorValue, definition) {
+  function replaceEventProjection(actorValue, definition) {
     const { actor, actorId } = actorRef(actorValue);
+    if (!definition || typeof definition !== 'object' || Array.isArray(definition)) throw new TypeError('An NPC event schedule projection is required');
+    if (!Array.isArray(definition.entries)) throw new TypeError('Event schedule projection entries must be an array');
+    if (!definition.entries.length) {
+      const removed = eventProjections.delete(actorId);
+      if (removed) { eventProjectionActors.delete(actorId); revision++; }
+      return null;
+    }
     const incoming = normalizeDefinition(actorId, { ...definition, source: 'event-projection' });
     const existing = eventProjections.get(actorId);
-    const entries = new Map((existing?.entries || []).map(entry => [entry.id, entry]));
-    for (const entry of incoming.entries) if (!entries.has(entry.id)) entries.set(entry.id, entry);
-    const projection = normalizeDefinition(actorId, {
-      classification: existing?.classification || incoming.classification,
-      source: 'event-projection',
-      entries: [...entries.values()]
-    });
     if (!existing && eventProjections.size >= maxActors) throw new RangeError('NPC event schedule projection registry is full');
-    const base = resolveSchedule(actor).schedule;
-    if (base && base.source !== 'event-projection') {
-      const baseEntries = base.entries.filter(entry => !eventProjections.get(actorId)?.entries.some(projected => projected.id === entry.id));
-      const overlaps = overlappingHardEntries([...baseEntries, ...projection.entries]);
-      if (overlaps.length) throw new RangeError(`Event schedule projection overlaps a hard commitment for ${actorId}`);
-    }
-    eventProjections.set(actorId, projection);
+    const resolvedBase = resolveBaseSchedule(actor);
+    const base = resolvedBase.schedule;
+    if (base && overlappingHardEntries([...base.entries, ...incoming.entries]).length) throw new RangeError(`Event schedule projection overlaps a hard commitment for ${actorId}`);
+    const profile = resolvedBase.actor;
+    eventProjections.set(actorId, incoming);
     eventProjectionActors.set(actorId, Object.freeze({
       id: actorId,
-      role: typeof actor.role === 'string' ? actor.role : null,
-      scheduleRoleIds: Object.freeze([...(actor.scheduleRoleIds ?? actor.roleIds ?? [])]),
-      ...(actor.scheduleTemplateId === undefined ? {} : { scheduleTemplateId: actor.scheduleTemplateId })
+      role: typeof profile.role === 'string' ? profile.role : null,
+      scheduleRoleIds: Object.freeze([...(profile.scheduleRoleIds ?? profile.roleIds ?? [])]),
+      ...(profile.scheduleTemplateId === undefined ? {} : { scheduleTemplateId: profile.scheduleTemplateId })
     }));
     revision++;
-    return projection;
+    return incoming;
+  }
+
+  function mergeEventProjection(actorValue, definition) {
+    const { actor, actorId } = actorRef(actorValue);
+    const existing = eventProjections.get(actorId);
+    const entries = new Map((existing?.entries || []).map(entry => [entry.id, entry]));
+    for (const entry of definition?.entries || []) entries.set(entry.id, entry);
+    return replaceEventProjection(actor, {
+      classification: existing?.classification || definition?.classification || 'regular',
+      entries: [...entries.values()]
+    });
   }
 
   function removeEventProjection(actorValue) {
@@ -403,5 +418,5 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
     return Object.freeze({ complete: counts.scheduleRequired === 0 && counts.classificationRequired === 0 && counts.rareEventLifecycleUnverified === 0, revision, counts, byRole, actors: Object.freeze(actors) });
   }
 
-  return Object.freeze({ registerSchedule, replaceSchedule, removeSchedule, mergeEventProjection, removeEventProjection, registerTemplate, replaceTemplate, removeTemplate, getTemplate: id => templates.get(id) || null, getSchedule, resolveSchedule, inspect, validate, auditCoverage, snapshot, templateSnapshot, getRevision: () => revision, count: () => schedules.size, templateCount: () => templates.size, eventProjectionCount: () => eventProjections.size });
+  return Object.freeze({ registerSchedule, replaceSchedule, removeSchedule, mergeEventProjection, replaceEventProjection, removeEventProjection, registerTemplate, replaceTemplate, removeTemplate, getTemplate: id => templates.get(id) || null, getSchedule, resolveBaseSchedule, resolveSchedule, inspect, validate, auditCoverage, snapshot, templateSnapshot, getRevision: () => revision, count: () => schedules.size, templateCount: () => templates.size, eventProjectionCount: () => eventProjections.size });
 }

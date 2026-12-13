@@ -1,3 +1,9 @@
+## 2026-12-13 UTC — Ratlaw 3.15.78: Reconcile event schedules from the current event set (partial)
+
+The post-build event projector now replaces each actor's event-derived schedule from the current authored event definitions and removes projections for actors no longer assigned. Updated show slots replace prior occurrences, while hard conflicts are evaluated against the actor's non-event schedule. Authored schedules and shared role templates remain separate and intact.
+
+Validation: JavaScript syntax checks and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-12 UTC — Ratlaw 3.15.77: Keep event schedules layered over role templates (partial)
 
 Recurring event commitments now live in a separate actor-keyed projection layer. When an assigned performer also inherits a shared role schedule, inspection composes the entries without copying the template into a permanent actor override. Template replacements continue flowing through the composed schedule; event-only actors still resolve to `event-projection`, and combined actors to `mixed`. Projected entries and their stable actor-role lookup metadata are included in registry snapshots.
