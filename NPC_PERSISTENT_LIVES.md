@@ -1,3 +1,7 @@
+## Hard schedule windows gate generic routine movement — 3.15.84 (partial)
+
+Existing generic staff routines now pause movement outside an authored hard schedule window, both in the player's loaded district and during coarse offscreen updates. The actor keeps its route and current location and continues when the next hard window is active. Active tasks finish naturally; flexible visitor activities do not use this hard-shift gate. This improves existing schedule execution but does not add any new actor schedules or cover all PL-01/PL-02 life requirements.
+
 ## Scheduled activity identity in generic routine history — 3.15.83 (partial)
 
 Generic non-profile routine actors carry the active resolved schedule activity ID alongside their concrete task. Existing Groundskeeper route-start/arrival/completion records can therefore be read as scheduled groundskeeping while still distinguishing sweep and inspection actions. Developer inspection shows both values, and an inactive or removed schedule clears the current assignment. This is a traceability improvement only; it does not add routines, schedule coverage, continuity, transport, or full daily lives.

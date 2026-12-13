@@ -1,3 +1,9 @@
+## 2026-12-13 UTC — Ratlaw 3.15.84: Enforce hard staff shifts during routine movement (partial)
+
+The route follower now applies hard schedule windows to generic non-profile routines in both the loaded local simulation and coarse offscreen movement. Groundskeeper routes pause outside their registered hard work shift and resume with the retained route at the next eligible window. The check follows schedule and handler registry revisions using the existing patrol cache. Flexible visitor activity routes still finish normally; active work tasks also finish before the routine planner stops assigning new tasks.
+
+Validation: inline module syntax and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## Ratlaw 3.15.83: Preserve scheduled activity identity in routine history (partial)
 
 Reusable non-profile routines now carry the active schedule activity ID into route-start, arrival, and task-completion history. This lets the existing Groundskeeper routine report its scheduled `work.groundskeeping` activity while retaining its concrete `sweep`/`inspect` task. The DEVMENU shows the current scheduled routine activity beside the task. Removing or leaving a schedule window clears the assignment before the next plan. No new work behavior or schedule coverage is claimed.

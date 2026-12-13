@@ -1,3 +1,7 @@
+## Hard-shift gating for generic routine routes — 3.15.84 (partial)
+
+Generic routine movement now resolves hard schedule availability in both loaded and coarse offscreen updates. Groundskeeper route movement pauses out of shift without discarding its current destination and resumes at the next eligible window. The patrol cache includes schedule and handler revisions; profile-based flexible visitor travel is unaffected. The generic work action can finish before the next schedule check. This is routine scheduling behavior, not complete social simulation or roster coverage.
+
 ## Waiting routine plans react to schedule and activity revisions — 3.15.82 (partial)
 
 Planner-backed visitor wait states now use the current park-hour window together with schedule, runnable-capability and activity-target registry revisions. Shared template edits, handlers becoming runnable and local target additions/removals can therefore change the next waiting plan without actor-specific code. A current travel/work action finishes normally; completion clears its reservation before the next planning attempt. This is live replanning for one existing routine family, not mid-action interruption, complete schedule execution, social behavior or full NPC-life coverage.

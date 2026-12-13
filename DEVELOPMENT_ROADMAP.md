@@ -1,3 +1,7 @@
+## Ratlaw 3.15.84 — Apply hard shifts to generic routine movement (partial)
+
+Generic scheduled staff movement now respects hard work windows in both loaded and coarse offscreen simulation. A Groundskeeper pauses on the existing route outside the daily shift and resumes when the shift returns; the route and actor position are retained. The schedule/capability revision-aware cache updates the boundary without per-frame schedule inspection. Flexible visitor routes remain free to finish, and an active staff task is allowed to complete before the planner checks for another assignment. No new routine or schedule coverage is introduced.
+
 ## Ratlaw 3.15.83 — Keep routine history aligned with scheduled work (partial)
 
 The shared routine runner now records its active scheduled activity ID for non-profile routines, including route starts, arrivals and task completion. The task itself stays separate: a Groundskeeper is still performing a sweep or inspection under the shared `work.groundskeeping` shift. The NPC inspector displays the schedule activity alongside the concrete task, and clears it when the schedule is removed or inactive. This improves schedule/runtime traceability without adding actor-specific routines or claiming additional schedule coverage.
