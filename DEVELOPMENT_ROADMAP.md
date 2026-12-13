@@ -1,3 +1,7 @@
+## Ratlaw 3.15.80 — Keep event diagnostics synchronized with schedule refresh (partial)
+
+A shared post-build refresh now reconciles both the event projection registry and its DEVMENU result map. Re-registering a complete event set clears outdated per-actor diagnostic outcomes, including cast assignments that have been removed. This is diagnostic consistency, not new event execution or full NPC life simulation.
+
 ## Ratlaw 3.15.79 — Guard event commitments during template changes (partial)
 
 Shared template registration and replacement now reject hard-time overlaps against event projections for the actors who would resolve to that template. Validation runs before any role mappings or template data are mutated, so a rejected edit leaves the prior registry intact. This protects event intent while role templates remain live and reusable; it does not add new schedules or complete life execution.

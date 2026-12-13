@@ -1,3 +1,7 @@
+## Event diagnostic projection refresh — Ratlaw 3.15.80 (partial)
+
+The shared event schedule refresh replaces its DEVMENU result map together with the registry projection. A removed actor assignment no longer leaves an old cast result in the inspector after a later full-set refresh.
+
 ## Template edits preserve hard event commitments — Ratlaw 3.15.79 (partial)
 
 Role-template registration and replacement check affected event-assigned actors before committing the edit. A hard-time collision rejects the change without mutating the existing template or role mapping; flexible schedule windows continue to compose with event commitments.
