@@ -27,6 +27,7 @@ export function resolveNpcScheduleWindow(inspection) {
     entryId,
     activityId,
     commitment: current.entry.commitment === 'hard' || current.entry.commitment === 'flexible' ? current.entry.commitment : null,
+    priority: current.entry.priority,
     venueId: current.entry.venueId || null
   });
 }

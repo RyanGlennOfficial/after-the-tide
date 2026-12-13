@@ -1,3 +1,9 @@
+## 2026-12-13 UTC — Ratlaw 3.15.81: Let flexible schedules guide activity choices (partial)
+
+A runnable flexible schedule entry now contributes its activity and authored priority to the shared visitor planner. The scheduled activity gets additional weight when a compatible local venue is available; other authored interests remain eligible, and the existing seeded chooser, venue selection, reservations and fallback behavior continue to apply. The resolved schedule fallback is used as the preference when the primary scheduled activity is unavailable. Hard commitments retain their existing handling.
+
+Validation: JavaScript syntax checks and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-13 UTC — Ratlaw 3.15.80: Refresh event projection diagnostics with the registry (partial)
 
 The shared event-projection refresh now replaces both the schedule registry layer and the DEVMENU result map from the same complete event collection. Removed cast assignments therefore disappear from inspection instead of lingering as stale diagnostic records. This keeps inspection synchronized with the 3.15.78 schedule reconciliation behavior.

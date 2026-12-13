@@ -65,7 +65,8 @@ export function createActivityDecisionPlanner({ registry } = {}) {
     duration = 0,
     accessibleOnly = false,
     includeSecret = false,
-    allowedVenueIds
+    allowedVenueIds,
+    schedulePreference
   } = {}) {
     const actorId = stableId(actor?.id, 'Actor ID');
     if (typeof worldSeed !== 'string' || !worldSeed.trim()) throw new TypeError('A shared world seed is required');
@@ -93,6 +94,27 @@ export function createActivityDecisionPlanner({ registry } = {}) {
       return venues.length ? [{ activityId, weight, venues }] : [];
     });
 
+    let schedulePreferenceApplied = false;
+    if (schedulePreference !== undefined && schedulePreference !== null) {
+      if (!schedulePreference || typeof schedulePreference !== 'object' || Array.isArray(schedulePreference)) {
+        throw new TypeError('A schedule preference must include an activity ID and priority');
+      }
+      const activityId = stableId(schedulePreference.activityId, 'Scheduled activity ID');
+      const priority = schedulePreference.priority;
+      if (!Number.isInteger(priority) || priority < 0 || priority > 100) throw new TypeError('Schedule preference priority must be an integer from 0 through 100');
+      const venues = compatible.filter(match => match.venue.activityCapability === activityId);
+      if (priority > 0 && venues.length) {
+        schedulePreferenceApplied = true;
+        const existing = candidates.find(candidate => candidate.activityId === activityId);
+        if (existing) existing.weight *= 1 + priority / 100;
+        else {
+          const authoredWeight = candidates.reduce((sum, candidate) => sum + candidate.weight, 0);
+          candidates.push({ activityId, weight: Math.max(1, authoredWeight) * priority / 100, venues });
+          candidates.sort((a, b) => a.activityId.localeCompare(b.activityId));
+        }
+      }
+    }
+
     const totalWeight = candidates.reduce((sum, candidate) => sum + candidate.weight, 0);
     if (!(totalWeight > 0) || !Number.isFinite(totalWeight)) {
       return Object.freeze({
@@ -117,6 +139,7 @@ export function createActivityDecisionPlanner({ registry } = {}) {
       eligibleCategoryCount: candidates.length,
       categoryWeight: selected.weight,
       totalEligibleWeight: totalWeight,
+      schedulePreferenceApplied,
       plannedCapabilities: profile.plannedCapabilities
     });
   }

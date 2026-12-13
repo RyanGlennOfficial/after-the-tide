@@ -1,3 +1,7 @@
+## Ratlaw 3.15.81 — Flexible schedules influence recurring activity plans (partial)
+
+The shared routine adapter now passes an active flexible schedule intent into deterministic activity planning. Its priority modestly boosts that runnable category, or introduces it as a weighted candidate when the actor has no matching authored interest; the category only participates when the actor has an eligible compatible venue in the current planning scope. Other profile interests remain available, so unavailable or out-of-district schedule activities fall back to the ordinary interest set. Hard schedule commitments are unchanged. This closes a small gap between inspectable weekly intent and visible recurring visitor choices; it does not complete NPC schedules or lives.
+
 ## Ratlaw 3.15.80 — Keep event diagnostics synchronized with schedule refresh (partial)
 
 A shared post-build refresh now reconciles both the event projection registry and its DEVMENU result map. Re-registering a complete event set clears outdated per-actor diagnostic outcomes, including cast assignments that have been removed. This is diagnostic consistency, not new event execution or full NPC life simulation.
