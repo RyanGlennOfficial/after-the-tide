@@ -473,3 +473,7 @@ Non-profile routines now retain the active registry schedule activity in their b
 ## Hard-shift routine movement — 3.15.84
 
 Generic non-profile staff routes now obey hard schedule windows in loaded and coarse offscreen movement. Groundskeepers retain their route and location while off shift, then continue when eligible again. An active work action finishes naturally, while flexible visitor routines are unaffected. The existing cached schedule/handler revision check handles shift boundaries and same-minute updates. This does not add schedules for uncovered roles or complete NPC lives.
+
+## Schedule-selected generic routine targets — 3.15.85
+
+Generic routine actors now prefer registered local targets matching their active schedule activity and keep their existing targets as fallback when no local match exists. Groundskeepers use work-labeled targets during their shared hard shift. This lets future schedule-backed tasks use the same adapter without per-NPC targeting code; broader role coverage and full lives remain open.

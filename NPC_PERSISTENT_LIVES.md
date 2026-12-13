@@ -1,3 +1,7 @@
+## Generic routine targets follow scheduled activity — 3.15.85 (partial)
+
+For non-profile actors, the shared routine planner now prefers local targets whose activity ID matches the current resolved schedule intent. Existing Groundskeeper targets are classified as `work.groundskeeping`, so their hard shift leads to work destinations; concrete sweep/inspect tasks remain. If no matching target exists in a district, the actor safely uses its prior routine target set. This is a reusable schedule-to-action bridge, not complete schedule coverage or full daily-life behavior.
+
 ## Hard schedule windows gate generic routine movement — 3.15.84 (partial)
 
 Existing generic staff routines now pause movement outside an authored hard schedule window, both in the player's loaded district and during coarse offscreen updates. The actor keeps its route and current location and continues when the next hard window is active. Active tasks finish naturally; flexible visitor activities do not use this hard-shift gate. This improves existing schedule execution but does not add any new actor schedules or cover all PL-01/PL-02 life requirements.

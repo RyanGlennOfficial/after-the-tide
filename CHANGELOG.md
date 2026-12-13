@@ -1,3 +1,9 @@
+## 2026-12-13 UTC — Ratlaw 3.15.85: Select generic routine targets from scheduled activity (partial)
+
+When a generic non-profile actor has an active schedule intent, the routine planner now prefers local routine targets carrying that activity ID. If the current district has no matching target, the actor retains its existing routine target fallback. The existing Groundskeeper destinations are now labeled `work.groundskeeping`, so the scheduled shift drives the actual route/task selection rather than only gating when planning occurs.
+
+Validation: inline module syntax and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-13 UTC — Ratlaw 3.15.84: Enforce hard staff shifts during routine movement (partial)
 
 The route follower now applies hard schedule windows to generic non-profile routines in both the loaded local simulation and coarse offscreen movement. Groundskeeper routes pause outside their registered hard work shift and resume with the retained route at the next eligible window. The check follows schedule and handler registry revisions using the existing patrol cache. Flexible visitor activity routes still finish normally; active work tasks also finish before the routine planner stops assigning new tasks.

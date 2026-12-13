@@ -1,3 +1,7 @@
+## Schedule-selected routine targets — Ratlaw 3.15.85 (partial)
+
+Generic routine actors now prefer local targets carrying their active schedule activity ID. Adding a new scheduled activity and matching local targets makes them eligible automatically; absent matches preserve the actor's existing routine target fallback. Current Groundskeeper destinations now identify as scheduled groundskeeping, connecting its role template to executable local movement without hand-authored actor-specific target selection. New districts still need their venue, route, target and population registrations.
+
 ## Live activity-registry replanning — Ratlaw 3.15.82 (partial)
 
 Waiting visitors include schedule, runnable-capability and local-target revisions in their planning-window identity. When future content registers a matching runnable handler and local target, eligible waiting actors reconsider their latent preferences in the same park hour; unavailable activities remain filtered and ordinary preferences remain the fallback. Existing travel or work finishes before the new plan begins. This removes a stale-plan delay for the current visitor routine adapter; future districts still need their own registered venues/targets, routes and population integration.

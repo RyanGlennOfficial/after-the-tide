@@ -1,3 +1,7 @@
+## Ratlaw 3.15.85 — Generic routines select targets from schedule intent (partial)
+
+The generic routine adapter now selects local destinations matching an active schedule activity ID, falling back to the actor's existing target list when a matching activity target has not been registered. Groundskeeper destinations are labeled as scheduled groundskeeping, aligning target selection, work tasks and the registry-backed shift. New roles and districts can use this path by registering matching activity IDs on their targets; no per-actor schedule code is needed. Missing-content fallback and all existing routines remain intact.
+
 ## Ratlaw 3.15.84 — Apply hard shifts to generic routine movement (partial)
 
 Generic scheduled staff movement now respects hard work windows in both loaded and coarse offscreen simulation. A Groundskeeper pauses on the existing route outside the daily shift and resumes when the shift returns; the route and actor position are retained. The schedule/capability revision-aware cache updates the boundary without per-frame schedule inspection. Flexible visitor routes remain free to finish, and an active staff task is allowed to complete before the planner checks for another assignment. No new routine or schedule coverage is introduced.

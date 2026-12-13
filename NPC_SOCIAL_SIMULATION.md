@@ -1,3 +1,7 @@
+## Routine target selection from schedule intent — 3.15.85 (partial)
+
+Generic non-profile routines now choose among local destinations matching the current scheduled activity when any are registered. Otherwise they retain their existing route-target fallback. The Groundskeeper routine now labels its destinations with the scheduled groundskeeping capability, making the hard shift select work locations instead of visitor leisure target IDs. Future role/district builders can opt in by registering matching activity IDs on their targets. This does not add social behavior or missing activities.
+
 ## Hard-shift gating for generic routine routes — 3.15.84 (partial)
 
 Generic routine movement now resolves hard schedule availability in both loaded and coarse offscreen updates. Groundskeeper route movement pauses out of shift without discarding its current destination and resumes at the next eligible window. The patrol cache includes schedule and handler revisions; profile-based flexible visitor travel is unaffected. The generic work action can finish before the next schedule check. This is routine scheduling behavior, not complete social simulation or roster coverage.

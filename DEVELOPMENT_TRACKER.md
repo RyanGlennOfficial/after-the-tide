@@ -1401,3 +1401,7 @@ The existing generic routine runner now retains the resolved schedule activity I
 ## Ratlaw 3.15.84 — Hard shifts gate generic routine movement
 
 The shared route movement checks now distinguish hard scheduled routine actors from profile-based flexible visitors. A generic staff route pauses outside its hard schedule in both the loaded local life tick and coarse offscreen movement, retaining actor location and route for later continuation. The existing schedule/capability revision cache covers time-window and same-minute registry changes. Tasks already in progress finish before a new planning attempt. Inline module syntax and `git diff --check` passed; repository smoke suites and WebGL play were not run.
+
+## Ratlaw 3.15.85 — Generic routine targets follow schedule activity
+
+The shared generic routine planner now filters to local targets matching an active schedule activity ID when matches exist. If none are registered, the actor safely retains the existing routine target set. The Groundskeeper targets are explicitly classified as `work.groundskeeping`, connecting its role schedule to the existing sweep/inspect destinations. Inline module syntax and `git diff --check` passed; automated smoke suites and WebGL gameplay were not run.
