@@ -1,3 +1,9 @@
+## Ratlaw 3.15.83: Preserve scheduled activity identity in routine history (partial)
+
+Reusable non-profile routines now carry the active schedule activity ID into route-start, arrival, and task-completion history. This lets the existing Groundskeeper routine report its scheduled `work.groundskeeping` activity while retaining its concrete `sweep`/`inspect` task. The DEVMENU shows the current scheduled routine activity beside the task. Removing or leaving a schedule window clears the assignment before the next plan. No new work behavior or schedule coverage is claimed.
+
+Validation: inline module syntax and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-13 UTC — Ratlaw 3.15.82: Wake waiting plans when world registries change (partial)
 
 Visitor routine planning windows now include the schedule, runnable-capability and local-target registry revisions. Waiting actors can reconsider after a schedule/template edit, newly enabled activity handler, or target registration/removal without waiting for the next in-game hour. Activity target registry exposes its revision for this shared check. Completed planner-backed activities now close their reservation and return the actor to waiting before the next plan, including when the planning context changed while the actor was busy.

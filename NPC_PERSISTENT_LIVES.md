@@ -1,3 +1,7 @@
+## Scheduled activity identity in generic routine history — 3.15.83 (partial)
+
+Generic non-profile routine actors carry the active resolved schedule activity ID alongside their concrete task. Existing Groundskeeper route-start/arrival/completion records can therefore be read as scheduled groundskeeping while still distinguishing sweep and inspection actions. Developer inspection shows both values, and an inactive or removed schedule clears the current assignment. This is a traceability improvement only; it does not add routines, schedule coverage, continuity, transport, or full daily lives.
+
 ## Waiting NPC plans react to live opportunity changes — 3.15.82 (partial)
 
 The current planner-backed visitor routine keys its next plan by park hour plus schedule, runnable-capability and local-target registry revisions. Waiting visitors can therefore respond after schedule/template edits, a new handler becoming runnable or a local activity target being added/removed without waiting for another park hour. Actors finish an in-progress route/task normally; task completion clears the prior reservation before the next plan. This remains a partial B3 runtime bridge, not the required full daily/weekly life for every regular NPC. Classification, broad role coverage, sleep/meals, arrival and departure, off-park continuity, persistence and multiplayer synchronization are still open.

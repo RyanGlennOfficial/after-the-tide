@@ -1,3 +1,7 @@
+## Ratlaw 3.15.83 — Keep routine history aligned with scheduled work (partial)
+
+The shared routine runner now records its active scheduled activity ID for non-profile routines, including route starts, arrivals and task completion. The task itself stays separate: a Groundskeeper is still performing a sweep or inspection under the shared `work.groundskeeping` shift. The NPC inspector displays the schedule activity alongside the concrete task, and clears it when the schedule is removed or inactive. This improves schedule/runtime traceability without adding actor-specific routines or claiming additional schedule coverage.
+
 ## Ratlaw 3.15.82 — Replan waiting visitors when schedules or local opportunities change (partial)
 
 The recurring visitor adapter now keys its planning window on the park hour plus schedule-registry, runnable-capability and local activity-target revisions. A waiting actor can react in the same hour when a template/schedule is edited, a latent activity handler becomes runnable, or an area gains/loses a local target. Completion releases the old activity reservation before replanning so a changed context cannot strand a stale booking. This is a B3 reusable-runtime improvement; it does not imply mid-activity cancellation, new-district content, full role coverage or complete NPC lives.
