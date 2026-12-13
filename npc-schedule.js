@@ -120,12 +120,30 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
     return Object.freeze({ id: templateId, roleIds: Object.freeze(roleIds), actorRoleNames: Object.freeze(normalizedActorRoleNames), classification: definition.classification, entries: definition.entries });
   }
 
+  function actorMatchesTemplate(actor, template) {
+    if (actor.scheduleTemplateId !== undefined) return actor.scheduleTemplateId === template.id;
+    const actorRoleName = typeof actor.role === 'string' ? actor.role.trim() : '';
+    const actorRoleIds = actor.scheduleRoleIds || actor.roleIds || [];
+    return template.actorRoleNames.includes(actorRoleName) || template.roleIds.some(roleId => actorRoleIds.includes(roleId));
+  }
+
+  function assertTemplatePreservesEventCommitments(template) {
+    for (const [actorId, actor] of eventProjectionActors) {
+      if (schedules.has(actorId) || !actorMatchesTemplate(actor, template)) continue;
+      const projection = eventProjections.get(actorId);
+      if (projection && overlappingHardEntries([...template.entries, ...projection.entries]).length) {
+        throw new RangeError(`Schedule template ${template.id} overlaps an event projection for ${actorId}`);
+      }
+    }
+  }
+
   function registerTemplate(value) {
     const template = normalizeTemplate(value);
     if (templates.has(template.id)) throw new Error(`A schedule template is already registered for ${template.id}`);
     if (templates.size >= MAX_TEMPLATES) throw new RangeError('NPC schedule template registry is full');
     for (const roleId of template.roleIds) if (templateRoles.has(roleId)) throw new Error(`A schedule template already owns role ${roleId}`);
     for (const roleName of template.actorRoleNames) if (templateActorRoles.has(roleName)) throw new Error(`A schedule template already owns NPC actor role ${roleName}`);
+    assertTemplatePreservesEventCommitments(template);
     templates.set(template.id, template);
     for (const roleId of template.roleIds) templateRoles.set(roleId, template.id);
     for (const roleName of template.actorRoleNames) templateActorRoles.set(roleName, template.id);
@@ -146,6 +164,7 @@ export function createNpcScheduleRegistry({ maxActors = MAX_ACTORS } = {}) {
       const owner = templateActorRoles.get(roleName);
       if (owner && owner !== templateId) throw new Error(`A schedule template already owns NPC actor role ${roleName}`);
     }
+    assertTemplatePreservesEventCommitments(template);
     for (const roleId of current.roleIds) if (!template.roleIds.includes(roleId)) templateRoles.delete(roleId);
     for (const roleName of current.actorRoleNames) if (!template.actorRoleNames.includes(roleName)) templateActorRoles.delete(roleName);
     templates.set(templateId, template);

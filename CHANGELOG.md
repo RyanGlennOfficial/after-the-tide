@@ -1,3 +1,9 @@
+## 2026-12-13 UTC — Ratlaw 3.15.79: Preserve event commitments during template edits (partial)
+
+Registering or replacing a shared role template now checks the actors that would inherit it against their current event projections. A conflicting hard commitment rejects the template change before registry state is mutated; flexible windows remain compatible. This preserves the role-template update path while preventing new show/work double-bookings.
+
+Validation: JavaScript syntax checks and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-13 UTC — Ratlaw 3.15.78: Reconcile event schedules from the current event set (partial)
 
 The post-build event projector now replaces each actor's event-derived schedule from the current authored event definitions and removes projections for actors no longer assigned. Updated show slots replace prior occurrences, while hard conflicts are evaluated against the actor's non-event schedule. Authored schedules and shared role templates remain separate and intact.

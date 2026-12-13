@@ -1,3 +1,7 @@
+## Template edits preserve hard event commitments — Ratlaw 3.15.79 (partial)
+
+Role-template registration and replacement check affected event-assigned actors before committing the edit. A hard-time collision rejects the change without mutating the existing template or role mapping; flexible schedule windows continue to compose with event commitments.
+
 ## Reconciled event schedule projections — Ratlaw 3.15.78 (partial)
 
 The post-build event schedule pass now refreshes its event-derived entries from the supplied complete event collection. Changed weekly slots replace previous occurrences, and projections for actors no longer assigned are removed. Hard-time conflict reporting remains visible against the underlying authored or role-template schedule.

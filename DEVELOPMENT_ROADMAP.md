@@ -1,3 +1,7 @@
+## Ratlaw 3.15.79 — Guard event commitments during template changes (partial)
+
+Shared template registration and replacement now reject hard-time overlaps against event projections for the actors who would resolve to that template. Validation runs before any role mappings or template data are mutated, so a rejected edit leaves the prior registry intact. This protects event intent while role templates remain live and reusable; it does not add new schedules or complete life execution.
+
 ## Ratlaw 3.15.78 — Reconcile event projections from the authored event set (partial)
 
 Recurring-event schedule projections now refresh from the complete post-build event collection. A changed slot replaces the prior event commitment, removed assignments clear their stale event-only entries, and hard conflicts compare against the underlying actor or role schedule. This keeps reusable event projection data aligned with content rebuilds; event runtime still owns presentation execution, and complete NPC lives remain open.
