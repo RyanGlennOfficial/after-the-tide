@@ -1,3 +1,7 @@
+## Scheduled Keeper care rounds — Ratlaw 3.15.86 (partial)
+
+The existing `Keeper` actor role inherits a flexible daytime `work.animal-care` template. At world construction, non-handler Keepers with no route receive a compact loop from locally validated points; assigned show actors pause during their active presentation, while animal handlers remain at their stations. Future Keeper actors can inherit schedule intent from the same role template, and future district builders can use the route helper after adding safe paths. A district that cannot produce three valid points leaves its Keeper unchanged. This does not add new animals, presentation venues, cross-district care routes, or a complete Keeper daily life.
+
 ## Schedule-selected routine targets — Ratlaw 3.15.85 (partial)
 
 Generic routine actors now prefer local targets carrying their active schedule activity ID. Adding a new scheduled activity and matching local targets makes them eligible automatically; absent matches preserve the actor's existing routine target fallback. Current Groundskeeper destinations now identify as scheduled groundskeeping, connecting its role template to executable local movement without hand-authored actor-specific target selection. New districts still need their venue, route, target and population registrations.

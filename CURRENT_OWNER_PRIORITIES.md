@@ -477,3 +477,7 @@ Generic non-profile staff routes now obey hard schedule windows in loaded and co
 ## Schedule-selected generic routine targets — 3.15.85
 
 Generic routine actors now prefer registered local targets matching their active schedule activity and keep their existing targets as fallback when no local match exists. Groundskeepers use work-labeled targets during their shared hard shift. This lets future schedule-backed tasks use the same adapter without per-NPC targeting code; broader role coverage and full lives remain open.
+
+## Keeper care-round patrols — Ratlaw 3.15.86 (partial)
+
+Keeper-role actors now inherit one shared daytime care-round activity. Static Keepers with enough clear points nearby receive a compact route in their own district; event-assigned presenters pause for the existing show, and animal-station handlers are excluded. The activity is reflected in dialogue context. This improves visible role life without claiming full care behavior, universal schedules, or a complete daily routine.

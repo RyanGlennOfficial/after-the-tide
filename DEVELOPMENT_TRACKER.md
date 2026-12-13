@@ -1405,3 +1405,7 @@ The shared route movement checks now distinguish hard scheduled routine actors f
 ## Ratlaw 3.15.85 — Generic routine targets follow schedule activity
 
 The shared generic routine planner now filters to local targets matching an active schedule activity ID when matches exist. If none are registered, the actor safely retains the existing routine target set. The Groundskeeper targets are explicitly classified as `work.groundskeeping`, connecting its role schedule to the existing sweep/inspect destinations. Inline module syntax and `git diff --check` passed; automated smoke suites and WebGL gameplay were not run.
+
+## Ratlaw 3.15.86 — Scheduled Keeper care-round routes (partial)
+
+Added a runnable `work.animal-care` capability and shared flexible daytime Keeper template. After district content and Keeper presentation assignments are built, non-handler Keepers without an existing route receive up to four validated, nearby route points when at least three are walkable. Presentation actors hold position in loaded and offscreen ticks; handlers remain stationed. Active schedule intent is included in route-based dialogue context. This is not a full care task system, and districts with no valid local loop fall back to their original state. Inline module syntax and `git diff --check` passed; no smoke or WebGL gameplay verification.

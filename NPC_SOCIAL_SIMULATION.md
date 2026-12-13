@@ -1,3 +1,7 @@
+## Scheduled Keeper care rounds — Ratlaw 3.15.86 (partial)
+
+Static non-handler Keepers now receive a safe, district-local patrol when three or more nearby points pass the existing walkability check. A shared flexible schedule supplies `work.animal-care`, and active presentation assignments stop travel in both local and offscreen simulation. Current scheduled route activity is available to dialogue context. This creates visible movement for a previously stationary role while preserving handlers and incomplete-content fallbacks; it does not add Keeper-to-Keeper social behavior or complete daily lives.
+
 ## Routine target selection from schedule intent — 3.15.85 (partial)
 
 Generic non-profile routines now choose among local destinations matching the current scheduled activity when any are registered. Otherwise they retain their existing route-target fallback. The Groundskeeper routine now labels its destinations with the scheduled groundskeeping capability, making the hard shift select work locations instead of visitor leisure target IDs. Future role/district builders can opt in by registering matching activity IDs on their targets. This does not add social behavior or missing activities.

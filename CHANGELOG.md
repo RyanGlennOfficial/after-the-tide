@@ -1,3 +1,9 @@
+## 2026-12-13 UTC — Ratlaw 3.15.86: Give stationary Keepers scheduled care rounds (partial)
+
+Stationary Keeper actors that are not assigned as animal handlers receive a short loop assembled from nearby walkable points in their existing district. A shared flexible daytime schedule registers `work.animal-care`; the normal route simulation follows it. Assigned animal presentations hold their cast in place in both loaded and offscreen movement, while animal-station handlers retain their positions. Keeper dialogue context can now resolve the active shared schedule activity. Actors without enough clear local points are left as they were. This adds a patrol slice, not detailed animal-care tasks or complete Keeper lives.
+
+Validation: inline module syntax and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-13 UTC — Ratlaw 3.15.85: Select generic routine targets from scheduled activity (partial)
 
 When a generic non-profile actor has an active schedule intent, the routine planner now prefers local routine targets carrying that activity ID. If the current district has no matching target, the actor retains its existing routine target fallback. The existing Groundskeeper destinations are now labeled `work.groundskeeping`, so the scheduled shift drives the actual route/task selection rather than only gating when planning occurs.

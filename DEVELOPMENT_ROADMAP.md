@@ -1,3 +1,7 @@
+## Ratlaw 3.15.86 — Shared Keeper care rounds (partial)
+
+Existing non-handler Keeper actors without routes now receive a short, district-local patrol assembled from nearby walkable points. One flexible daytime `work.animal-care` role template supplies the schedule intent; the existing route movement reads it, and dialogue can identify the activity. Ambassador handlers stay at their animal stations, and assigned presentations pause Keeper travel in both loaded and offscreen simulation. Actors without enough clear points remain stationary. This adds a reusable role slice, not full Keeper care tasks, all-role schedule coverage, or complete NPC lives. Syntax and whitespace checks are pending; WebGL gameplay remains unverified.
+
 ## Ratlaw 3.15.85 — Generic routines select targets from schedule intent (partial)
 
 The generic routine adapter now selects local destinations matching an active schedule activity ID, falling back to the actor's existing target list when a matching activity target has not been registered. Groundskeeper destinations are labeled as scheduled groundskeeping, aligning target selection, work tasks and the registry-backed shift. New roles and districts can use this path by registering matching activity IDs on their targets; no per-actor schedule code is needed. Missing-content fallback and all existing routines remain intact.
