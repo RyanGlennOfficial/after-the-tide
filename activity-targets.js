@@ -75,6 +75,7 @@ export function createActivityTargetRegistry({ venueRegistry, maxTargets = 4096 
     getTarget: value => targets.get(stableId(value, 'Target venue ID')) || null,
     forRegion,
     snapshot: () => Object.freeze({ schema: 1, revision, targets: Object.freeze([...targets.values()]) }),
+    getRevision: () => revision,
     count: () => targets.size
   });
 }

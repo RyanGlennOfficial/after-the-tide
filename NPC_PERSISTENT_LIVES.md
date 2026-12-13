@@ -1,3 +1,7 @@
+## Waiting NPC plans react to live opportunity changes — 3.15.82 (partial)
+
+The current planner-backed visitor routine keys its next plan by park hour plus schedule, runnable-capability and local-target registry revisions. Waiting visitors can therefore respond after schedule/template edits, a new handler becoming runnable or a local activity target being added/removed without waiting for another park hour. Actors finish an in-progress route/task normally; task completion clears the prior reservation before the next plan. This remains a partial B3 runtime bridge, not the required full daily/weekly life for every regular NPC. Classification, broad role coverage, sleep/meals, arrival and departure, off-park continuity, persistence and multiplayer synchronization are still open.
+
 ## Live presentation context in NPC dialogue — 3.15.67 (partial)
 
 During an active Keeper talk or stage performance, conversation context now identifies the event activity and dialogue framing describes the speaker accordingly. When the event ends, framing returns to the NPC's actual routine, route or idle state. The state is read from the running event, not inferred from schedule intent. This adds one contextual channel; full dialogue and persistent-life acceptance remain open.

@@ -1,3 +1,7 @@
+## Waiting routine plans react to schedule and activity revisions — 3.15.82 (partial)
+
+Planner-backed visitor wait states now use the current park-hour window together with schedule, runnable-capability and activity-target registry revisions. Shared template edits, handlers becoming runnable and local target additions/removals can therefore change the next waiting plan without actor-specific code. A current travel/work action finishes normally; completion clears its reservation before the next planning attempt. This is live replanning for one existing routine family, not mid-action interruption, complete schedule execution, social behavior or full NPC-life coverage.
+
 ## Dialogue context for active Keeper talks and music sets — 3.15.67 (partial)
 
 Conversation framing now identifies whether an assigned Keeper is leading an animal presentation or a Lantern Stage musician is playing a set, but only while the corresponding park event is actively running. Event completion naturally returns the speaker to the underlying routine/route/idle context. Other ambient, NPC-to-NPC, phone and broader scheduled dialogue channels remain incomplete.

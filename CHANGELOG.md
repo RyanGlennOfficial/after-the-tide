@@ -1,3 +1,9 @@
+## 2026-12-13 UTC — Ratlaw 3.15.82: Wake waiting plans when world registries change (partial)
+
+Visitor routine planning windows now include the schedule, runnable-capability and local-target registry revisions. Waiting actors can reconsider after a schedule/template edit, newly enabled activity handler, or target registration/removal without waiting for the next in-game hour. Activity target registry exposes its revision for this shared check. Completed planner-backed activities now close their reservation and return the actor to waiting before the next plan, including when the planning context changed while the actor was busy.
+
+Validation: module and inline-script syntax checks and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-13 UTC — Ratlaw 3.15.81: Let flexible schedules guide activity choices (partial)
 
 A runnable flexible schedule entry now contributes its activity and authored priority to the shared visitor planner. The scheduled activity gets additional weight when a compatible local venue is available; other authored interests remain eligible, and the existing seeded chooser, venue selection, reservations and fallback behavior continue to apply. The resolved schedule fallback is used as the preference when the primary scheduled activity is unavailable. Hard commitments retain their existing handling.

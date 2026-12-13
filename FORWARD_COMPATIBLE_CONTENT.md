@@ -1,3 +1,7 @@
+## Live activity-registry replanning — Ratlaw 3.15.82 (partial)
+
+Waiting visitors include schedule, runnable-capability and local-target revisions in their planning-window identity. When future content registers a matching runnable handler and local target, eligible waiting actors reconsider their latent preferences in the same park hour; unavailable activities remain filtered and ordinary preferences remain the fallback. Existing travel or work finishes before the new plan begins. This removes a stale-plan delay for the current visitor routine adapter; future districts still need their own registered venues/targets, routes and population integration.
+
 ## Live-event context for NPC dialogue — Ratlaw 3.15.67 (partial)
 
 Actors assigned to Keeper or Lantern Stage events receive current presentation context while those existing events are running. The shared resolver uses actor-to-event assignment and live state, so later matching presentations can use the same dialogue framing without hard-coded lines per actor. Inactive events leave the actor's other context untouched.

@@ -1,3 +1,7 @@
+## Ratlaw 3.15.82 — Replan waiting visitors when schedules or local opportunities change (partial)
+
+The recurring visitor adapter now keys its planning window on the park hour plus schedule-registry, runnable-capability and local activity-target revisions. A waiting actor can react in the same hour when a template/schedule is edited, a latent activity handler becomes runnable, or an area gains/loses a local target. Completion releases the old activity reservation before replanning so a changed context cannot strand a stale booking. This is a B3 reusable-runtime improvement; it does not imply mid-activity cancellation, new-district content, full role coverage or complete NPC lives.
+
 ## Ratlaw 3.15.81 — Flexible schedules influence recurring activity plans (partial)
 
 The shared routine adapter now passes an active flexible schedule intent into deterministic activity planning. Its priority modestly boosts that runnable category, or introduces it as a weighted candidate when the actor has no matching authored interest; the category only participates when the actor has an eligible compatible venue in the current planning scope. Other profile interests remain available, so unavailable or out-of-district schedule activities fall back to the ordinary interest set. Hard schedule commitments are unchanged. This closes a small gap between inspectable weekly intent and visible recurring visitor choices; it does not complete NPC schedules or lives.
