@@ -1,6 +1,10 @@
+## Ratlaw 3.15.87 — Ambient guest conversations (partial)
+
+A bounded local pairing loop lets eligible guests in the active player/follow district pause, face one another, exchange four lines using shared personality/daypart/place dialogue framing, then return to their existing routes or waiting routines. The nearby player or followed observer can overhear each line. Busy staff, handlers, presentation casts, active routines, player-dialogue actors and network-controlled actors are skipped. Conversation lifecycle enters the existing in-memory activity history. This is not persistent social memory, a park-wide conversation network or synchronized co-op dialogue. Inline/module syntax and whitespace checks passed; WebGL acceptance remains unverified.
+
 ## Ratlaw 3.15.86 — Shared Keeper care rounds (partial)
 
-Existing non-handler Keeper actors without routes now receive a short, district-local patrol assembled from nearby walkable points. One flexible daytime `work.animal-care` role template supplies the schedule intent; the existing route movement reads it, and dialogue can identify the activity. Ambassador handlers stay at their animal stations, and assigned presentations pause Keeper travel in both loaded and offscreen simulation. Actors without enough clear points remain stationary. This adds a reusable role slice, not full Keeper care tasks, all-role schedule coverage, or complete NPC lives. Syntax and whitespace checks are pending; WebGL gameplay remains unverified.
+Existing non-handler Keeper actors without routes now receive a short, district-local patrol assembled from nearby walkable points. One flexible daytime `work.animal-care` role template supplies the schedule intent; the existing route movement reads it, and dialogue can identify the activity. Ambassador handlers stay at their animal stations, and assigned presentations pause Keeper travel in both loaded and offscreen simulation. Actors without enough clear points remain stationary. This adds a reusable role slice, not full Keeper care tasks, all-role schedule coverage, or complete NPC lives. Inline module syntax and whitespace checks passed; WebGL gameplay remains unverified.
 
 ## Ratlaw 3.15.85 — Generic routines select targets from schedule intent (partial)
 

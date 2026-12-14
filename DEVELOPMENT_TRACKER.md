@@ -1,3 +1,9 @@
+## Ratlaw 3.15.87 — Add bounded ambient guest conversations
+
+- Eligible nearby guests in active player/followed districts can have a short four-turn NPC-to-NPC exchange, face one another, gesture while speaking and resume previous route/wait behavior. Dialogue uses the shared resolver/framer for personality, daypart and district context; nearby observers hear lines in the ambient speech HUD.
+- Staff, handlers, event casts, active routines, actors in player dialogue and network-controlled actors are excluded. Existing bounded session history records conversation lifecycle; no persistent relationship changes or co-op replication were added.
+- Inline module and changed dialogue-module syntax checks plus `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## Ratlaw 3.15.67 — Reflect active scheduled presentations in dialogue
 
 - The shared dialogue context resolves a selected NPC's currently active assigned Keeper event or Lantern Stage event from the park event runtime. Activity wording now distinguishes leading an animal presentation from playing a music set; existing routine, route and idle context applies when no event is active.

@@ -1,3 +1,7 @@
+## Ambient guest conversations — Ratlaw 3.15.87 (partial)
+
+The shared social loop can pair eligible nearby guests in any currently active player/followed district, select lines from their personality, and frame them with the live daypart and district. Existing actors need no individual dialogue script. New authored dialogue can join through the shared `npc-social` resolver channel; ordinary role/event/routine exclusions and bounded activity history remain centralized. This adds no persistent relationship model, cross-district propagation or co-op synchronization.
+
 ## Scheduled Keeper care rounds — Ratlaw 3.15.86 (partial)
 
 The existing `Keeper` actor role inherits a flexible daytime `work.animal-care` template. At world construction, non-handler Keepers with no route receive a compact loop from locally validated points; assigned show actors pause during their active presentation, while animal handlers remain at their stations. Future Keeper actors can inherit schedule intent from the same role template, and future district builders can use the route helper after adding safe paths. A district that cannot produce three valid points leaves its Keeper unchanged. This does not add new animals, presentation venues, cross-district care routes, or a complete Keeper daily life.

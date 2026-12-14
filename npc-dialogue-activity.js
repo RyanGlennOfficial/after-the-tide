@@ -25,6 +25,7 @@ export function describeNpcActivity({ activityId = '', activityState = 'idle', t
   const normalizedRole = textOrEmpty(role, 60) || 'Visitor';
   const normalizedTask = textOrEmpty(task, 60).toLowerCase();
 
+  if (activityState === 'socializing') return 'talking with another guest';
   if (activityState === 'presenting') return activityId === 'performance.live-music' ? 'playing a scheduled music set' : activityId === 'animal.education.presentation' ? 'leading an animal presentation' : 'taking part in a scheduled presentation';
   if (activityState === 'travel') return activityId === 'work.animal-care' ? 'checking on the animals around the sanctuary' : 'making my way between park activities';
   if (activityState === 'working') return ACTIVITY_BY_TASK[normalizedTask] || (venue ? `working at ${venue}` : 'working through my routine');

@@ -1,3 +1,9 @@
+## 2026-12-14 UTC — Ratlaw 3.15.87: Let nearby guests talk to each other (partial)
+
+Eligible guests in the player's or followed observer's active district can now pause for a brief four-turn conversation. Pairing is local and bounded; both guests face one another, show a small speaking gesture, and resume their prior route or routine afterward. Lines use the shared dialogue resolver and framing with personality, time of day, and district context, and nearby players can overhear them through the ambient speech HUD. Jobs, animal handling, presentations, active routines, player conversations, and network-controlled actors are excluded. Session history records starts, completions and interruptions. This is ambient guest conversation, not persistent relationships, broad social networks or synchronized co-op dialogue.
+
+Validation: inline module and changed dialogue-module syntax checks and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-13 UTC — Ratlaw 3.15.86: Give stationary Keepers scheduled care rounds (partial)
 
 Stationary Keeper actors that are not assigned as animal handlers receive a short loop assembled from nearby walkable points in their existing district. A shared flexible daytime schedule registers `work.animal-care`; the normal route simulation follows it. Assigned animal presentations hold their cast in place in both loaded and offscreen movement, while animal-station handlers retain their positions. Keeper dialogue context can now resolve the active shared schedule activity. Actors without enough clear local points are left as they were. This adds a patrol slice, not detailed animal-care tasks or complete Keeper lives.

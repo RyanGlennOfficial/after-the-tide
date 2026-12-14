@@ -1,3 +1,7 @@
+## Ambient NPC-to-NPC conversation — Ratlaw 3.15.87 (partial)
+
+Guests who are free of jobs, presentations, active routines and player dialogue can stop near another guest in an active district, exchange a brief personality/context-aware conversation, then resume. The local player or followed observer can overhear it. Start/end/interruption records use existing bounded session history only. No lasting relationship effects, memory across sessions, broad social scheduling or network replication are implemented.
+
 ## Keeper care-round routes — Ratlaw 3.15.86 (partial)
 
 Keeper-role actors now inherit a shared daytime care-round schedule. Static Keepers can walk a short local loop assembled only from validated points within their existing district. The schedule remains flexible around assigned animal presentations; those presenters are held at their assigned point, and ambassador handlers remain stationed. The shared activity appears in route-based dialogue context. This is one reusable duty window, not detailed care work, sleep/meals/arrival/departure, or the complete life of every Keeper.

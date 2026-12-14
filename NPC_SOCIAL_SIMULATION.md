@@ -1,3 +1,7 @@
+## Bounded ambient guest conversations — Ratlaw 3.15.87 (partial)
+
+The social simulation now pairs eligible guests within the same active district and walking-distance range. One conversation runs at a time; four short alternating lines use shared personality/daypart/setting framing, actors face and gesture to each other, and both resume normal behavior after completion or interruption. The nearby player or followed observer can overhear the active speaker. Busy actors and network-controlled actors are excluded. Activity history is session-local; persistent relationships, social propagation, co-op replication and dialogue breadth remain open.
+
 ## Scheduled Keeper care rounds — Ratlaw 3.15.86 (partial)
 
 Static non-handler Keepers now receive a safe, district-local patrol when three or more nearby points pass the existing walkability check. A shared flexible schedule supplies `work.animal-care`, and active presentation assignments stop travel in both local and offscreen simulation. Current scheduled route activity is available to dialogue context. This creates visible movement for a previously stationary role while preserving handlers and incomplete-content fallbacks; it does not add Keeper-to-Keeper social behavior or complete daily lives.

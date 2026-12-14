@@ -1,3 +1,7 @@
+## Ambient guest conversations — Ratlaw 3.15.87 (partial)
+
+Guests can briefly converse with a nearby guest in the active player or observed district. The shared dialogue system frames each line with personality, time of day and location; nearby observers hear the exchange, and the guests return to their previous movement afterward. Conversations avoid staff duties, shows and active routines. This creates ambient social life without claiming persistent friendship, reputation, social memory or multiplayer synchronization.
+
 ## Shared role schedules — Ratlaw 3.15.59 (partial)
 
 The existing Visitor leisure routine and Groundskeeper sweep/inspection routine now check the shared NPC schedule registry before starting work. Visitor roles inherit a flexible daily leisure window; Groundskeepers inherit a daily maintenance shift. A reusable schedule-intent resolver accepts runnable entries and fallbacks, and stable role matching avoids per-actor schedule copies. This is partial runtime coverage for two roles; full-roster schedules and lives remain requirements.

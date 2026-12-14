@@ -1,3 +1,7 @@
+## Ambient guest conversations — Ratlaw 3.15.87 (partial)
+
+Eligible nearby guests in the player or followed observer's active district can briefly stop, face one another, exchange personality- and setting-framed lines, and then resume. A nearby observer hears the current line through the ambient speech HUD; the existing bounded activity history records lifecycle events. This is a small NPC-to-NPC social slice. Persistent relationships, broad social propagation, co-op synchronization and remaining dialogue channels are still open.
+
 ## Dialogue reflects active NPC presentations — Ratlaw 3.15.67 (partial)
 
 Keeper and stage-musician conversations now describe the event while it is active, and fall back to the NPC's current routine or idle context after it ends. Context uses runtime event state; inactive scheduled events do not change dialogue. Full cross-channel dialogue coverage and real browser acceptance remain open.
