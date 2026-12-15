@@ -1,3 +1,7 @@
+## Public place knowledge — 3.15.91
+
+Public, enabled venues with runnable registered activity targets can be learned through the existing local observation path. Wildlife and refreshment targets participate in relevant social conversations. Additional targets can use the same stable venue IDs and bounded knowledge records. Secret and private venues are excluded. Other knowledge types and topic mappings remain open.
+
 ## Shared NPC social state — 3.15.90
 
 New eligible NPCs can use the existing stable identity, schedule, social profile and venue registrations to participate in host-owned social behavior. Conversation snapshots carry bounded visual state and speech. Shared outing positions use the existing activity snapshot fields. Quest-bearing NPCs stay outside shared social behavior during co-op. Relationship memory is saved by the host. Other NPC behaviors and full co-op persistence remain open.

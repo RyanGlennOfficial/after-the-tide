@@ -1,3 +1,7 @@
+## Ratlaw 3.15.91 — Share public place knowledge
+
+NPCs acquire bounded memories of nearby public activity stops with a clear walkability check. Relevant completed conversations can transfer one place between participants, with a three-hop limit. The player can ask about known places and receive approximate directions. The host supplies public advice to a co-op guest. Local saves, DEVMENU and diagnostic exports include knowledge. Secret and private venues are excluded. Other forms of knowledge propagation and full co-op acceptance remain open. Syntax and whitespace checks passed. WebGL gameplay remains unverified.
+
 ## Ratlaw 3.15.90 — Share NPC social behavior in co-op
 
 The host simulates eligible social conversations and shared outings in the host and guest districts. Validated snapshots carry conversation participants, positions, speech and activity state to guests. Guest dialogue interrupts the host's activity when the guest is near the NPC. Shared outings retain separate targets and routine props. Quest-bearing actors are excluded while connected, and relationship records remain in the host save. Other NPC behavior, broader co-op acceptance and live two-client verification remain open. Syntax and whitespace checks passed.

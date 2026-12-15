@@ -1,3 +1,7 @@
+## Public place knowledge — 3.15.91
+
+Visitors can notice nearby public activity stops and remember them for a limited time. During a relevant completed conversation, one can tell another about a place. Ask a character about a place they know to hear its name and an approximate direction and distance. Knowledge of secret or private venues is never shared through this system.
+
 ## Shared NPC social behavior — 3.15.90
 
 During a private visit, the host coordinates eligible NPC conversations and shared wildlife or refreshment outings in both visitors' districts. Guests can hear nearby social lines and see participants move and use activity props. A nearby guest who talks to an NPC interrupts the social activity. Quest-bearing characters are excluded from shared social behavior during co-op, and social memories remain in the host's save. Other NPC behaviors still have limited synchronization.

@@ -1,3 +1,9 @@
+## Public place knowledge — 3.15.91
+
+An NPC can notice a registered public activity stop within 4.5 metres when the intervening walkable space is clear. Direct observations supersede secondhand memories. Each NPC retains up to eight places, with a 14-park-day lifetime and a maximum of 512 remembered actors.
+
+During wildlife, photography and refreshment conversations, a participant can mention one relevant place the other does not know. The listener learns it only when the exchange completes. Information stops after three hops. A player can ask about a known place and receive its name and an approximate direction and distance. Co-op guests receive public advice from the host. Secret and private venues are excluded.
+
 ## Shared social state in co-op — 3.15.90
 
 The host runs eligible conversations and shared outings in both players' districts. A bounded, revisioned snapshot carries conversation participants, their positions and nearby speech. Existing activity snapshots carry shared outing targets, poses and reservations. Guests interpolate host positions and display the corresponding activity props. Nearby guest dialogue interrupts the host's social activity, and the NPC faces the guest.

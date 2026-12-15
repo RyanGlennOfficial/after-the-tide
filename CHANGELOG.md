@@ -1,3 +1,11 @@
+## 2026-12-15 — Ratlaw 3.15.91 — Share knowledge of public places
+
+NPCs can notice registered public activity stops nearby when the walkability check between them and the stop is clear. They remember up to eight places for 14 park days. During a completed wildlife, photography or refreshment conversation, one NPC may tell the other about a relevant place. Information can pass through up to three speakers.
+
+Ask an NPC about a place they know in the local conversation menu. They can name a public stop and give an approximate direction and distance. The host supplies this advice during a private visit, and the inspector and diagnostic export show each NPC's remembered places. Secret and private venues are excluded.
+
+JavaScript syntax and whitespace checks passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-15 — Ratlaw 3.15.90 — Share NPC social behavior in co-op
 
 The host now runs eligible NPC conversations and shared outings in both visitors' districts. Guests receive validated conversation positions, speech and activity state, including the separate positions and props used for shared outings. Nearby guest dialogue interrupts the host's conversation or outing and holds the NPC facing the guest.

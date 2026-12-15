@@ -74,6 +74,12 @@ export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, locatio
 
   const socialProfile = social?.profile;
   const safeSocial = socialProfile?.id === actorId ? Object.freeze({
+    places: Object.freeze((Array.isArray(social.places) ? social.places : []).slice(0, 8)
+      .filter(row => row && row.actorId === actorId && typeof row.venueId === 'string' &&
+        row.venueId.length <= 160 && ID_PATTERN.test(row.venueId) && Number.isInteger(row.hops) &&
+        row.hops >= 0 && row.hops <= 3 && Number.isFinite(row.learnedMinute) && row.learnedMinute >= 0)
+      .map(row => Object.freeze({venueId: row.venueId, hops: row.hops, learnedMinute: Math.floor(row.learnedMinute),
+        sourceId: typeof row.sourceId === 'string' && row.sourceId.startsWith('npc.') && ID_PATTERN.test(row.sourceId) ? row.sourceId : null}))),
     outing: social.outing && ['travel', 'working'].includes(social.outing.phase) ? Object.freeze({
       activityId: optionalId(social.outing.activityId, 'Shared activity ID'),
       venueId: optionalId(social.outing.venueId, 'Shared venue ID'),

@@ -1,3 +1,7 @@
+## Public place knowledge in 3.15.91
+
+NPCs remember nearby public activity stops and can share relevant places during completed conversations. Players can ask for an approximate direction and distance. The host provides public place advice during co-op. Other knowledge, item exchanges and broader group plans remain open.
+
 ## Shared NPC social behavior in 3.15.90
 
 Co-op hosts now coordinate eligible conversations and shared outings in either visitor's district. Guests see the host's social speech, positions and activity poses. Opening an NPC dialogue interrupts the host's social activity when the guest is nearby. Quest-bearing actors remain excluded from shared social behavior. Host relationship memory stays local. Broader NPC synchronization and two-client acceptance remain open.

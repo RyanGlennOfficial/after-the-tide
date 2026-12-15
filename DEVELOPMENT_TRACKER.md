@@ -1,3 +1,10 @@
+## Ratlaw 3.15.91 — Share public place knowledge
+
+- Added bounded per-NPC memory for public registered activity stops. Nearby clear paths provide direct observations; completed relevant conversations can pass one place to the other NPC.
+- Memories expire after 14 park days and stop propagating after three hops. The local save retains the records.
+- The local conversation menu offers advice with an approximate direction and distance. A co-op host supplies the talking NPC's public knowledge to the guest.
+- The inspector and diagnostic export show remembered places. Syntax and whitespace checks passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## Ratlaw 3.15.90 — Share NPC social behavior in co-op
 
 - Host simulation now includes the guest's district for eligible NPC routines and social activity.
