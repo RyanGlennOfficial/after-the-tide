@@ -1,3 +1,7 @@
+## Shared guest outings — 3.15.89
+
+The shared planner can send eligible visitors to existing registered wildlife and refreshment targets. New districts can participate through their existing activity targets, compatible venue capabilities and capacity. Separate positions and routes are checked locally before both guests book a common start. Other outing types, cross-district trips and co-op synchronization remain open.
+
 ## NPC conversation memory — 3.15.88
 
 The social profile builder accepts authored topic interests and incorporates existing activity preferences. New actors can supply `socialInterests` and `socialImportant` to influence topics and retention. The shared conversation selector uses local themes and recent pair history. Relationship records use stable NPC identities and bounded local save data. Future districts can use the same runtime without individual conversation scripts. Shared plans, item exchanges, knowledge transfer and co-op synchronization remain open.

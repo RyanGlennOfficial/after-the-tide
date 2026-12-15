@@ -76,6 +76,7 @@ const VOICES = {
   thoughtful: [67, 55, 68, 43, 54, 72]
 };
 const TOPIC_IDS = Object.keys(TOPICS);
+const SHARED_ACTIVITIES = new Set(['leisure.wildlife-watching', 'leisure.refreshment']);
 const ACTIVITY_TOPICS = Object.freeze({
   'minigame.bowling': 'games',
   'minigame.mini-golf': 'games',
@@ -131,14 +132,25 @@ export function createNpcSocialRelations() {
       affinity: bounded((previous?.affinity || 0) + (shared >= 60 ? 4 : 2), -100, 100),
       trust: bounded((previous?.trust || 0) + 2, 0, 100),
       rivalry: bounded((previous?.rivalry || 0) + (competitive ? 5 : 0), 0, 100),
-      lastMinute: Math.floor(minute), recentTopics: Object.freeze([...(previous?.recentTopics || []), topic].slice(-MAX_TOPICS))});
+      lastMinute: Math.floor(minute), recentTopics: Object.freeze([...(previous?.recentTopics || []), topic].slice(-MAX_TOPICS)),
+      sharedCount: previous?.sharedCount || 0, lastSharedActivity: previous?.lastSharedActivity || null});
     pairs.delete(key);
     pairs.set(key, next);
     while (pairs.size > MAX_PAIRS) {
       const oldest = pairs.keys().next().value;
-      const disposable = [...pairs].find(([, row]) => !row.important && row.conversations < 3)?.[0];
+      const disposable = [...pairs].find(([, row]) => !row.important && row.conversations < 3 && !row.sharedCount)?.[0];
       pairs.delete(disposable || oldest);
     }
+    return next;
+  }
+  function recordShared({a, b, activityId, minute} = {}) {
+    const key = pairKey(a, b), previous = pairs.get(key);
+    if (!previous || !SHARED_ACTIVITIES.has(activityId) || !Number.isFinite(minute) || minute < 0) return null;
+    const next = Object.freeze({...previous, familiarity: bounded(previous.familiarity + 5, 0, 100),
+      affinity: bounded(previous.affinity + 2, -100, 100), trust: bounded(previous.trust + 1, 0, 100),
+      lastMinute: Math.floor(minute), sharedCount: Math.min(1000000, (previous.sharedCount || 0) + 1), lastSharedActivity: activityId});
+    pairs.delete(key);
+    pairs.set(key, next);
     return next;
   }
   function restore(snapshot) {
@@ -150,7 +162,9 @@ export function createNpcSocialRelations() {
       const [first, second] = [row.first, row.second].sort();
       restored.set(pairKey(first, second), Object.freeze({first, second, important: row.important === true, conversations: Math.min(1000000, row.conversations),
         familiarity: bounded(row.familiarity, 0, 100), affinity: bounded(row.affinity, -100, 100), trust: bounded(row.trust, 0, 100), rivalry: bounded(row.rivalry, 0, 100),
-        lastMinute: Math.floor(row.lastMinute), recentTopics: Object.freeze((Array.isArray(row.recentTopics) ? row.recentTopics : []).filter(t => Object.hasOwn(TOPICS, t)).slice(-MAX_TOPICS))}));
+        lastMinute: Math.floor(row.lastMinute), recentTopics: Object.freeze((Array.isArray(row.recentTopics) ? row.recentTopics : []).filter(t => Object.hasOwn(TOPICS, t)).slice(-MAX_TOPICS)),
+        sharedCount: Number.isInteger(row.sharedCount) ? bounded(row.sharedCount, 0, 1000000) : 0,
+        lastSharedActivity: SHARED_ACTIVITIES.has(row.lastSharedActivity) ? row.lastSharedActivity : null}));
     }
     pairs.clear();
     for (const [key, row] of restored) pairs.set(key, row);
@@ -160,14 +174,14 @@ export function createNpcSocialRelations() {
     if (!Number.isFinite(minute) || minute < 0) return 0;
     let removed = 0;
     for (const [key, row] of pairs) {
-      if (!row.important && row.conversations < 3 && minute - row.lastMinute > 7 * 1440) {
+      if (!row.important && row.conversations < 3 && !row.sharedCount && minute - row.lastMinute > 7 * 1440) {
         pairs.delete(key);
         removed++;
       }
     }
     return removed;
   }
-  return Object.freeze({get, record, restore, prune,
+  return Object.freeze({get, record, recordShared, restore, prune,
     forActor: id => validId(id) ? [...pairs.values()].filter(row => row.first === id || row.second === id).sort((a, b) => b.lastMinute - a.lastMinute) : [],
     snapshot: () => ({schema: 1, pairs: [...pairs.values()]})});
 }
@@ -199,6 +213,11 @@ export function npcConversationLine({topic, turn, personality, relationship = nu
       opening = `I wonder how the ${daypart} light will look in a photograph.`;
     } else if (topic === 'exploring' && variant && typeof placeName === 'string' && placeName.length <= 80) {
       opening = `I like exploring ${placeName} when I have time.`;
+    }
+    if (!variant && relationship?.sharedCount > 0) {
+      if (topic === 'wildlife' && relationship.lastSharedActivity === 'leisure.wildlife-watching') opening = 'I enjoyed watching the animals with you last time.';
+      if (topic === 'photography' && relationship.lastSharedActivity === 'leisure.wildlife-watching') opening = 'I liked the view we found together last time.';
+      if (topic === 'refreshments' && relationship.lastSharedActivity === 'leisure.refreshment') opening = 'That drink break we shared last time was nice.';
     }
     return relationship?.familiarity >= 20 ? `Good to see you again. ${opening}` : opening;
   }

@@ -1,3 +1,9 @@
+## Shared guest outings — 3.15.89
+
+Some completed conversations lead to a real local wildlife visit or refreshment break. The planner checks each guest's flexible schedule and venue compatibility, finds distinct walkable positions, and reserves a common activity window. Both guests must arrive before starting. A duty, player dialogue, lost booking, unavailable target or timeout cancels the outing and releases the reservations.
+
+Completed outings update the pair's relationship record and can influence later greetings. DEVMENU exposes the current outing and shared activity history. Cross-district plans, other activity types, group outings and co-op synchronization remain open.
+
 ## Conversation topics and relationship memory — 3.15.88
 
 The local conversation loop selects topics using both NPCs’ interests, existing activity preferences, district themes and recent meetings. Completed exchanges update familiarity, affinity, trust and rivalry. Later meetings can acknowledge familiarity and avoid recent topics. Authored interests and important relationships can be supplied by actor data. The local save retains a bounded graph of up to 512 pairs. Casual pairs with fewer than three meetings expire after seven park days.

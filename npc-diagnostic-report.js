@@ -74,6 +74,11 @@ export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, locatio
 
   const socialProfile = social?.profile;
   const safeSocial = socialProfile?.id === actorId ? Object.freeze({
+    outing: social.outing && ['travel', 'working'].includes(social.outing.phase) ? Object.freeze({
+      activityId: optionalId(social.outing.activityId, 'Shared activity ID'),
+      venueId: optionalId(social.outing.venueId, 'Shared venue ID'),
+      phase: social.outing.phase
+    }) : null,
     interests: Object.freeze(Object.fromEntries(Object.entries(socialProfile.interests || {}).slice(0, 16)
       .filter(([key, value]) => ID_PATTERN.test(key) && Number.isFinite(value))
       .map(([key, value]) => [key, Math.max(0, Math.min(100, value))]))),
@@ -88,6 +93,8 @@ export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, locatio
         affinity: Number.isFinite(row.affinity) ? row.affinity : 0,
         trust: Number.isFinite(row.trust) ? row.trust : 0,
         rivalry: Number.isFinite(row.rivalry) ? row.rivalry : 0,
+        sharedCount: Number.isInteger(row.sharedCount) ? row.sharedCount : 0,
+        lastSharedActivity: optionalId(row.lastSharedActivity, 'Shared activity ID'),
         lastMinute: Number.isFinite(row.lastMinute) ? row.lastMinute : null,
         recentTopics: Object.freeze((Array.isArray(row.recentTopics) ? row.recentTopics : []).filter(topic => typeof topic === 'string' && ID_PATTERN.test(topic)).slice(-4))
       })))

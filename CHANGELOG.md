@@ -1,3 +1,11 @@
+## 2026-12-15 — Ratlaw 3.15.89 — Give guests shared outings
+
+Some completed guest conversations now lead to a real nearby wildlife visit or refreshment break. Both guests must have compatible activities and a flexible schedule. They take separate walkable routes to distinct positions, reserve capacity at the same venue and begin together once both arrive. The outing ends if a duty, player conversation, unavailable venue, lost reservation or travel timeout interrupts it.
+
+Completed outings update the pair's relationship memory and can influence later greetings. DEVMENU shows the current shared outing and its venue in the selected NPC report. Plans are local to the active district and remain outside co-op synchronization.
+
+JavaScript syntax and whitespace checks passed. Automated smoke suites and WebGL gameplay were not run.
+
 ## 2026-12-15 — Ratlaw 3.15.88 — Remember NPC conversations
 
 Nearby guests now select a conversation topic from their shared interests and local setting. Existing activity preferences influence those interests. Completed conversations update a bounded set of NPC relationships with familiarity, affinity, trust, rivalry and recent topics. Later meetings can acknowledge previous encounters and avoid recently discussed topics. Off-duty staff and completed quest characters can participate when their other commitments allow. Conversations end when a duty, player interaction or district change takes priority.

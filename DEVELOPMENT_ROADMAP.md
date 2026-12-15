@@ -1,3 +1,7 @@
+## Ratlaw 3.15.89 — Shared guest outings
+
+A subset of completed conversations can lead to a local wildlife visit or refreshment stop. The planner checks both guests' schedules and venue compatibility, chooses distinct walkable positions, and reserves capacity for a common start. Both guests travel through the existing movement system and start once both have arrived. Interruptions and timeouts release the bookings. Completed outings update relationship memory and local saves. DEVMENU exposes the active outing. Shared plans across districts, other activities and co-op synchronization remain open. Syntax and whitespace checks passed. WebGL gameplay remains unverified.
+
 ## Ratlaw 3.15.88 — NPC conversation memory and topics
 
 The local conversation loop now uses stable social profiles, existing activity preferences and district themes to select topics. Completed exchanges update a sparse relationship record and influence later greetings and topic choice. Records survive local saves. Casual records expire after seven park days, with a cap of 512 pairs and retention priority for important or established relationships. Scheduled staff can participate outside their commitments, and completed quest characters can participate without blocking active requests. DEVMENU exposes the profiles and relationship records. Co-op synchronization, shared plans, knowledge transfer and broader authored relationships remain open. Syntax and whitespace checks passed. WebGL gameplay remains unverified.

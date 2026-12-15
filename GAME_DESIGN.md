@@ -1,3 +1,7 @@
+## Shared guest outings — 3.15.89
+
+Some guest conversations lead to a nearby wildlife visit or refreshment break. Both guests walk to distinct positions at the same registered venue and begin together after arrival. Completed outings affect relationship memory and later greetings. Duties, player conversations and unavailable routes or bookings take priority. Broader group activities and cooperative synchronization remain open.
+
 ## NPC conversation memory — 3.15.88
 
 Eligible NPCs select topics using both characters’ interests and the district setting. Completed meetings affect later greetings, topic selection and bounded relationship values. Off-duty scheduled staff and completed quest characters can participate when free. Local saves retain relationships and DEVMENU exposes them. Social plans, knowledge transfer and cooperative synchronization remain open.

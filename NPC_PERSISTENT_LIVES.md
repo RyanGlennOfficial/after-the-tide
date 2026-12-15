@@ -1,3 +1,7 @@
+## Shared guest outings — 3.15.89
+
+Eligible visitors can act on a conversation by walking to a nearby wildlife viewing point or refreshment stop. Their routes and reservations are coordinated, and they begin together after arrival. Completed outings update local relationship memory. Interrupted plans release both reservations and return the guests to their routines. Cross-district travel and full daily-life coverage remain open.
+
 ## NPC conversation memory — 3.15.88
 
 Completed conversations now create or update a bounded relationship between the two stable NPC identities. Local saves retain familiarity, affinity, trust, rivalry and recent topics. Casual pairs expire after seven park days, while important and established pairs receive retention priority. Off-duty scheduled staff and completed quest characters may participate. This covers conversation continuity only. Full daily lives, shared plans and network synchronization remain open.

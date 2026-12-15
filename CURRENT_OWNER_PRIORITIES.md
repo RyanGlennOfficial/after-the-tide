@@ -1,3 +1,7 @@
+## Shared NPC outings in 3.15.89
+
+Some guests now act on conversations by visiting a nearby wildlife viewing point or refreshment stop together. They use real routes and venue reservations, with interruption and timeout handling. Shared activity history affects later greetings. Broader group plans, knowledge exchange and co-op synchronization remain open.
+
 ## NPC conversation memory in 3.15.88
 
 Guests can now remember completed meetings, choose topics from shared interests and avoid recent topics. Off-duty scheduled staff and completed quest characters can join when free. Local saves retain bounded relationship records, and DEVMENU exposes them for inspection. Broader social plans, knowledge sharing, authored relationships and co-op synchronization remain open.

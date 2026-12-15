@@ -1,3 +1,10 @@
+## Ratlaw 3.15.89 — Coordinate shared guest outings
+
+- Eligible guests can follow a completed conversation with a nearby wildlife visit or refreshment break. The planner uses registered targets, compatible venues, separate walkable positions and shared start-time reservations.
+- Existing movement and routine poses carry out the outing. Schedule changes, player dialogue, unavailable targets, reservation loss and travel timeouts cancel it and release both bookings.
+- Completed outings update the pair's saved relationship memory and can inform later dialogue. The NPC inspector and diagnostic export include the current outing and shared activity history.
+- JavaScript syntax and whitespace checks passed. Automated smoke suites and WebGL gameplay were not run. Co-op synchronization remains open.
+
 ## Ratlaw 3.15.88 — Remember NPC conversations
 
 - Added stable social interests influenced by personality, role and existing activity preferences. A shared topic selector considers both participants, district theme and recent topics. Two authored exchanges per topic support variation, with contextual openings and repeat greetings.
