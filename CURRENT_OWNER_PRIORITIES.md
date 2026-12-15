@@ -1,3 +1,7 @@
+## NPC conversation memory in 3.15.88
+
+Guests can now remember completed meetings, choose topics from shared interests and avoid recent topics. Off-duty scheduled staff and completed quest characters can join when free. Local saves retain bounded relationship records, and DEVMENU exposes them for inspection. Broader social plans, knowledge sharing, authored relationships and co-op synchronization remain open.
+
 ## Ambient guest conversations — Ratlaw 3.15.87 (partial)
 
 Eligible nearby guests in the player or followed observer's active district can briefly stop, face one another, exchange personality- and setting-framed lines, and then resume. A nearby observer hears the current line through the ambient speech HUD; the existing bounded activity history records lifecycle events. This is a small NPC-to-NPC social slice. Persistent relationships, broad social propagation, co-op synchronization and remaining dialogue channels are still open.

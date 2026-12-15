@@ -1,3 +1,9 @@
+## Conversation topics and relationship memory — 3.15.88
+
+The local conversation loop selects topics using both NPCs’ interests, existing activity preferences, district themes and recent meetings. Completed exchanges update familiarity, affinity, trust and rivalry. Later meetings can acknowledge familiarity and avoid recent topics. Authored interests and important relationships can be supplied by actor data. The local save retains a bounded graph of up to 512 pairs. Casual pairs with fewer than three meetings expire after seven park days.
+
+Scheduled staff may join outside their commitments and completed quest characters may join when free. Active requests, duties, player dialogue and changes to the active district take priority. DEVMENU displays social profiles and relationships. Co-op synchronization, shared activities, item exchanges, knowledge propagation and broader authored dialogue remain open.
+
 ## Bounded ambient guest conversations — Ratlaw 3.15.87 (partial)
 
 The social simulation now pairs eligible guests within the same active district and walking-distance range. One conversation runs at a time; four short alternating lines use shared personality/daypart/setting framing, actors face and gesture to each other, and both resume normal behavior after completion or interruption. The nearby player or followed observer can overhear the active speaker. Busy actors and network-controlled actors are excluded. Activity history is session-local; persistent relationships, social propagation, co-op replication and dialogue breadth remain open.

@@ -36,7 +36,7 @@ function occurrence(value) {
 }
 
 /** Creates a JSON-safe, bounded NPC report without player relationship/dialogue data. */
-export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, location, routine, activityProfile, schedule, reservation, scheduledEvent = null, history = [] } = {}) {
+export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, location, routine, activityProfile, schedule, reservation, scheduledEvent = null, social = null, history = [] } = {}) {
   if (typeof build !== 'string' || !/^\d+\.\d+\.\d+$/.test(build)) throw new TypeError('A semantic Ratlaw build version is required');
   if (!Number.isFinite(capturedMinute) || capturedMinute < 0) throw new TypeError('Captured park minute must be nonnegative and finite');
   if (!actor || typeof actor !== 'object' || Array.isArray(actor)) throw new TypeError('A selected NPC actor is required');
@@ -71,6 +71,27 @@ export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, locatio
     today: Object.freeze((schedule?.today || []).slice(0, 64).map(occurrence)),
     week: Object.freeze((schedule?.week || []).slice(0, 256).map(occurrence))
   });
+
+  const socialProfile = social?.profile;
+  const safeSocial = socialProfile?.id === actorId ? Object.freeze({
+    interests: Object.freeze(Object.fromEntries(Object.entries(socialProfile.interests || {}).slice(0, 16)
+      .filter(([key, value]) => ID_PATTERN.test(key) && Number.isFinite(value))
+      .map(([key, value]) => [key, Math.max(0, Math.min(100, value))]))),
+    sociability: Number.isFinite(socialProfile.sociability) ? socialProfile.sociability : null,
+    competitiveness: Number.isFinite(socialProfile.competitiveness) ? socialProfile.competitiveness : null,
+    relationships: Object.freeze((Array.isArray(social.relationships) ? social.relationships : []).slice(0, 12)
+      .filter(row => row && (row.first === actorId || row.second === actorId) && typeof row.first === 'string' && typeof row.second === 'string' && row.first.startsWith('npc.') && row.second.startsWith('npc.') && ID_PATTERN.test(row.first) && ID_PATTERN.test(row.second))
+      .map(row => Object.freeze({partnerId: row.first === actorId ? row.second : row.first,
+        important: row.important === true,
+        conversations: Number.isInteger(row.conversations) ? row.conversations : 0,
+        familiarity: Number.isFinite(row.familiarity) ? row.familiarity : 0,
+        affinity: Number.isFinite(row.affinity) ? row.affinity : 0,
+        trust: Number.isFinite(row.trust) ? row.trust : 0,
+        rivalry: Number.isFinite(row.rivalry) ? row.rivalry : 0,
+        lastMinute: Number.isFinite(row.lastMinute) ? row.lastMinute : null,
+        recentTopics: Object.freeze((Array.isArray(row.recentTopics) ? row.recentTopics : []).filter(topic => typeof topic === 'string' && ID_PATTERN.test(topic)).slice(-4))
+      })))
+  }) : null;
 
   return Object.freeze({
     schema: 1,
@@ -113,6 +134,7 @@ export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, locatio
       startMinute: Number.isFinite(reservation.startMinute) ? reservation.startMinute : null,
       endMinute: Number.isFinite(reservation.endMinute) ? reservation.endMinute : null
     }) : null,
+    social: safeSocial,
     history: Object.freeze(safeHistory)
   });
 }

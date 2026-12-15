@@ -1,3 +1,10 @@
+## Ratlaw 3.15.88 — Remember NPC conversations
+
+- Added stable social interests influenced by personality, role and existing activity preferences. A shared topic selector considers both participants, district theme and recent topics. Two authored exchanges per topic support variation, with contextual openings and repeat greetings.
+- Completed meetings update bounded familiarity, affinity, trust and rivalry values. The local save restores the records. Casual pairs expire after seven park days, and the 512-pair cap favors important or established ties. Interrupted exchanges do not create a relationship.
+- Eligible off-duty staff and completed quest characters can converse. Active quests, duties, player dialogue and district changes interrupt or prevent conversations. The selected NPC inspector and diagnostic export show social profiles and relationships.
+- JavaScript syntax and `git diff --check` passed. Automated smoke suites and WebGL gameplay were not run. Co-op social synchronization remains open.
+
 ## Ratlaw 3.15.87 — Add bounded ambient guest conversations
 
 - Eligible nearby guests in active player/followed districts can have a short four-turn NPC-to-NPC exchange, face one another, gesture while speaking and resume previous route/wait behavior. Dialogue uses the shared resolver/framer for personality, daypart and district context; nearby observers hear lines in the ambient speech HUD.

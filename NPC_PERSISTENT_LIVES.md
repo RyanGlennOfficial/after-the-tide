@@ -1,3 +1,7 @@
+## NPC conversation memory — 3.15.88
+
+Completed conversations now create or update a bounded relationship between the two stable NPC identities. Local saves retain familiarity, affinity, trust, rivalry and recent topics. Casual pairs expire after seven park days, while important and established pairs receive retention priority. Off-duty scheduled staff and completed quest characters may participate. This covers conversation continuity only. Full daily lives, shared plans and network synchronization remain open.
+
 ## Ambient NPC-to-NPC conversation — Ratlaw 3.15.87 (partial)
 
 Guests who are free of jobs, presentations, active routines and player dialogue can stop near another guest in an active district, exchange a brief personality/context-aware conversation, then resume. The local player or followed observer can overhear it. Start/end/interruption records use existing bounded session history only. No lasting relationship effects, memory across sessions, broad social scheduling or network replication are implemented.

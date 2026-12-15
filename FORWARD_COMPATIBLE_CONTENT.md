@@ -1,3 +1,7 @@
+## NPC conversation memory — 3.15.88
+
+The social profile builder accepts authored topic interests and incorporates existing activity preferences. New actors can supply `socialInterests` and `socialImportant` to influence topics and retention. The shared conversation selector uses local themes and recent pair history. Relationship records use stable NPC identities and bounded local save data. Future districts can use the same runtime without individual conversation scripts. Shared plans, item exchanges, knowledge transfer and co-op synchronization remain open.
+
 ## Ambient guest conversations — Ratlaw 3.15.87 (partial)
 
 The shared social loop can pair eligible nearby guests in any currently active player/followed district, select lines from their personality, and frame them with the live daypart and district. Existing actors need no individual dialogue script. New authored dialogue can join through the shared `npc-social` resolver channel; ordinary role/event/routine exclusions and bounded activity history remain centralized. This adds no persistent relationship model, cross-district propagation or co-op synchronization.
