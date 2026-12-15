@@ -1,3 +1,9 @@
+## Shared social state in co-op — 3.15.90
+
+The host runs eligible conversations and shared outings in both players' districts. A bounded, revisioned snapshot carries conversation participants, their positions and nearby speech. Existing activity snapshots carry shared outing targets, poses and reservations. Guests interpolate host positions and display the corresponding activity props. Nearby guest dialogue interrupts the host's social activity, and the NPC faces the guest.
+
+Quest-bearing actors are excluded from shared social behavior while connected. Relationship records remain in the host's save. Other NPC behavior and full two-client acceptance remain open.
+
 ## Shared guest outings — 3.15.89
 
 Some completed conversations lead to a real local wildlife visit or refreshment break. The planner checks each guest's flexible schedule and venue compatibility, finds distinct walkable positions, and reserves a common activity window. Both guests must arrive before starting. A duty, player dialogue, lost booking, unavailable target or timeout cancels the outing and releases the reservations.

@@ -1,3 +1,11 @@
+## 2026-12-15 — Ratlaw 3.15.90 — Share NPC social behavior in co-op
+
+The host now runs eligible NPC conversations and shared outings in both visitors' districts. Guests receive validated conversation positions, speech and activity state, including the separate positions and props used for shared outings. Nearby guest dialogue interrupts the host's conversation or outing and holds the NPC facing the guest.
+
+Quest-bearing NPCs are excluded from shared social behavior while connected to protect individual quest progress. Relationship memory remains in the host's local save. Other NPC behavior and complete co-op acceptance remain open.
+
+JavaScript syntax and whitespace checks passed. Automated smoke suites and two-client WebGL gameplay were not run.
+
 ## 2026-12-15 — Ratlaw 3.15.89 — Give guests shared outings
 
 Some completed guest conversations now lead to a real nearby wildlife visit or refreshment break. Both guests must have compatible activities and a flexible schedule. They take separate walkable routes to distinct positions, reserve capacity at the same venue and begin together once both arrive. The outing ends if a duty, player conversation, unavailable venue, lost reservation or travel timeout interrupts it.

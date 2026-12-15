@@ -1,3 +1,10 @@
+## Ratlaw 3.15.90 — Share NPC social behavior in co-op
+
+- Host simulation now includes the guest's district for eligible NPC routines and social activity.
+- Added bounded, revisioned conversation and speech snapshots with validation. Guests interpolate host-owned social positions and receive activity targets and props.
+- Guest dialogue interrupts host social activity when the guest is within range. Quest-bearing NPCs are excluded from shared social behavior.
+- Relationship records remain host-local. Syntax and whitespace checks passed. Automated smoke suites and two-client WebGL gameplay were not run.
+
 ## Ratlaw 3.15.89 — Coordinate shared guest outings
 
 - Eligible guests can follow a completed conversation with a nearby wildlife visit or refreshment break. The planner uses registered targets, compatible venues, separate walkable positions and shared start-time reservations.

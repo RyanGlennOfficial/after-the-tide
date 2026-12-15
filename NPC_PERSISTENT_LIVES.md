@@ -1,3 +1,7 @@
+## Shared NPC social behavior — 3.15.90
+
+The host owns conversations, shared outing reservations and relationship updates during a private visit. The guest receives visual conversation and activity state and can interrupt an interaction by talking to a nearby NPC. Quest-bearing actors are excluded from shared social behavior while connected. Relationship memory remains in the host's local save. Full NPC lives and general co-op persistence remain open.
+
 ## Shared guest outings — 3.15.89
 
 Eligible visitors can act on a conversation by walking to a nearby wildlife viewing point or refreshment stop. Their routes and reservations are coordinated, and they begin together after arrival. Completed outings update local relationship memory. Interrupted plans release both reservations and return the guests to their routines. Cross-district travel and full daily-life coverage remain open.

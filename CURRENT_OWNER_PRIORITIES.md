@@ -1,3 +1,7 @@
+## Shared NPC social behavior in 3.15.90
+
+Co-op hosts now coordinate eligible conversations and shared outings in either visitor's district. Guests see the host's social speech, positions and activity poses. Opening an NPC dialogue interrupts the host's social activity when the guest is nearby. Quest-bearing actors remain excluded from shared social behavior. Host relationship memory stays local. Broader NPC synchronization and two-client acceptance remain open.
+
 ## Shared NPC outings in 3.15.89
 
 Some guests now act on conversations by visiting a nearby wildlife viewing point or refreshment stop together. They use real routes and venue reservations, with interruption and timeout handling. Shared activity history affects later greetings. Broader group plans, knowledge exchange and co-op synchronization remain open.

@@ -1,3 +1,7 @@
+## Shared NPC social state — 3.15.90
+
+New eligible NPCs can use the existing stable identity, schedule, social profile and venue registrations to participate in host-owned social behavior. Conversation snapshots carry bounded visual state and speech. Shared outing positions use the existing activity snapshot fields. Quest-bearing NPCs stay outside shared social behavior during co-op. Relationship memory is saved by the host. Other NPC behaviors and full co-op persistence remain open.
+
 ## Shared guest outings — 3.15.89
 
 The shared planner can send eligible visitors to existing registered wildlife and refreshment targets. New districts can participate through their existing activity targets, compatible venue capabilities and capacity. Separate positions and routes are checked locally before both guests book a common start. Other outing types, cross-district trips and co-op synchronization remain open.

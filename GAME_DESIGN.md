@@ -1,3 +1,7 @@
+## Shared NPC social behavior — 3.15.90
+
+During a private visit, the host coordinates eligible NPC conversations and shared wildlife or refreshment outings in both visitors' districts. Guests can hear nearby social lines and see participants move and use activity props. A nearby guest who talks to an NPC interrupts the social activity. Quest-bearing characters are excluded from shared social behavior during co-op, and social memories remain in the host's save. Other NPC behaviors still have limited synchronization.
+
 ## Shared guest outings — 3.15.89
 
 Some guest conversations lead to a nearby wildlife visit or refreshment break. Both guests walk to distinct positions at the same registered venue and begin together after arrival. Completed outings affect relationship memory and later greetings. Duties, player conversations and unavailable routes or bookings take priority. Broader group activities and cooperative synchronization remain open.

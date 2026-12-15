@@ -76,6 +76,7 @@ const VOICES = {
   thoughtful: [67, 55, 68, 43, 54, 72]
 };
 const TOPIC_IDS = Object.keys(TOPICS);
+export const NPC_SOCIAL_TOPICS = Object.freeze([...TOPIC_IDS]);
 const SHARED_ACTIVITIES = new Set(['leisure.wildlife-watching', 'leisure.refreshment']);
 const ACTIVITY_TOPICS = Object.freeze({
   'minigame.bowling': 'games',

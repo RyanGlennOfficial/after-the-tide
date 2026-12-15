@@ -1,3 +1,7 @@
+## Ratlaw 3.15.90 — Share NPC social behavior in co-op
+
+The host simulates eligible social conversations and shared outings in the host and guest districts. Validated snapshots carry conversation participants, positions, speech and activity state to guests. Guest dialogue interrupts the host's activity when the guest is near the NPC. Shared outings retain separate targets and routine props. Quest-bearing actors are excluded while connected, and relationship records remain in the host save. Other NPC behavior, broader co-op acceptance and live two-client verification remain open. Syntax and whitespace checks passed.
+
 ## Ratlaw 3.15.89 — Shared guest outings
 
 A subset of completed conversations can lead to a local wildlife visit or refreshment stop. The planner checks both guests' schedules and venue compatibility, chooses distinct walkable positions, and reserves capacity for a common start. Both guests travel through the existing movement system and start once both have arrived. Interruptions and timeouts release the bookings. Completed outings update relationship memory and local saves. DEVMENU exposes the active outing. Shared plans across districts, other activities and co-op synchronization remain open. Syntax and whitespace checks passed. WebGL gameplay remains unverified.
