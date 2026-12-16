@@ -1,3 +1,7 @@
+## Four-person trusted outings in 3.15.98
+
+The bounded group-outing lane now supports three or four visitors. Additional members require pairwise familiarity with the whole group, topic compatibility, same-district eligibility, distinct routes, sufficient venue capacity and all-or-nothing reservations. Five-plus groups, player invitations, guest-authoritative mutation and two-client browser acceptance remain open.
+
 ## Mirrored group-outing diagnostics in 3.15.97
 
 The DEVMENU now exposes guest-side group-outing projections separately from host-owned outings, including activity, venue, phase and group size. This closes an observability gap without granting the guest planning or mutation authority. Two-client browser acceptance remains open.

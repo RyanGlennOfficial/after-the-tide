@@ -1,3 +1,7 @@
+## Four-person trusted outings — Ratlaw 3.15.98
+
+The persistent group-outing history and safe plan reconciliation now support three- or four-person groups. Stable participant lists, outcomes and reload safety remain bounded. Larger social circles, active-plan restoration, departures and general co-op persistence remain open.
+
 ## Mirrored group-outing diagnostics — Ratlaw 3.15.97
 
 A guest's NPC inspector now shows when a group outing is being mirrored from the host, rather than incorrectly reporting no active outing. This is diagnostic state only and does not persist or mutate guest-owned social life.

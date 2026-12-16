@@ -1,3 +1,10 @@
+## Ratlaw 3.15.98 — Expand trusted group outings to four NPCs
+
+- Added pairwise trust validation for up to two additional invitees, allowing a bounded four-person group.
+- Generalized group plan/history validation and route assignment from three to four participants.
+- Extended social snapshot validation and host projection to carry four-person outings without granting guest authority.
+- Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. Two-client browser acceptance remains unverified.
+
 ## Ratlaw 3.15.97 — Expose mirrored group outings in diagnostics
 
 - Fixed the DEVMENU diagnostic path so guest-side network group outings are visible.

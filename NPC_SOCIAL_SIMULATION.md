@@ -1,3 +1,9 @@
+## Four-person trusted outings — Ratlaw 3.15.98 (partial)
+
+A trusted pair may now invite up to two additional visitors when each candidate is topic-compatible, nearby, schedule-eligible and familiar enough with every current member and every other invitee. Groups remain within one district and one compatible venue. The route solver assigns distinct walkable arrival points, and reservation commits remain all-or-nothing. The social snapshot carries the bounded four-person projection to guests.
+
+Five-plus groups, arbitrary group conversations, player invitations and guest-authoritative mutation remain open.
+
 ## Mirrored group-outing diagnostics — Ratlaw 3.15.97 (partial)
 
 The NPC inspector now reports either the host-owned active outing or the guest's read-only network projection. Guest output labels the projection explicitly and preserves activity, venue, phase and group size. This corrects observability without changing simulation authority or movement.

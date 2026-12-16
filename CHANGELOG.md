@@ -1,3 +1,9 @@
+## 2026-12-16 — Ratlaw 3.15.98 — Expand trusted group outings to four NPCs
+
+Trusted group outings can now include up to four visitors when every added member is familiar with the full group, shares the topic, remains in the same district and fits an available venue. Route assignment, capacity validation, reservations, persistence and co-op projection now accept the bounded four-person maximum. Larger groups remain out of scope.
+
+Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. Two-client browser acceptance was not run.
+
 ## 2026-12-16 — Ratlaw 3.15.97 — Expose mirrored group outings in diagnostics
 
 The DEVMENU inspector now distinguishes a host-owned active group outing from a guest-side network projection. Guest diagnostics show the mirrored activity, venue, phase and group size instead of reporting no active outing. This is an observability correction; authority and movement behavior are unchanged.

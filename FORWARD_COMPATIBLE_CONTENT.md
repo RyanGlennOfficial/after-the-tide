@@ -1,3 +1,7 @@
+## Four-person group-outing contract — Ratlaw 3.15.98 (partial)
+
+Group plans, history records and network projections now accept a bounded participant range of three to four stable NPC identities. Pairwise relationship checks remain a runtime policy, while the contract preserves room for future larger-party rules without conflating guest projections with authority.
+
 ## Group-outing projection diagnostics — Ratlaw 3.15.97 (partial)
 
 Diagnostic output now preserves the distinction between local host outing state and read-only network group-outing metadata. Future co-op tooling can consume the same distinction without treating guest projections as authoritative plans or reservations.

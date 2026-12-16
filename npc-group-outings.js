@@ -5,7 +5,8 @@ const GROUP_ACTIVITIES = Object.freeze({
   photography: 'leisure.wildlife-watching',
   refreshments: 'leisure.refreshment'
 });
-const MAX_GROUP_SIZE = 3;
+const MIN_GROUP_SIZE = 3;
+const MAX_GROUP_SIZE = 4;
 const MAX_HISTORY = 256;
 
 function validNpc(id) { return typeof id === 'string' && NPC_ID.test(id); }
@@ -20,10 +21,10 @@ function relationshipReady(row) {
  * The caller supplies runtime eligibility and relationship lookup so this
  * module does not own world state or invent social connections.
  */
-export function selectNpcGroupInvitee({hosts = [], candidates = [], topic, relationshipFor, maxDistance = 4.5} = {}) {
+export function selectNpcGroupInvitees({hosts = [], candidates = [], topic, relationshipFor, maxDistance = 4.5, maxAdditional = 2} = {}) {
   if (!Array.isArray(hosts) || hosts.length !== 2 || !hosts.every(host => validNpc(host?.id))) return null;
   if (hosts[0].id === hosts[1].id || !GROUP_TOPICS.has(topic) || typeof relationshipFor !== 'function') return null;
-  if (!Number.isFinite(maxDistance) || maxDistance <= 0) return null;
+  if (!Number.isFinite(maxDistance) || maxDistance <= 0 || !Number.isInteger(maxAdditional) || maxAdditional < 1 || maxAdditional > 2) return null;
   const hostZone = hosts[0].zone;
   if (hosts.some(host => host.zone !== hostZone || !Number.isFinite(host.x) || !Number.isFinite(host.z))) return null;
   const ranked = [];
@@ -38,14 +39,23 @@ export function selectNpcGroupInvitee({hosts = [], candidates = [], topic, relat
     ranked.push({candidate, score: distance * 2 - candidate.topicScore / 25 - sociability / 100});
   }
   ranked.sort((a, b) => a.score - b.score || a.candidate.id.localeCompare(b.candidate.id));
-  return ranked[0]?.candidate || null;
+  const selected = [];
+  for (const row of ranked) {
+    if (selected.length >= maxAdditional) break;
+    if (selected.every(previous => relationshipReady(relationshipFor(previous.candidate.id, row.candidate.id)))) selected.push(row);
+  }
+  return selected.map(row => row.candidate);
+}
+
+export function selectNpcGroupInvitee(options = {}) {
+  return selectNpcGroupInvitees({...options, maxAdditional: 1})?.[0] || null;
 }
 
 export function createNpcGroupOutingPlan({participants = [], topic, activityId, venueId, capacity, planningWindowId, nowMinute} = {}) {
   const ids = participants.map(participant => typeof participant === 'string' ? participant : participant?.identityId);
-  if (ids.length !== MAX_GROUP_SIZE || new Set(ids).size !== ids.length || !ids.every(validNpc) ||
+  if (ids.length < MIN_GROUP_SIZE || ids.length > MAX_GROUP_SIZE || new Set(ids).size !== ids.length || !ids.every(validNpc) ||
       !GROUP_TOPICS.has(topic) || GROUP_ACTIVITIES[topic] !== activityId || typeof venueId !== 'string' ||
-      !Number.isInteger(capacity) || capacity < MAX_GROUP_SIZE || typeof planningWindowId !== 'string' ||
+      !Number.isInteger(capacity) || capacity < ids.length || typeof planningWindowId !== 'string' ||
       !validMinute(nowMinute)) return null;
   return Object.freeze({schema: 1, participants: Object.freeze([...ids]), topic, activityId, venueId,
     capacity, planningWindowId, plannedMinute: Math.floor(nowMinute)});
@@ -56,7 +66,7 @@ export function createNpcGroupOutingHistory() {
   function record({outingId, participants = [], activityId, venueId, minute, state = 'completed'} = {}) {
     const ids = participants.map(participant => typeof participant === 'string' ? participant : participant?.identityId);
     if (typeof outingId !== 'string' || outingId.length < 1 || outingId.length > 180 ||
-        ids.length !== MAX_GROUP_SIZE || new Set(ids).size !== ids.length || !ids.every(validNpc) ||
+        ids.length < MIN_GROUP_SIZE || ids.length > MAX_GROUP_SIZE || new Set(ids).size !== ids.length || !ids.every(validNpc) ||
         !Object.values(GROUP_ACTIVITIES).includes(activityId) || typeof venueId !== 'string' ||
         !validMinute(minute) || typeof state !== 'string' || state.length < 1 || state.length > 64) return false;
     const plannedIndex = history.findIndex(row => row.outingId === outingId && row.state === 'planned');

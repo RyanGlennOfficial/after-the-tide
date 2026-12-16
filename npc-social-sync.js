@@ -4,6 +4,8 @@ const TOPICS = new Set(NPC_SOCIAL_TOPICS);
 const ID = /^[a-z0-9][a-z0-9._:-]{0,159}$/;
 const MAX_CONVERSATIONS = 4;
 const MAX_GROUP_OUTINGS = 3;
+const MIN_GROUP_PARTICIPANTS = 3;
+const MAX_GROUP_PARTICIPANTS = 4;
 const MAX_LINE = 500;
 const GROUP_ACTIVITIES = new Set(['leisure.wildlife-watching', 'leisure.refreshment']);
 const GROUP_PHASES = new Set(['travel', 'working']);
@@ -21,7 +23,7 @@ function actor(value) {
 function groupOuting(value) {
   if (!value || !validId(value.id) || !district(value.zone) || !GROUP_ACTIVITIES.has(value.activityId) ||
       !validId(value.venueId) || !GROUP_PHASES.has(value.phase) || !Array.isArray(value.participants) ||
-      value.participants.length !== 3) throw new TypeError('Invalid NPC group outing');
+      value.participants.length < MIN_GROUP_PARTICIPANTS || value.participants.length > MAX_GROUP_PARTICIPANTS) throw new TypeError('Invalid NPC group outing');
   const participants = value.participants.map(actor);
   const ids = participants.map(participant => participant.actorId);
   if (new Set(ids).size !== ids.length) throw new TypeError('Duplicate group-outing participant');

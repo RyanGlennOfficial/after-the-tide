@@ -17,6 +17,10 @@ const applied = readNpcSocialSnapshot(snapshot, {afterRevision: 2});
 assert.equal(applied.applied, true);
 assert.equal(applied.snapshot.groupOutings[0].venueId, group.venueId);
 assert.equal(readNpcSocialSnapshot(snapshot, {afterRevision: 3}).applied, false);
+const fourGroup = {...group, id: 'social.outing.4.13', participants: [
+  actor('npc.wildlands.alice'), actor('npc.wildlands.bob'), actor('npc.wildlands.cara'), actor('npc.wildlands.drew')
+]};
+assert.equal(createNpcSocialSnapshot({revision: 6, groupOutings: [fourGroup]}).groupOutings[0].participants.length, 4);
 
 assert.throws(() => createNpcSocialSnapshot({revision: 4, groupOutings: [{
   ...group,
@@ -28,5 +32,5 @@ assert.throws(() => createNpcSocialSnapshot({revision: 5, conversations: [{
   topic: 'wildlife',
   participants: [actor('npc.wildlands.alice'), actor('npc.wildlands.bob')]
 }], groupOutings: [group]}), /multiple social activities/);
-console.log('npc-social-sync-smoke: bounded group projection, stale rejection and overlap validation passed');
+console.log('npc-social-sync-smoke: bounded three-to-four-person projection, stale rejection and overlap validation passed');
 

@@ -1,3 +1,7 @@
+## Ratlaw 3.15.98 — Expand trusted group outings to four NPCs
+
+The group plan, history, route assignment and co-op projection contracts now accept three or four participants. Invitees are selected only when they are familiar with every existing member; the runtime still caps the group, validates distinct routes and reserves all participants atomically. Larger groups and full player/co-op acceptance remain open.
+
 ## Ratlaw 3.15.97 — Expose mirrored group outings in diagnostics
 
 Guest-side DEVMENU diagnostics now display the read-only group-outing projection received from the host rather than showing no active outing. The change is limited to observability; host authority, activity reservations, movement and relationship state remain unchanged.
