@@ -40,6 +40,10 @@ const fourPlan = createNpcGroupOutingPlan({participants: [a, b, c, d], topic: 'w
   activityId: 'leisure.wildlife-watching', venueId: 'venue.wildlands.lookout', capacity: 4,
   planningWindowId: 'social.outing.1.8', nowMinute: 540});
 assert.equal(fourPlan.participants.length, 4);
+const gardenPlan = createNpcGroupOutingPlan({participants: [a, b, c], topic: 'exploring',
+  activityId: 'leisure.garden-rest', venueId: 'venue.wildlands.garden-rest', capacity: 3,
+  planningWindowId: 'social.outing.1.9', nowMinute: 540});
+assert.equal(gardenPlan.activityId, 'leisure.garden-rest');
 
 const history = createNpcGroupOutingHistory();
 assert.equal(history.record({outingId: 'social.outing.1.8', participants: [a, b, c],

@@ -1,3 +1,7 @@
+## Garden-rest group activity contract — Ratlaw 3.15.99 (partial)
+
+The existing leisure.garden-rest capability is now a runnable shared activity with stable venue IDs, target points and a supported social topic. Future activity lanes can follow the same registration path without changing group plan, history or network projection schemas.
+
 ## Four-person group-outing contract — Ratlaw 3.15.98 (partial)
 
 Group plans, history records and network projections now accept a bounded participant range of three to four stable NPC identities. Pairwise relationship checks remain a runtime policy, while the contract preserves room for future larger-party rules without conflating guest projections with authority.

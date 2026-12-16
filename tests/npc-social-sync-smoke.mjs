@@ -21,6 +21,7 @@ const fourGroup = {...group, id: 'social.outing.4.13', participants: [
   actor('npc.wildlands.alice'), actor('npc.wildlands.bob'), actor('npc.wildlands.cara'), actor('npc.wildlands.drew')
 ]};
 assert.equal(createNpcSocialSnapshot({revision: 6, groupOutings: [fourGroup]}).groupOutings[0].participants.length, 4);
+assert.equal(createNpcSocialSnapshot({revision: 7, groupOutings: [{...group, activityId: 'leisure.garden-rest'}]}).groupOutings[0].activityId, 'leisure.garden-rest');
 
 assert.throws(() => createNpcSocialSnapshot({revision: 4, groupOutings: [{
   ...group,

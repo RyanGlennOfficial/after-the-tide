@@ -1,3 +1,7 @@
+## Shared garden-rest outings in 3.15.99
+
+Exploring-focused visitors can now coordinate a quiet garden-rest stop in every district. The activity uses real registered venues and targets, flexible schedules, capacity validation, distinct routes, bounded history and read-only co-op projection. Player invitations, broader activities, larger groups and two-client browser acceptance remain open.
+
 ## Four-person trusted outings in 3.15.98
 
 The bounded group-outing lane now supports three or four visitors. Additional members require pairwise familiarity with the whole group, topic compatibility, same-district eligibility, distinct routes, sufficient venue capacity and all-or-nothing reservations. Five-plus groups, player invitations, guest-authoritative mutation and two-client browser acceptance remain open.

@@ -7,7 +7,7 @@ const MAX_GROUP_OUTINGS = 3;
 const MIN_GROUP_PARTICIPANTS = 3;
 const MAX_GROUP_PARTICIPANTS = 4;
 const MAX_LINE = 500;
-const GROUP_ACTIVITIES = new Set(['leisure.wildlife-watching', 'leisure.refreshment']);
+const GROUP_ACTIVITIES = new Set(['leisure.wildlife-watching', 'leisure.refreshment', 'leisure.garden-rest']);
 const GROUP_PHASES = new Set(['travel', 'working']);
 
 function validId(value) { return typeof value === 'string' && ID.test(value); }

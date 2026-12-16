@@ -1,3 +1,9 @@
+## 2026-12-16 — Ratlaw 3.15.99 — Add shared garden-rest outings
+
+The existing exploring preference lane now has a real quiet-garden activity target in each district. Trusted three- or four-person groups can coordinate a garden-rest stop with the same topic, schedule, capacity, route, persistence and co-op safeguards as wildlife and refreshments. NPC dialogue now reflects the rest activity.
+
+Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. WebGL gameplay and two-client browser acceptance were not run.
+
 ## 2026-12-16 — Ratlaw 3.15.98 — Expand trusted group outings to four NPCs
 
 Trusted group outings can now include up to four visitors when every added member is familiar with the full group, shares the topic, remains in the same district and fits an available venue. Route assignment, capacity validation, reservations, persistence and co-op projection now accept the bounded four-person maximum. Larger groups remain out of scope.

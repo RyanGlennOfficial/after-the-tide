@@ -1,3 +1,7 @@
+## Ratlaw 3.15.99 — Add shared garden-rest outings
+
+The latent exploring preference and garden-rest capability now participate in actual NPC routine targets and trusted group outings. Each district receives a registered quiet-garden target, with handler, dialogue, relationship memory, persistence and network projection wired through the existing contracts. Additional activity types and player-led outings remain open.
+
 ## Ratlaw 3.15.98 — Expand trusted group outings to four NPCs
 
 The group plan, history, route assignment and co-op projection contracts now accept three or four participants. Invitees are selected only when they are familiar with every existing member; the runtime still caps the group, validates distinct routes and reserves all participants atomically. Larger groups and full player/co-op acceptance remain open.

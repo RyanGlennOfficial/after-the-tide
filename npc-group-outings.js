@@ -1,9 +1,10 @@
 const NPC_ID = /^npc\.[a-z0-9][a-z0-9._:-]{0,122}$/;
-const GROUP_TOPICS = new Set(['wildlife', 'photography', 'refreshments']);
+const GROUP_TOPICS = new Set(['wildlife', 'photography', 'refreshments', 'exploring']);
 const GROUP_ACTIVITIES = Object.freeze({
   wildlife: 'leisure.wildlife-watching',
   photography: 'leisure.wildlife-watching',
-  refreshments: 'leisure.refreshment'
+  refreshments: 'leisure.refreshment',
+  exploring: 'leisure.garden-rest'
 });
 const MIN_GROUP_SIZE = 3;
 const MAX_GROUP_SIZE = 4;

@@ -1,3 +1,9 @@
+## Shared garden-rest outings — Ratlaw 3.15.99 (partial)
+
+Visitors whose conversation topic is exploring can now coordinate a quiet rest in a registered garden target. The runtime uses the same flexible schedule eligibility, venue capacity, distinct route assignment, atomic reservations, bounded history and host-authoritative co-op projection as other shared outings. NPC routine dialogue identifies the activity as a garden rest.
+
+This adds one activity lane without claiming arbitrary player invitations, five-plus groups or full activity coverage.
+
 ## Four-person trusted outings — Ratlaw 3.15.98 (partial)
 
 A trusted pair may now invite up to two additional visitors when each candidate is topic-compatible, nearby, schedule-eligible and familiar enough with every current member and every other invitee. Groups remain within one district and one compatible venue. The route solver assigns distinct walkable arrival points, and reservation commits remain all-or-nothing. The social snapshot carries the bounded four-person projection to guests.

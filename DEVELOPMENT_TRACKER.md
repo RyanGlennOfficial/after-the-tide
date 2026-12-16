@@ -1,3 +1,10 @@
+## Ratlaw 3.15.99 — Add shared garden-rest outings
+
+- Registered one quiet garden-rest target per district using the existing exploring preference lane.
+- Added the garden-rest routine handler, NPC dialogue context and shared-activity relationship support.
+- Extended group plan/history and co-op projection contracts to support leisure.garden-rest.
+- Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. WebGL gameplay and two-client browser acceptance remain unverified.
+
 ## Ratlaw 3.15.98 — Expand trusted group outings to four NPCs
 
 - Added pairwise trust validation for up to two additional invitees, allowing a bounded four-person group.

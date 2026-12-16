@@ -1,3 +1,7 @@
+## Shared garden-rest outings — Ratlaw 3.15.99
+
+Quiet garden-rest outings now use registered routine targets and participate in the existing bounded group history and safe reload reconciliation. The activity remains transient in motion and host-authoritative in co-op, like other shared outings. Larger activity coverage and player-led outings remain open.
+
 ## Four-person trusted outings — Ratlaw 3.15.98
 
 The persistent group-outing history and safe plan reconciliation now support three- or four-person groups. Stable participant lists, outcomes and reload safety remain bounded. Larger social circles, active-plan restoration, departures and general co-op persistence remain open.
