@@ -1,3 +1,7 @@
+## NPC keepsake exchanges — Ratlaw 3.15.92
+
+Trusted NPCs may pass a small public keepsake during a completed social conversation. The transfer uses bounded local state and does not create a player reward, duplicate a quest item or alter the player's bag. Full daily-life execution, complete possessions, departures and general co-op persistence remain open.
+
 ## Public place knowledge — 3.15.91
 
 NPCs retain up to eight public place memories each for 14 park days. Direct observations take priority over secondhand information. A completed relevant conversation can pass a place up to three hops. The host provides the talking NPC's public advice in co-op. Broader knowledge and full shared persistence remain open.

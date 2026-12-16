@@ -1,3 +1,7 @@
+## NPC keepsake exchange slice — Ratlaw 3.15.92 (partial)
+
+After a relationship has enough familiarity and trust, a completed topic-matched conversation may offer one small public keepsake. The source inventory is role/activity-shaped and bounded; the destination must not already own the item. Commit is atomic and replay-safe, and no player inventory, wallet, quest reward or secret item is touched. Gift count and last item remain in the sparse relationship record, while the item ledger is included in the local save and diagnostics. This advances the item/possessions lane without claiming full NPC item parity, needs, player gifting, or two-client acceptance.
+
 ## Public place knowledge — 3.15.91
 
 An NPC can notice a registered public activity stop within 4.5 metres when the intervening walkable space is clear. Direct observations supersede secondhand memories. Each NPC retains up to eight places, with a 14-park-day lifetime and a maximum of 512 remembered actors.

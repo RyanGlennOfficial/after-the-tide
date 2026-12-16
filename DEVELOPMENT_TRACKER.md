@@ -1,3 +1,10 @@
+## Ratlaw 3.15.92 — NPC keepsake exchanges
+
+- Added a bounded NPC-only keepsake inventory with stable item IDs, topic compatibility and deterministic role/activity seeding.
+- Completed trusted social conversations may transfer one item atomically. Replay attempts, declined plans and inventory changes do not duplicate or lose a keepsake.
+- Save data, the DEVMENU inspector and privacy-limited NPC diagnostics expose the bounded inventory and exchange history. Social relationships retain gift count and last item.
+- Focused smoke checks and JavaScript syntax checks passed. WebGL gameplay, save reload and two-client acceptance remain unverified.
+
 ## Ratlaw 3.15.91 — Share public place knowledge
 
 - Added bounded per-NPC memory for public registered activity stops. Nearby clear paths provide direct observations; completed relevant conversations can pass one place to the other NPC.

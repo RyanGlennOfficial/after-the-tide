@@ -1,3 +1,7 @@
+## Ratlaw 3.15.92 — NPC keepsake exchanges
+
+A trusted NPC conversation can now complete one topic-compatible keepsake exchange using deterministic role/activity-shaped inventories. Transfer is atomic and replay-safe, with declined/stale plans leaving both inventories unchanged. The local save, DEVMENU and diagnostic export retain bounded inventory/history, and social memory records the last gift. This is an incremental NS-02/NS-03 slice; player inventory transfer, full item parity, broader needs/possessions and WebGL/two-client acceptance remain open.
+
 ## Ratlaw 3.15.91 — Share public place knowledge
 
 NPCs acquire bounded memories of nearby public activity stops with a clear walkability check. Relevant completed conversations can transfer one place between participants, with a three-hop limit. The player can ask about known places and receive approximate directions. The host supplies public advice to a co-op guest. Local saves, DEVMENU and diagnostic exports include knowledge. Secret and private venues are excluded. Other forms of knowledge propagation and full co-op acceptance remain open. Syntax and whitespace checks passed. WebGL gameplay remains unverified.

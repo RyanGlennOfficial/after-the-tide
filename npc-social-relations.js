@@ -134,7 +134,7 @@ export function createNpcSocialRelations() {
       trust: bounded((previous?.trust || 0) + 2, 0, 100),
       rivalry: bounded((previous?.rivalry || 0) + (competitive ? 5 : 0), 0, 100),
       lastMinute: Math.floor(minute), recentTopics: Object.freeze([...(previous?.recentTopics || []), topic].slice(-MAX_TOPICS)),
-      sharedCount: previous?.sharedCount || 0, lastSharedActivity: previous?.lastSharedActivity || null});
+      sharedCount: previous?.sharedCount || 0, lastSharedActivity: previous?.lastSharedActivity || null, giftCount: previous?.giftCount || 0, lastGiftItem: previous?.lastGiftItem || null});
     pairs.delete(key);
     pairs.set(key, next);
     while (pairs.size > MAX_PAIRS) {
@@ -143,6 +143,12 @@ export function createNpcSocialRelations() {
       pairs.delete(disposable || oldest);
     }
     return next;
+  }
+  function recordGift({a, b, itemId, minute} = {}) {
+    const key=pairKey(a,b),previous=pairs.get(key);
+    if(!previous||typeof itemId!=='string'||!/^(?:item|keepsake)\.[a-z0-9][a-z0-9._:-]{0,122}$/.test(itemId)||!Number.isFinite(minute)||minute<0)return null;
+    const next=Object.freeze({...previous,giftCount:Math.min(1000000,(previous.giftCount||0)+1),lastGiftItem:itemId,lastMinute:Math.floor(minute)});
+    pairs.delete(key);pairs.set(key,next);return next;
   }
   function recordShared({a, b, activityId, minute} = {}) {
     const key = pairKey(a, b), previous = pairs.get(key);
@@ -165,7 +171,9 @@ export function createNpcSocialRelations() {
         familiarity: bounded(row.familiarity, 0, 100), affinity: bounded(row.affinity, -100, 100), trust: bounded(row.trust, 0, 100), rivalry: bounded(row.rivalry, 0, 100),
         lastMinute: Math.floor(row.lastMinute), recentTopics: Object.freeze((Array.isArray(row.recentTopics) ? row.recentTopics : []).filter(t => Object.hasOwn(TOPICS, t)).slice(-MAX_TOPICS)),
         sharedCount: Number.isInteger(row.sharedCount) ? bounded(row.sharedCount, 0, 1000000) : 0,
-        lastSharedActivity: SHARED_ACTIVITIES.has(row.lastSharedActivity) ? row.lastSharedActivity : null}));
+        lastSharedActivity: SHARED_ACTIVITIES.has(row.lastSharedActivity) ? row.lastSharedActivity : null,
+        giftCount: Number.isInteger(row.giftCount) ? bounded(row.giftCount, 0, 1000000) : 0,
+        lastGiftItem: typeof row.lastGiftItem==='string' && /^(?:item|keepsake)\.[a-z0-9][a-z0-9._:-]{0,122}$/.test(row.lastGiftItem) ? row.lastGiftItem : null}));
     }
     pairs.clear();
     for (const [key, row] of restored) pairs.set(key, row);
@@ -182,7 +190,7 @@ export function createNpcSocialRelations() {
     }
     return removed;
   }
-  return Object.freeze({get, record, recordShared, restore, prune,
+  return Object.freeze({get, record, recordGift, recordShared, restore, prune,
     forActor: id => validId(id) ? [...pairs.values()].filter(row => row.first === id || row.second === id).sort((a, b) => b.lastMinute - a.lastMinute) : [],
     snapshot: () => ({schema: 1, pairs: [...pairs.values()]})});
 }

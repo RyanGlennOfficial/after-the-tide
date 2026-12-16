@@ -1,3 +1,9 @@
+## 2026-12-16 — Ratlaw 3.15.92 — NPC keepsake exchanges
+
+Trusted NPC pairs can now exchange one bounded public keepsake after a completed conversation. Role- and activity-shaped inventories choose a topic-compatible item, transfer it atomically, and record a replay-safe local history. The exchange is separate from player inventory, wallet, quest rewards and co-op ownership; declined or stale transfers do not move an item.
+
+The save envelope, DEVMENU inspector and privacy-limited NPC diagnostic include the bounded inventory and exchange history. Focused item-exchange and social-memory smoke checks plus JavaScript syntax checks passed. WebGL gameplay, save reload and two-client behavior were not run.
+
 ## 2026-12-15 — Ratlaw 3.15.91 — Share knowledge of public places
 
 NPCs can notice registered public activity stops nearby when the walkability check between them and the stop is clear. They remember up to eight places for 14 park days. During a completed wildlife, photography or refreshment conversation, one NPC may tell the other about a relevant place. Information can pass through up to three speakers.

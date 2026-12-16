@@ -1,3 +1,7 @@
+## NPC keepsake exchange foundation — Ratlaw 3.15.92 (partial)
+
+A reusable NPC-only exchange registry now accepts stable item IDs, topic tags, bounded quantities, atomic transfer and replay-safe history. Role/activity seeds can be replaced by future authored inventories without changing the social conversation path. Current keepsakes are deliberately public and non-economic; secret, quest and player-owned items remain outside this slice. Full item registry parity, player transfer and browser/co-op acceptance remain open.
+
 ## Public place knowledge — 3.15.91
 
 Public, enabled venues with runnable registered activity targets can be learned through the existing local observation path. Wildlife and refreshment targets participate in relevant social conversations. Additional targets can use the same stable venue IDs and bounded knowledge records. Secret and private venues are excluded. Other knowledge types and topic mappings remain open.

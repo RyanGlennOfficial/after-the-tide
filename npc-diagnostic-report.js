@@ -74,6 +74,12 @@ export function buildNpcDiagnosticRecord({ build, capturedMinute, actor, locatio
 
   const socialProfile = social?.profile;
   const safeSocial = socialProfile?.id === actorId ? Object.freeze({
+    items: Object.freeze((Array.isArray(social.items) ? social.items : []).slice(0, 12)
+      .filter(row => row && typeof row.itemId === 'string' && /^(?:item|keepsake)\.[a-z0-9][a-z0-9._:-]{0,122}$/.test(row.itemId) && Number.isInteger(row.quantity) && row.quantity >= 0 && row.quantity <= 4)
+      .map(row => Object.freeze({itemId: row.itemId, quantity: row.quantity}))),
+    exchangeHistory: Object.freeze((Array.isArray(social.exchangeHistory) ? social.exchangeHistory : []).slice(-8)
+      .filter(row => row && typeof row.transactionId === 'string' && typeof row.fromId === 'string' && typeof row.toId === 'string' && typeof row.itemId === 'string' && /^(?:item|keepsake)\.[a-z0-9][a-z0-9._:-]{0,122}$/.test(row.itemId) && Number.isFinite(row.minute))
+      .map(row => Object.freeze({transactionId: row.transactionId.slice(0, 220), fromId: row.fromId.slice(0, 160), toId: row.toId.slice(0, 160), itemId: row.itemId, minute: Math.floor(row.minute)}))),
     places: Object.freeze((Array.isArray(social.places) ? social.places : []).slice(0, 8)
       .filter(row => row && row.actorId === actorId && typeof row.venueId === 'string' &&
         row.venueId.length <= 160 && ID_PATTERN.test(row.venueId) && Number.isInteger(row.hops) &&
