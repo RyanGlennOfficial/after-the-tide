@@ -1,3 +1,7 @@
+## Ratlaw 3.15.93 — Bounded trusted NPC group outings
+
+Pair conversations can now form a small three-NPC outing when a third visitor is familiar with both hosts and shares the topic. The runtime validates district and schedule eligibility, venue capacity, distinct routes and atomic reservations before movement begins. Completion records shared-activity memory for every participant pair. This is an incremental NS-02/NS-03 slice; larger groups, broader group plans, player transfer, full NPC possessions and WebGL/two-client acceptance remain open.
+
 ## Ratlaw 3.15.92 — NPC keepsake exchanges
 
 A trusted NPC conversation can now complete one topic-compatible keepsake exchange using deterministic role/activity-shaped inventories. Transfer is atomic and replay-safe, with declined/stale plans leaving both inventories unchanged. The local save, DEVMENU and diagnostic export retain bounded inventory/history, and social memory records the last gift. This is an incremental NS-02/NS-03 slice; player inventory transfer, full item parity, broader needs/possessions and WebGL/two-client acceptance remain open.

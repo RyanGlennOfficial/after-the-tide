@@ -1,3 +1,9 @@
+## Bounded NPC group outings — Ratlaw 3.15.93 (partial)
+
+A completed conversation between two visitors may produce a small group invitation. The third visitor must be nearby, eligible for the same flexible schedule window, interested in the conversation topic and already familiar enough with both hosts. The runtime caps the group at three, keeps the outing inside one district, requires a compatible venue with capacity for everyone and assigns distinct walkable arrival points. Reservations are all-or-nothing; if travel, scheduling or capacity validation fails, no group outing starts. A completed outing increments shared-activity memory for each pair.
+
+This advances the group-planning lane without claiming larger parties, arbitrary group conversation, player invitations, guest-authoritative co-op state or two-client acceptance.
+
 ## NPC keepsake exchange slice — Ratlaw 3.15.92 (partial)
 
 After a relationship has enough familiarity and trust, a completed topic-matched conversation may offer one small public keepsake. The source inventory is role/activity-shaped and bounded; the destination must not already own the item. Commit is atomic and replay-safe, and no player inventory, wallet, quest reward or secret item is touched. Gift count and last item remain in the sparse relationship record, while the item ledger is included in the local save and diagnostics. This advances the item/possessions lane without claiming full NPC item parity, needs, player gifting, or two-client acceptance.

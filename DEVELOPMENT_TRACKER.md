@@ -1,3 +1,11 @@
+## Ratlaw 3.15.93 — Bounded trusted NPC group outings
+
+- Added a trust-gated invitee selector for a third visitor with topic affinity, same-district bounds and deterministic ranking.
+- Generalized shared-outing route assignment from two participants to a maximum of three distinct arrival points, rejecting overlong or colliding routes.
+- Group reservations now require venue capacity for all participants and release partial reservations on failure before any actor enters travel state.
+- Completed group outings update shared-activity memory pairwise; the DEVMENU diagnostic includes the current group size.
+- Focused group-outing, keepsake-exchange and module syntax checks passed. WebGL gameplay, save reload and two-client acceptance remain unverified.
+
 ## Ratlaw 3.15.92 — NPC keepsake exchanges
 
 - Added a bounded NPC-only keepsake inventory with stable item IDs, topic compatibility and deterministic role/activity seeding.

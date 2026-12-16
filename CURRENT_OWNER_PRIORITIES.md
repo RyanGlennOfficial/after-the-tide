@@ -1,3 +1,7 @@
+## Bounded NPC group outings in 3.15.93
+
+A completed wildlife, photography or refreshments conversation between two sufficiently familiar visitors may invite a third nearby visitor who is also familiar with both hosts. The outing remains capped at three participants and requires one district, topic compatibility, a flexible schedule window, a venue with enough capacity, distinct walkable arrival points and all reservations before any NPC is moved. Completing the outing updates shared-activity memory for each participant pair. Player gifting, larger groups, broad NPC possessions, guest-authoritative synchronization and two-client acceptance remain open.
+
 ## NPC keepsake exchanges in 3.15.92
 
 Completed conversations between sufficiently familiar NPCs can produce a small public keepsake exchange. Items are seeded from existing role/activity context, selected by topic, transferred atomically and retained in bounded local social state. The slice remains separate from the player bag and economy, and does not claim player-to-player gifting, full item parity, or broad NPC possessions.

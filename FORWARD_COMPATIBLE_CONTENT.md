@@ -1,3 +1,7 @@
+## NPC group-outing foundation — Ratlaw 3.15.93 (partial)
+
+The group-outing slice introduces a small reusable plan contract: stable NPC identities, one of the existing social activity topics, a matching activity capability, a stable venue ID, capacity, planning-window ID and bounded planned minute. Runtime selection is kept separate from the contract so future authored group behaviors can supply different eligibility and ranking rules. The current contract intentionally caps groups at three and leaves larger parties, durable active-plan snapshots, player invitations and guest-authoritative co-op synchronization open.
+
 ## NPC keepsake exchange foundation — Ratlaw 3.15.92 (partial)
 
 A reusable NPC-only exchange registry now accepts stable item IDs, topic tags, bounded quantities, atomic transfer and replay-safe history. Role/activity seeds can be replaced by future authored inventories without changing the social conversation path. Current keepsakes are deliberately public and non-economic; secret, quest and player-owned items remain outside this slice. Full item registry parity, player transfer and browser/co-op acceptance remain open.

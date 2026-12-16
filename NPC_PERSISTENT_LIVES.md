@@ -1,3 +1,7 @@
+## Bounded NPC group outings — Ratlaw 3.15.93
+
+Two familiar visitors can sometimes invite a third familiar visitor to a nearby wildlife or refreshment stop. The invitation is bounded to three NPCs, one district, one compatible venue and one flexible schedule window; each participant receives a distinct route and reservation. Completion strengthens each pair's shared-activity memory. Active outings remain runtime state and are not yet serialized as durable cross-session plans. Larger social circles, departures, full possessions and general co-op persistence remain open.
+
 ## NPC keepsake exchanges — Ratlaw 3.15.92
 
 Trusted NPCs may pass a small public keepsake during a completed social conversation. The transfer uses bounded local state and does not create a player reward, duplicate a quest item or alter the player's bag. Full daily-life execution, complete possessions, departures and general co-op persistence remain open.

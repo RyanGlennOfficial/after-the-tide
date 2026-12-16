@@ -1,0 +1,53 @@
+const NPC_ID = /^npc\.[a-z0-9][a-z0-9._:-]{0,122}$/;
+const GROUP_TOPICS = new Set(['wildlife', 'photography', 'refreshments']);
+const GROUP_ACTIVITIES = Object.freeze({
+  wildlife: 'leisure.wildlife-watching',
+  photography: 'leisure.wildlife-watching',
+  refreshments: 'leisure.refreshment'
+});
+const MAX_GROUP_SIZE = 3;
+
+function validNpc(id) { return typeof id === 'string' && NPC_ID.test(id); }
+function validMinute(value) { return Number.isFinite(value) && value >= 0; }
+function relationshipReady(row) {
+  return !!row && Number.isFinite(row.familiarity) && row.familiarity >= 10 &&
+    Number.isFinite(row.trust) && row.trust >= 2;
+}
+
+/**
+ * Select a third visitor for a small, already-familiar NPC group.
+ * The caller supplies runtime eligibility and relationship lookup so this
+ * module does not own world state or invent social connections.
+ */
+export function selectNpcGroupInvitee({hosts = [], candidates = [], topic, relationshipFor, maxDistance = 4.5} = {}) {
+  if (!Array.isArray(hosts) || hosts.length !== 2 || !hosts.every(host => validNpc(host?.id))) return null;
+  if (hosts[0].id === hosts[1].id || !GROUP_TOPICS.has(topic) || typeof relationshipFor !== 'function') return null;
+  if (!Number.isFinite(maxDistance) || maxDistance <= 0) return null;
+  const hostZone = hosts[0].zone;
+  if (hosts.some(host => host.zone !== hostZone || !Number.isFinite(host.x) || !Number.isFinite(host.z))) return null;
+  const ranked = [];
+  for (const candidate of candidates) {
+    if (!validNpc(candidate?.id) || hosts.some(host => host.id === candidate.id) || candidate.zone !== hostZone ||
+        candidate.ready !== true || !Number.isFinite(candidate.x) || !Number.isFinite(candidate.z) ||
+        !Number.isFinite(candidate.topicScore) || candidate.topicScore < 45) continue;
+    const distances = hosts.map(host => Math.hypot(candidate.x - host.x, candidate.z - host.z));
+    const distance = Math.min(...distances);
+    if (distance > maxDistance || !hosts.every(host => relationshipReady(relationshipFor(host.id, candidate.id)))) continue;
+    const sociability = Number.isFinite(candidate.sociability) ? candidate.sociability : 0;
+    ranked.push({candidate, score: distance * 2 - candidate.topicScore / 25 - sociability / 100});
+  }
+  ranked.sort((a, b) => a.score - b.score || a.candidate.id.localeCompare(b.candidate.id));
+  return ranked[0]?.candidate || null;
+}
+
+export function createNpcGroupOutingPlan({participants = [], topic, activityId, venueId, capacity, planningWindowId, nowMinute} = {}) {
+  const ids = participants.map(participant => typeof participant === 'string' ? participant : participant?.identityId);
+  if (ids.length !== MAX_GROUP_SIZE || new Set(ids).size !== ids.length || !ids.every(validNpc) ||
+      !GROUP_TOPICS.has(topic) || GROUP_ACTIVITIES[topic] !== activityId || typeof venueId !== 'string' ||
+      !Number.isInteger(capacity) || capacity < MAX_GROUP_SIZE || typeof planningWindowId !== 'string' ||
+      !validMinute(nowMinute)) return null;
+  return Object.freeze({schema: 1, participants: Object.freeze([...ids]), topic, activityId, venueId,
+    capacity, planningWindowId, plannedMinute: Math.floor(nowMinute)});
+}
+
+export const NPC_GROUP_OUTING_MAX_PARTICIPANTS = MAX_GROUP_SIZE;
