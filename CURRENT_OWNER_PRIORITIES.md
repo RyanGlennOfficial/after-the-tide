@@ -1,3 +1,7 @@
+## Group-outing history in 3.15.94
+
+Completed and interrupted three-person outings now persist a bounded local history with stable participants, activity, venue, minute and outcome. The diagnostic inspector exposes recent records. Active movement and reservations intentionally remain transient; larger groups, durable active plans, player invitations, guest-authoritative synchronization and two-client acceptance remain open.
+
 ## Bounded NPC group outings in 3.15.93
 
 A completed wildlife, photography or refreshments conversation between two sufficiently familiar visitors may invite a third nearby visitor who is also familiar with both hosts. The outing remains capped at three participants and requires one district, topic compatibility, a flexible schedule window, a venue with enough capacity, distinct walkable arrival points and all reservations before any NPC is moved. Completing the outing updates shared-activity memory for each participant pair. Player gifting, larger groups, broad NPC possessions, guest-authoritative synchronization and two-client acceptance remain open.

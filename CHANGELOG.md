@@ -1,3 +1,9 @@
+## 2026-12-16 — Ratlaw 3.15.94 — Persist bounded group-outing history
+
+Completed and interrupted three-person outings now write a bounded, replay-safe history ledger. The save envelope restores that history, and the DEVMENU diagnostic exposes recent group outings per NPC. Active travel and reservations remain runtime-only so a reload cannot resurrect stale movement or venue holds.
+
+Focused group-outing, keepsake-exchange and module syntax checks passed. Full WebGL gameplay, save reload and two-client acceptance were not run.
+
 ## 2026-12-16 — Ratlaw 3.15.93 — Bounded trusted NPC group outings
 
 A completed conversation between two sufficiently familiar visitors can now invite one additional familiar visitor into a wildlife or refreshment outing. The group is capped at three NPCs, stays in one district, requires topic fit and pairwise relationship readiness, checks venue capacity, assigns distinct walkable arrival points and reserves every participant atomically. Completed outings update each pair's shared-activity memory. The existing two-person path remains available; guest clients still do not author NPC social state.

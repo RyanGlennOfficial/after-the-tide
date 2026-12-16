@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createNpcGroupOutingPlan, selectNpcGroupInvitee} from '../npc-group-outings.js';
+import {createNpcGroupOutingHistory, createNpcGroupOutingPlan, selectNpcGroupInvitee} from '../npc-group-outings.js';
 
 const a = 'npc.wildlands.alice';
 const b = 'npc.wildlands.bob';
@@ -30,4 +30,13 @@ assert.deepEqual(plan.participants, [a, b, c]);
 assert.equal(createNpcGroupOutingPlan({participants: [a, b], topic: 'wildlife',
   activityId: 'leisure.wildlife-watching', venueId: 'venue.wildlands.lookout', capacity: 3,
   planningWindowId: 'social.outing.1.7', nowMinute: 540}), null);
-console.log('npc-group-outings-smoke: trust-gated invitee selection, district bounds and three-person plan validation passed');
+
+const history = createNpcGroupOutingHistory();
+assert.equal(history.record({outingId: 'social.outing.1.7', participants: [a, b, c],
+  activityId: 'leisure.wildlife-watching', venueId: 'venue.wildlands.lookout', minute: 552, state: 'completed'}), true);
+assert.equal(history.record({outingId: 'social.outing.1.7', participants: [a, b, c],
+  activityId: 'leisure.wildlife-watching', venueId: 'venue.wildlands.lookout', minute: 552, state: 'completed'}), false, 'history writes are replay-safe');
+const restored = createNpcGroupOutingHistory();
+assert.equal(restored.restore(history.snapshot()), true);
+assert.equal(restored.historyForActor(c).length, 1);
+console.log('npc-group-outings-smoke: trust-gated selection, plan validation and replay-safe history restore passed');

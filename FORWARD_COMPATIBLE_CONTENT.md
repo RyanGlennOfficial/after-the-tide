@@ -1,3 +1,7 @@
+## NPC group-outing history contract — Ratlaw 3.15.94 (partial)
+
+The group-outing module now exposes a bounded history contract keyed by stable outing ID. Each record carries three participant identities, a supported activity, stable venue ID, simulated minute and outcome. The contract is intentionally separate from active route/reservation state, allowing future migration to durable plans without restoring stale world claims. Larger groups, active-plan snapshots, player invitations and guest-authoritative co-op synchronization remain open.
+
 ## NPC group-outing foundation — Ratlaw 3.15.93 (partial)
 
 The group-outing slice introduces a small reusable plan contract: stable NPC identities, one of the existing social activity topics, a matching activity capability, a stable venue ID, capacity, planning-window ID and bounded planned minute. Runtime selection is kept separate from the contract so future authored group behaviors can supply different eligibility and ranking rules. The current contract intentionally caps groups at three and leaves larger parties, durable active-plan snapshots, player invitations and guest-authoritative co-op synchronization open.

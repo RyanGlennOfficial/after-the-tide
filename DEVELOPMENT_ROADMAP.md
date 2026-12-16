@@ -1,3 +1,7 @@
+## Ratlaw 3.15.94 — Persist bounded group-outing history
+
+The three-NPC outing slice now records completed and interrupted outcomes in a bounded replay-safe ledger and includes it in the existing save envelope and diagnostics. Active route movement and venue reservations are not restored after reload, avoiding stale world claims. This is an incremental NS-02/NS-03 persistence slice; active-plan restoration, larger groups, full NPC possessions and WebGL/two-client acceptance remain open.
+
 ## Ratlaw 3.15.93 — Bounded trusted NPC group outings
 
 Pair conversations can now form a small three-NPC outing when a third visitor is familiar with both hosts and shares the topic. The runtime validates district and schedule eligibility, venue capacity, distinct routes and atomic reservations before movement begins. Completion records shared-activity memory for every participant pair. This is an incremental NS-02/NS-03 slice; larger groups, broader group plans, player transfer, full NPC possessions and WebGL/two-client acceptance remain open.

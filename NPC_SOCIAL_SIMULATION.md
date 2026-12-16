@@ -1,3 +1,9 @@
+## Group-outing history — Ratlaw 3.15.94 (partial)
+
+Three-person group outings now leave a bounded local history record whether they complete or are interrupted. The record stores stable participant IDs, activity, venue, simulated minute and outcome, and survives through the existing local save envelope. Replay attempts are ignored. Active routes, reservations and in-flight movement are deliberately not restored, so loading cannot create stale venue claims or duplicate NPC movement.
+
+This improves social observability and persistence without claiming durable active plans, larger groups, player invitations, guest-authoritative state or two-client acceptance.
+
 ## Bounded NPC group outings — Ratlaw 3.15.93 (partial)
 
 A completed conversation between two visitors may produce a small group invitation. The third visitor must be nearby, eligible for the same flexible schedule window, interested in the conversation topic and already familiar enough with both hosts. The runtime caps the group at three, keeps the outing inside one district, requires a compatible venue with capacity for everyone and assigns distinct walkable arrival points. Reservations are all-or-nothing; if travel, scheduling or capacity validation fails, no group outing starts. A completed outing increments shared-activity memory for each pair.

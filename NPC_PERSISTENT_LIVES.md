@@ -1,3 +1,7 @@
+## Group-outing history — Ratlaw 3.15.94
+
+Completed and interrupted three-NPC outings now leave a bounded local record that is restored with the player's save and shown in the NPC inspector. Active travel and reservations are discarded on reload and must be planned again by the living-world runtime. Larger social circles, departures, full possessions and general co-op persistence remain open.
+
 ## Bounded NPC group outings — Ratlaw 3.15.93
 
 Two familiar visitors can sometimes invite a third familiar visitor to a nearby wildlife or refreshment stop. The invitation is bounded to three NPCs, one district, one compatible venue and one flexible schedule window; each participant receives a distinct route and reservation. Completion strengthens each pair's shared-activity memory. Active outings remain runtime state and are not yet serialized as durable cross-session plans. Larger social circles, departures, full possessions and general co-op persistence remain open.

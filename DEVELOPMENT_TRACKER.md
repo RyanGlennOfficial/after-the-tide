@@ -1,3 +1,10 @@
+## Ratlaw 3.15.94 — Persist bounded group-outing history
+
+- Added a bounded group-outing history registry keyed by stable outing ID and participant identities.
+- Completed and interrupted three-person outings are recorded replay-safely with activity, venue, simulated minute and outcome.
+- Save/load and DEVMENU diagnostics now include recent group-outing history; active movement and reservations remain transient by design.
+- Focused group-outing, keepsake-exchange and module syntax checks passed. WebGL gameplay, save reload and two-client acceptance remain unverified.
+
 ## Ratlaw 3.15.93 — Bounded trusted NPC group outings
 
 - Added a trust-gated invitee selector for a third visitor with topic affinity, same-district bounds and deterministic ranking.

@@ -6,6 +6,7 @@ const GROUP_ACTIVITIES = Object.freeze({
   refreshments: 'leisure.refreshment'
 });
 const MAX_GROUP_SIZE = 3;
+const MAX_HISTORY = 256;
 
 function validNpc(id) { return typeof id === 'string' && NPC_ID.test(id); }
 function validMinute(value) { return Number.isFinite(value) && value >= 0; }
@@ -48,6 +49,34 @@ export function createNpcGroupOutingPlan({participants = [], topic, activityId, 
       !validMinute(nowMinute)) return null;
   return Object.freeze({schema: 1, participants: Object.freeze([...ids]), topic, activityId, venueId,
     capacity, planningWindowId, plannedMinute: Math.floor(nowMinute)});
+}
+
+export function createNpcGroupOutingHistory() {
+  const history = [];
+  function record({outingId, participants = [], activityId, venueId, minute, state = 'completed'} = {}) {
+    const ids = participants.map(participant => typeof participant === 'string' ? participant : participant?.identityId);
+    if (typeof outingId !== 'string' || outingId.length < 1 || outingId.length > 180 ||
+        ids.length !== MAX_GROUP_SIZE || new Set(ids).size !== ids.length || !ids.every(validNpc) ||
+        !Object.values(GROUP_ACTIVITIES).includes(activityId) || typeof venueId !== 'string' ||
+        !validMinute(minute) || typeof state !== 'string' || state.length < 1 || state.length > 64) return false;
+    const key = `${outingId}|${state}|${Math.floor(minute)}`;
+    if (history.some(row => row.key === key)) return false;
+    history.push(Object.freeze({key, outingId, participants: Object.freeze([...ids]), groupSize: ids.length,
+      activityId, venueId, minute: Math.floor(minute), state}));
+    while (history.length > MAX_HISTORY) history.shift();
+    return true;
+  }
+  function restore(snapshot) {
+    if (!snapshot || snapshot.schema !== 1 || !Array.isArray(snapshot.history)) return false;
+    history.length = 0;
+    for (const row of snapshot.history.slice(-MAX_HISTORY)) {
+      record(row);
+    }
+    return true;
+  }
+  return Object.freeze({record, restore,
+    historyForActor: actorId => validNpc(actorId) ? history.filter(row => row.participants.includes(actorId)) : [],
+    snapshot: () => ({schema: 1, history: [...history]})});
 }
 
 export const NPC_GROUP_OUTING_MAX_PARTICIPANTS = MAX_GROUP_SIZE;
