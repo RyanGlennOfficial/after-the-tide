@@ -1,3 +1,9 @@
+## 2026-12-16 — Ratlaw 3.15.97 — Expose mirrored group outings in diagnostics
+
+The DEVMENU inspector now distinguishes a host-owned active group outing from a guest-side network projection. Guest diagnostics show the mirrored activity, venue, phase and group size instead of reporting no active outing. This is an observability correction; authority and movement behavior are unchanged.
+
+Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. Two-client browser acceptance was not run.
+
 ## 2026-12-16 — Ratlaw 3.15.96 — Mirror bounded group outings in co-op
 
 The host's social snapshot now carries a bounded projection of active three-person outings: stable participants, district, activity, venue, phase and positions. Guests apply that projection read-only alongside the existing host-owned activity snapshot. The guest does not plan outings, reserve venues or write relationship state.

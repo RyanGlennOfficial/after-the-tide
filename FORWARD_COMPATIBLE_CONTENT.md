@@ -1,3 +1,7 @@
+## Group-outing projection diagnostics — Ratlaw 3.15.97 (partial)
+
+Diagnostic output now preserves the distinction between local host outing state and read-only network group-outing metadata. Future co-op tooling can consume the same distinction without treating guest projections as authoritative plans or reservations.
+
 ## NPC group-outing network projection — Ratlaw 3.15.96 (partial)
 
 The social snapshot contract now has a bounded groupOutings collection with stable outing ID, district, supported activity, stable venue ID, phase and three participant actor projections. The field is deliberately a read-only host projection and remains separate from reservation ownership and relationship persistence, leaving room for future co-op authority without granting guests mutation rights.

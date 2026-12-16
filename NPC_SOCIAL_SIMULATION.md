@@ -1,3 +1,7 @@
+## Mirrored group-outing diagnostics — Ratlaw 3.15.97 (partial)
+
+The NPC inspector now reports either the host-owned active outing or the guest's read-only network projection. Guest output labels the projection explicitly and preserves activity, venue, phase and group size. This corrects observability without changing simulation authority or movement.
+
 ## Co-op group-outing projection — Ratlaw 3.15.96 (partial)
 
 The host now publishes a bounded projection for active three-person outings through the existing social snapshot. Each projection contains stable participant IDs, district, supported activity, venue, phase and current positions. Revision ordering, participant uniqueness, activity validation and overlap rejection protect the guest from malformed or stale data. The guest records the projection as read-only metadata while the activity snapshot continues to own movement and reservations.

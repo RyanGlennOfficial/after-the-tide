@@ -1,3 +1,7 @@
+## Mirrored group-outing diagnostics in 3.15.97
+
+The DEVMENU now exposes guest-side group-outing projections separately from host-owned outings, including activity, venue, phase and group size. This closes an observability gap without granting the guest planning or mutation authority. Two-client browser acceptance remains open.
+
 ## Co-op group-outing projection in 3.15.96
 
 The host now includes up to three active three-person outings in the social snapshot. Guests receive bounded participant, district, activity, venue, phase and position metadata and project it read-only. Guest planning authority, guest reservations, guest relationship writes and two-client browser acceptance remain open.

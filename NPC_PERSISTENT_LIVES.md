@@ -1,3 +1,7 @@
+## Mirrored group-outing diagnostics — Ratlaw 3.15.97
+
+A guest's NPC inspector now shows when a group outing is being mirrored from the host, rather than incorrectly reporting no active outing. This is diagnostic state only and does not persist or mutate guest-owned social life.
+
 ## Co-op group-outing projection — Ratlaw 3.15.96
 
 During a shared visit, guests can receive a bounded read-only description of active three-person outings from the host. The host remains authoritative for routes, reservations, phase changes and social memory. This is network projection, not persistent co-op state; active plans still reconcile safely through the local save rules.

@@ -1,3 +1,10 @@
+## Ratlaw 3.15.97 — Expose mirrored group outings in diagnostics
+
+- Fixed the DEVMENU diagnostic path so guest-side network group outings are visible.
+- Host-owned and guest-mirrored outing metadata now remain distinguishable in exported social diagnostics.
+- No guest planning, reservation, movement-authority or relationship-write behavior changed.
+- Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. Two-client browser acceptance remains unverified.
+
 ## Ratlaw 3.15.96 — Mirror bounded group outings in co-op
 
 - Extended the social snapshot contract with bounded three-participant group-outing projections.
