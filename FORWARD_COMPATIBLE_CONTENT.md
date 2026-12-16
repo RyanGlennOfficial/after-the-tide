@@ -1,3 +1,7 @@
+## NPC group-plan intent contract — Ratlaw 3.15.95 (partial)
+
+The group-outing history contract now distinguishes planned intent from final outcomes. Restore deliberately translates unresolved planned records to reloaded-abandoned, preserving auditability while avoiding stale route or reservation state. A future active-plan migration can add explicit world rehydration without changing the current history schema's stable participant and venue fields.
+
 ## NPC group-outing history contract — Ratlaw 3.15.94 (partial)
 
 The group-outing module now exposes a bounded history contract keyed by stable outing ID. Each record carries three participant identities, a supported activity, stable venue ID, simulated minute and outcome. The contract is intentionally separate from active route/reservation state, allowing future migration to durable plans without restoring stale world claims. Larger groups, active-plan snapshots, player invitations and guest-authoritative co-op synchronization remain open.

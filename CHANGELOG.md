@@ -1,3 +1,9 @@
+## 2026-12-16 — Ratlaw 3.15.95 — Persist group-outing intent safely
+
+A three-person group plan is now recorded before movement begins and saved through the existing local envelope. If the session reloads before completion, the persisted plan is reconciled as reloaded-abandoned rather than resurrecting routes or venue reservations. Normal completion or interruption replaces the planned record with its final outcome.
+
+Focused group-outing, keepsake-exchange and module syntax checks passed. Full WebGL gameplay, save reload and two-client acceptance were not run.
+
 ## 2026-12-16 — Ratlaw 3.15.94 — Persist bounded group-outing history
 
 Completed and interrupted three-person outings now write a bounded, replay-safe history ledger. The save envelope restores that history, and the DEVMENU diagnostic exposes recent group outings per NPC. Active travel and reservations remain runtime-only so a reload cannot resurrect stale movement or venue holds.

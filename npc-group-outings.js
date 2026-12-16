@@ -59,6 +59,9 @@ export function createNpcGroupOutingHistory() {
         ids.length !== MAX_GROUP_SIZE || new Set(ids).size !== ids.length || !ids.every(validNpc) ||
         !Object.values(GROUP_ACTIVITIES).includes(activityId) || typeof venueId !== 'string' ||
         !validMinute(minute) || typeof state !== 'string' || state.length < 1 || state.length > 64) return false;
+    const plannedIndex = history.findIndex(row => row.outingId === outingId && row.state === 'planned');
+    if (state !== 'planned' && plannedIndex >= 0) history.splice(plannedIndex, 1);
+    if (state === 'planned' && plannedIndex >= 0) return false;
     const key = `${outingId}|${state}|${Math.floor(minute)}`;
     if (history.some(row => row.key === key)) return false;
     history.push(Object.freeze({key, outingId, participants: Object.freeze([...ids]), groupSize: ids.length,
@@ -70,7 +73,7 @@ export function createNpcGroupOutingHistory() {
     if (!snapshot || snapshot.schema !== 1 || !Array.isArray(snapshot.history)) return false;
     history.length = 0;
     for (const row of snapshot.history.slice(-MAX_HISTORY)) {
-      record(row);
+      record({...row, state: row.state === 'planned' ? 'reloaded-abandoned' : row.state});
     }
     return true;
   }

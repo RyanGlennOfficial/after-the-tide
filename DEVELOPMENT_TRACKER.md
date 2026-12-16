@@ -1,3 +1,10 @@
+## Ratlaw 3.15.95 — Persist group-outing intent safely
+
+- Group outings write a planned intent before any NPC enters travel state.
+- Save reload converts unfinished planned entries to reloaded-abandoned rather than resurrecting routes or venue reservations.
+- Completion and interruption resolve the planned entry into one bounded final outcome; replay-safe history behavior remains intact.
+- Focused group-outing, keepsake-exchange and module syntax checks passed. WebGL gameplay, save reload and two-client acceptance remain unverified.
+
 ## Ratlaw 3.15.94 — Persist bounded group-outing history
 
 - Added a bounded group-outing history registry keyed by stable outing ID and participant identities.

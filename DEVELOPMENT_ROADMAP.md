@@ -1,3 +1,7 @@
+## Ratlaw 3.15.95 — Persist group-outing intent safely
+
+The group-outing runtime now writes a planned intent before movement and reconciles that intent as reloaded-abandoned when a save is loaded. No NPC route, reservation or active movement is restored. Completing or interrupting the outing replaces the planned record with its final bounded outcome. Active-plan restoration, larger groups, full NPC possessions and WebGL/two-client acceptance remain open.
+
 ## Ratlaw 3.15.94 — Persist bounded group-outing history
 
 The three-NPC outing slice now records completed and interrupted outcomes in a bounded replay-safe ledger and includes it in the existing save envelope and diagnostics. Active route movement and venue reservations are not restored after reload, avoiding stale world claims. This is an incremental NS-02/NS-03 persistence slice; active-plan restoration, larger groups, full NPC possessions and WebGL/two-client acceptance remain open.

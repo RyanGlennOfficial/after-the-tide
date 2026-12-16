@@ -32,11 +32,21 @@ assert.equal(createNpcGroupOutingPlan({participants: [a, b], topic: 'wildlife',
   planningWindowId: 'social.outing.1.7', nowMinute: 540}), null);
 
 const history = createNpcGroupOutingHistory();
+assert.equal(history.record({outingId: 'social.outing.1.8', participants: [a, b, c],
+  activityId: 'leisure.wildlife-watching', venueId: 'venue.wildlands.lookout', minute: 550, state: 'planned'}), true);
+assert.equal(history.record({outingId: 'social.outing.1.8', participants: [a, b, c],
+  activityId: 'leisure.wildlife-watching', venueId: 'venue.wildlands.lookout', minute: 551, state: 'completed'}), true, 'outcomes replace planned intent');
 assert.equal(history.record({outingId: 'social.outing.1.7', participants: [a, b, c],
   activityId: 'leisure.wildlife-watching', venueId: 'venue.wildlands.lookout', minute: 552, state: 'completed'}), true);
 assert.equal(history.record({outingId: 'social.outing.1.7', participants: [a, b, c],
   activityId: 'leisure.wildlife-watching', venueId: 'venue.wildlands.lookout', minute: 552, state: 'completed'}), false, 'history writes are replay-safe');
 const restored = createNpcGroupOutingHistory();
 assert.equal(restored.restore(history.snapshot()), true);
-assert.equal(restored.historyForActor(c).length, 1);
+assert.equal(restored.historyForActor(c).length, 2);
+const pending = createNpcGroupOutingHistory();
+pending.record({outingId: 'social.outing.1.9', participants: [a, b, c],
+  activityId: 'leisure.refreshment', venueId: 'venue.wildlands.cafe', minute: 553, state: 'planned'});
+const recovered = createNpcGroupOutingHistory();
+assert.equal(recovered.restore(pending.snapshot()), true);
+assert.equal(recovered.historyForActor(c)[0].state, 'reloaded-abandoned');
 console.log('npc-group-outings-smoke: trust-gated selection, plan validation and replay-safe history restore passed');

@@ -1,3 +1,9 @@
+## Safe group-plan persistence — Ratlaw 3.15.95 (partial)
+
+Before a three-person outing begins moving, its stable participants, activity, venue and simulated minute are written as a planned intent. If the local save is later loaded, the history registry converts that unresolved plan to reloaded-abandoned. The runtime does not restore routes, reservation holds or active movement. A normal completion or interruption removes the planned intent and records the resulting outcome.
+
+This is durable intent reconciliation, not active-plan restoration. Larger groups, player invitations, guest-authoritative state and two-client acceptance remain open.
+
 ## Group-outing history — Ratlaw 3.15.94 (partial)
 
 Three-person group outings now leave a bounded local history record whether they complete or are interrupted. The record stores stable participant IDs, activity, venue, simulated minute and outcome, and survives through the existing local save envelope. Replay attempts are ignored. Active routes, reservations and in-flight movement are deliberately not restored, so loading cannot create stale venue claims or duplicate NPC movement.

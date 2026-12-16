@@ -1,3 +1,7 @@
+## Safe group-plan persistence — Ratlaw 3.15.95
+
+A planned three-NPC outing is saved before travel begins. If the session ends before resolution, reload marks the plan reloaded-abandoned instead of moving NPCs or reclaiming a venue reservation. Completed and interrupted outings retain their final history. Full active-plan restoration, larger social circles, departures and general co-op persistence remain open.
+
 ## Group-outing history — Ratlaw 3.15.94
 
 Completed and interrupted three-NPC outings now leave a bounded local record that is restored with the player's save and shown in the NPC inspector. Active travel and reservations are discarded on reload and must be planned again by the living-world runtime. Larger social circles, departures, full possessions and general co-op persistence remain open.

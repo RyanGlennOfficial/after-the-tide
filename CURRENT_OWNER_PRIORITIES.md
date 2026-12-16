@@ -1,3 +1,7 @@
+## Safe group-plan persistence in 3.15.95
+
+Three-person group plans are now saved before movement begins. Reloading converts an unfinished plan to reloaded-abandoned instead of restoring stale routes or reservations; normal completion and interruption replace the planned entry with a final outcome. Active-plan restoration, larger groups, player invitations, guest-authoritative synchronization and two-client acceptance remain open.
+
 ## Group-outing history in 3.15.94
 
 Completed and interrupted three-person outings now persist a bounded local history with stable participants, activity, venue, minute and outcome. The diagnostic inspector exposes recent records. Active movement and reservations intentionally remain transient; larger groups, durable active plans, player invitations, guest-authoritative synchronization and two-client acceptance remain open.
