@@ -1,3 +1,9 @@
+## 2026-12-16 — Ratlaw 3.15.96 — Mirror bounded group outings in co-op
+
+The host's social snapshot now carries a bounded projection of active three-person outings: stable participants, district, activity, venue, phase and positions. Guests apply that projection read-only alongside the existing host-owned activity snapshot. The guest does not plan outings, reserve venues or write relationship state.
+
+Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. Two-client browser acceptance was not run.
+
 ## 2026-12-16 — Ratlaw 3.15.95 — Persist group-outing intent safely
 
 A three-person group plan is now recorded before movement begins and saved through the existing local envelope. If the session reloads before completion, the persisted plan is reconciled as reloaded-abandoned rather than resurrecting routes or venue reservations. Normal completion or interruption replaces the planned record with its final outcome.

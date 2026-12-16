@@ -1,3 +1,7 @@
+## Co-op group-outing projection in 3.15.96
+
+The host now includes up to three active three-person outings in the social snapshot. Guests receive bounded participant, district, activity, venue, phase and position metadata and project it read-only. Guest planning authority, guest reservations, guest relationship writes and two-client browser acceptance remain open.
+
 ## Safe group-plan persistence in 3.15.95
 
 Three-person group plans are now saved before movement begins. Reloading converts an unfinished plan to reloaded-abandoned instead of restoring stale routes or reservations; normal completion and interruption replace the planned entry with a final outcome. Active-plan restoration, larger groups, player invitations, guest-authoritative synchronization and two-client acceptance remain open.

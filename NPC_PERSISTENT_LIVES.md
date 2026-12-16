@@ -1,3 +1,7 @@
+## Co-op group-outing projection — Ratlaw 3.15.96
+
+During a shared visit, guests can receive a bounded read-only description of active three-person outings from the host. The host remains authoritative for routes, reservations, phase changes and social memory. This is network projection, not persistent co-op state; active plans still reconcile safely through the local save rules.
+
 ## Safe group-plan persistence — Ratlaw 3.15.95
 
 A planned three-NPC outing is saved before travel begins. If the session ends before resolution, reload marks the plan reloaded-abandoned instead of moving NPCs or reclaiming a venue reservation. Completed and interrupted outings retain their final history. Full active-plan restoration, larger social circles, departures and general co-op persistence remain open.

@@ -1,3 +1,7 @@
+## NPC group-outing network projection — Ratlaw 3.15.96 (partial)
+
+The social snapshot contract now has a bounded groupOutings collection with stable outing ID, district, supported activity, stable venue ID, phase and three participant actor projections. The field is deliberately a read-only host projection and remains separate from reservation ownership and relationship persistence, leaving room for future co-op authority without granting guests mutation rights.
+
 ## NPC group-plan intent contract — Ratlaw 3.15.95 (partial)
 
 The group-outing history contract now distinguishes planned intent from final outcomes. Restore deliberately translates unresolved planned records to reloaded-abandoned, preserving auditability while avoiding stale route or reservation state. A future active-plan migration can add explicit world rehydration without changing the current history schema's stable participant and venue fields.

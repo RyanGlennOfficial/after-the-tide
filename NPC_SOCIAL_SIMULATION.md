@@ -1,3 +1,9 @@
+## Co-op group-outing projection — Ratlaw 3.15.96 (partial)
+
+The host now publishes a bounded projection for active three-person outings through the existing social snapshot. Each projection contains stable participant IDs, district, supported activity, venue, phase and current positions. Revision ordering, participant uniqueness, activity validation and overlap rejection protect the guest from malformed or stale data. The guest records the projection as read-only metadata while the activity snapshot continues to own movement and reservations.
+
+This does not give the guest planning authority or local relationship writes, and it is not yet two-client browser acceptance.
+
 ## Safe group-plan persistence — Ratlaw 3.15.95 (partial)
 
 Before a three-person outing begins moving, its stable participants, activity, venue and simulated minute are written as a planned intent. If the local save is later loaded, the history registry converts that unresolved plan to reloaded-abandoned. The runtime does not restore routes, reservation holds or active movement. A normal completion or interruption removes the planned intent and records the resulting outcome.

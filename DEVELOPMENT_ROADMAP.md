@@ -1,3 +1,7 @@
+## Ratlaw 3.15.96 — Mirror bounded group outings in co-op
+
+The host-owned social snapshot now projects active three-person outings to the guest with bounded validation and revision ordering. The guest only marks the synchronized NPCs with group-outing metadata; the host remains authoritative for planning, reservations, movement and social memory. Two-client browser acceptance and broader co-op synchronization remain open.
+
 ## Ratlaw 3.15.95 — Persist group-outing intent safely
 
 The group-outing runtime now writes a planned intent before movement and reconciles that intent as reloaded-abandoned when a save is loaded. No NPC route, reservation or active movement is restored. Completing or interrupting the outing replaces the planned record with its final bounded outcome. Active-plan restoration, larger groups, full NPC possessions and WebGL/two-client acceptance remain open.

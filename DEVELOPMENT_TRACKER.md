@@ -1,3 +1,10 @@
+## Ratlaw 3.15.96 — Mirror bounded group outings in co-op
+
+- Extended the social snapshot contract with bounded three-participant group-outing projections.
+- Host snapshots include district, activity, venue, phase and participant positions for up to three active outings.
+- Guests clear and reapply read-only group metadata without creating reservations or relationship writes.
+- Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. Two-client browser acceptance remains unverified.
+
 ## Ratlaw 3.15.95 — Persist group-outing intent safely
 
 - Group outings write a planned intent before any NPC enters travel state.
