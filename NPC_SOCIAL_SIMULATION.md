@@ -1,3 +1,7 @@
+## Physical garden-rest targets — Ratlaw 3.15.100 (partial)
+
+Each district now exposes up to two visible benches as registered garden-rest targets. NPCs can route to those physical points through the existing leisure planner, and shared groups can select a compatible target with capacity and distinct-route validation. The social contract itself is unchanged.
+
 ## Shared garden-rest outings — Ratlaw 3.15.99 (partial)
 
 Visitors whose conversation topic is exploring can now coordinate a quiet rest in a registered garden target. The runtime uses the same flexible schedule eligibility, venue capacity, distinct route assignment, atomic reservations, bounded history and host-authoritative co-op projection as other shared outings. NPC routine dialogue identifies the activity as a garden rest.

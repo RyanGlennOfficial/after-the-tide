@@ -1,3 +1,7 @@
+## Physical garden-rest target contract — Ratlaw 3.15.100 (partial)
+
+Garden-rest targets now use stable per-district, per-bench venue IDs. The same registration pattern can support future physical leisure targets without changing group history or network projection schemas.
+
 ## Garden-rest group activity contract — Ratlaw 3.15.99 (partial)
 
 The existing leisure.garden-rest capability is now a runnable shared activity with stable venue IDs, target points and a supported social topic. Future activity lanes can follow the same registration path without changing group plan, history or network projection schemas.

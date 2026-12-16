@@ -1,3 +1,7 @@
+## Ratlaw 3.15.100 — Make garden-rest targets physically legible
+
+Garden rest now uses up to two visible benches per district, each with its own registered venue and activity target. The group-outing planner can select among those targets, while the existing reservation, persistence and network contracts remain unchanged.
+
 ## Ratlaw 3.15.99 — Add shared garden-rest outings
 
 The latent exploring preference and garden-rest capability now participate in actual NPC routine targets and trusted group outings. Each district receives a registered quiet-garden target, with handler, dialogue, relationship memory, persistence and network projection wired through the existing contracts. Additional activity types and player-led outings remain open.

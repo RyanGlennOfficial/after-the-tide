@@ -1,3 +1,7 @@
+## Physical garden-rest targets in 3.15.100
+
+Each district now has up to two visible bench-backed garden-rest venues. Group outings can select among registered targets using the existing capacity and route checks. This improves physical readability without changing authority, persistence, or co-op semantics.
+
 ## Shared garden-rest outings in 3.15.99
 
 Exploring-focused visitors can now coordinate a quiet garden-rest stop in every district. The activity uses real registered venues and targets, flexible schedules, capacity validation, distinct routes, bounded history and read-only co-op projection. Player invitations, broader activities, larger groups and two-client browser acceptance remain open.

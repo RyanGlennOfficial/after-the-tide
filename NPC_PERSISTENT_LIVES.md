@@ -1,3 +1,7 @@
+## Physical garden-rest targets — Ratlaw 3.15.100
+
+Garden-rest history and safe reload behavior now refer to stable per-bench venue IDs when groups use the activity. The visible bench geometry is rebuilt with the world; active movement remains transient.
+
 ## Shared garden-rest outings — Ratlaw 3.15.99
 
 Quiet garden-rest outings now use registered routine targets and participate in the existing bounded group history and safe reload reconciliation. The activity remains transient in motion and host-authoritative in co-op, like other shared outings. Larger activity coverage and player-led outings remain open.

@@ -1,3 +1,10 @@
+## Ratlaw 3.15.100 — Make garden-rest targets physically legible
+
+- Added up to two visible bench-backed garden-rest venues per district.
+- Assigned stable per-bench venue IDs so shared outings can choose among physical targets.
+- Added activity-specific garden-rest invitation wording.
+- Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. WebGL gameplay and two-client browser acceptance remain unverified.
+
 ## Ratlaw 3.15.99 — Add shared garden-rest outings
 
 - Registered one quiet garden-rest target per district using the existing exploring preference lane.

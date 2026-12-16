@@ -1,3 +1,9 @@
+## 2026-12-16 — Ratlaw 3.15.100 — Make garden-rest targets physically legible
+
+Each district now exposes up to two visible benches as garden-rest targets instead of one abstract point. Trusted groups can choose among those registered venues, and garden-rest invitations use activity-specific wording. Capacity, route, persistence and co-op behavior remain unchanged.
+
+Focused social-sync, group-outing, keepsake-exchange and module syntax checks passed. WebGL gameplay and two-client browser acceptance were not run.
+
 ## 2026-12-16 — Ratlaw 3.15.99 — Add shared garden-rest outings
 
 The existing exploring preference lane now has a real quiet-garden activity target in each district. Trusted three- or four-person groups can coordinate a garden-rest stop with the same topic, schedule, capacity, route, persistence and co-op safeguards as wildlife and refreshments. NPC dialogue now reflects the rest activity.
