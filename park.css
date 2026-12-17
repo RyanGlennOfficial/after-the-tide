@@ -42,3 +42,14 @@
 #photoBar{bottom:3%;background:var(--glass);border:var(--rim);border-radius:16px}
 #hud:has(#photoHUD:not([hidden])) #toast{top:18%;bottom:auto}
 #hud:has(#panel:not([hidden])) #trailHint{display:none}
+#panel .welcomeMap{display:block;width:100%;max-height:36vh;object-fit:fill;cursor:pointer;border:1px solid #dabe80;border-radius:9px;margin:10px 0 16px}
+#panel .visitorName{display:block;width:100%;color:var(--paper);background:#061b1e;padding:12px;border:var(--rim);border-radius:6px;font:inherit;user-select:text}
+#panel .welcomeChoices{display:flex;gap:6px;flex-wrap:wrap}
+#panel .welcomeChoices button{flex:1 1 135px;margin:0;text-align:center;padding:10px 6px}
+#panel .welcomeMap{width:min(100%,72vh);margin-inline:auto}
+@media(max-height:650px){
+ #panel.wide:has(.welcomeMap){padding:12px 16px}
+ #panel:has(.welcomeMap) p{margin:5px 0}
+ #panel:has(.welcomeMap) h2{margin:3px 0}
+ #panel .welcomeMap{width:min(100%,60vh);margin-block:7px}
+}

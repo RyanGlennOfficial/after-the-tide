@@ -1,5 +1,10 @@
 # Ratlaw — Visitor Welcome Center and Lifelong In-World Tutorials
 
+## Ratlaw 3.16.2 · Welcome Center · December 17, 2026
+
+The Stage B test now uses Clara’s current counter and Noah’s entrance guide. Open F1 for the visitor guide, including optional tip preferences. Field trail opens the three-part Wildlands walk. C/D still govern permanent layout work. Retain all WC-L lessons and co-op acceptance requirements below.
+
+
 Owner approved December 10, 2026 (local date). Extends the existing GAME_DESIGN.md Natural In-World Tutorial requirement (tracker R41), not a replacement. Read DEVELOPMENT_ROADMAP.md active A–F order, FEATURE_EXPANSION_CONTRACT.md, PHONE_ROOMS_AND_VR.md, NPC_PERSISTENT_LIVES.md and prior registers. Existing 3.9.1 entrance guide is a partial foundation; current code has entryGuidePanel(), admission help and a welcome guide. No new implementation or runtime acceptance claimed.
 
 ## WC-01–06 owner-approved direction

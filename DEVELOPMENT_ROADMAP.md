@@ -1,3 +1,7 @@
+## Ratlaw 3.16.2 · Welcome Center · December 17, 2026
+
+WC-06 entrance prototype and save reliability work. Continue the shared systems in Classic. Preserve the current paths, future connections and original five districts. The covered desk is the Stage B test site. The full Welcome Center, transportation and master geography remain in their approved stages.
+
 ## Ratlaw 3.16.1 · Little Farmyard · December 17, 2026
 
 Continue Classic in place. Current A work covers Camera Room rendering and retries. Maintain the existing districts, connectors, Willow Lake, entrance and walking routes through B1–B3. Before changing the layout in C, survey the existing anchors, check route and save compatibility and extend the current world graph in layers. Keep the full district, era, transit, companion and activity registers. The [historical index](https://ryanglennofficial.github.io/after-the-tide/development/) covers the earlier design notes through 3.16.0. Use the active order below for production.

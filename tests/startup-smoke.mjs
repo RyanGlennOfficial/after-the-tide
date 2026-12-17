@@ -8,7 +8,7 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.startsWith('<!DOCTYPE html>'),'No diagnostic text before the document')
 assert.ok(html.includes('function devRefreshLiveReadouts()'),'the periodic HUD callback exists')
 assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may follow the complete HTML document');
-assert.ok(html.includes('Desktop Park · 3.16.1'),'the canonical playable page identifies the current release');
+assert.ok(html.includes('Desktop Park · 3.16.2'),'the canonical playable page identifies the current release');
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');

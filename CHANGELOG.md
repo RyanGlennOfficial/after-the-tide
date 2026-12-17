@@ -1,3 +1,9 @@
+## Ratlaw 3.16.2 · Welcome Center · December 17, 2026
+
+Clara’s existing admission desk now has a covered Welcome Center. New visitors choose a first stop on a local map. Existing pass holders can go straight into the park. F1 opens the visitor guide.
+
+Noah’s optional Wildlands walk recognizes a gentle pet, a qualifying farm portrait and a Wildlands stamp in any order. Earlier accomplishments count. Open Field trail to track the walk and download a field card. Photo submissions now preserve the field trail and NPC histories.
+
 ## Ratlaw 3.16.1 · Little Farmyard · December 17, 2026
 
 Meet Maple, Biscuit, Clover, Marshmallow, Pip and Hazel with new animal models and animations. Field trail now includes Mara’s farmyard album. Photograph all six residents at 45 points or higher to download a keepsake print. The Camera Room has four individually aligned screens with provider status and retry controls.

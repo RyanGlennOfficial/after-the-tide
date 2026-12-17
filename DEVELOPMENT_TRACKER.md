@@ -1,3 +1,11 @@
+## Ratlaw 3.16.2 · Welcome Center · December 17, 2026
+
+A · Photo submissions and ordinary saves now share currentVisitSave. Preserve the trail, NPC relationships, shared place knowledge, exchanges and outing histories. Refuse writes from a session whose existing save could not be decoded.
+
+B3 · WC-01, WC-02, WC-04 and WC-06 partial. The entrance test uses the Classic window and routes. Personal orientation, preferred first stop and tip preference persist in the existing save. Payment happens after selection. An interrupted selection can resume without charging. Existing pass holders and pre-admission-format saves bypass orientation. A visitor with fewer than five credits can request an assistance pass. The optional walk derives from personal pet, stamp and trail records. No additional wallet award.
+
+Chromium with software WebGL and scripted positions checked window targeting, gate closure before admission, destination selection, a single five-credit payment, petting, stamp collection, portrait recognition, duplicate photo submission, field-card download and reload with the gate open. External provider playback, independent two-device check-in, accessibility across devices, staff handoffs, advanced lessons and the permanent campus remain open.
+
 ## 3.16.1 · Classic farmyard and camera displays
 
 - The public entry first returned to the exact 3.16.0 runtime at 2734a6f. The frozen copy remains in classic-3.16/. Continue against the root page, never the archived prototype.
