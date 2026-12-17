@@ -1,0 +1,31 @@
+// Owner-scoped inventory snapshots keep the live legacy bag API intact.
+import assert from 'node:assert/strict';
+import {createOwnershipRef} from '../identity-contract.js';
+import {createInventorySnapshot, inventoryToLegacyBag, inventoryMatchesLegacyBag} from '../inventory-contract.js';
+
+const owner=createOwnershipRef('player.inventory-test','personal');
+const legacyBag={postcard:0,otterPlush:2,camera:1};
+const inventory=createInventorySnapshot(legacyBag,owner);
+assert.equal(inventory.format,'ratlaw.inventory');
+assert.equal(inventory.schemaVersion,1);
+assert.deepEqual(inventory.owner,owner);
+assert.deepEqual(inventory.stacks.map(s=>s.itemId),['camera','otterPlush','postcard']);
+assert.ok(inventory.stacks.every(s=>s.ownerId===owner.id));
+assert.equal(new Set(inventory.stacks.map(s=>s.id)).size,inventory.stacks.length);
+assert.deepEqual(inventoryToLegacyBag(inventory,owner),legacyBag);
+assert.equal(inventoryMatchesLegacyBag(inventory,legacyBag,owner),true);
+assert.equal(inventoryMatchesLegacyBag(inventory,{...legacyBag,camera:4},owner),false);
+assert.throws(()=>inventoryToLegacyBag(inventory,createOwnershipRef('player.other','personal')),/Invalid inventory snapshot/);
+assert.throws(()=>createInventorySnapshot({camera:-1},owner),/Invalid quantity/);
+assert.throws(()=>createInventorySnapshot({camera:'2'},owner),/Invalid quantity/);
+assert.throws(()=>createInventorySnapshot({'bad item':1},owner),/Invalid legacy item ID/);
+assert.throws(()=>createInventorySnapshot({constructor:1},owner),/Invalid legacy item ID/);
+assert.throws(()=>createInventorySnapshot([],owner),/must be an object/);
+assert.throws(()=>createInventorySnapshot(legacyBag,createOwnershipRef('room.shared','shared')),/must have personal ownership/);
+const duplicate=JSON.parse(JSON.stringify(inventory));
+duplicate.stacks[1].id=duplicate.stacks[0].id;
+assert.throws(()=>inventoryToLegacyBag(duplicate,owner),/Invalid or duplicate/);
+const wrongOwner=JSON.parse(JSON.stringify(inventory));
+wrongOwner.stacks[0].ownerId='player.other';
+assert.throws(()=>inventoryToLegacyBag(wrongOwner,owner),/Invalid or duplicate/);
+console.log('Inventory contract checks passed: stable owner-scoped stacks, exact legacy bag round-trip, mismatch and malformed data rejection.');
