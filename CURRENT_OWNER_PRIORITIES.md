@@ -1,3 +1,9 @@
+## Willow Lake · 4.0 preview · December 17, 2026
+
+The owner requested a ground-up replacement with a separately playable prior build, premium art across models and geography, and all past and future commitments retained. Use the new sequence first. Zoo, date nights, solo access and shared play remain priorities.
+
+[Rebuild plan and acceptance checks](REBUILD.md) · [Search the development history](https://ryanglennofficial.github.io/after-the-tide/development/)
+
 ## Physical garden-rest targets in 3.15.100
 
 Each district now has up to two visible bench-backed garden-rest venues. Group outings can select among registered targets using the existing capacity and route checks. This improves physical readability without changing authority, persistence, or co-op semantics.

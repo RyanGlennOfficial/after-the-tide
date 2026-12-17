@@ -1,3 +1,9 @@
+## Willow Lake · 4.0 preview · December 17, 2026
+
+The December 17 rebuild sequence now leads. Use the A–F gates below with the linked review order. Retain every historical ID and all design packs.
+
+[Rebuild plan and acceptance checks](REBUILD.md) · [Search the development history](https://ryanglennofficial.github.io/after-the-tide/development/)
+
 ## Ratlaw 3.15.100 — Make garden-rest targets physically legible
 
 Garden rest now uses up to two visible benches per district, each with its own registered venue and activity target. The group-outing planner can select among those targets, while the existing reservation, persistence and network contracts remain unchanged.

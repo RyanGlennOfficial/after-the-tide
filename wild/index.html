@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ratlaw Animal Sanctuary · Willow Lake</title>
+<link rel="stylesheet" href="./visit.css"></head>
+<body>
+<div id="view"></div>
+<div id="shade"></div>
+<main id="opening">
+ <div id="brand"><div class="eyebrow"><i></i> Willow Lake &nbsp; / &nbsp; Field preview</div>
+ <h1>Ratlaw</h1><div id="subtitle">Animal Sanctuary</div>
+ <nav><button id="enter" disabled>Preparing the lake…</button>
+ <button id="together" disabled>Visit together</button><button id="options">Settings &amp; controls</button>
+ <a href="../classic-3.16/">Play Classic ↗</a></nav></div>
+ <footer>Ratlaw &nbsp; • &nbsp; 4.0 preview &nbsp; &nbsp; <span id="credit">The Wildlands</span></footer>
+</main>
+<section id="hud" hidden>
+ <div id="location"><small id="date"></small><h2 id="place"></h2></div>
+ <div id="tools"><button id="map">Map <kbd>M</kbd></button><button id="journal">Journal <kbd>J</kbd></button><button id="lens">Camera <kbd>K</kbd></button><button id="menu">Menu <kbd>Esc</kbd></button></div>
+ <div id="goal"></div><div id="reticle"></div><div id="notice" role="status"></div>
+ <div id="compass"></div><button id="use" hidden></button>
+ <div id="cameraHUD" hidden><section id="shutter"><button id="lower">Lower</button><button id="zoom">Zoom</button><button id="snap">Capture</button></section><div id="meter"></div><div>Scroll to zoom &nbsp; / &nbsp; Space to capture &nbsp; / &nbsp; K to lower</div></div>
+ <div id="move"><button data-key="w">▲</button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
+</section>
+<dialog id="panel"><button id="close" aria-label="Close">×</button><small id="section"></small><h2 id="headline"></h2><div id="body"></div></dialog>
+<button id="debug" hidden></button><aside id="error" hidden></aside>
+<script>window.addEventListener('error',e=>{const a=document.querySelector('#error');a.hidden=false;a.textContent=e.message+' · Reload to try again.'})</script>
+<script type="module" src="./visit.js"></script></body></html>

@@ -1,3 +1,9 @@
+## Willow Lake · 4.0 preview · December 17, 2026
+
+New assets in wild/ include generated panoramic range.webp, flora.webp and surface.webp. Geometry, coat patterns, sky treatment, animations, lanterns and Web Audio arrangements are authored in source. Three.js r170 and Reflector use wild/LICENSE. PeerJS 1.5.5 uses wild/PEER-LICENSE. Feed metadata is inherited from Classic and no broadcast footage is bundled.
+
+[Rebuild plan and acceptance checks](REBUILD.md) · [Search the development history](https://ryanglennofficial.github.io/after-the-tide/development/)
+
 # Asset Register — baseline 2.3
 
 | Asset / dependency | Source | License / attribution | Status |

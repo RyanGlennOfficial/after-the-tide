@@ -24,7 +24,7 @@ assert.equal(legacySpoken[npcIdentity.id],true);
 legacyRelationships[npcIdentity.id]={visits:8,affinity:5};
 identityLedgerKey(legacyRelationships,npcIdentity.id,'0|Noah');
 assert.equal(legacyRelationships[npcIdentity.id].affinity,5,'existing stable-key progress wins over legacy alias');
-const runtime = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const runtime = readFileSync(new URL('../classic-3.16/index.html', import.meta.url), 'utf8');
 assert.match(runtime, /createNpcIdentity\(zones\[i\]\.id,seed,name\)/);
 assert.match(runtime, /identity-contract\.js\?v=3\.15\.10/);
 assert.match(readFileSync(new URL('../save-contract.js', import.meta.url), 'utf8'), /identity-contract\.js\?v=3\.15\.10/);

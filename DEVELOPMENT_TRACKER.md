@@ -1,3 +1,9 @@
+## Willow Lake · 4.0 preview · December 17, 2026
+
+A, B1–B3 and C remain partial. The Willow prototype demonstrates orientation, four animated animals, portraits, once-only awards, the boat circuit, wheel, clock and local pairing. D–F remain open. Keep all prior statuses scoped to their historical builds.
+
+[Rebuild plan and acceptance checks](REBUILD.md) · [Search the development history](https://ryanglennofficial.github.io/after-the-tide/development/)
+
 ## Ratlaw 3.15.100 — Make garden-rest targets physically legible
 
 - Added up to two visible bench-backed garden-rest venues per district.

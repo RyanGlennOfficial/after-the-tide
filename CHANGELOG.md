@@ -1,3 +1,9 @@
+## Willow Lake · 4.0 preview · December 17, 2026
+
+The default page now launches Willow Lake. Classic 3.16 and its existing saves remain available at classic-3.16/. New journal data is separate. This release starts a new build with a smaller playable area. Full district and gameplay parity are pending.
+
+[Rebuild plan and acceptance checks](REBUILD.md) · [Search the development history](https://ryanglennofficial.github.io/after-the-tide/development/)
+
 ## 2026-12-17 — Ratlaw 3.16.0 — Field season
 
 The naturalist’s trail adds four personal photography assignments. Visit Admission, open Field trail, mark a viewing spot and use K to raise the camera. Scroll to zoom and press Space to take a picture. Each district keeps its highest qualifying score. Visit the Celestial Observatory after dark to see the northern lights once you have all four plates. The trail uses the existing save slot. Gallery deletion removes the linked image but keeps the score. The existing photo lab handles cash awards separately.

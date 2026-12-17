@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ratlaw · Development atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe2;color:#173934;font:16px/1.55 system-ui}header{background:#102d28;color:#fff6df;padding:40px max(5vw,calc(50vw - 540px))}h1{font:normal clamp(34px,5vw,62px) Georgia;margin:12px 0}header a,small{color:#e7c682}nav{display:flex;gap:20px;flex-wrap:wrap}main{max-width:1120px;padding:18px 20px;margin:auto}section{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:#f5efe2;padding:10px 0}input,select,button{border:1px solid #a7ad99;border-radius:6px;font:inherit;color:inherit;background:#fffdf5;padding:12px;max-width:100%}input{flex:1;min-width:210px}button{cursor:pointer}article{border-bottom:1px solid #c2c5b5;padding:18px 0;overflow-wrap:anywhere}article a{color:#1c5a51;font-weight:bold;font-size:14px;display:block;margin-bottom:6px}strong{display:block;padding:8px 0}#more{margin:20px 0}
+</style>
+<header><small>RATLAW &nbsp; / &nbsp; DEVELOPMENT</small><h1>From the notebooks</h1>
+<nav><a href="../">Willow Lake</a><a href="../classic-3.16/">Classic</a><a href="https://github.com/RyanGlennOfficial/after-the-tide/blob/main/REBUILD.md">Production order ↗</a></nav>
+<p>Search the 3.16 baseline by feature, ID or release. Includes spoilers. Historical reports describe their own builds. All carryovers need fresh acceptance in 4.x.</p></header>
+<main><section><input type="search" id="q" aria-label="Search notes" placeholder="Try go-karts, WC-01 or C-1141"><select aria-label="Collection" id="filter"><option value="">Everything</option><option>Original ledger</option><option>Design &amp; build notes</option><option>Region plans</option><option>Commits</option></select><select id="phase" aria-label="Suggested review phase"><option value="">Any review phase</option><option>A</option><option>B1</option><option>B2</option><option>B3</option><option>C</option><option>D</option><option>E</option><option>F</option></select></section>
+<strong id="count">Reading the notebooks…</strong><div id="list"></div><button hidden id="more">Show 50 more</button></main>
+<script type="module">
+const $=s=>document.getElementById(s),base='https://github.com/RyanGlennOfficial/after-the-tide/',rev='21d5afc139e8f2f182f15cd38213cce2425ce4c6'
+const line=(f,n)=>base+'blob/'+rev+'/'+f+'#L'+n
+async function build(){
+ const [[files,history],ledger,regions,notes]=await Promise.all(['baseline','ledger','regions'].map(n=>fetch(n+'.json').then(r=>r.json())).concat(fetch('notes.bin').then(r=>new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json())))
+ const data=[]
+ function row(type,title,body,url,phase=''){data.push({type,title,body,url,phase,text:(title+' '+body).toLowerCase()})}
+ for(const [id,name,scope,parent,layer] of regions)row('Region plans',id+' · '+name+' · Proposed from '+parent+' / '+layer,scope,line('WORLD_SCALE_EXPANSION.md',notes[files.indexOf('WORLD_SCALE_EXPANSION.md')].findIndex(s=>s.startsWith('| '+id+' |'))+1),'C')
+ const ids=new Set()
+ for(const [id,n,phase,section] of ledger){
+  ids.add(n)
+  row('Original ledger',id+' · '+section+' · Review '+phase+(['C-1141','C-1171'].includes(id)?' · Revised under WC-01':''),notes[files.indexOf('GAME_DESIGN.md')][n-1],line('GAME_DESIGN.md',n),phase)
+ }
+ files.forEach((f,i)=>notes[i].forEach((body,j)=>{
+  if(!body.trim()||f==='GAME_DESIGN.md'&&ids.has(j+1))return
+  row('Design & build notes',f+' · '+(j+1),body,line(f,j+1))
+ }))
+ for(const [sha,msg] of history)row('Commits',sha.slice(0,10),msg,base+'commit/'+sha)
+ let max=50
+ function show(){
+  const words=$('q').value.toLowerCase().trim().split(/\s+/)
+  const hits=data.filter(r=>(!$('filter').value||r.type===$('filter').value)&&(!$('phase').value||r.phase===$('phase').value)&&words.every(w=>r.text.includes(w)))
+  $('count').textContent=hits.length.toLocaleString()+' matches · Phases are suggested review groups for ledger entries and region plans.'
+  $('list').replaceChildren()
+  for(const r of hits.slice(0,max)){
+   const a=document.createElement('a'),box=document.createElement('article')
+   a.textContent=r.title+' ↗';a.href=r.url;a.target='_blank';box.append(a,r.body);$('list').append(box)
+  }
+  $('more').hidden=hits.length<=max
+ }
+ for(const s of ['filter','q','phase'])$(s).oninput=()=>{max=50;show()}
+ $('more').onclick=()=>{max+=50;show()};show()
+}
+build().catch(()=>{$('count').textContent='Use a current browser with gzip support, or open Production order above.'})
+</script></html>
