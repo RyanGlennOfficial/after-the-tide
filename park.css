@@ -53,3 +53,6 @@
  #panel:has(.welcomeMap) h2{margin:3px 0}
  #panel .welcomeMap{width:min(100%,60vh);margin-block:7px}
 }
+.wakeFields{display:flex;flex-wrap:wrap;gap:10px}
+.wakeFields label{display:grid;gap:6px;flex:auto;font-size:13px;color:var(--honey)}
+.wakeFields select{color:var(--paper);border:var(--rim);background:#102723;border-radius:6px;padding:9px 6px;font:inherit}

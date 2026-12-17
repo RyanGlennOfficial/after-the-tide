@@ -1,3 +1,7 @@
+## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
+
+B2 · The Lantern Inn desk supports solo and shared rest. Tested the vote and synchronized clock with two local browser contexts over a test relay, including cancellation, decline, a busy partner, disconnect, separate balances and the Saturday set. Native WebRTC across devices still needs verification. Rooms, staff and full hotel services remain open.
+
 ## Ratlaw 3.16.2 · Welcome Center · December 17, 2026
 
 A · Photo submissions and ordinary saves now share currentVisitSave. Preserve the trail, NPC relationships, shared place knowledge, exchanges and outing histories. Refuse writes from a session whose existing save could not be decoded.

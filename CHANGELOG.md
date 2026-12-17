@@ -1,3 +1,7 @@
+## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
+
+Visit the Lantern Inn desk in Hidden Kingdom for a free nap, a weekday wake-up call or a reminder 15 park minutes before a wildlife presentation, aquarium maintenance or live music. The planner marks the selected destination when you wake. Today’s boards and map follow the weekly calendar. In shared visits, the host proposes a time and the partner can accept or decline.
+
 ## Ratlaw 3.16.2 · Welcome Center · December 17, 2026
 
 Clara’s existing admission desk now has a covered Welcome Center. New visitors choose a first stop on a local map. Existing pass holders can go straight into the park. F1 opens the visitor guide.

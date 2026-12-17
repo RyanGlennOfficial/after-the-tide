@@ -1,3 +1,7 @@
+## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
+
+B2 · Keep the existing inn footprint and approach. The reception desk now uses the park calendar and two-player consent. Verify direct shared visits on separate devices and expand the inn with accessible interiors, scheduled staff and guest rooms in later passes.
+
 ## Ratlaw 3.16.2 · Welcome Center · December 17, 2026
 
 WC-06 entrance prototype and save reliability work. Continue the shared systems in Classic. Preserve the current paths, future connections and original five districts. The covered desk is the Stage B test site. The full Welcome Center, transportation and master geography remain in their approved stages.

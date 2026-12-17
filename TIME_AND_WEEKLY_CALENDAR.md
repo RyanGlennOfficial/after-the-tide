@@ -1,3 +1,7 @@
+## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
+
+The Classic desk accepts quarter-hour targets up to one week ahead and derives public wake-up calls from park events. A shared proposal expires after 30 seconds. The host commits the clock after acceptance. Each visitor remains in place and keeps personal navigation and inventory. Full room stays and quest-specific schedule previews remain open.
+
 # Ratlaw — Continuous Day/Night, Weekly Calendar, Rotating Events & Hotel
 
 Owner direction, December 10, 2026 (local date). Read with GAME_DESIGN.md, CURRENT_OWNER_PRIORITIES.md, DEVELOPMENT_TRACKER.md, LIVING_WORLD_EXPANSION.md, NPC_SOCIAL_SIMULATION.md, NIGHTGLASS_AND_SEASONAL_REGISTER.md, DISCOVERY_SYSTEM.md and SECRET_CATALOG.md. This is a development specification and brainstorm, not an implementation report.
