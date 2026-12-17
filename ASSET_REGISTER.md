@@ -123,3 +123,9 @@ Procedural Three.js Lantern Inn shell, front-desk interaction point, lobby/bed d
 ## Ratlaw 3.15.1 — calendar startup repair
 
 No new assets or dependencies. Moved the existing seven-day string table into early game-state initialization so the already-authored schedule-board canvas can render without a temporal-dead-zone error. Runtime startup and rendering remain unverified in a WebGL-enabled browser.
+
+## 3.16.0 field season
+
+- `sanctuary.webp` is original AI-generated title art depicting a fox above the sanctuary. It is a menu illustration.
+- `biomes.webp` is an original AI-generated four-panel landscape atlas used as scenery behind modeled animals and for labeled offline views. The live camera sources are unchanged.
+- `habitat.js` generates the forest, sky, light effects and water detail at runtime with Three.js. It adds no external services.

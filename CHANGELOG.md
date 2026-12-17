@@ -1,3 +1,11 @@
+## 2026-12-17 — Ratlaw 3.16.0 — Field season
+
+The naturalist’s trail adds four personal photography assignments. Visit Admission, open Field trail, mark a viewing spot and use K to raise the camera. Scroll to zoom and press Space to take a picture. Each district keeps its highest qualifying score. Visit the Celestial Observatory after dark to see the northern lights once you have all four plates. The trail uses the existing save slot. Gallery deletion removes the linked image but keeps the score. The existing photo lab handles cash awards separately.
+
+The new illustrated title, timber pavilion, farm details, district lighting, moving clouds, vegetation, atmospheric particles, water shaders and revised signs share a compact HUD. Menu offers an Economy setting that reduces draw distance and pixel density and disables real-time shadows and floating particles. Camera movement slows for framing. Sharing the current browser tab for livestream photography is opt-in through the camera bar.
+
+Restored the HTML doctype, fixed an unterminated diagnostic build string and restored the developer readout callback. Updated the startup checks to match current schedule projections and added trail grading and save tests. Browser QA used Chromium with software WebGL, local copies of the pinned Three.js modules and scripted viewpoints. Two-client networking, external live streams and physical GPU frame rates were not tested.
+
 ## 2026-12-16 — Ratlaw 3.15.100 — Make garden-rest targets physically legible
 
 Each district now exposes up to two visible benches as garden-rest targets instead of one abstract point. Trusted groups can choose among those registered venues, and garden-rest invitations use activity-specific wording. Capacity, route, persistence and co-op behavior remain unchanged.
