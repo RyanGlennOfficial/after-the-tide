@@ -1,3 +1,11 @@
+## 3.16.1 · Classic farmyard and camera displays
+
+- The public entry first returned to the exact 3.16.0 runtime at 2734a6f. The frozen copy remains in classic-3.16/. Continue against the root page, never the archived prototype.
+- Maple and Biscuit now have curved horns and split pupils. Clover and Marshmallow have distinct faces, fleece and ears. Pip and Hazel have distinct coats, twitching noses and a hopping gait. Clover starts clear of the shelter wall. Pet and feed controls, actor IDs, personal gallery, wallet and existing field trail are retained.
+- Mara’s optional album derives its six best resident portraits from saved photographs. Minimum score 45 per individual. Deleting a photo removes that picture from the print. There is no new currency claim or save schema. Select Field trail, then Mara’s farmyard album.
+- A · Camera Room repair. Four separate viewports and matching provider actions, one per wildlife district. Monitor playback is muted. A provider error or 25-second connection timeout brings up an unavailable message. E near the middle opens retry and individual players. Leaving disposes of all media surfaces. Real public broadcast availability and simultaneous device playback remain unverified.
+- Browser evidence in Chromium with software WebGL and scripted positioning. Verified a fresh admission save, all six named photo recognitions, 1800 × 1630 PNG download, four distinct embedded screen placements, simulated timeouts, retry and room cleanup. Recheck Safari, cross-device co-op, third-party streams and performance on real hardware. A–F gates remain open.
+
 ## Classic restored · December 17, 2026
 
 Classic 3.16.0 is again the main game and the development baseline. Preserve existing saves, districts, models, play style and features as work proceeds. Follow the owner-approved A–F sequence in [the roadmap](DEVELOPMENT_ROADMAP.md). Changes to the master layout belong in C after the shared systems are proven. The Willow Lake prototype is archived separately and its replacement plan is retired. All future feature requirements remain active.

@@ -1,3 +1,7 @@
+## Ratlaw 3.16.1 · Little Farmyard · December 17, 2026
+
+farmyard.js builds six animals from authored cross sections, curved horns, articulated joints and Classic materials. Mara’s optional print is drawn locally from the visitor’s own stored gallery pictures. No broadcaster footage is included.
+
 # Asset Register — baseline 2.3
 
 | Asset / dependency | Source | License / attribution | Status |
