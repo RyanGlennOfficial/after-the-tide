@@ -1,8 +1,6 @@
-## Willow Lake · 4.0 preview · December 17, 2026
+## Classic restored · December 17, 2026
 
-The default page now launches Willow Lake. Classic 3.16 and its existing saves remain available at classic-3.16/. New journal data is separate. This release starts a new build with a smaller playable area. Full district and gameplay parity are pending.
-
-[Rebuild plan and acceptance checks](REBUILD.md) · [Search the development history](https://ryanglennofficial.github.io/after-the-tide/development/)
+Classic 3.16.0 is again the main game and the development baseline. Preserve existing saves, districts, models, play style and features as work proceeds. Follow the owner-approved A–F sequence in [the roadmap](DEVELOPMENT_ROADMAP.md). Changes to the master layout belong in C after the shared systems are proven. The Willow Lake prototype is archived separately and its replacement plan is retired. All future feature requirements remain active.
 
 ## 2026-12-17 — Ratlaw 3.16.0 — Field season
 

@@ -1,3 +1,9 @@
+## Classic restored · December 17, 2026
+
+Classic 3.16.0 is again the main game and the development baseline. Preserve existing saves, districts, models, play style and features as work proceeds. Follow the owner-approved A–F sequence in [the roadmap](DEVELOPMENT_ROADMAP.md). Changes to the master layout belong in C after the shared systems are proven. The Willow Lake prototype is archived separately and its replacement plan is retired. All future feature requirements remain active.
+
+**Historical proposal only. The following text no longer governs development.**
+
 # Ratlaw 4 · Willow Lake production plan
 
 [Play the preview](https://ryanglennofficial.github.io/after-the-tide/) · [Classic 3.16](https://ryanglennofficial.github.io/after-the-tide/classic-3.16/) · [Search development history](https://ryanglennofficial.github.io/after-the-tide/development/)

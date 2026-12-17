@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import vm from 'node:vm';
 import {createSimulationClock} from '../simulation-clock.js';
-const html=readFileSync(new URL('../classic-3.16/index.html',import.meta.url),'utf8');
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.startsWith('<!DOCTYPE html>'),'No diagnostic text before the document')
 assert.ok(html.includes('function devRefreshLiveReadouts()'),'the periodic HUD callback exists')
 assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may follow the complete HTML document');

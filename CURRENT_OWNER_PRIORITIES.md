@@ -1,8 +1,6 @@
-## Willow Lake · 4.0 preview · December 17, 2026
+## Classic restored · December 17, 2026
 
-The owner requested a ground-up replacement with a separately playable prior build, premium art across models and geography, and all past and future commitments retained. Use the new sequence first. Zoo, date nights, solo access and shared play remain priorities.
-
-[Rebuild plan and acceptance checks](REBUILD.md) · [Search the development history](https://ryanglennofficial.github.io/after-the-tide/development/)
+Classic 3.16.0 is again the main game and the development baseline. Preserve existing saves, districts, models, play style and features as work proceeds. Follow the owner-approved A–F sequence in [the roadmap](DEVELOPMENT_ROADMAP.md). Changes to the master layout belong in C after the shared systems are proven. The Willow Lake prototype is archived separately and its replacement plan is retired. All future feature requirements remain active.
 
 ## Physical garden-rest targets in 3.15.100
 

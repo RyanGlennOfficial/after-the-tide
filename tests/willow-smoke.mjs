@@ -33,5 +33,5 @@ const s={stamps:[],coins:0}
 assert.ok(award(s,'Giraffe',3));assert.ok(!award(s,'Giraffe',3));assert.equal(s.coins,3)
 assert.deepEqual(feeds.map(g=>g.length),[18,14,25,11,9])
 assert.ok(feeds.flat().every(a=>a.id||a.url))
-assert.equal(data('index.html'),data('wild/index.html').replaceAll('="./visit','="./wild/visit').replace('="../classic','="./classic'))
+assert.ok(data('index.html').includes('after-the-tide-life-v1'))
 console.log('Willow Lake contracts passed')
