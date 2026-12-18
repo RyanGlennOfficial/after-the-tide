@@ -1,8 +1,8 @@
-## Ratlaw 3.16.17 · Clean master-world runtime · December 18, 2026
+## Classic restored · December 17, 2026
 
-The live page now starts through master-world-runtime.js, a separate runtime that imports only the master geography, its map builder and the locally served Three.js renderer. It does not boot the old Classic scene or use Classic district systems to introduce the new map. Visitors spawn at the neutral Visitor Exchange and reach the sanctuary later along the north promenade. The map exposes all 13 districts, 56 regions and 107 local stops with search, waypoints and session-only dev access to non-secret gates. Classic 3.16.0 is archived at classic-3.16 for the future time machine. Continue against the roadmap.
+Classic 3.16.0 is again the main game and the development baseline. Preserve existing saves, districts, models, play style and features as work proceeds. Follow the owner-approved A–F sequence in [the roadmap](DEVELOPMENT_ROADMAP.md). Changes to the master layout belong in C after the shared systems are proven. The Willow Lake prototype is archived separately and its replacement plan is retired. All future feature requirements remain active.
 
-**Historical proposal only. The following Willow Lake text no longer governs development.**
+**Historical proposal only. The following text no longer governs development.**
 
 # Ratlaw 4 · Willow Lake production plan
 
