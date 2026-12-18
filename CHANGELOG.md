@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.30 · Expose WebRTC connection diagnostics · December 18, 2026
+
+Extended the development-only multiplayer room harness to observe the PeerJS data connection's underlying `RTCPeerConnection` when available. The readout and bounded event log now expose ICE connection, RTC connection, signaling and ICE gathering states, so a stalled data channel can be classified without guessing from the game UI. The prior harness run reached peer-open and dialing on both clients but never opened the data channel; this slice makes that transport state explicit.
+
+Validation: inline harness syntax, harness marker smoke, room lifecycle, shared-inn, shared-clock, activity-target, world-graph, venue-registry and spatial-anchor smoke checks pass. This remains diagnostic infrastructure; no game save, reward, world, map or authority behavior changed, and in-game two-client acceptance remains open.
+
 ## Ratlaw Classic 3.16.29 · Add PeerJS room diagnostic harness · December 18, 2026
 
 Added a development-only `multiplayer-room-harness.html` that isolates the private-room transport path from the Classic arrival and park UI. Separate host and guest controls report PeerJS service readiness, data-channel opening, explicit timeout/error/close outcomes and a two-way hello/ack handshake. The latest host code can be shared between same-origin test tabs through a bounded local-storage record; no game save, reward or world state is touched.
