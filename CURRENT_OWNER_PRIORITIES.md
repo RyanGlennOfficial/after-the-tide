@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.22 · Live spatial anchor adapters · December 18, 2026
+
+Continue Classic systems-first. Existing NPC home presence, current routine activity targets and the Lantern Stage now register through the shared spatial-anchor adapter. This does not create or move geometry and does not replace movement, activity or schedule behavior. Keep B1–B3 ahead of Stage C.
+
 ## Ratlaw Classic 3.16.21 · Stable spatial anchors · December 18, 2026
 
 Continue Classic systems-first. The shared world graph now has stable region-bound anchor seams for the later full geography replacement; current map geometry, models, movement, camera, controls, saves, single-player, shared visits, schedules and the complete parking-lot arrival remain unchanged. Use these IDs for future entrances, venues, portals, rooms and transport stops; do not begin geometry replacement before Stage C.

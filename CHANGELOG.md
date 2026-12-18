@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.22 · Live spatial anchor adapters · December 18, 2026
+
+The Classic runtime now adapts existing NPC home spawns, routine activity targets and the Lantern Stage to stable world-graph anchors. Venue records carry those anchor IDs, while the adapter is idempotent and rejects conflicting re-registration. This is a B1 systems seam only: no map geometry, models, movement, schedules or activity behavior changed. Browser/WebGL/two-client acceptance remains open.
+
 ## Ratlaw Classic 3.16.21 · Stable spatial anchors · December 18, 2026
 
 The shared world graph now supports stable, region-bound anchors with level, access and accessibility metadata, deterministic coordinate lookup, nearest-anchor resolution and anchor-to-anchor route seams. Venues may optionally reference an anchor without changing current geometry or activity behavior. Classic remains the live map; this is a forward-compatible B1 spatial contract.

@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.22 · Live spatial anchor adapters · December 18, 2026
+
+B1 now adapts existing Classic NPC home spawns, routine activity targets and the Lantern Stage to stable anchor IDs. The adapter is idempotent and rejects conflicting authored coordinates; venue records retain the anchor link. This remains data/integration work only: keep the Classic geography live through B1–B3 and reserve the complete geography replacement for Stage C.
+
 ## Ratlaw Classic 3.16.21 · Stable spatial anchors · December 18, 2026
 
 B1 spatial seams now include stable region anchors and deterministic region/anchor resolution. This pass is data-only: it does not move the Classic map, alter models or movement, or replace any gameplay system. Future entrances, venues, interiors, portals and transport stops can attach to anchors during the later Stage C geography replacement.

@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.22 · Live spatial anchor adapters · December 18, 2026
+
+The runtime adapter now registers existing NPC home positions, all generated routine targets and the Lantern Stage through the shared world graph. Venue records retain their stable anchor IDs, and conflicting re-registration is rejected. The smoke suite covers adapter idempotence, venue linkage and coordinate validation. No geometry, movement, schedule or activity behavior changed; browser/WebGL/two-client acceptance remains open.
+
 ## Ratlaw Classic 3.16.21 · Stable spatial anchors · December 18, 2026
 
 The shared world graph now registers stable anchors inside named regions, preserves level/access/accessibility metadata, resolves a public region from coordinates, finds the nearest eligible anchor and returns a route seam between anchor IDs. Venue records may optionally link to an anchor in their own region. Smoke coverage checks secret filtering, deterministic overlap handling, route linkage and bounds diagnostics. No map geometry or gameplay system changed; browser/WebGL/two-client acceptance remains open.
