@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
+
+Restored the exact 3.16.3 tree before continuing B2. The weekly schedule reads existing events and diver shows, with seven dates, district filtering, directions, one saved reminder per visitor and an optional wake-up at reception. Follow up with browser checks for midnight rollover, Saturday and Sunday stage slots, save reload, skipping past an event, and separate reminders during a two-person stay. No gameplay or two-client acceptance claimed for this pass.
+
 ## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
 
 B2 · The Lantern Inn desk supports solo and shared rest. Tested the vote and synchronized clock with two local browser contexts over a test relay, including cancellation, decline, a busy partner, disconnect, separate balances and the Saturday set. Native WebRTC across devices still needs verification. Rooms, staff and full hotel services remain open.

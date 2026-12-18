@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
+
+Resume the A–F production order in Classic. The early map rebuild and its priority instructions are retired. Use the existing five districts for Stage B and keep geography in its original place after the shared systems. Current B2 work connects the weekly schedule, personal reminders and Lantern Inn. Continue with shared calendar reliability, guest planning and activity availability.
+
 ## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
 
 B2 · Keep the existing inn footprint and approach. The reception desk now uses the park calendar and two-player consent. Verify direct shared visits on separate devices and expand the inn with accessible interiors, scheduled staff and guest rooms in later passes.

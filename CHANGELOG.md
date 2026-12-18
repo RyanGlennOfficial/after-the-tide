@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
+
+Returned to Classic 3.16.3 with the original park, car arrival, farm portraits, Camera Room repairs, Welcome Center, photo save fixes, Wildlands walk and shared Lantern Inn stays. The map experiment remains in Git history. Added a seven-day schedule in Menu and at the district boards. Choose a show for directions or a personal reminder. Bring that reminder to the Lantern Inn for a wake-up call.
+
 ## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
 
 Visit the Lantern Inn desk in Hidden Kingdom for a free nap, a weekday wake-up call or a reminder 15 park minutes before a wildlife presentation, aquarium maintenance or live music. The planner marks the selected destination when you wake. Today’s boards and map follow the weekly calendar. In shared visits, the host proposes a time and the partner can accept or decline.

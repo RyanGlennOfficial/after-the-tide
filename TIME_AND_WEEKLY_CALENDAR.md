@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
+
+Menu → Weekly schedule opens all districts. Physical boards start with their own district selected. A reminder identifies one occurrence by event ID and absolute park minute. It follows the personal save and is independent of the shared clock. The Lantern Inn offers a wake-up 15 park minutes before the pinned event when that time is still in the future. Shared rest uses the existing host proposal and partner consent. Skipping past a show clears its reminder without granting attendance.
+
 ## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
 
 The Classic desk accepts quarter-hour targets up to one week ahead and derives public wake-up calls from park events. A shared proposal expires after 30 seconds. The host commits the clock after acceptance. Each visitor remains in place and keeps personal navigation and inventory. Full room stays and quest-specific schedule previews remain open.

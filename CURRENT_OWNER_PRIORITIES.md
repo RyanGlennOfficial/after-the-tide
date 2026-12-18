@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
+
+Continue Ratlaw Classic from the 3.16.3 game and its A–F roadmap. The December 18 direction retires the accelerated map rebuild and all requests to prioritize it. Preserve the Classic park, parking sequence, models, movement, saves, single-player and shared visits. Work through stability and shared systems in the existing park. The long-term expansion catalog remains available for its regular roadmap stages.
+
 ## Classic restored · December 17, 2026
 
 Classic 3.16.0 is again the main game and the development baseline. Preserve existing saves, districts, models, play style and features as work proceeds. Follow the owner-approved A–F sequence in [the roadmap](DEVELOPMENT_ROADMAP.md). Changes to the master layout belong in C after the shared systems are proven. The Willow Lake prototype is archived separately and its replacement plan is retired. All future feature requirements remain active.

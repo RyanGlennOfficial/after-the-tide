@@ -56,3 +56,24 @@
 .wakeFields{display:flex;flex-wrap:wrap;gap:10px}
 .wakeFields label{display:grid;gap:6px;flex:auto;font-size:13px;color:var(--honey)}
 .wakeFields select{color:var(--paper);border:var(--rim);background:#102723;border-radius:6px;padding:9px 6px;font:inherit}
+
+/* Classic weekly program */
+.visitProgram{--muted:#b9d3c8;margin-top:16px}
+.programDays,.programActions,.programFilters{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#panel .visitProgram .choice{margin:0;width:auto;text-align:center;font-size:13px;padding:8px 11px}
+#panel .visitProgram .choice[hidden]{display:none}
+#panel .programDays .choice{flex:1 1 72px}
+#hud #panel .visitProgram .choice[aria-pressed=true]{color:#0f3029;background:var(--honey)}
+.programFilters select{background:var(--ink);color:var(--paper);border:var(--rim);border-radius:8px;font:inherit;padding:8px;max-width:100%}
+.programFilters{margin:12px 0}
+.programPin{padding:12px;background:#ffda9910;border:1px solid #ffda993b;border-radius:10px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#panel .programPin p{color:var(--honey);margin:0;flex:1 1 255px}
+#panel .programFilters p{margin:0 0 0 auto;color:var(--muted);font-size:13px}
+.programRow{border-top:var(--rim);padding:14px 0;display:grid;align-items:center;grid-template-columns:84px 1fr auto;gap:12px}
+.programRow strong{font:17px Georgia;color:var(--honey);font-variant-numeric:tabular-nums}
+#panel .programInfo p{color:var(--muted);font-size:13px;margin:4px 0 0}
+.programInfo b{font-size:15px;font-weight:550;color:var(--paper)}
+@media(max-width:720px){
+ .programRow{grid-template-columns:80px 1fr;gap:8px}
+ .programRow .programActions{grid-column:1/-1}
+}
