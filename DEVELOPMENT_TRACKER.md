@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.31 · Shared room transport diagnosis · December 18, 2026
+
+- Added `shared-room-diagnostics.js`, an immutable bounded contract for peer-open, RTC/ICE/signaling/gathering, timeout, error and data-open evidence.
+- Wired the same classifier into the Classic guest timeout and the development harness. The timeout message is derived before `netLeave()`, so cleanup remains retry-safe while the transport reason stays visible.
+- Diagnostic-contract, harness and focused B2 smoke tests pass. The current cloud-browser ICE blocker and actual in-game two-client acceptance remain open; no gameplay or map systems changed.
+
 ## Ratlaw Classic 3.16.30 · WebRTC transport diagnostics · December 18, 2026
 
 - The development-only room harness now observes `DataConnection.peerConnection` and logs ICE connection, RTC connection, signaling and ICE gathering transitions when available.
