@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.29 · Isolate PeerJS room handshake diagnostics · December 18, 2026
+
+The next bounded B2 step adds a development-only [PeerJS room harness](multiplayer-room-harness.html). It exercises host peer creation, guest dialing, data-channel opening, a two-way hello/ack handshake, bounded timeout/error/close reporting and clean retry without entering the game or touching saves, rewards or world state. Same-origin test tabs may read the latest host room code through a small ephemeral local-storage record.
+
+This is diagnostic infrastructure, not a multiplayer feature claim. Use it to separate room-service/native WebRTC transport failure from the Classic arrival or room-panel path. Keep actual in-game two-client/shared-inn acceptance open until both the harness and the game path pass with two real clients. No map geometry, models, movement, arrival, single-player behavior or authority rules changed.
+
 ## Ratlaw Classic 3.16.28 · Restore host readiness after disconnect · December 18, 2026
 
 The bounded room-lifecycle slice now handles both sides: guests can retry after timeout, and hosts can continue or recreate a room after partner disconnect or PeerJS service failure. This is cleanup and retry reliability only; it does not claim two-client acceptance or advance the map/system order. No map geometry or single-player behavior changed.
