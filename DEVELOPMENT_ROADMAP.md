@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.21 · Stable spatial anchors · December 18, 2026
+
+B1 spatial seams now include stable region anchors and deterministic region/anchor resolution. This pass is data-only: it does not move the Classic map, alter models or movement, or replace any gameplay system. Future entrances, venues, interiors, portals and transport stops can attach to anchors during the later Stage C geography replacement.
+
 ## Ratlaw Classic 3.16.20 · Stable region schedule filters · December 18, 2026
 
 B2 continues on Classic. Weekly schedule district filters and display names now resolve through stable IDs in the existing world graph; the direction action still adapts to the existing Classic zone routes. This is a narrow spatial-contract improvement for the future geography pass, not the beginning of map construction. Keep the complete map replacement at Stage C after A and B1–B3, preserve every Classic gameplay system and the full parking-lot arrival, account for all registered future regions, and retain Classic geography for the Time Machine.

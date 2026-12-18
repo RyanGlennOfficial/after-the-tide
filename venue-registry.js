@@ -128,7 +128,11 @@ export function createVenueRegistry({ worldGraph } = {}) {
     const id = stableId(definition.id, 'Venue ID');
     if (venues.has(id)) throw new Error(`Venue already registered: ${id}`);
     const regionId = stableId(definition.regionId, 'Venue region ID');
+    const anchorId = definition.anchorId == null ? null : stableId(definition.anchorId, 'Venue anchor ID');
     if (!worldGraph.getRegion(regionId)) throw new Error(`Venue ${id} references an unknown region: ${regionId}`);
+    const anchor = anchorId ? (typeof worldGraph.getAnchor === 'function' ? worldGraph.getAnchor(anchorId) : null) : null;
+    if (anchorId && !anchor) throw new Error(`Venue ${id} references an unknown anchor: ${anchorId}`);
+    if (anchor && anchor.regionId !== regionId) throw new Error(`Venue ${id} anchor belongs to a different region: ${anchorId}`);
     if (typeof definition.name !== 'string' || !definition.name.trim()) throw new TypeError(`Venue ${id} needs a name`);
     const capacity = definition.capacity === undefined ? 1 : definition.capacity;
     if (!Number.isInteger(capacity) || capacity < 1) throw new TypeError(`Venue ${id} needs a positive integer capacity`);
@@ -143,6 +147,7 @@ export function createVenueRegistry({ worldGraph } = {}) {
       id,
       name: definition.name.trim(),
       regionId,
+      anchorId,
       eraId: stableId(definition.eraId || worldGraph.getRegion(regionId).eraId, 'Venue era ID'),
       access: ['secret', 'private'].includes(definition.access) ? definition.access : 'public',
       capabilities: venueCapabilities,

@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.21 · Stable spatial anchors · December 18, 2026
+
+The shared world graph now supports stable, region-bound anchors with level, access and accessibility metadata, deterministic coordinate lookup, nearest-anchor resolution and anchor-to-anchor route seams. Venues may optionally reference an anchor without changing current geometry or activity behavior. Classic remains the live map; this is a forward-compatible B1 spatial contract.
+
 ## Ratlaw Classic 3.16.20 · Stable region schedule filters · December 18, 2026
 
 Weekly schedules now filter and label shows by stable world-graph region IDs. Current Classic districts keep their existing directions and layout. Reminder IDs, personal saves, calendar behavior, gameplay systems and map geometry are unchanged.

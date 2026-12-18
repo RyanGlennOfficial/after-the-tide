@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.21 · Stable spatial anchors · December 18, 2026
+
+The shared world graph now registers stable anchors inside named regions, preserves level/access/accessibility metadata, resolves a public region from coordinates, finds the nearest eligible anchor and returns a route seam between anchor IDs. Venue records may optionally link to an anchor in their own region. Smoke coverage checks secret filtering, deterministic overlap handling, route linkage and bounds diagnostics. No map geometry or gameplay system changed; browser/WebGL/two-client acceptance remains open.
+
 ## Ratlaw Classic 3.16.20 · Stable region schedule filters · December 18, 2026
 
 The weekly schedule now uses stable region IDs from the existing world graph for district filters and display labels. Event directions retain the current legacy-zone adapter, so the existing Classic routes and park layout are unchanged. Reminder identity, saved state and the shared clock are unchanged. This is a limited spatial-contract slice in support of the later Stage C geography replacement. No map geometry or gameplay system was modified. Browser, WebGL and two-client runtime acceptance were not performed for this pass.

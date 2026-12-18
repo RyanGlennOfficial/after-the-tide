@@ -9,6 +9,7 @@ for (const [id, name, bounds] of [
   ['unconnected-district', 'Unconnected District', { minX: -10, maxX: 10, minZ: 220, maxZ: 300 }]
 ]) graph.registerRegion({ id, name, eraId: 'ratlaw.present', bounds });
 graph.registerLink({ id: 'wildlands-to-lakeside', from: 'wildlands', to: 'new-lakeside-stage', kind: 'path', cost: 4, accessibility: 'accessible' });
+graph.registerAnchor({id: 'anchor.wildlands.lantern-stage', regionId: 'wildlands', kind: 'stage', position: {x: 0, z: 80}, accessibility: 'accessible'});
 const registry = createVenueRegistry({ worldGraph: graph });
 for (const definition of [
   { id: 'activity.minigame', name: 'Playable minigame', category: 'activity' },
@@ -29,12 +30,13 @@ const eddie = {
 };
 registry.registerActivityHandler('performance.live-music', { id: 'handler.lantern-trio', implementation: { eventId: 'lantern-trio' }, assetTags: ['performance-stage'] });
 registry.registerVenue({
-  id: 'venue.lantern-trio', name: 'Lantern Stage', regionId: 'wildlands',
+  id: 'venue.lantern-trio', name: 'Lantern Stage', regionId: 'wildlands', anchorId: 'anchor.wildlands.lantern-stage',
   capabilities: ['performance.live-music'], activityCapability: 'performance.live-music',
   requiredEquipment: ['instrument'], requiredAssets: ['performance-stage'],
   windows: [{ days: [5], startMinute: 1200, endMinute: 1380 }, { days: [6], startMinute: 600, endMinute: 750 }], capacity: 3
 });
 const existingMusician = { id: 'npc.lantern-trio.pianist', homeRegionId: 'wildlands', capabilities: ['performance.live-music'], equipment: ['instrument'] };
+assert.equal(registry.getVenue('venue.lantern-trio').anchorId, 'anchor.wildlands.lantern-stage');
 assert.equal(registry.findCompatibleVenues(existingMusician, { day: 5, minute: 1200, duration: 180 }).length, 1, 'existing Saturday performance uses a runnable handler');
 assert.equal(registry.findCompatibleVenues(existingMusician, { day: 6, minute: 600, duration: 150 }).length, 1, 'existing Sunday performance uses a runnable handler');
 const profileStatus = registry.validateActorProfile(eddie);
