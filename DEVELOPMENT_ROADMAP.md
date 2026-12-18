@@ -2,6 +2,8 @@
 
 The room harness now observes the underlying PeerJS `RTCPeerConnection` and reports bounded ICE, RTC, signaling and gathering states while a host or guest is dialing. This is the next narrow B2 acceptance step after the harness showed both peers reaching signaling but no data-channel open. Use the state evidence to distinguish an environment-level WebRTC/ICE failure from an integration defect before changing the game room implementation.
 
+Live 3.16.30 harness verification reached PeerJS peer-open and signaling on both sides, but both RTCPeerConnections remained ICE=new, RTC=new, signaling=stable and gathering=new until the bounded data-channel timeout. Treat that as a cloud-browser/WebRTC environment blocker pending a real WebRTC-capable two-client check, not as evidence for a production gameplay rewrite.
+
 This remains test infrastructure only. Keep actual in-game two-client/shared-inn acceptance open, preserve the Classic map and arrival sequence, and do not expand B2 gameplay or begin Stage C geography work from a timeout alone.
 
 ## Ratlaw Classic 3.16.29 · Isolate PeerJS room handshake diagnostics · December 18, 2026
