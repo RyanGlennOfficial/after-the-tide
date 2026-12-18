@@ -1,3 +1,6 @@
+## Ratlaw Classic 3.16.25 · Forward-valid shared world clock · December 18, 2026
+
+Added a reusable shared-world-clock contract and connected it to guest world-snapshot application. Smoke coverage checks monotonic revisions, forward-only time, malformed clocks and fresh-room rebasing. Single-player startup and arrival remain unchanged; real two-client acceptance remains open.
 ## Ratlaw Classic 3.16.24 · Anchor-backed activity targets · December 18, 2026
 
 The activity-target registry now carries linked venue anchor IDs and resolves anchored target points from the shared world graph. The smoke suite covers anchored location resolution and mismatch rejection; existing legacy target behavior remains covered. No geometry or gameplay behavior changed; browser/WebGL/two-client acceptance remains open.

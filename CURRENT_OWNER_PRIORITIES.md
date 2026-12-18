@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.25 · Forward-valid shared world clock · December 18, 2026
+
+Continue B2 shared time and multiplayer reliability. Host world snapshots now pass through a forward-valid clock contract before changing a guest’s calendar, preserving host authority while rejecting stale or malformed time state. Keep the Classic map and arrival sequence intact and continue B2/B3 before Stage C.
+
 ## Ratlaw Classic 3.16.24 · Anchor-backed activity targets · December 18, 2026
 
 Continue Classic systems-first. Activity targets now consume registered venue anchors when available, with legacy point fallback for unanchored content. Keep B1–B3 ahead of Stage C and preserve the current map, models, movement, schedules, saves, single-player, shared visits and parking-lot arrival.

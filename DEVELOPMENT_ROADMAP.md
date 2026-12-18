@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.25 · Forward-valid shared world clock · December 18, 2026
+
+B2 now guards the shared park clock at the world-snapshot boundary. New rooms may rebaseline a guest, but an active connection cannot move its calendar backward or accept an invalid day/minute pair. Continue with two-client and shared-inn acceptance before expanding the next B2 slice.
+
 ## Ratlaw Classic 3.16.24 · Anchor-backed activity targets · December 18, 2026
 
 B1 now makes the registered venue anchor authoritative for activity-target locations. Existing Classic targets without anchors continue using their authored points, so this is a compatibility bridge rather than a map change. Continue through B1–B3 before the complete geography replacement at Stage C.
