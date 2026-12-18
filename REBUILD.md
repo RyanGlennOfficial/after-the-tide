@@ -1,8 +1,8 @@
-## Classic restored · December 17, 2026
+## Ratlaw 3.16.14 · Master geography active · December 18, 2026
 
-Classic 3.16.0 is again the main game and the development baseline. Preserve existing saves, districts, models, play style and features as work proceeds. Follow the owner-approved A–F sequence in [the roadmap](DEVELOPMENT_ROADMAP.md). Changes to the master layout belong in C after the shared systems are proven. The Willow Lake prototype is archived separately and its replacement plan is retired. All future feature requirements remain active.
+The lake-centered master geography is now the active park layout. Its framework accounts for all 56 world regions, 107 local stops and 13 district anchors, with routes and gate states defined centrally in [geography.js](geography.js). Do not carry the former linear map into the active world. Preserve the Classic build only as a future in-game time-machine destination. Planned district content stays staged; the memory-only `DEVMENU.` session can temporarily unlock the 11 non-secret expansion gates for inspection. Continue feature work against [the roadmap](DEVELOPMENT_ROADMAP.md).
 
-**Historical proposal only. The following text no longer governs development.**
+**Historical proposal only. The following Willow Lake text no longer governs development.**
 
 # Ratlaw 4 · Willow Lake production plan
 

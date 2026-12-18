@@ -1,3 +1,43 @@
+## Ratlaw 3.16.14 · District-correct seated guests · December 17, 2026
+
+Fixed NPC home registration for resting guests on the redesigned map. Bench ownership now resolves from its actual district scene root, so overlapping north–south coordinate bands cannot assign a Wildlands bench guest to the Aviary (or another district). Service-counter attendants convert world-space approach points into the correct district-local origin before placement. NPC home anchors are measured from each actor’s actual world transform and checked against that actor’s stable region. Dev-only access to every non-secret expansion gate remains available. Browser preview now starts successfully. In the memory-only developer session, the gate toggle reports all 11 non-secret expansion gates open; the master map reports 56 regions and 107 local stops. Full physical traversal of every route was not tested.
+
+## Ratlaw 3.16.13 · Dev-only expansion gate access · December 17, 2026
+
+Added a DEVMENU control that opens every non-secret expansion gate for the current memory-only test session. Closed route meshes are prepared in the scene and become walkable with the override; the map marks them as temporarily open. Leaving the session/reloading restores normal access. NPC home anchors now register from each actor’s resolved world position; seated guests are spawned in district-local coordinates. Expanded the Wildlands, Hidden Kingdom and Observatory bounds to cover their original scenes, fixing startup registration across moved districts. No district activities, attractions or transport were activated. `git diff --check`, geography module syntax and inline-module syntax passed; browser gameplay acceptance remains unverified.
+
+## Ratlaw 3.16.11 · Ocean Coast local foundations · December 17, 2026
+
+Added source-linked C01–C18 reserve silhouettes across the gated Ocean Coast: beach stops, boardwalks, harbor, research buildings, water platforms, island reserves, coastal village/theater shells and the lighthouse. The district remains inaccessible; no coast travel, tide safety, swimming, submarine or research gameplay was opened.
+
+## Ratlaw 3.16.10 · Central Lake activity frontages · December 17, 2026
+
+Added source-linked reserve frontage for the remaining walkable/partial lake anchors: Sailing Club, Paddling Center, Swimming Cove, Fishing Pier, Houseboat Docks, Lakeside Cabins and Model Boat Pond. Each now has a recognizable physical framework tied to its numbered geography; sailing, swimming, fishing, lodging, houseboat and model-boat behavior remain staged.
+
+## Ratlaw 3.16.9 · Grand Marina frontage · December 17, 2026
+
+Turned the L01 Grand Marina reserve marker into the first recognizable lake arrival slice: a source-linked shoreline promenade, walkable dock frontage, mooring rails, lamp posts, a skipper stand, and a labeled future rental handoff. Rowan now staffs the stand with dialogue that keeps the active Willow Cove swan boats distinct from the unopened transport package. No new watercraft system was opened.
+
+## Ratlaw 3.16.8 · Lake Local Foundations · December 17, 2026
+
+Added physical reserve markers for the currently walkable Central Lake shoreline anchors. L01, L03–L06, L10, L13 and L15 now have low shoreline decks, posts and labeled framework signs; Willow Cove and the two existing islands retain their dedicated geometry. The attraction packages remain unopened.
+
+## Ratlaw 3.16.7 · Coast Foundation · December 17, 2026
+
+Built the first source-driven 3D foundation for the new eastern coast: shaped land and water boundary, reserved shore edge, shoreline rocks and an Ocean Coast & Harbor gate sign. The coast remains inaccessible while its district package is developed.
+
+## Ratlaw 3.16.6 · Ocean Coast Local Geography · December 17, 2026
+
+Added stable C01–C18 Ocean Coast anchors with coordinates, parent sockets and planned access states, then extended the same local register to U01–U18, SK01–SK12, AP01–AP14, HQ01–HQ15 and SM01–SM12. The map now reserves the eastern coastline boundary and shows all 107 named local stops alongside the 56 world regions; district terrain, transport, safety systems and activities remain future work.
+
+## Ratlaw 3.16.5 · Central Lake Local Geography · December 17, 2026
+
+Added stable L01–L18 geography anchors for the full Central Lake location catalog, with coordinates, parent sockets, map markers and access states. The detailed map now shows each lake stop code and lets visitors mark existing shoreline and island paths; water, cruise, submerged and secret stops remain staged behind their access states. Attraction gameplay, boat services, and the full lake district package remain future work.
+
+## Ratlaw 3.16.4 · Master Geography · December 17, 2026
+
+The present-day park now uses a lake-centered, non-linear master layout. The shared geography module registers all 56 canonical expansion regions, 13 district anchors, route sockets, access states, and secret destinations. The visitor map and 3D route framework use the same coordinates, including correctly oriented east and west shore landings. The five existing district scenes are repositioned around the lake; the arrival promenade, lake shore loop, islands and bridges are built as the first connected outdoor slice. Planned district routes end at signed gates. Existing activity and save identifiers remain intact, and the old Starlight Walk strip is no longer built in the active world. The in-game master map opens in its detailed view, lists the 56 numbered regions, and can mark the walkable central-lake shore. MASTER_GEOGRAPHY.md crosswalks the L/C/U/SK/AP/HQ/SM location catalogs and MR01–18 proposals to their parent regions; individual venue coordinates and scene packages remain part of district development.
+
 ## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
 
 Visit the Lantern Inn desk in Hidden Kingdom for a free nap, a weekday wake-up call or a reminder 15 park minutes before a wildlife presentation, aquarium maintenance or live music. The planner marks the selected destination when you wake. Today’s boards and map follow the weekly calendar. In shared visits, the host proposes a time and the partner can accept or decline.

@@ -1,3 +1,45 @@
+## Ratlaw 3.16.14 · District-correct seated guests · December 17, 2026
+
+C · Replaced Z-band-only bench guest assignment with the bench’s actual root district group. The master geography uses overlapping Z ranges by design, so assigning a bench from its Z coordinate alone could register a Wildlands bench visitor under the Great Aviary. Bench guests are positioned from the owning district’s local origin; service-counter attendants convert world-space approach points before placement. NPC home anchors come from each actor’s actual world transform and validate against the correct stable region. Expansion gates remain unlockable in the memory-only DEVMENU session. Browser preview confirms successful startup. The memory-only gate toggle reports all 11 non-secret expansion gates open, and the master map displays 56 regions and 107 local stops. Full physical traversal of every route was not tested.
+
+## Ratlaw 3.16.13 · Dev-only expansion gate access · December 17, 2026
+
+C · Added a DEVMENU master-geography control to open all non-secret gates temporarily. Closed route geometry is now built but hidden in normal play; the local memory-only test override shows the route network, hides gate barriers and permits walking on the routes, including over reserved water crossings. The master map reflects the override. Exiting the test session resets it; planned district content and secret access remain unchanged. NPC home anchors now use each actor’s resolved world position, while bench guests are spawned in district-local coordinates. Legacy region bounds cover the moved scenes, so the roster registers at startup. `git diff --check`, `node --check geography.js` and inline-module syntax checks passed. No browser gameplay acceptance was run.
+
+## Ratlaw 3.16.11 · Ocean Coast local foundations · December 17, 2026
+
+C · Added visible reserve geometry for every C01–C18 coast anchor, using the authored level/type to distinguish beach, boardwalk, pier, harbor, research, water, island, village, venue, horizon and lighthouse frameworks. The Ocean Coast gate remains closed and all coast systems remain staged. `git diff --check`, `node --check geography.js` and module-script syntax checks passed; no browser gameplay acceptance was run.
+
+## Ratlaw 3.16.10 · Central Lake activity frontages · December 17, 2026
+
+C · Added physical, source-linked reserve frontages for L03, L04, L05, L06, L10, L13 and L15. The map’s partial lake anchors now have recognizable club, boathouse, cove, pier, dock, cabin and model-pond frameworks without registering incomplete rentals, safety, fishing, lodging or minigame systems. `git diff --check`, `node --check geography.js` and module-script syntax checks passed; no browser gameplay acceptance was run.
+
+## Ratlaw 3.16.9 · Grand Marina frontage · December 17, 2026
+
+C · L01 now has a source-linked promenade, walkable dock frontage, mooring rails, lamps, a skipper stand and an explicit future rental handoff landmark. Rowan’s authored dialogue keeps the existing Willow Cove swan-boat rental as the only active lake watercraft. No new transport, boat rental or save behavior was opened. `git diff --check`, `node --check geography.js` and module-script syntax checks passed; no browser gameplay acceptance was run.
+
+## Ratlaw 3.16.8 · Lake local foundations · December 17, 2026
+
+C · Added source-linked physical markers for the walkable Central Lake shoreline anchors: L01, L03–L06, L10, L13 and L15. Each has a low reserve deck, posts and labeled planned-stop sign; Willow Cove and the two island landforms are preserved. No attraction, watercraft, lodging or fishing behavior was opened. `git diff --check` passed; no browser gameplay acceptance was run.
+
+## Ratlaw 3.16.7 · Coast foundation · December 17, 2026
+
+C · The authored coastline now drives a 3D land/water foundation, reserved shore edge, rocks and the Ocean Coast & Harbor gate sign. The coast is still inaccessible; no coast activity or transport behavior was opened. `git diff --check` passed; no browser gameplay acceptance was run.
+
+## Ratlaw 3.16.6 · Ocean Coast local geography · December 17, 2026
+
+C · Added stable graph IDs, coordinates, parent sockets and public-map markers for C01–C18, then added the remaining U/SK/AP/HQ/SM local registers. The eastern coastline boundary and all 107 named local sockets are reserved; hidden entries remain discovery-gated and unopened districts remain planned/closed. Terrain, transport, safety systems, NPCs and activities remain open. `git diff --check` passed; no browser gameplay acceptance was run.
+
+## Ratlaw 3.16.5 · Central Lake local geography · December 17, 2026
+
+C · Added stable graph IDs, coordinates, parent sockets and public-map markers for L01–L18. Willow Cove remains open; walking-path anchors and the two island landforms are partial; floating, vessel, submerged and secret stops retain planned/secret access states. The map search lists all 56 world-scale regions and 18 lake stops. Lake attractions, boats, services, NPCs and full district gameplay remain open. `git diff --check` passed; no browser gameplay acceptance was run.
+
+## Ratlaw 3.16.4 · Master Geography · December 17, 2026
+
+C · Added the lake-centered present-day layout as the main world. The shared module registers all 56 canonical world-scale regions, 13 district anchors, route links, gates and map access states. The in-game map, graph and route geometry now use the same authored coordinates. East/west shoreline anchors, loop routes, bridge crossings and neighboring links now agree with map orientation; the main district approaches have signed gate anchors. The five existing district scenes moved to separate positions around the lake; the entrance promenade and central shore loop are walkable. The old Starlight Walk strip is no longer built in the active scene. Existing save and district IDs remain in place.
+
+The full 56-region inventory, access plan, and crosswalk for every numbered megaregion/location register is in MASTER_GEOGRAPHY.md. Future district activities, local venue coordinates, and complete path connections remain open. No browser gameplay acceptance was run for this pass.
+
 ## Ratlaw 3.16.3 · Lantern Inn · December 17, 2026
 
 B2 · The Lantern Inn desk supports solo and shared rest. Tested the vote and synchronized clock with two local browser contexts over a test relay, including cancellation, decline, a busy partner, disconnect, separate balances and the Saturday set. Native WebRTC across devices still needs verification. Rooms, staff and full hotel services remain open.
