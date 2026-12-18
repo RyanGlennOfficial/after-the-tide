@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.30 · Expose WebRTC connection diagnostics · December 18, 2026
+
+The room harness now observes the underlying PeerJS `RTCPeerConnection` and reports bounded ICE, RTC, signaling and gathering states while a host or guest is dialing. This is the next narrow B2 acceptance step after the harness showed both peers reaching signaling but no data-channel open. Use the state evidence to distinguish an environment-level WebRTC/ICE failure from an integration defect before changing the game room implementation.
+
+This remains test infrastructure only. Keep actual in-game two-client/shared-inn acceptance open, preserve the Classic map and arrival sequence, and do not expand B2 gameplay or begin Stage C geography work from a timeout alone.
+
 ## Ratlaw Classic 3.16.29 · Isolate PeerJS room handshake diagnostics · December 18, 2026
 
 The next bounded B2 step adds a development-only [PeerJS room harness](multiplayer-room-harness.html). It exercises host peer creation, guest dialing, data-channel opening, a two-way hello/ack handshake, bounded timeout/error/close reporting and clean retry without entering the game or touching saves, rewards or world state. Same-origin test tabs may read the latest host room code through a small ephemeral local-storage record.
