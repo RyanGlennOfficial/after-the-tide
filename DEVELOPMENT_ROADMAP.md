@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.23 · B1 runtime startup repair · December 18, 2026
+
+B1 startup validation exposed a duplicate fallback identity for wildlife exhibits without provider IDs. Those targets now derive deterministic fallback keys from authored exhibit names and current positions, while existing provider IDs remain stable. This is a compatibility repair only; continue the systems-first order and do not begin Stage C map construction.
+
 ## Ratlaw Classic 3.16.22 · Live spatial anchor adapters · December 18, 2026
 
 B1 now adapts existing Classic NPC home spawns, routine activity targets and the Lantern Stage to stable anchor IDs. The adapter is idempotent and rejects conflicting authored coordinates; venue records retain the anchor link. This remains data/integration work only: keep the Classic geography live through B1–B3 and reserve the complete geography replacement for Stage C.

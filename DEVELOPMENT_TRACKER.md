@@ -1,3 +1,6 @@
+## Ratlaw Classic 3.16.23 · B1 runtime startup repair · December 18, 2026
+
+The live Classic smoke check found that provider-less wildlife exhibits were collapsing onto the same `unknown` routine venue and anchor ID. The runtime now derives deterministic fallback keys for those exhibits. No geometry, movement, schedule or activity behavior changed; browser/WebGL/two-client acceptance remains open until the repaired build is rechecked.
 ## Ratlaw Classic 3.16.22 · Live spatial anchor adapters · December 18, 2026
 
 The runtime adapter now registers existing NPC home positions, all generated routine targets and the Lantern Stage through the shared world graph. Venue records retain their stable anchor IDs, and conflicting re-registration is rejected. The smoke suite covers adapter idempotence, venue linkage and coordinate validation. No geometry, movement, schedule or activity behavior changed; browser/WebGL/two-client acceptance remains open.

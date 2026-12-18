@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.23 · B1 runtime startup repair · December 18, 2026
+
+Continue Classic systems-first. A missing provider ID in legacy wildlife data no longer creates a duplicate venue or spatial anchor during startup. Keep the current map, models and gameplay systems live while B1–B3 proceed; reserve the complete geography replacement for Stage C.
+
 ## Ratlaw Classic 3.16.22 · Live spatial anchor adapters · December 18, 2026
 
 Continue Classic systems-first. Existing NPC home presence, current routine activity targets and the Lantern Stage now register through the shared spatial-anchor adapter. This does not create or move geometry and does not replace movement, activity or schedule behavior. Keep B1–B3 ahead of Stage C.

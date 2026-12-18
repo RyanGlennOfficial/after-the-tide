@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.23 · B1 runtime startup repair · December 18, 2026
+
+The live anchor pass now gives wildlife activity targets deterministic fallback keys when a legacy exhibit has no provider ID. Existing provider-backed IDs remain unchanged, and the current Classic positions and activity behavior are preserved. No map geometry changed; browser/WebGL/two-client acceptance remains open.
+
 ## Ratlaw Classic 3.16.22 · Live spatial anchor adapters · December 18, 2026
 
 The Classic runtime now adapts existing NPC home spawns, routine activity targets and the Lantern Stage to stable world-graph anchors. Venue records carry those anchor IDs, while the adapter is idempotent and rejects conflicting re-registration. This is a B1 systems seam only: no map geometry, models, movement, schedules or activity behavior changed. Browser/WebGL/two-client acceptance remains open.
