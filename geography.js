@@ -1,6 +1,6 @@
-// The present-day park is laid out in metres. Coordinates are [x, z, elevation].
-// Legacy gameplay coordinates remain local to their original districts; zoneOffsets
-// place those existing scenes inside this master geography while they are migrated.
+// The new present-day park is defined in metres. Coordinates are [x, z, elevation].
+// zoneOffsets survives only for dormant legacy gameplay data; master-world.js never
+// uses it to build, place, or navigate the active park.
 export const zoneOffsets=[
  {x:0,z:0},         // Wildlands and entrance
  {x:-189,z:-108},   // Great Aviary
@@ -293,7 +293,8 @@ export function inLake(x,z){
 export function addGeography(graph){
  const site=(id,name,x,z,level='park.surface',metadata={})=>graph.registerRegion({id,name,levelId:'park.'+level,
   bounds:{minX:x-5,maxX:x+5,minZ:z-5,maxZ:z+5},access:metadata.access==='secret'?'secret':'public',metadata});
- // Preserve the five IDs expected by existing NPCs, saves, exhibits, and activities.
+ // Dormant content systems still register these IDs; the active master world uses the
+ // 13 district anchors and stable region catalog above, not these former map bands.
  const legacy=[
   ['wildlands','The Wildlands',0,-48,208,118,'zoo','surface'],
   ['great-aviary','The Great Aviary',-189,100,248,53,'aviary','canopy'],

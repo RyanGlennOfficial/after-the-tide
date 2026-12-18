@@ -1,6 +1,6 @@
-## Ratlaw 3.16.14 · Master geography active · December 18, 2026
+## Ratlaw 3.16.15 · Independent world runtime · December 18, 2026
 
-The lake-centered master geography is now the active park layout. Its framework accounts for all 56 world regions, 107 local stops and 13 district anchors, with routes and gate states defined centrally in [geography.js](geography.js). Do not carry the former linear map into the active world. Preserve the Classic build only as a future in-game time-machine destination. Planned district content stays staged; the memory-only `DEVMENU.` session can temporarily unlock the 11 non-secret expansion gates for inspection. Continue feature work against [the roadmap](DEVELOPMENT_ROADMAP.md).
+The active map is rebuilt from a new region-based world runtime in [master-world.js](master-world.js), using the 13 districts, 56 regions, 107 local stops, route network and gates in [geography.js](geography.js). It does not render the former five district shells or use their offsets to place the map. Play starts in the neutral Visitor Exchange and follows a new promenade toward the sanctuary and central lake. Legacy gameplay groups are dormant while their features are rebuilt for the new geography. Keep Classic preserved for the future in-game time-machine destination. The local memory-only `DEVMENU.` session opens every non-secret expansion route. Continue feature work against [the roadmap](DEVELOPMENT_ROADMAP.md).
 
 **Historical proposal only. The following Willow Lake text no longer governs development.**
 

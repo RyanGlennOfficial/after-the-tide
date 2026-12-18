@@ -1,3 +1,7 @@
+## Ratlaw 3.16.15 · Independent region-based world · December 18, 2026
+
+C · The active five-shell map has been replaced by a new world runtime. Play starts at the neutral Visitor Exchange; the sanctuary is a later destination. New terrain, routes and gate traversal are generated from all 13 districts, 56 regions and 107 local stops. Dev mode opens every non-secret expansion route. Legacy gameplay groups are hidden while their content is rebuilt into the new geography. Do not use the former district shells or offsets to construct the active map. See MASTER_GEOGRAPHY.md.
+
 ## Ratlaw 3.16.14 · District-correct map anchors · December 17, 2026
 
 C · The DEVMENU can temporarily open every non-secret master-geography gate. This makes the complete reserved route network walkable for map inspection within the memory-only test session; normal play remains gated, and future district content, transport and secret discoveries remain staged. Exiting/reloading the test session restores the normal gate state. NPC home anchors now use each actor’s resolved world position; bench guests remain district-local, and legacy region bounds cover the full moved scenes. Continue district construction along these fixed routes without changing the 56-region/107-stop geography.

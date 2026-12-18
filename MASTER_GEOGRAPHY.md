@@ -1,22 +1,21 @@
 # Ratlaw Master Geography
 
-## Dev route inspection — Ratlaw 3.16.14
+## Ratlaw 3.16.15 · Independent region-based world
 
-The DEVMENU includes an **Unlock expansion gates** control for its local memory-only test session. It temporarily reveals all non-secret closed route meshes, hides their gate barriers, and lets the tester walk the full reserved route network, including routes over water. The master map indicates this temporary mode. Normal play keeps those gates closed; ending/reloading the test session resets the override. NPC home anchors resolve into master coordinates against each actor’s stable home region. Resting guests are assigned from the actual district scene root before converting their world coordinates to that district’s local origin; this avoids misassigning a bench when master-map Z bands overlap. Legacy region bounds cover the full existing Wildlands, Hidden Kingdom and Observatory footprints. This only provides access to inspect the geography framework. Planned district terrain, attractions, transport and secret content remain staged.
+The active map is a new world runtime built by `master-world.js`. It does not render the former five district shells or use their offsets to place the new geography. Play begins in the neutral **Arrival & Visitor Exchange** plaza; the animal sanctuary is a later destination along the new promenade. The new terrain, districts, regional sockets, local-stop links, visible gate structures and walkability are built from the master geography register.
 
+The framework retains all 13 district anchors, 56 WS regions, 107 local stops, shoreline anchors, route polylines and gate states. The arrival promenade, sanctuary approach and central lake loop are open in normal play. The local memory-only `DEVMENU.` session reveals all non-secret expansion routes and removes their gate barriers. Planned attractions and district scenes still need to be rebuilt against this world. The old gameplay groups are dormant in this build; the preserved Classic copy remains the planned time-machine destination.
 
-The main present-day park uses a non-linear lake-centered layout. The old north–south ribbon is no longer the active geography; the Classic build remains available through version history for a future in-game time machine. Coordinates use +X east and +Z north; the map is drawn with north at the top.
+Coordinates use +X east and +Z north; the map is drawn with north at the top. Secrets remain concealed until the existing discovery ledger reveals them.
 
 ## Implemented framework
 
-- geography.js is the source for the 56 stable ws001–ws056 region IDs, all 107 L/C/U/SK/AP/HQ/SM local stop anchors, 13 district anchors, four shared shoreline anchors, route polylines, signed gates, lake/coast outlines, and the five legacy-scene offsets.
-- index.html registers those locations and routes in the shared world graph, draws the master park map from the same geography, moves the five existing district scenes to their new positions, and adds the central lake shoreline, islands, bridges, public walking loop, coast boundary, parent sockets and numbered L/C/U/SK/AP/HQ/SM stop markers.
-- The eastern coastline now also has a source-driven 3D reserve foundation: shaped land and water, a reserved shore edge, rocks and the signed Ocean Coast & Harbor gate. It is deliberately inaccessible until the coast package is built.
-- All 18 C01–C18 Ocean Coast anchors now have visible source-linked reserve silhouettes matched to their authored type; the coast gate, traversal, tide safety, transport and activity systems remain closed.
-- Walkable Central Lake anchors L03–L06, L10, L13 and L15 now have source-linked reserve frontages matched to their future roles. L01 Grand Marina has a source-linked promenade, walkable dock frontage, mooring rails, a staffed skipper stand and a future rental handoff landmark; all attraction, safety, lodging and transport packages remain staged.
-- The arrival promenade and lake loop are walkable. Connections to planned districts have closed gates. Existing district content remains available through the current quick-travel controls while physical connections are migrated.
-- Hidden Yesterday City, Forgotten Park, and Invisible Junction are stored in the region graph but omitted from the public map until discovered.
-- This is the geography framework. The planned regions do not yet have their complete attraction, NPC, activity, transport, or terrain packages.
+- `geography.js` is the source for all 56 stable `ws001`–`ws056` region IDs, all 107 L/C/U/SK/AP/HQ/SM local-stop anchors, 13 district anchors, four shared shoreline anchors, route polylines, signed gates, and lake/coast outlines.
+- `master-world.js` builds an independent contoured land surface, the lake and coast water, district biomes and landmarks, all region and local-stop sockets, the neutral arrival plaza, and physical expansion gates. The five legacy scene roots are hidden and are not used to lay out the active map.
+- The world graph preserves stable geography IDs and parent links. The walking rules use region routes and gate state directly; dev mode opens every non-secret reserved route.
+- All region and stop anchors appear on the in-game map. Secret locations remain unmarked until discovered.
+- The arrival promenade and lake loop are walkable. Planned regions remain behind visible gates until dev access is enabled.
+- The current build is the geography framework. Attractions, animal habitats, staffed services, transport, and district-specific activities still need migration into the new world.
 
 ## District anchors
 
@@ -309,4 +308,4 @@ The hotel’s 50 room concepts, shared hotel spaces, venue catalogs, exhibit IDs
 - The Great Lake is the geographic center; the aquarium/coast is to the east, the aviary and woodland to the west, the cavern district below the western range, and the observatory and transport exchange north of the lake.
 - Paths use stable IDs and shared polylines for the world graph, 3D path meshes, walking checks, and visitor map. Eight arrival/lake routes are open; expansion links are dashed on the map, with signed gates marking the main district approaches in the world.
 - Remote space and simulation destinations are separate levels or transit destinations rather than open terrain. Hidden destinations remain undisclosed until a discovery record exists.
-- Existing save and activity IDs continue to use the five legacy zone identifiers. zoneOffsets relocates their scenes without rewriting save records; newly built districts use the stable master-region IDs.
+- Dormant content and save systems still recognize the five legacy zone identifiers. They do not define active map geometry, spawn, traversal, or map rendering.
