@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.33 · Shared performances and weekend journals · December 18, 2026
+
+B2 now covers joining a Saturday set in progress, the end of a concert, the next Sunday performance, and an aquarium demonstration while the host stays at the inn. In [the two-browser run](MULTIPLAYER_TESTING.md), the guest also held a matching copy of a live NPC reservation. Only the visitor who attended received the journal entries.
+
+Continue B2 with a keeper presentation and a reservation that changes or expires while the guest is away. Check that reconnect restores the current actor and releases stale capacity. Keep the separate-device public network check open. Preserve Classic’s existing park, movement, camera and arrival while these systems mature.
+
 ## Ratlaw Classic 3.16.32 · Private visits and Lantern Inn · December 18, 2026
 
 B2 now has [repeatable two-client evidence](MULTIPLAYER_TESTING.md) for native WebRTC, room capacity and recovery, two-way chat, separate admission and reminders, consent at the physical Lantern Inn desk, a host-led weekend rollover, guest-only concert attendance and solo fallback. Two isolated Chromium processes used loopback PeerServer and STUN. The earlier timeout is still specific to the environment in which it occurred. The 3.16.31 harness also had an independent JavaScript error, fixed in this release.

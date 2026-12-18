@@ -1,3 +1,11 @@
+## Ratlaw Classic 3.16.33 · Shared performances and weekend journals · December 18, 2026
+
+A guest who rejoins a concert picks up at the host’s current point in the set. The musicians pack up when the set ends and take the stage for the next performance. The aquarium diver disappears for both visitors when the demonstration ends.
+
+Saturday jazz and Sunday brunch now have separate personal attendance records. The journal and scrapbook use the program that was attended. Older records that identify only a week retain a venue entry without guessing the act.
+
+All 47 smoke tests and the [local two-browser WebRTC test](MULTIPLAYER_TESTING.md) passed. Public signaling, cross-network connectivity, continuous graphics and audio remain unverified.
+
 ## Ratlaw Classic 3.16.32 · Private visits and Lantern Inn · December 18, 2026
 
 A guest can cancel a stalled join and retry with the room code still filled in. Failed attempts no longer occupy the second seat indefinitely. The host can keep the same room open for a returning partner. Leaving during a Lantern Inn vote cancels the proposed skip. Shared clock snapshots now stay within the current day in the final seconds before midnight.

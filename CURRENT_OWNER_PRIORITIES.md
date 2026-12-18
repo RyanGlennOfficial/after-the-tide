@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.33 · Shared performances and weekend journals · December 18, 2026
+
+Stay in B2. Shared presentations now follow the host through a reconnect, and distinct weekend performances retain their names in personal journals. Continue with keeper talks and reservation recovery across districts. The [local two-browser checks](MULTIPLAYER_TESTING.md) leave two-device internet testing open. The Classic map and parking-lot arrival remain in place.
+
 ## Ratlaw Classic 3.16.32 · Private visits and Lantern Inn · December 18, 2026
 
 Continue B2 in Classic. Two local browser clients verified room retries, a two-person limit, shared-time consent, weekend reminders, independent saves, a guest-only concert visit and return to solo play. Keep the public two-device check open and test the next shared activity with the visitors in different districts. See [multiplayer testing](MULTIPLAYER_TESTING.md) for what the local run covers. Preserve the existing systems and parking-lot arrival through any later geography work.

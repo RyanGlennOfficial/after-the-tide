@@ -73,14 +73,35 @@ const fixtures = () => {
       camera.updateMatrixWorld()
       return {walkable:valid(x,z),target:interactionTarget()?.kind}
     },
-    advanceToShow() {
-      const stage=parkEvents.find(e=>e.id==='lantern-trio')
+    atAquarium() {
+      const e=diverShows[0]
+      jump(e.zone)
+      x=pxLast=footX=e.x
+      z=pzLast=footZ=e.z
+      return valid(x,z)
+    },
+    diver() {
+      const e=diverShows[0]
+      return {visible:e.g.visible,elapsed:e.elapsed,state:e.state,attended:!!journey.events[e.id],district:zone}
+    },
+    advanceToShow(kind='jazz') {
+      const stage=kind==='diver'?diverShows[0]:parkEvents.find(e=>e.id==='lantern-trio')
       for(let i=0;i<800&&parkCalendar.minute<stage.minute;i++)advanceParkCalendar(.1)
     },
+    finishShow(kind) {
+      const event=kind==='diver'?diverShows[0]:parkEvents.find(e=>e.id==='lantern-trio')
+      if(netRole!=='host'||event.state!=='show')throw Error('No active show to finish')
+      for(let i=0;i<7400&&event.elapsed<event.duration-.4;i++)eventTick(.025)
+    },
+    bookings() {
+      const manager=netRole==='guest'?activityReservationReplica:activityReservations
+      return manager.snapshot({activeOnly:true})
+    },
+    journal:()=>journalPages().find(p=>p[0]==='Presentations')[1],
     stage() {
       const e=parkEvents.find(e=>e.id==='lantern-trio')
       const atStage=u=>u.zone===e.zone && Math.hypot(u.x-e.x,u.z-e.z)<12
-      return {state:e.state,elapsed:e.elapsed,here:atStage({zone,x,z}),
+      return {state:e.state,elapsed:e.elapsed,phase:e.stagePhase,day:e.calendarDay,here:atStage({zone,x,z}),
         partnerHere:[...netUsers.values()].some(atStage),attended:!!journey.events[e.id]}
     },
     read() {
@@ -277,6 +298,10 @@ async function game(host,guest) {
   }
   const propose = async (option=/^Rest 1 hour/) => {
     await inn(host)
+    if (option==='diver') {
+      await click(host,'Keeper talks and aquarium visits')
+      option=/Aquarium window maintenance/
+    }
     await click(host,option)
     if (option==='Choose a weekday and time') {
       const fields = host.locator('.wakeFields select')
@@ -328,6 +353,24 @@ async function game(host,guest) {
   assert.ok(wake >= Math.floor(before)+60 && wake < before+70)
   await personal()
   console.log('PASS consent to one hour, matching clocks and separate wallets, reminders and saves')
+  await agree('diver')
+  assert.ok(await guest.evaluate(()=>visit.atAquarium()))
+  assert.notEqual((await host.evaluate(()=>visit.diver())).district,(await guest.evaluate(()=>visit.diver())).district)
+  await host.evaluate(()=>visit.advanceToShow('diver'))
+  await wait(guest,()=>visit.diver().visible && visit.diver().elapsed>0 && visit.diver().attended)
+  assert.equal((await host.evaluate(()=>visit.diver())).attended,false)
+  await wait(host,()=>visit.bookings().reservations.length>0)
+  const bookings=await host.evaluate(()=>visit.bookings())
+  await wait(guest, rev=>visit.bookings().revision>=rev,bookings.revision)
+  const mirrored=await guest.evaluate(()=>visit.bookings())
+  assert.ok(bookings.reservations.some(r=>mirrored.reservations.some(m=>m.id===r.id &&
+    m.actorId===r.actorId && m.venueId===r.venueId && m.startMinute===r.startMinute && m.endMinute===r.endMinute)))
+  await host.evaluate(()=>visit.finishShow('diver'))
+  await wait(guest,()=>visit.diver().state==='ended')
+  const diverAfter=await guest.evaluate(()=>visit.diver())
+  assert.equal(diverAfter.visible,false,'guest must hide the diver after the host finishes')
+  assert.equal((await host.evaluate(()=>visit.diver())).visible,false)
+  console.log('PASS separate districts, shared NPC booking, aquarium attendance and diver exit')
   await propose()
   const interrupted = await vote()
   await guest.evaluate(()=>visit.disconnect())
@@ -366,6 +409,34 @@ async function game(host,guest) {
   assert.ok(!(await read(host)).save.data.journey.events['lantern-trio'])
   assert.equal((await read(guest)).save.data.showReminder.start,guestSave.data.showReminder.start)
   console.log('PASS guest-only Saturday stage visit, shared progress and personal attendance')
+  const during=await host.evaluate(()=>visit.stage())
+  await guest.evaluate(()=>visit.disconnect())
+  await wait(host,()=>visit.read().state==='ready' && !visit.read().visitors)
+  await wait(guest,()=>!visit.read().role)
+  await Promise.all([host,guest].map(room))
+  await join(host,guest,code)
+  await Promise.all([host,guest].map(close))
+  await wait(host,()=>visit.stage().partnerHere)
+  await wait(guest,t=>visit.stage().state==='show' && visit.stage().elapsed>t,during.elapsed)
+  assert.equal((await guest.evaluate(()=>visit.stage())).day,5)
+  assert.equal((await guest.evaluate(()=>visit.stage())).phase,'playing')
+  await host.evaluate(()=>visit.finishShow('jazz'))
+  await wait(guest,()=>visit.stage().state==='ended')
+  const ended=await guest.evaluate(()=>visit.stage())
+  assert.notEqual(ended.phase,'playing','the guest must see the musicians leave when their set ends')
+  assert.equal((await host.evaluate(()=>visit.stage())).attended,false)
+  console.log('PASS reconnect during Saturday set, resumed playback and stage exit')
+  assert.equal(await agree(/River Hymn Ensemble/),guestSave.data.showReminder.start-15)
+  const journal=page=>page.evaluate(()=>visit.journal().join(' / '))
+  assert.match(await journal(guest),/Saturday jazz/)
+  assert.doesNotMatch(await journal(guest),/Sunday gospel/)
+  await wait(host,()=>visit.stage().partnerHere)
+  await host.evaluate(()=>visit.advanceToShow())
+  await wait(guest,()=>visit.stage().day===6 && visit.stage().elapsed>0.2 && visit.stage().phase==='playing')
+  await wait(guest,()=>visit.journal().some(title=>title.includes('Sunday gospel')))
+  assert.match(await journal(guest),/Saturday jazz/)
+  assert.doesNotMatch(await journal(host),/Saturday jazz|Sunday gospel|Aquarium window maintenance/)
+  console.log('PASS Sunday stage reset and separate weekend attendance')
   await room(host)
   await click(host,'Leave shared visit')
   await wait(guest,()=>!visit.read().role && !visit.read().visitors)
@@ -386,6 +457,10 @@ async function game(host,guest) {
     assert.deepEqual(after.save.owner,before.save.owner)
     assert.deepEqual(after.save.data.admission,before.save.data.admission)
     assert.deepEqual(after.save.data.showReminder,before.save.data.showReminder)
+    if(p===guest) {
+      assert.match(await journal(p),/Saturday jazz/)
+      assert.match(await journal(p),/Sunday gospel/)
+    }
     assert.ok(Math.abs(after.minute-before.minute)<3)
   }))
   console.log('PASS independent save reloads, admission, personal reminders and offline clocks')
