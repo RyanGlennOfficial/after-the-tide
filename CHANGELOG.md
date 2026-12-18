@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.29 · Add PeerJS room diagnostic harness · December 18, 2026
+
+Added a development-only `multiplayer-room-harness.html` that isolates the private-room transport path from the Classic arrival and park UI. Separate host and guest controls report PeerJS service readiness, data-channel opening, explicit timeout/error/close outcomes and a two-way hello/ack handshake. The latest host code can be shared between same-origin test tabs through a bounded local-storage record; no game save, reward or world state is touched.
+
+Validation: the harness inline script syntax, marker smoke test, room lifecycle, shared-inn, shared-clock, activity-target, world-graph, venue-registry and spatial-anchor smoke checks pass. The harness is diagnostic infrastructure only; in-game two-client/native WebRTC acceptance remains open until the transport and game path are verified with two actual clients.
+
 ## Ratlaw Classic 3.16.28 · Restore host readiness after disconnect · December 18, 2026
 
 A host that loses a guest now returns to a clean ready-to-host lifecycle, while PeerJS service errors tear down stale room state and expose the existing room-entry/retry controls. This closes the host-side half of the bounded B2 connection-retry slice without changing shared authority, saves, the Lantern Inn contract or the Classic map.
