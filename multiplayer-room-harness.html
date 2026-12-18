@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ratlaw multiplayer room harness · 3.16.30</title>
+  <title>Ratlaw multiplayer room harness · 3.16.31</title>
   <style>
     :root{color-scheme:dark;--bg:#0c1918;--card:#142a26;--line:#8ea69666;--gold:#e5c993;--muted:#bfd0c5;--bad:#ffb29f;--good:#bce6c8}
     *{box-sizing:border-box}
@@ -80,12 +80,13 @@
   </main>
 
   <script src="./peerjs.min.js?v=1.5.5"></script>
-  <script>
+  <script type="module">
+  import { classifyRoomTransport, createRoomTransportDiagnostics, roomTransportFailureMessage, updateRoomTransportDiagnostics } from './shared-room-diagnostics.js?v=3.16.31';
   (()=>{
     const ROOM_KEY='ratlaw.room-harness.v1';
     const $=id=>document.getElementById(id);
     let peer=null,connection=null,role='offline',state='offline',peerId='',roomCode='',joinCode='',attempt=0,handshake=false;
-    let iceState='',rtcState='',peerTimer=0,connectionTimer=0,rtcTimer=0;
+    let diagnostics=createRoomTransportDiagnostics(),peerTimer=0,connectionTimer=0,rtcTimer=0;
     const entries=[];
     const bounded=value=>String(value||'').trim().slice(0,140);
     const errorName=value=>bounded(value?.type||value?.message||value||'connection')||'connection';
@@ -95,6 +96,7 @@
       while(entries.length>120)entries.shift();
       $('log').textContent=entries.join('\n');
     };
+    const diagnosticsEvent=(type,payload={})=>{const next=updateRoomTransportDiagnostics(diagnostics,{type,...payload});if(next)diagnostics=next;render();return diagnostics};
     const clearTimers=()=>{clearTimeout(peerTimer);clearTimeout(connectionTimer);clearInterval(rtcTimer);peerTimer=0;connectionTimer=0;rtcTimer=0};
     const storedCode=()=>{
       try{const record=JSON.parse(localStorage.getItem(ROOM_KEY)||'');return typeof record?.code==='string'?record.code.trim():''}catch{return ''}
@@ -106,8 +108,8 @@
       $('state').textContent=state;
       $('peerId').textContent=peerId||'—';
       $('roomReadout').textContent=roomCode||'—';
-      $('iceState').textContent=iceState||'—';
-      $('rtcState').textContent=rtcState||'—';
+      $('iceState').textContent=diagnostics.iceState||'—';
+      $('rtcState').textContent=diagnostics.rtcState||'—';
       $('attempt').textContent=String(attempt);
       $('handshake').textContent=`Two-way data handshake: ${handshake?'passed':'not tested'}`;
       $('handshake').className=handshake?'ok':state==='failed'?'bad':'';
@@ -125,12 +127,13 @@
       try{p?.destroy()}catch{}
     };
     const reset=(reason='manual reset')=>{
-      destroyTransport();role='offline';state='offline';peerId='';roomCode='';joinCode='';iceState='';rtcState='';handshake=false;
+      destroyTransport();role='offline';state='offline';peerId='';roomCode='';joinCode='';diagnostics=createRoomTransportDiagnostics();handshake=false;
       status('Offline · ready for a test');log('reset',reason);render();
     };
     const fail=reason=>{
       const detail=bounded(reason)||'connection';
-      destroyTransport();state='failed';iceState=iceState||'unavailable';rtcState=rtcState||'unavailable';handshake=false;status(`Failed · ${detail} · ready to retry`);log('failure',detail);render();
+      const diagnosis=classifyRoomTransport(diagnostics);
+      destroyTransport();state='failed';handshake=false;status(`Failed · ${roomTransportFailureMessage(diagnostics)} · ready to retry`);log('failure',`${detail}; diagnosis=${diagnosis}`);render();
     };
     const markHandshake=detail=>{handshake=true;state='handshake-ok';status(`Handshake passed · ${role}`);log('handshake-ok',detail);render()};
     const send=message=>{if(connection?.open)try{connection.send(message);return true}catch(error){fail(`send-${errorName(error)}`)}return false};
@@ -142,10 +145,9 @@
         const update=()=>{
           const nextIce=String(pc.iceConnectionState||'unknown');
           const nextRtc=String(pc.connectionState||'unknown');
-          const changed=nextIce!==iceState||nextRtc!==rtcState;
-          iceState=nextIce;rtcState=nextRtc;
+          const changed=nextIce!==diagnostics.iceState||nextRtc!==diagnostics.rtcState||pc.signalingState!==diagnostics.signalingState||pc.iceGatheringState!==diagnostics.gatheringState;
+          diagnosticsEvent('rtc-state',{iceState:nextIce,rtcState:nextRtc,signalingState:pc.signalingState,gatheringState:pc.iceGatheringState});
           if(changed)log('rtc-state',`ice=${nextIce}, connection=${nextRtc}, signaling=${pc.signalingState||'unknown'}, gathering=${pc.iceGatheringState||'unknown'}`);
-          render();
         };
         ['iceconnectionstatechange','connectionstatechange','icegatheringstatechange','signalingstatechange'].forEach(type=>pc.addEventListener(type,update));
         update();
@@ -164,10 +166,10 @@
       state=role==='host'?'ready':'dialing';
       status(role==='host'?'Waiting for data channel…':'Contacting host…');
       log('dial',next.peer||'unknown-peer');
-      connectionTimer=setTimeout(()=>{if(connection===expected&&!handshake)fail('data-channel-timeout')},15000);
+      connectionTimer=setTimeout(()=>{if(connection===expected&&!handshake){diagnosticsEvent('timeout',{elapsedMs:15000});fail('data-channel-timeout')}},15000);
       next.on('open',()=>{
         if(connection!==expected)return;
-        clearTimeout(connectionTimer);connectionTimer=0;state='connected';status(`Data channel open · ${role}`);log('data-open',next.peer||'unknown-peer');
+        clearTimeout(connectionTimer);connectionTimer=0;diagnosticsEvent('data-open');state='connected';status(`Data channel open · ${role}`);log('data-open',next.peer||'unknown-peer');
         if(role==='host')send({type:'harness-host-ready'});else send({type:'harness-guest-hello'});
         render();
       });
@@ -187,12 +189,12 @@
     const startPeer=(nextRole,code='')=>{
       if(peer||connection){status('Leave the current test before starting another');return}
       if(typeof window.Peer!=='function'){fail('peerjs-not-loaded');return}
-      role=nextRole;joinCode=code;attempt+=1;state='starting';peerId='';roomCode=nextRole==='host'?'':'';iceState='';rtcState='';handshake=false;status(`Starting ${nextRole} peer…`);log('start',`${nextRole} attempt ${attempt}`);render();
+      role=nextRole;joinCode=code;attempt+=1;state='starting';peerId='';roomCode=nextRole==='host'?'':'';diagnostics=createRoomTransportDiagnostics();handshake=false;status(`Starting ${nextRole} peer…`);log('start',`${nextRole} attempt ${attempt}`);render();
       const created=new window.Peer();peer=created;
       peerTimer=setTimeout(()=>{if(peer===created&&!peerId)fail('peer-open-timeout')},15000);
       created.on('open',id=>{
         if(peer!==created)return;
-        clearTimeout(peerTimer);peerTimer=0;peerId=bounded(id);log('peer-open',peerId);
+        clearTimeout(peerTimer);peerTimer=0;peerId=bounded(id);diagnosticsEvent('peer-open');log('peer-open',peerId);
         if(role==='host'){roomCode=peerId;storeCode(roomCode);$('roomCode').value=roomCode;state='ready';status(`Hosting · ${roomCode}`);log('host-code-stored',roomCode);render();return}
         state='dialing';status(`Room service ready · contacting ${joinCode}`);log('join-code',joinCode);attachConnection(created.connect(joinCode,{reliable:true}));
       });
