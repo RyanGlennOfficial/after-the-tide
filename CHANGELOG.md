@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.27 · Deterministic room connection lifecycle · December 18, 2026
+
+The multiplayer room attempt now tracks host/guest startup, signaling readiness, data-channel connection, timeout, failure and retry states through a small validated state machine. Guests distinguish room-service readiness from host contact, and a stalled join now exits cleanly with an actionable retry message. This improves diagnostics and cleanup without changing authority, saves, the shared clock, the Lantern Inn vote contract or the Classic map.
+
 ## Ratlaw Classic 3.16.26 · Validate shared inn vote messages · December 18, 2026
 
 The Lantern Inn’s host-authoritative offer, accept, cancel and busy messages now pass through a strict shared-inn wire contract. UUIDs, future-time payloads and known actions are required; extra fields are discarded and malformed messages are ignored before they can affect the shared clock. The two-client PeerJS join remains an open acceptance item. No map geometry or single-player behavior changed.

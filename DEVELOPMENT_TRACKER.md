@@ -1,3 +1,6 @@
+## Ratlaw Classic 3.16.27 · Deterministic room connection lifecycle · December 18, 2026
+
+Added `shared-room-connection.js` and integrated host/guest PeerJS lifecycle transitions into the live room flow. The UI now reports room-service readiness separately from host contact, timeout cleanup resets the room state for retry, and connection errors/close events clear stale lifecycle state. Local lifecycle, shared-inn and clock smoke tests pass. Real two-client/native WebRTC acceptance remains open.
 ## Ratlaw Classic 3.16.26 · Validate shared inn vote messages · December 18, 2026
 
 Added shared-inn-vote.js and routed shared Lantern Inn messages through it. Outbound offer/accept/cancel messages are normalized before sending; incoming messages must contain a valid UUID, known action and nonnegative safe-integer future-time payload before entering the vote logic. Local syntax and focused contract checks pass. The live host room was created, but the guest join timed out, so two-client acceptance remains open.

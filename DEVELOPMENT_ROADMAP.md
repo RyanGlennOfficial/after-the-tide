@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.27 · Deterministic room connection lifecycle · December 18, 2026
+
+B2 now distinguishes room-service readiness from the guest’s data-channel connection. A failed or timed-out attempt returns to the reusable room-entry state, while a connected room cannot be incorrectly reclassified as timed out. This is a bounded connection-lifecycle slice; it does not claim native WebRTC or two-client acceptance. No map geometry or single-player behavior changed.
+
 ## Ratlaw Classic 3.16.26 · Validate shared inn vote messages · December 18, 2026
 
 B2 shared rest now has a validated message boundary for offer, accept, cancel and busy actions. This is a narrow co-op reliability slice: it does not advance the clock or mutate a vote until the message is structurally valid. A real two-tab PeerJS attempt created the host room but the guest timed out; leave two-client/shared-inn acceptance open before the next B2 expansion. No map geometry or single-player behavior changed.

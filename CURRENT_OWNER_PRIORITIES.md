@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.27 · Deterministic room connection lifecycle · December 18, 2026
+
+Continue B2 multiplayer reliability from the timed-out guest join. Room attempts now have explicit host/guest lifecycle states, bounded retry attempts and clean timeout/error cleanup. Keep actual two-client/native WebRTC acceptance open; preserve the Classic map, parking-lot arrival, separate saves, host authority and shared Lantern Inn rules.
+
 ## Ratlaw Classic 3.16.26 · Validate shared inn vote messages · December 18, 2026
 
 Continue B2 shared-time and multiplayer reliability. Shared Lantern Inn vote messages now use a small validated contract before the host can advance the clock, preserving the separate-save and host-authority rules. The live two-tab room check reached the host but the guest join timed out; keep actual two-client and native WebRTC acceptance open. Preserve the Classic map, parking-lot arrival and single-player path.
