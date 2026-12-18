@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.28 · Restore host readiness after disconnect · December 18, 2026
+
+The bounded room-lifecycle slice now handles both sides: guests can retry after timeout, and hosts can continue or recreate a room after partner disconnect or PeerJS service failure. This is cleanup and retry reliability only; it does not claim two-client acceptance or advance the map/system order. No map geometry or single-player behavior changed.
+
 ## Ratlaw Classic 3.16.27 · Deterministic room connection lifecycle · December 18, 2026
 
 B2 now distinguishes room-service readiness from the guest’s data-channel connection. A failed or timed-out attempt returns to the reusable room-entry state, while a connected room cannot be incorrectly reclassified as timed out. This is a bounded connection-lifecycle slice; it does not claim native WebRTC or two-client acceptance. No map geometry or single-player behavior changed.

@@ -1,3 +1,6 @@
+## Ratlaw Classic 3.16.28 · Restore host readiness after disconnect · December 18, 2026
+
+Closed the host-side lifecycle edge found during review: partner disconnects reset the host state to ready, while PeerJS errors/disconnects clear stale room state and return the room-entry UI. The 3.16.27 lifecycle smoke suite remains the focused contract evidence; actual two-client/native WebRTC acceptance remains open.
 ## Ratlaw Classic 3.16.27 · Deterministic room connection lifecycle · December 18, 2026
 
 Added `shared-room-connection.js` and integrated host/guest PeerJS lifecycle transitions into the live room flow. The UI now reports room-service readiness separately from host contact, timeout cleanup resets the room state for retry, and connection errors/close events clear stale lifecycle state. Local lifecycle, shared-inn and clock smoke tests pass. Real two-client/native WebRTC acceptance remains open.

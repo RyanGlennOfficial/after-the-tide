@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.28 · Restore host readiness after disconnect · December 18, 2026
+
+A host that loses a guest now returns to a clean ready-to-host lifecycle, while PeerJS service errors tear down stale room state and expose the existing room-entry/retry controls. This closes the host-side half of the bounded B2 connection-retry slice without changing shared authority, saves, the Lantern Inn contract or the Classic map.
+
 ## Ratlaw Classic 3.16.27 · Deterministic room connection lifecycle · December 18, 2026
 
 The multiplayer room attempt now tracks host/guest startup, signaling readiness, data-channel connection, timeout, failure and retry states through a small validated state machine. Guests distinguish room-service readiness from host contact, and a stalled join now exits cleanly with an actionable retry message. This improves diagnostics and cleanup without changing authority, saves, the shared clock, the Lantern Inn vote contract or the Classic map.
