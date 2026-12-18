@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.31 · Diagnose room transport timeout · December 18, 2026
+
+Added a bounded shared-room transport-diagnostics contract and wired it into both the development harness and the Classic guest timeout path. The room flow now distinguishes an ICE negotiation that never starts from an active negotiation, a failed negotiation, and a normal data-channel timeout; the diagnosis is computed before cleanup so retry still returns to a clean room-entry state. The harness and Classic path now use the same normalized evidence rather than maintaining separate interpretations.
+
+Validation: diagnostic-contract, harness, room-lifecycle, shared-inn, shared-clock, activity-target, world-graph, venue-registry and spatial-anchor smoke checks pass. This does not bypass or claim to solve the current WebRTC environment blocker; no map, save, reward, authority or single-player behavior changed.
+
 ## Ratlaw Classic 3.16.30 · Expose WebRTC connection diagnostics · December 18, 2026
 
 Extended the development-only multiplayer room harness to observe the PeerJS data connection's underlying `RTCPeerConnection` when available. The readout and bounded event log now expose ICE connection, RTC connection, signaling and ICE gathering states, so a stalled data channel can be classified without guessing from the game UI. The prior harness run reached peer-open and dialing on both clients but never opened the data channel; this slice makes that transport state explicit. Live 3.16.30 verification now records ICE=new, RTC=new, signaling=stable and gathering=new on both sides until data-channel-timeout, so the current cloud-browser result is an environment-level WebRTC/ICE blocker rather than a room-code or game-panel diagnosis.
