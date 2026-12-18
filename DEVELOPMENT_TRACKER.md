@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.29 · PeerJS room diagnostic harness · December 18, 2026
+
+- Added a development-only transport harness at [multiplayer-room-harness.html](multiplayer-room-harness.html). It reports host/guest peer-open, data-channel open, two-way hello/ack, timeout, error, close and retry states without loading the game world.
+- The host code may be read by a second same-origin test tab through a bounded ephemeral local-storage record. The harness does not read or write Ratlaw saves, rewards or world state.
+- Inline syntax, harness markers and the focused B2 smoke suite pass. This does not satisfy in-game two-client/native WebRTC acceptance; use the harness to isolate transport failures before the next B2 gameplay expansion.
+
 ## Ratlaw Classic 3.16.28 · Restore host readiness after disconnect · December 18, 2026
 
 Closed the host-side lifecycle edge found during review: partner disconnects reset the host state to ready, while PeerJS errors/disconnects clear stale room state and return the room-entry UI. The 3.16.27 lifecycle smoke suite remains the focused contract evidence; actual two-client/native WebRTC acceptance remains open.
