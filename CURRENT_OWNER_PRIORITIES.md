@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.29 · Isolate PeerJS room handshake diagnostics · December 18, 2026
+
+Continue B2 multiplayer reliability with the development-only [PeerJS room harness](multiplayer-room-harness.html). Test host creation, guest dialing, data-channel opening and a two-way hello/ack before changing broader co-op behavior. Keep actual in-game two-client/native WebRTC acceptance open until the transport harness and the Classic room path both pass. Preserve the Classic map, parking-lot arrival, separate saves, host-authoritative shared time and all existing single-player systems.
+
 ## Ratlaw Classic 3.16.28 · Restore host readiness after disconnect · December 18, 2026
 
 Continue B2 multiplayer reliability. Host rooms now return to a ready state after a partner leaves, and room-service errors cleanly expose retry controls instead of leaving a stale PeerJS object. Keep real two-client/native WebRTC acceptance open and preserve the Classic map, arrival, separate saves and host-authoritative shared time.
