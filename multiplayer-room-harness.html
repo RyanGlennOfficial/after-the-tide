@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ratlaw multiplayer room harness · 3.16.29</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c1918;--card:#142a26;--line:#8ea69666;--gold:#e5c993;--muted:#bfd0c5;--bad:#ffb29f;--good:#bce6c8}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#29483d,#0c1918 62%);color:#f4ead7;font:15px/1.45 system-ui,sans-serif}
+    main{width:min(920px,calc(100% - 32px));margin:0 auto;padding:28px 0 42px}
+    header{border-left:3px solid var(--gold);padding:4px 0 4px 17px;margin-bottom:22px}
+    h1{font:clamp(30px,6vw,52px)/1 Georgia,serif;color:#f0d8aa;margin:0 0 8px}
+    h2{font:22px Georgia,serif;color:var(--gold);margin:0 0 10px}
+    p{color:var(--muted);max-width:760px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{background:#142a26e8;border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 12px 40px #0004}
+    label{display:block;color:#ead9b1;font-weight:650;margin:12px 0 5px}
+    input,button{font:inherit;border-radius:6px;border:1px solid #aabda966}
+    input{width:100%;padding:10px 11px;background:#0b1a18;color:#fff3d5}
+    button{padding:9px 12px;background:#203c33;color:#f4ead7;cursor:pointer}
+    button:hover:not(:disabled){background:#315849}
+    button:disabled{opacity:.45;cursor:default}
+    .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .primary{background:#c9ad70;color:#192a24;border-color:#efd89e}
+    .danger{border-color:#d89989;background:#4b2e2b}
+    .readout{display:grid;grid-template-columns:120px 1fr;gap:8px 13px;margin:0}
+    .readout dt{color:#adbfaf}.readout dd{margin:0;color:#f5e4be;overflow-wrap:anywhere}
+    #status{display:block;padding:10px 12px;border-radius:6px;background:#0b1a18;border:1px solid var(--line);color:var(--gold);font-weight:700;margin-top:12px}
+    #handshake.ok{color:var(--good);border-color:#8fd6a077}
+    #handshake.bad{color:var(--bad);border-color:#df9b8b77}
+    pre{min-height:240px;max-height:430px;overflow:auto;background:#081311;border:1px solid var(--line);border-radius:6px;padding:11px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9e7d9;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .note{font-size:12px;color:#9eb7a8}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.readout{grid-template-columns:105px 1fr}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="note">RATLAW / B2 NETWORK DIAGNOSTICS</div>
+      <h1>Multiplayer room harness</h1>
+      <p>Development-only transport check for the private two-person room. This page isolates PeerJS room service, data-channel opening and a two-way handshake from the full Classic arrival and park UI. It does not touch game saves, rewards or world state.</p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Room controls</h2>
+        <label for="roomCode">Host room code</label>
+        <input id="roomCode" autocomplete="off" spellcheck="false" placeholder="Created by the host, or paste one here">
+        <div class="controls">
+          <button id="hostBtn" class="primary" type="button">Host a room</button>
+          <button id="joinBtn" type="button">Join host room</button>
+          <button id="storedBtn" type="button">Read latest host code</button>
+          <button id="leaveBtn" class="danger" type="button">Leave / reset</button>
+          <button id="pingBtn" type="button" disabled>Send ping</button>
+        </div>
+        <output id="status" role="status" aria-live="polite">Offline · ready for a test</output>
+      </div>
+
+      <div class="card">
+        <h2>Connection readout</h2>
+        <dl class="readout">
+          <dt>Role</dt><dd id="role">offline</dd>
+          <dt>State</dt><dd id="state">offline</dd>
+          <dt>Peer ID</dt><dd id="peerId">—</dd>
+          <dt>Room code</dt><dd id="roomReadout">—</dd>
+          <dt>Attempt</dt><dd id="attempt">0</dd>
+        </dl>
+        <p id="handshake">Two-way data handshake: not tested</p>
+        <p class="note">Open this page in two separate clients. Host first; then use the shown code in the guest client. When both sides report <em>handshake-ok</em>, the PeerJS transport path is passing independently of the game.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Event log</h2>
+      <pre id="log" aria-live="polite">Harness ready. PeerJS will be loaded from the pinned local copy.</pre>
+    </section>
+  </main>
+
+  <script src="./peerjs.min.js?v=1.5.5"></script>
+  <script>
+  (()=>{
+    const ROOM_KEY='ratlaw.room-harness.v1';
+    const $=id=>document.getElementById(id);
+    let peer=null,connection=null,role='offline',state='offline',peerId='',roomCode='',joinCode='',attempt=0,handshake=false;
+    let peerTimer=0,connectionTimer=0;
+    const entries=[];
+    const bounded=value=>String(value||'').trim().slice(0,140);
+    const errorName=value=>bounded(value?.type||value?.message||value||'connection')||'connection';
+    const timestamp=()=>new Date().toISOString().slice(11,23);
+    const log=(event,detail='')=>{
+      entries.push(`${timestamp()}  ${event}${detail?`  ${bounded(detail)}`:''}`);
+      while(entries.length>120)entries.shift();
+      $('log').textContent=entries.join('\n');
+    };
+    const clearTimers=()=>{clearTimeout(peerTimer);clearTimeout(connectionTimer);peerTimer=0;connectionTimer=0};
+    const storedCode=()=>{
+      try{const record=JSON.parse(localStorage.getItem(ROOM_KEY)||'');return typeof record?.code==='string'?record.code.trim():''}catch{return ''}
+    };
+    const storeCode=code=>{try{localStorage.setItem(ROOM_KEY,JSON.stringify({code,createdAt:Date.now()}))}catch{log('storage-unavailable')}};
+    const status=message=>{$('status').textContent=message};
+    const render=()=>{
+      $('role').textContent=role;
+      $('state').textContent=state;
+      $('peerId').textContent=peerId||'—';
+      $('roomReadout').textContent=roomCode||'—';
+      $('attempt').textContent=String(attempt);
+      $('handshake').textContent=`Two-way data handshake: ${handshake?'passed':'not tested'}`;
+      $('handshake').className=handshake?'ok':state==='failed'?'bad':'';
+      const busy=['starting','ready','dialing','connected','handshake-ok'].includes(state);
+      $('hostBtn').disabled=busy;
+      $('joinBtn').disabled=busy;
+      $('leaveBtn').disabled=state==='offline'&&!peer&&!connection;
+      $('pingBtn').disabled=!connection?.open;
+    };
+    const destroyTransport=()=>{
+      clearTimers();
+      const c=connection;connection=null;
+      try{c?.close()}catch{}
+      const p=peer;peer=null;
+      try{p?.destroy()}catch{}
+    };
+    const reset=(reason='manual reset')=>{
+      destroyTransport();role='offline';state='offline';peerId='';roomCode='';joinCode='';handshake=false;
+      status('Offline · ready for a test');log('reset',reason);render();
+    };
+    const fail=reason=>{
+      const detail=bounded(reason)||'connection';
+      destroyTransport();state='failed';handshake=false;status(`Failed · ${detail} · ready to retry`);log('failure',detail);render();
+    };
+    const markHandshake=detail=>{handshake=true;state='handshake-ok';status(`Handshake passed · ${role}`);log('handshake-ok',detail);render()};
+    const send=message=>{if(connection?.open)try{connection.send(message);return true}catch(error){fail(`send-${errorName(error)}`)}return false};
+    const attachConnection=next=>{
+      connection=next;
+      const expected=next;
+      state=role==='host'?'ready':'dialing';
+      status(role==='host'?'Waiting for data channel…':'Contacting host…');
+      log('dial',next.peer||'unknown-peer');
+      connectionTimer=setTimeout(()=>{if(connection===expected&&!handshake)fail('data-channel-timeout')},15000);
+      next.on('open',()=>{
+        if(connection!==expected)return;
+        clearTimeout(connectionTimer);connectionTimer=0;state='connected';status(`Data channel open · ${role}`);log('data-open',next.peer||'unknown-peer');
+        if(role==='host')send({type:'harness-host-ready'});else send({type:'harness-guest-hello'});
+        render();
+      });
+      next.on('data',message=>{
+        if(connection!==expected||!message||typeof message.type!=='string')return;
+        if(message.type==='harness-host-ready'&&role==='guest'){log('host-ready');send({type:'harness-guest-hello'});return}
+        if(message.type==='harness-guest-hello'&&role==='host'){log('guest-hello');send({type:'harness-hello-ack'});markHandshake('host received guest hello');return}
+        if(message.type==='harness-hello-ack'&&role==='guest'){markHandshake('guest received host acknowledgement');return}
+        if(message.type==='harness-ping'){send({type:'harness-pong',sentAt:message.sentAt});return}
+        if(message.type==='harness-pong')log('pong',`${Math.max(0,Date.now()-Number(message.sentAt||Date.now()))}ms`);
+      });
+      next.on('error',error=>{if(connection===expected)fail(`data-error-${errorName(error)}`)});
+      next.on('close',()=>{if(connection===expected){connection=null;handshake=false;state='offline';status('Data channel closed · ready for a new test');log('data-close');render()}});
+      render();
+    };
+    const startPeer=(nextRole,code='')=>{
+      if(peer||connection){status('Leave the current test before starting another');return}
+      if(typeof window.Peer!=='function'){fail('peerjs-not-loaded');return}
+      role=nextRole;joinCode=code;attempt+=1;state='starting';peerId='';roomCode=nextRole==='host'?'':'';handshake=false;status(`Starting ${nextRole} peer…`);log('start',`${nextRole} attempt ${attempt}`);render();
+      const created=new window.Peer();peer=created;
+      peerTimer=setTimeout(()=>{if(peer===created&&!peerId)fail('peer-open-timeout')},15000);
+      created.on('open',id=>{
+        if(peer!==created)return;
+        clearTimeout(peerTimer);peerTimer=0;peerId=bounded(id);log('peer-open',peerId);
+        if(role==='host'){roomCode=peerId;storeCode(roomCode);$('roomCode').value=roomCode;state='ready';status(`Hosting · ${roomCode}`);log('host-code-stored',roomCode);render();return}
+        state='dialing';status(`Room service ready · contacting ${joinCode}`);log('join-code',joinCode);attachConnection(created.connect(joinCode,{reliable:true}));
+      });
+      created.on('connection',next=>{
+        if(peer!==created||role!=='host')return;
+        if(connection){log('second-connection-rejected',next.peer||'unknown-peer');next.on('open',()=>{try{next.send({type:'harness-room-full'})}catch{}try{next.close()}catch{}});return}
+        attachConnection(next);
+      });
+      created.on('error',error=>{if(peer===created)fail(`peer-error-${errorName(error)}`)});
+      created.on('disconnected',()=>{if(peer===created)fail('peer-service-disconnected')});
+      created.on('close',()=>{if(peer===created)log('peer-close')});
+    };
+    $('hostBtn').addEventListener('click',()=>startPeer('host'));
+    $('joinBtn').addEventListener('click',()=>{
+      const code=bounded($('roomCode').value||storedCode());
+      if(!code){status('Enter a host room code first');log('join-blocked','missing-room-code');return}
+      $('roomCode').value=code;startPeer('guest',code);
+    });
+    $('storedBtn').addEventListener('click',()=>{
+      const code=storedCode();
+      if(!code){status('No host code is stored in this browser');log('storage-empty');return}
+      $('roomCode').value=code;status('Latest host code loaded');log('storage-code',code);
+    });
+    $('leaveBtn').addEventListener('click',()=>reset());
+    $('pingBtn').addEventListener('click',()=>{const sentAt=Date.now();if(send({type:'harness-ping',sentAt}))log('ping',String(sentAt))});
+    window.addEventListener('storage',event=>{if(event.key!==ROOM_KEY)return;const code=storedCode();if(code&&!$('roomCode').value){$('roomCode').value=code;log('storage-event',code);render()}});
+    const initial=storedCode();if(initial)$('roomCode').value=initial;
+    log('ready',typeof window.Peer==='function'?'peerjs-loaded':'peerjs-not-loaded');render();
+  })();
+  </script>
+</body>
+</html>
