@@ -1,7 +1,7 @@
 ## Ratlaw Classic 3.16.30 · WebRTC transport diagnostics · December 18, 2026
 
 - The development-only room harness now observes `DataConnection.peerConnection` and logs ICE connection, RTC connection, signaling and ICE gathering transitions when available.
-- The first live harness run reached `peer-open` on both clients and `dialing` on the guest, but both data channels timed out. This slice exposes the underlying states needed to classify that result rather than infer a cause from the game panel.
+- The first live harness run reached `peer-open` on both clients and `dialing` on the guest, but both data channels timed out. The 3.16.30 run captured `ICE=new`, `RTC=new`, `signaling=stable` and `gathering=new` on both sides through timeout, identifying the current cloud-browser WebRTC/ICE environment as the blocker to transport acceptance. This slice exposes the underlying states needed to classify that result rather than infer a cause from the game panel.
 - Inline syntax, harness marker and focused B2 smoke checks pass. No production game behavior or map geometry changed; in-game two-client/native WebRTC acceptance remains open.
 
 ## Ratlaw Classic 3.16.29 · PeerJS room diagnostic harness · December 18, 2026
