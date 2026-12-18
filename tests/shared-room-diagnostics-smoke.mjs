@@ -18,6 +18,11 @@ state = updateRoomTransportDiagnostics(state, { type: 'timeout', elapsedMs: 1200
 if (classifyRoomTransport(state) !== 'ice-negotiation-not-started') throw new Error('new/new timeout classification failed');
 if (!roomTransportFailureMessage(state).includes('ICE negotiation did not begin')) throw new Error('diagnostic message failed');
 
+let unobserved = createRoomTransportDiagnostics();
+unobserved = updateRoomTransportDiagnostics(unobserved, { type: 'peer-open' });
+unobserved = updateRoomTransportDiagnostics(unobserved, { type: 'timeout', elapsedMs: 12000 });
+if (classifyRoomTransport(unobserved) !== 'data-channel-timeout') throw new Error('unobserved timeout was overclassified');
+
 state = updateRoomTransportDiagnostics(state, { type: 'rtc-state', iceState: 'checking', rtcState: 'connecting', signalingState: 'have-local-offer', gatheringState: 'gathering' });
 if (classifyRoomTransport(state) !== 'negotiating') throw new Error('negotiating classification failed');
 
