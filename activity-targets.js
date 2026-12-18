@@ -13,7 +13,7 @@ function point(value, label) {
 }
 
 /** Binds executable venue records to reusable district-local movement targets. */
-export function createActivityTargetRegistry({ venueRegistry, maxTargets = 4096 } = {}) {
+export function createActivityTargetRegistry({ venueRegistry, worldGraph, maxTargets = 4096 } = {}) {
   if (!venueRegistry || typeof venueRegistry.getVenue !== 'function') throw new TypeError('Activity targets require the shared venue registry');
   if (!Number.isInteger(maxTargets) || maxTargets < 1 || maxTargets > 16384) throw new TypeError('Maximum activity targets must be an integer from 1 through 16384');
   const targets = new Map();
@@ -29,11 +29,18 @@ export function createActivityTargetRegistry({ venueRegistry, maxTargets = 4096 
     if (venue.regionId !== regionId || venue.activityCapability !== activityId || venue.metadata.routineTargetId !== venueId) {
       throw new Error(`Activity target does not match its registered venue: ${venueId}`);
     }
+    const anchorId = venue.anchorId || null;
+    if (value.anchorId !== undefined && value.anchorId !== anchorId) throw new Error(`Activity target anchor does not match its registered venue: ${venueId}`);
+    if (anchorId && (!worldGraph || typeof worldGraph.getAnchor !== 'function')) throw new Error(`Activity target requires the shared world graph to resolve its anchor: ${venueId}`);
+    const anchor = anchorId ? worldGraph.getAnchor(anchorId) : null;
+    if (anchorId && !anchor) throw new Error(`Activity target references a missing venue anchor: ${anchorId}`);
     if (!Number.isInteger(value.districtIndex) || value.districtIndex < 0) throw new TypeError('Activity target district index must be a nonnegative integer');
     const task = stableId(value.task, 'Target task ID');
+    const requestedPoint = point(value.point, 'Target location');
+    const targetPoint = anchor ? Object.freeze([anchor.position.x, anchor.position.z]) : requestedPoint;
     return Object.freeze({
-      venueId, regionId, activityId, districtIndex: value.districtIndex, task,
-      point: point(value.point, 'Target location'),
+      venueId, regionId, activityId, anchorId, districtIndex: value.districtIndex, task,
+      point: targetPoint,
       face: value.face === undefined ? null : point(value.face, 'Target facing point')
     });
   }

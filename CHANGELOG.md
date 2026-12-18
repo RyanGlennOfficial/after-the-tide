@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.24 · Anchor-backed activity targets · December 18, 2026
+
+The shared activity-target registry now records each linked venue anchor and resolves its registered [x,z] location as authoritative, while unanchored legacy targets retain their existing points. NPC routines, knowledge and direction consumers continue using the same target interface. No map geometry or gameplay behavior changed; browser/WebGL/two-client acceptance remains open.
+
 ## Ratlaw Classic 3.16.23 · B1 runtime startup repair · December 18, 2026
 
 The live anchor pass now gives wildlife activity targets deterministic fallback keys when a legacy exhibit has no provider ID. Existing provider-backed IDs remain unchanged, and the current Classic positions and activity behavior are preserved. No map geometry changed; browser/WebGL/two-client acceptance remains open.

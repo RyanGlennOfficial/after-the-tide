@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.24 · Anchor-backed activity targets · December 18, 2026
+
+Continue Classic systems-first. Activity targets now consume registered venue anchors when available, with legacy point fallback for unanchored content. Keep B1–B3 ahead of Stage C and preserve the current map, models, movement, schedules, saves, single-player, shared visits and parking-lot arrival.
+
 ## Ratlaw Classic 3.16.23 · B1 runtime startup repair · December 18, 2026
 
 Continue Classic systems-first. A missing provider ID in legacy wildlife data no longer creates a duplicate venue or spatial anchor during startup. Keep the current map, models and gameplay systems live while B1–B3 proceed; reserve the complete geography replacement for Stage C.

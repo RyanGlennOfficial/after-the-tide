@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.24 · Anchor-backed activity targets · December 18, 2026
+
+B1 now makes the registered venue anchor authoritative for activity-target locations. Existing Classic targets without anchors continue using their authored points, so this is a compatibility bridge rather than a map change. Continue through B1–B3 before the complete geography replacement at Stage C.
+
 ## Ratlaw Classic 3.16.23 · B1 runtime startup repair · December 18, 2026
 
 B1 startup validation exposed a duplicate fallback identity for wildlife exhibits without provider IDs. Those targets now derive deterministic fallback keys from authored exhibit names and current positions, while existing provider IDs remain stable. This is a compatibility repair only; continue the systems-first order and do not begin Stage C map construction.

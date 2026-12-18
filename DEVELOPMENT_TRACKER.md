@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.24 · Anchor-backed activity targets · December 18, 2026
+
+The activity-target registry now carries linked venue anchor IDs and resolves anchored target points from the shared world graph. The smoke suite covers anchored location resolution and mismatch rejection; existing legacy target behavior remains covered. No geometry or gameplay behavior changed; browser/WebGL/two-client acceptance remains open.
+
 ## Ratlaw Classic 3.16.23 · B1 runtime startup repair · December 18, 2026
 
 The live Classic smoke check found that provider-less wildlife exhibits were collapsing onto the same `unknown` routine venue and anchor ID. The runtime now derives deterministic fallback keys for those exhibits. No geometry, movement, schedule or activity behavior changed; browser/WebGL/two-client acceptance remains open until the repaired build is rechecked.
