@@ -18,6 +18,7 @@ export function createRoomTransportDiagnostics() {
   return frozen({
     peerOpen: false,
     dataOpen: false,
+    rtcObserved: false,
     iceState: '',
     rtcState: '',
     signalingState: '',
@@ -30,7 +31,7 @@ export function createRoomTransportDiagnostics() {
 
 export function updateRoomTransportDiagnostics(current, event) {
   if (!current || typeof current !== 'object' || typeof event !== 'object' || !event) return null;
-  if (typeof current.peerOpen !== 'boolean' || typeof current.dataOpen !== 'boolean' ||
+  if (typeof current.peerOpen !== 'boolean' || typeof current.dataOpen !== 'boolean' || typeof current.rtcObserved !== 'boolean' ||
       typeof current.timedOut !== 'boolean' || !Number.isFinite(current.elapsedMs) || current.elapsedMs < 0) return null;
   const next = { ...current };
   switch (event.type) {
@@ -43,6 +44,7 @@ export function updateRoomTransportDiagnostics(current, event) {
       next.error = null;
       break;
     case 'rtc-state':
+      next.rtcObserved = true;
       next.iceState = safeState(event.iceState, RTC_STATES);
       next.rtcState = safeState(event.rtcState, RTC_STATES);
       next.signalingState = safeState(event.signalingState, SIGNALING_STATES);
@@ -68,7 +70,7 @@ export function classifyRoomTransport(diagnostics) {
   if (diagnostics.dataOpen || ['connected', 'completed'].includes(diagnostics.rtcState) ||
       ['connected', 'completed'].includes(diagnostics.iceState)) return 'connected';
   if (['failed', 'closed'].includes(diagnostics.rtcState) || ['failed', 'closed'].includes(diagnostics.iceState)) return 'negotiation-failed';
-  if (diagnostics.timedOut && diagnostics.peerOpen &&
+  if (diagnostics.timedOut && diagnostics.peerOpen && diagnostics.rtcObserved &&
       ['','new'].includes(diagnostics.iceState) && ['','new'].includes(diagnostics.rtcState) &&
       ['','stable'].includes(diagnostics.signalingState) && ['','new'].includes(diagnostics.gatheringState)) return 'ice-negotiation-not-started';
   if (['checking', 'connecting'].includes(diagnostics.rtcState) || ['checking'].includes(diagnostics.iceState) ||
