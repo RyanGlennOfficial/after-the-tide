@@ -1,0 +1,123 @@
+:root{color-scheme:dark;--ink:#e8e2d1;--muted:#a9b5a9;--forest:#152720;--deep:#101b19;--line:#b5a67c80;--gold:#e6c98f;--green:#98b384;--glass:#12211eeb}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#b4c8b6;color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{color:var(--ink);background:#1d342c;border:1px solid #d0c09070;border-radius:7px;padding:10px 15px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+button:hover{background:#345548;border-color:#ddc991}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:3px solid #f0d49c;outline-offset:2px}
+kbd{font:600 10px/1 ui-monospace,monospace;color:#eee1c1;background:#283c33;border:1px solid #acb59760;border-radius:4px;padding:4px 5px}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+.load-screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:12px;background:#14241f;color:#eee4ce;font-size:13px;letter-spacing:.08em}
+.loading-mark{width:18px;height:18px;border:2px solid #688276;border-top-color:#e3c58c;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+header#hud{position:fixed;z-index:5;top:16px;left:18px;right:18px;display:grid;grid-template-columns:1fr minmax(240px,auto) 1fr;align-items:center;gap:14px;pointer-events:none}
+header#hud[hidden],#footer[hidden],#welcome[hidden],#arrivalPrompt[hidden],#waypointHud[hidden],#devBadge[hidden]{display:none!important}
+.brand,.location,header nav{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;width:max-content;padding:9px 13px;background:#11211fe0;border:1px solid #d6ca9d38;border-radius:9px;box-shadow:0 6px 25px #0002}
+.brand-mark{display:grid;place-items:center;width:31px;height:31px;color:#18251e;background:var(--gold);border-radius:50%;font:24px Georgia}
+.brand strong,.brand small{display:block}
+.brand strong{font:600 13px Georgia;letter-spacing:.18em}
+.brand small,.location small{font-size:8px;letter-spacing:.18em;color:#cdbd94}
+.location{display:flex;flex-direction:column;min-width:240px;padding:9px 16px;text-align:center;background:#10211fe0;border:1px solid #d6ca9d38;border-radius:9px}
+.location strong{font:19px Georgia;color:#f1e4c9}
+.location span{font:10px ui-monospace,monospace;color:#bcc8bc}
+header nav{display:flex;justify-content:flex-end;gap:8px}
+#footer{position:fixed;z-index:5;right:18px;bottom:14px;left:18px;display:flex;justify-content:space-between;align-items:center;color:#efe5d0;font-size:10px;text-shadow:0 1px 5px #07110e;background:linear-gradient(90deg,#10201e8a,transparent 25%,transparent 75%,#10201e8a);pointer-events:none}
+.welcome-card{position:fixed;z-index:4;left:5.5vw;bottom:7vh;width:min(650px,89vw);padding:32px 38px 27px;background:linear-gradient(110deg,#11221ff2 0%,#11221fe6 70%,#11221fa8 100%);border:1px solid #c6b78878;border-left:3px solid var(--gold);border-radius:5px 14px 14px 5px;box-shadow:0 20px 60px #0005;backdrop-filter:blur(10px)}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#d9c28e;font-size:9px;font-weight:700;letter-spacing:.22em}
+.eyebrow span{width:26px;height:1px;background:#d9c28e}
+.welcome-card h1{margin:16px 0 -2px;font:clamp(60px,9vw,102px)/.88 Georgia,serif;color:#f3dfb4;letter-spacing:-.06em}
+.welcome-subtitle{margin:9px 0 14px;color:#c4d1c4;font:20px Georgia;letter-spacing:.11em}
+.welcome-copy{max-width:510px;margin:0;color:#d6ded2;font:15px/1.65 Georgia,serif}
+.world-counts{display:flex;gap:0;margin:20px 0 22px;border-top:1px solid #c4b78b40;border-bottom:1px solid #c4b78b40}
+.world-counts span{flex:1;padding:11px 10px;color:#bdc8ba;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.world-counts span+span{border-left:1px solid #c4b78b40}
+.world-counts strong{display:block;color:#f1d69d;font:25px Georgia;letter-spacing:0;text-transform:none}
+.welcome-actions{display:flex;flex-wrap:wrap;gap:9px}
+button.primary{background:#dfc78f;color:#17271f;border-color:#f0dbab;font-weight:700}
+button.primary:hover{background:#f0d8a5}
+.welcome-controls{margin:19px 0 0;color:#afbdaf;font-size:10px;letter-spacing:.02em}
+.welcome-controls kbd{margin:0 2px}
+.welcome-controls span{padding:0 5px;color:#d3ba83}
+.arrival-prompt{position:fixed;z-index:4;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;max-width:min(650px,94vw);padding:12px 17px;background:#14251fea;border:1px solid #c8b78575;border-radius:8px;box-shadow:0 8px 28px #0004}
+.arrival-prompt strong{color:#ecd39e;font:16px Georgia;white-space:nowrap}
+.arrival-prompt span{color:#cfdbcf;font-size:12px}
+.waypoint-hud{position:fixed;z-index:4;top:90px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;color:#f3e8cf;background:#10201fe8;border:1px solid #cfbb876e;font-size:11px}
+.waypoint-dot{width:9px;height:9px;border-radius:50%;background:#92d6cb;box-shadow:0 0 12px #9de7d1}
+.toast{position:fixed;z-index:9;bottom:75px;left:50%;transform:translate(-50%,10px);max-width:min(620px,90vw);padding:10px 15px;color:#f5ead1;background:#11241feF;border:1px solid #ccb78380;border-radius:7px;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{color:var(--ink);background:linear-gradient(145deg,#192c26,#101c1a);border:1px solid #cfbb8588;border-radius:14px;box-shadow:0 25px 90px #000a;padding:0}
+dialog::backdrop{background:#06110ed0;backdrop-filter:blur(7px)}
+.map-dialog{width:min(1320px,95vw);height:min(890px,92dvh);max-width:none;max-height:none}
+.dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:21px 25px 16px;border-bottom:1px solid #bfaf7b3d}
+.dialog-header h2{margin:5px 0 2px;font:clamp(25px,3.6vw,38px) Georgia;color:#f0ddb4}
+.dialog-header p{margin:0;color:#b7c3b7;font-size:12px}
+.icon-button{width:38px;height:38px;padding:0;font:28px/1 Georgia;color:#e7d2a5}
+.map-layout{height:calc(100% - 139px);min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr)}
+.map-frame{position:relative;min-height:0;margin:16px 0 16px 18px;padding:12px;background:radial-gradient(ellipse at 50% 48%,#30463c,#13251f 78%);border:1px solid #b7aa794a;border-radius:10px;overflow:hidden}
+#worldMap{width:100%;height:100%;display:block}
+.map-legend{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:12px;padding:7px 9px;background:#0b1817d9;border-radius:6px;color:#c0c8bc;font-size:9px}
+.map-legend span{display:flex;align-items:center;gap:5px}
+.map-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.legend-open{background:#96bb8a}.legend-gated{background:#c1ad7c}.legend-region{background:#b8cc9e}.legend-stop{background:#81a7a0}
+.atlas{min-height:0;display:flex;flex-direction:column;padding:16px 19px 12px}
+.search-label{color:#d9c695;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#mapSearch{width:100%;margin:7px 0 6px;padding:11px 12px;color:#f0ebdd;background:#0e1b19;border:1px solid #b6aa7a68;border-radius:6px}
+.atlas-note{margin:4px 0 11px;color:#aebbad;font-size:11px;line-height:1.5}
+.atlas-list{min-height:0;overflow:auto;padding-right:4px;scrollbar-color:#84947b #17251f}
+.district-card{margin:0 0 7px;border:1px solid #9eac8654;border-radius:8px;background:#1c3029}
+.district-card>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;cursor:pointer;list-style:none}
+.district-card>summary::-webkit-details-marker{display:none}
+.district-card>summary strong{font:16px Georgia;color:#ecdfc2}
+.entry-meta{color:#aab7a8;font-size:9px}
+.entry-list{padding:0 8px 8px 12px}
+.map-entry{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;margin-top:5px;padding:8px 9px;text-align:left;background:#162821;border-color:#a5ae8c38}
+.map-entry .entry-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.map-entry .entry-state{flex:none;color:#b7c9a7;font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.map-entry[data-state="planned"] .entry-state,.map-entry[data-state="closed"] .entry-state{color:#d7ba82}
+.map-entry[data-state="secret"] .entry-state{color:#d89898}
+.map-entry:hover{background:#2b4738}
+.dialog-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 19px;border-top:1px solid #bfaf7b3d;color:#aebbad;font-size:10px}
+.dialog-footer button{padding:8px 12px;font-size:11px}
+.dev-dialog{width:min(560px,92vw);max-width:none}
+.dev-card{margin:15px 20px;padding:15px 17px;background:#1c3029;border:1px solid #acb48955;border-radius:9px}
+.dev-card strong{color:#eed9a9;font:18px Georgia}
+.dev-card p{color:#bdc8bb;font-size:12px;line-height:1.6}
+.dev-card #gateStatus{margin-bottom:0;color:#d2c18e}
+.dev-card button{margin-top:4px}
+.dev-dialog .dialog-footer{margin-top:16px}
+@media(max-width:800px){
+ header#hud{grid-template-columns:auto 1fr;left:10px;right:10px;top:9px;gap:7px}
+ .location{grid-column:1/-1;grid-row:2;min-width:0;justify-self:start;max-width:85vw;padding:7px 12px;text-align:left}
+ .location strong{font-size:16px}
+ header nav{grid-column:2;grid-row:1}
+ header nav button{padding:8px 10px;font-size:11px}
+ .brand{padding:6px 9px}.brand-mark{width:27px;height:27px;font-size:20px}
+ .welcome-card{left:3vw;bottom:3vh;padding:24px 22px 20px;width:94vw}
+ .welcome-card h1{font-size:68px}
+ .welcome-copy{font-size:14px}
+ .world-counts{margin:14px 0 17px}
+ .map-dialog{width:96vw;height:94dvh}
+ .map-layout{height:calc(100% - 154px);grid-template-columns:1fr;grid-template-rows:minmax(175px,.42fr) minmax(0,1fr)}
+ .map-frame{margin:11px 12px 5px;padding:5px}
+ .map-legend{left:7px;bottom:7px;gap:7px;font-size:8px;padding:5px 6px}
+ .atlas{padding:7px 12px 8px}
+ .atlas-note{font-size:10px;margin:2px 0 6px}
+ .district-card{margin-bottom:5px}
+ .district-card>summary{padding:8px}
+ .entry-list{padding-bottom:5px}
+ .map-entry{padding:7px 8px}
+ .dialog-header{padding:15px 16px 11px}
+ .dialog-footer{padding:7px 12px}
+ .arrival-prompt{bottom:12px;align-items:flex-start;flex-direction:column;gap:2px}
+ #footer{left:10px;right:10px;bottom:7px;font-size:9px}
+}
+@media(max-width:450px){
+ .welcome-actions{flex-direction:column}
+ .welcome-actions button{width:100%}
+ .welcome-controls{line-height:2}
+ .world-counts span{padding:8px 6px;font-size:8px}
+ .world-counts strong{font-size:21px}
+ .location{max-width:100%}
+}

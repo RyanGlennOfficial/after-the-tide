@@ -1,10 +1,14 @@
 # Ratlaw — Tenfold World Scale Expansion
 
-## Current access note — Ratlaw 3.16.15
+## Current access note — Ratlaw 3.16.16
 
-The active world is a newly generated region-based map, with a neutral Visitor Exchange spawn and the sanctuary as a later destination. Normal play opens the arrival promenade, sanctuary approach and lake loop. The DEVMENU memory-only test session opens all non-secret expansion routes for inspection; it does not complete the reserved districts, activities or transport systems. The override resets when the session ends.
+The active site is a clean runtime built from the master geography; it does not load the previous Classic game architecture to construct or introduce the map. Visitors spawn at the neutral Visitor Exchange, with the sanctuary later along the promenade. The atlas covers all 13 districts, 56 regions and 107 local stops. Normal play opens the arrival promenade, sanctuary approach and lake loop. The local DEVMENU session opens all non-secret expansion routes for inspection; it does not complete the reserved districts, activities or transport systems. The override resets when the session ends. Classic 3.16.0 remains archived at classic-3.16/ for future time-machine access.
 
 Owner direction: increase the scale and depth of every category approximately tenfold over the long term, with activities scattered naturally rather than confined to one themed district. Keep the sanctuary as a major destination, while welcoming visitors first in the Visitor Exchange. Retain all prior requirements/catalogs and the canonical game. These 56 listed rows are a mix of existing anchors, already proposed districts, and additional concepts; do not count overlapping concepts as net-new districts. The master geography uses stable coordinates and access states for all 56 world-scale regions plus all 107 L/C/U/SK/AP/HQ/SM local stops. Most district gameplay, attractions, and transport remain future work and must be rebuilt into the new world. Read DEVELOPMENT_ROADMAP.md, FEATURE_EXPANSION_CONTRACT.md, CATALOG_DEPTH_EXPANSION.md and MINIGAMES_AND_DATE_NIGHTS.md.
+
+## Current owner direction · December 18, 2026
+
+For the active map, keep the runtime separate from Classic. Do not use or boot the old district scene, map architecture or player runtime to introduce the redesigned world. Port future features to the new runtime as needed. Preserve Classic 3.16.0 only as the archived time-machine destination.
 
 ## WS-SYS-01–04
 - WS-SYS-01 Tenfold ambition applies to every category (not mandatory exact tenfold in one pass). Preserve all prior catalog IDs. Add genuine distinct content indefinitely; do not inflate counts via reskins or combinations without actual gameplay.

@@ -1,6 +1,6 @@
-## Ratlaw 3.16.15 · Independent region-based world · December 18, 2026
+## Ratlaw 3.16.16 · Clean master-world runtime · December 18, 2026
 
-Replaced the active five-shell map with a new geography runtime in `master-world.js`. The new world draws terrain, water, district markers, complete region/local-stop links and gate barriers from the canonical map register. Spawn begins at the neutral Visitor Exchange and the sanctuary is a later destination. Legacy gameplay groups remain hidden during migration. The map covers all 13 districts, 56 regions and 107 local stops; dev mode opens all non-secret expansion routes. Browser verification and publication to the current GitHub Pages site follow this pass.
+The live entry is now a separate map runtime; it does not load the old Classic game systems or hide their map to present the new geography. The new scene uses local Three.js plus the canonical register for all 13 districts, 56 regions, 107 local stops, routes and gates. Visitors start at the Visitor Exchange. The in-game atlas supports search and waypoints; DEVMENU opens session-only access to every non-secret expansion gate. Classic 3.16.0 remains archived for the future time machine. Browser verification and publication follow this pass.
 
 ## Ratlaw 3.16.14 · District-correct seated guests · December 17, 2026
 
@@ -547,4 +547,1033 @@ The new owner directive in GAME_DESIGN.md supersedes conflicting legacy instruct
 | New § | Requirement | Status | Current evidence / gap |
 |---|---|---|---|
 | R1 | CURRENT DEVELOPMENT STATUS | Implemented but requiring refinement | Actual 3.6 baseline inspected; 3.7 correction commit. Counts derived from source, not gameplay. |
-|
+| R2 | DEVELOPMENT RECONCILIATION | Partially implemented | Original 134 tracker rows retained and corrected where stale; this separate 122-row reconciliation. Individual encounter/exhibit concept audit still pending. |
+| R3 | ABSOLUTE FEATURE PRESERVATION | Implemented but requiring refinement | Recoverable branch and exact data/registry/space-source parity; runtime regression pending. |
+| R4 | Complete Sanctuary Rebranding | Implemented but requiring refinement | 3.7 replaced visible legacy branding and export filenames, preserved storage keys. Full artifact/logo and visual audit pending. |
+| R5 | Intro Screen Redesign | Partially implemented | 3.9.1 scenic parking/entrance view behind minimal intro; expanded menu and music pending. |
+| R6 | Opening Arrival Cutscene | Partially implemented | 3.9.1 skippable 6.5-second car arrival into parking; actual visual acceptance pending. |
+| R7 | Functional Parking Lot and Admission | Partially implemented | 3.9.1 parking and staffed $5 game-credit gate; old saves grandfathered; actual route acceptance pending. |
+| R8 | Remove Unnecessary Words and Clarifications | Partially implemented | Removed several intrusive camera disclaimers and stale intro copy; entire text corpus still needs editorial audit. |
+| R9 | Every Control Must Have a Keybinding | Partially implemented | 3.7.8 persistent Camera · K button and expanded control text; first-use permission prompt. Browser retest pending. |
+| R10 | Simplify the HUD | Implemented but requiring refinement | 3.7 persistent bottom instruction strip replaced by controls button; key labels added. Visual check pending. |
+| R11 | Absolute Mouse Handling Requirement | Untested in actual gameplay | Modal lock/unlock and resume fallback present; every interface needs browser test. |
+| R12 | Jumping | Partially implemented | Repeat jumps while held, no midair jump, stops on release after landing; simulation passed. |
+| R13 | Interaction Detection Overhaul | Partially implemented | Moderate size-based tolerance, actual counter-front anchors, distance and approximate obstruction retained; simulated checks passed. |
+| R14 | Physical Buttons Must Directly Operate Objects | Partially implemented | Repeat-use shops/booths, purchase-again, reset/cancel guards. Physical machine operation still partial. |
+| R15 | Exhibit Information Interaction | Implemented but requiring refinement | Physical plaque and separate liveview targets; real screen alignment/LOS untested. |
+| R16 | Third-Person Camera | Untested in actual gameplay | Existing three-state view cycle, avatar and camera clearance; rides first-person only. |
+| R17 | Player Reflections | Partially implemented | 3.7.7 five enclosed visitor washrooms with mirrors; simulated approach checked. |
+| R18 | Physical Held Items | Partially implemented | Food, camera, map, journal, flowers, souvenirs modeled; some equipment remains decorative. |
+| R19 | Functional Equipment | Partially implemented | Camera, scope and several machines functional; binoculars and other equipment functionality missing. |
+| R20 | Mandatory Geographic Redesign | In development | Owner makes the full, expansion-ready geography the first major workstream after 3.13.1. 3.13.3 adds two side gates and cross-district ramps at each existing district seam, alongside the continuous central route. The larger district/map redesign remains: create more internal branches/loops and cross-links, preserve multiple practical section entrances/exits, weave future attractions into the graph, and design real accessible upper/lower paths. |
+| R21 | Suggested Geographic Organization | In development | Five existing districts remain. 3.13.3 gives each of four joins paired east/west connector gates and sloped paths, so adjacent districts have alternate cross-park routes. Internal branch/loop depth, additional districts, migration and a truly modular route-graph format remain open. |
+| R22 | Eliminate Visible Voids | Untested in actual gameplay | Boundary walls/trees exist; elevated void audit pending. |
+| R23 | Comprehensive World Object Placement Audit | Partially implemented | 3.10.1 all 88 amenity approach positions checked in simulated world; 39 counter fronts and 52 bench exits passed. Actual mesh visibility and all loose items still need audit. |
+| R24 | Fill Empty Areas | Partially implemented | 3.10.1 new attraction placement requires routed access within existing open space; larger remap pending. |
+| R25 | Correct All Signs | Partially implemented | 3.9.1 removed all generated park/court directories and associated map boards; preserve meaningful signs. |
+| R26 | Appropriate Mirror Placement | Partially implemented | 3.7.7 relocated mirrors into visitor washrooms; actual visual check pending. |
+| R27 | Appropriate Glass Enclosures | Partially implemented | Pavilion glass planes present; enclosure geometry/reflective quality pending. |
+| R28 | Complete Map Redesign | In development | 3.13.2 made projection bounds dynamic; 3.13.3 draws the new eight side connectors on the same map and marks rising/descending joins and each district’s current ground/lower/cavern/hilltop level. Additional internal routes, true multi-level path networks, access lifts/ramps, full alignment and browser acceptance remain open. |
+| R29 | Physical Handheld Map | Partially implemented | Physical map default; detailed map toggle and separate depth rendering. Visual acceptance pending. |
+| R30 | Repair Journal Clipping | Partially implemented | Journal repositioned and rendered separately from world depth, flat pages, final-page guard. Real visual check pending. |
+| R31 | Preserve Toggleable Navigation Labels | Partially implemented | Quest-only overhead indicators and presets; individual conversation and other category controls pending. |
+| R32 | Comprehensive Animal and Mesh Regression Audit | Partially implemented | Removed coplanar water substrate, offset land tile; full mesh audit pending. |
+| R33 | Bat Cavern | Partially implemented | All three bat roost habitats shifted toward front and given subtle emissive fill; visibility not verified. |
+| R34 | Species-Appropriate Wildlife | Partially implemented | 139 procedural model instances and varied motion reported; visual species/behavior audit pending. |
+| R35 | Livestream Preservation | Untested in actual gameplay | 68 wildlife entries (67 embedded source configurations plus seasonal external link), 4 sky and 3 spacecraft configurations; exact preservation verified in source only. |
+| R36 | Species and Stream Consistency | Untested in actual gameplay | Registry species association present; each feed subject/model/audio requires actual inspection. |
+| R37 | Animal Stream Out-of-Order Behavior | Partially implemented | 3.7.7 unavailable YouTube camera signs, retry backoff and stall recovery; Twitch detection pending. |
+| R38 | Restore Spatial Livestream Audio | Partially implemented | 3.7.7 two nearest prioritized audible YouTube feeds, attenuation and volume cap; actual listening check pending. |
+| R39 | Preserve Existing Successful Audio | Partially implemented | 3.7.7 reduced continuous noise; real listening test pending. |
+| R40 | Calm Background Music | Partially implemented | Local café synthesized chords only; global background music and ducking missing. |
+| R41 | Natural In-World Tutorial | Partially implemented | 3.9.1 optional entrance guide; mandatory first-visit Welcome Center orientation and remaining distributed tutorials pending (WC-01–06). |
+| R42 | Staff Every Service Desk and Kiosk | Partially implemented | 3.9.1 all 56 service counters assigned NPCs in mock runtime, working gestures added; visual check pending. |
+| R43 | NPC Attention Behavior | Partially implemented | 3.7 non-quest visitors no longer pause simply on approach; quest approach pause narrowed. Real walking/dialogue acceptance pending. |
+| R44 | Refine Branching Dialogue | Partially implemented | 3.8 contextual branching with generally <=4 responses, quest and emotional paths retained; real playtest pending. |
+| R45 | Preserve Emotional Reactions | Partially implemented | 3.9.1 temporary player smile/chewing and unsolicited witnessed snack concern with cooldown and temporary subtitle. |
+| R46 | Do Not Advertise Quest Rewards in Dialogue | Partially implemented | 3.8 removed upfront reward advertising in NPC response choices; earned reward notices retained. |
+| R47 | Escort and Follow Quests | Partially implemented | Escort routes and save exist; unrelated dialogue blocking and follow behavior pending. |
+| R48 | Quest Distribution | Partially implemented | 34 quest givers in existing districts; broader new geography distribution pending. |
+| R49 | Subtle NPC Indicators | Partially implemented | 3.8 contextual Met before text on ordinary visitor E prompt; no new floating labels. |
+| R50 | Organic Discoveries | Partially implemented | Physical ducks and independently existing penguin booth hints; true unlock state pending. |
+| R51 | Improve Progression-Based Time | Partially implemented | 3.8 show times rounded down to actual reachable progression-clock targets; monotonic clock unchanged. |
+| R52 | Scheduled Attractions Must Actually Occur | Partially implemented | 3.8 ten timed activities including five keeper encounters, three exhibit talks, diver and jazz; other requested presentations pending. |
+| R53 | Realistic Event Signage | Partially implemented | 3.8 printed timed district schedules and explicit optional encores; no proximity-trigger wording. |
+| R54 | Keeper-Led Animal Presentations | Partially implemented | 3.8 five detailed ambassador talks and three exhibit-based keeper talks with gestures, educational browse/fish props and optional questions; no actual live-animal manipulation. |
+| R55 | Armadillo and Ambassador Animal Encounters | Partially implemented | Five existing handlers hold models with return thresholds; armadillo/further presentation missing. |
+| R56 | Falconry Demonstration | Missing | No falconry demonstration. |
+| R57 | Live Music | Partially implemented | 3.10.1 louder jazz synthesis, 48 m range, physical instrument set-down, routed stage departure and encore reset. Actual sound/render pending. |
+| R58 | Preserve the Existing Observatory | Untested in actual gameplay | Existing observatory retained; four sky sources and spacecraft configurations unchanged. |
+| R59 | Simplify Telescope Controls | Partially implemented | 3.7.7 two physical previous/next buttons. |
+| R60 | Correct Control Placement | Partially implemented | 3.7.7 low rotated console, sign moved aside; real visual test pending. |
+| R61 | Physical Telescope Movement | Partially implemented | 3.7.7 sector-specific elevation and azimuth. |
+| R62 | Telescope Screen Transitions | Untested in actual gameplay | Animated sky/static transition code present, visual verification pending. |
+| R63 | Unavailable Astronomical Streams | Partially implemented | 3.7.7 illustrated unavailable sky fallback, explicitly not live; licensed image fallback pending. |
+| R64 | Nighttime Observatory Experience | Partially implemented | Observatory terrace, lamps, training records; staff, events and astronomical fallback pending. |
+| R65 | Preserve Wildlife Photography | Partially implemented | 3.7.8 first-camera permission prompt and clear retry/stop controls. Actual livestream photography unverified. |
+| R66 | Photography Submission Booths | Partially implemented | Five photo labs and dedup ledger; staffing and real payout walkthrough pending. |
+| R67 | Preserve the Physical Wildlife Journal | Partially implemented | Physical journal, photos and facts; clipping and taxonomy content gaps. |
+| R68 | Pressed Penny Collecting | Partially implemented | Ten machines, 44 designs, album and PNG; physical operation/embossing and secret seasonal designs pending. |
+| R69 | Achievement Booth | Missing | No staffed achievement booth. |
+| R70 | Continue From Existing Willow Lake Development | Partially implemented | Willow Lake, 3 boats (one rentable), café and docking code preserved. Three rentable and third-person rides not yet implemented. |
+| R71 | Complete Outstanding Date-Night Attractions | Partially implemented | Repeatable booth interactions and lifecycle checks added; other attractions pending. |
+| R72 | Wildlife Documentary Cinema | Missing | No authorized documentary cinema. |
+| R73 | Expand Museum Information | Partially implemented | 34 displays, mostly short labels; substantive text/art expansion pending. |
+| R74 | Continue Creative Exhibit Expansion | Partially implemented | Four additional habitats plus existing designs; 60 concept-by-concept audit and expansion pending. |
+| R75 | Reconcile Original Encounter Libraries | Partially implemented | Original libraries retained; no individual concept audit completed. |
+| R76 | Living Employee Routines | Partially implemented | Five groundskeepers and local routines; more staff tasks and visible supplies pending. |
+| R77 | Aquarium Diver Encounters | Partially implemented | 3.8 diver begins on scheduled park clock and can replay on explicit request; other underwater tasks pending. |
+| R78 | Hidden Driveable Jeep | Missing | No driveable keeper Jeep. |
+| R79 | Secret Monitoring Room | Implemented but untested | 3.11.1 adds a walk-in camera room with labeled fictional internal monitors and optional configured wildlife-feed viewing; room placement, feed playback and browser interaction remain unverified. |
+| R80 | Functional Gag Items | Missing | Duck discoveries are not functional inventory gag items. |
+| R81 | Continue Cute and Funny Encounters | Partially implemented | Five hidden duck encounters and some gifts; broad library pending. |
+| R82 | Continue Secret Locations | Partially implemented | 3.11.1 adds five collision-enclosed, walk-in themed rooms (retired carriage, glasshouse, photo darkroom, sanctuary archives and camera room) with unique interiors and discovery-journal/reward handling. Additional listed spaces and browser access/visual acceptance remain pending. |
+| R83 | Encounter Technical Requirements | Partially implemented | Some stable IDs/cooldowns/discovery rewards; general encounter architecture pending. |
+| R84 | Fundamental Downloadable Document Overhaul | Partially implemented | 3.12.0 adds a print-ready HTML visit scrapbook with escaped personalized text, saved discoveries, completed requests, attended shows, wishes and up to six saved images; the user can print it to PDF. Native multipage PDF and the remaining document catalog remain pending. |
+| R85 | Admission Tickets | Implemented but untested | 3.11.0 named day pass, branded PNG preview/download, issue date and ticket identifier; actual download and reload unverified. |
+| R86 | Adoption Certificates | Partially implemented | Personalized adoption PNG exists; actual photo/seal/signatures and realistic format pending. |
+| R87 | Wildlife Field Journals | Partially implemented | Physical journal and simple guide; full downloadable naturalist journal pending. |
+| R88 | Astronomy Documents | Partially implemented | Star keepsake and observation records; authentic astronomy documents pending. |
+| R89 | Pressed Penny Albums | Partially implemented | Numbered collector PNG export; authentic booklet art pending. |
+| R90 | Postcards | Partially implemented | Simple PDF postcard; two-sided personalized photo card pending. |
+| R91 | Other Downloadable Documents | Partially implemented | Some PDF/PNG/JPEG exports; full artifact overhaul pending. |
+| R92 | Date Scrapbook | Partially implemented | 3.12.0 provides a visit scrapbook download from the physical journal, suitable to open and print to PDF; dedicated date-night theme and native PDF export remain pending. |
+| R93 | Multiplayer Is Now an Authorized Development Priority | Partially implemented | Multiplayer is active: 3.13.0 introduced private rooms, presence and text chat; this pass adds remote avatar appearance and eased movement. Cooperative world systems and two-client acceptance remain open. |
+| R94 | Free Multiplayer Infrastructure | Implemented but untested | PeerJS Cloud signaling and browser WebRTC data channels are loaded only when multiplayer opens; no account credential or paid service added. Current service availability, limits and real network behavior have not been verified. |
+| R95 | Private Multiplayer Rooms | Partially implemented | Host-generated room code, guest entry, one-guest cap, room status, capacity/error feedback, timeout and manual reconnect path. Invitation link, reliable recovery and two-client acceptance remain open. |
+| R96 | Independent Players | Partially implemented | Players move independently. Presence now transmits skin tone, hair color/style, shirt, trousers, selected visible accessories and pose; remote player rendering uses those choices and smooths position/heading updates. Held-item visuals, all cosmetic variants and two-client acceptance remain open. |
+| R97 | Shared World Synchronization | Partially implemented | 3.14.0 host snapshots synchronize park progression time, scheduled presentation state/elapsed time and room-level secret discoveries; guest discovery requests are validated against registered secrets. 3.15.28 adds revisioned active-reservation and activity snapshots for the planner-backed visitor cohort across the five built districts when locally eligible; the guest applies host lifecycle state and follows smoothed positions. Personal discovery rewards, saves, inventory and money remain local. Other animal/NPC movement, attraction state, encounters and most other state remain local; weather phase follows synchronized park position while particles/audio remain client-rendered. Real-browser and two-client acceptance remain open. |
+| R98 | Shared Arrival Experience | Not started | No co-arrival, shared admission transaction or second-player arrival routing. |
+| R99 | Player-to-Player Interactions | Partially implemented | Text chat and visible remote presence exist. In-world interaction, gifting, consent and transfer transactions remain unimplemented. |
+| R100 | Mandatory Player-to-Player Gifting System | Not started | No presented/accepted/declined gift flow or duplicate-safe transfer ledger. |
+| R101 | Inventory Item Exchanges | Not started | Inventories remain personal and cannot exchange items. |
+| R102 | Shared Shopping and Dining | Not started | Purchases and food interactions are single-player; no buy-for-partner, shared meal or seating flow. |
+| R103 | Shared Rides | Not started | Ferris wheel and swan boat are single-player rides; no passenger boarding or shared ride state. |
+| R104 | Shared Photography | Not started | Photo gallery and rewards remain personal; remote player is not yet captured in game photographs. |
+| R105 | Two-Player Photo Booths | Not started | No paired pose, booth capture or shared-copy handling. |
+| R106 | Cooperative Quests | Not started | Existing quests remain personal/local; no shared or cooperative objective ownership and payout rules. |
+| R107 | Shared Discoveries and Random Encounters | Partially implemented | 3.14.0 shares registered secret/letter/room discovery visibility through the host; each visitor retains their own one-time reward ledger and save. Other encounter state and full secrecy/share-choice rules remain open; real-client acceptance unverified. |
+| R108 | Multiplayer Dialogue | Partially implemented | Basic text chat is relayed. NPC dialogue remains local, with no speaker reservation or shared conversation state. |
+| R109 | Shared Morning-to-Night Progression | Partially implemented | 3.14.0 makes host park time authoritative and sends bounded clock/progression snapshots; offline single-player time remains local. Two-client drift, reconnect and arrival edge cases remain untested. |
+| R110 | Shared Scheduled Events | Partially implemented | Host snapshots synchronize current scheduled event state and elapsed time; guests no longer independently start/end scheduled events. Attendance journals stay personal. Every event type and two-client behavior remain untested. |
+| R111 | Shared Observatory Experience | Not started | Telescope selection, orientation and observation records remain local. |
+| R112 | Multiplayer Communication | Partially implemented | Private room code, status, visible remote name and rate-limited text chat exist; invitation links, emotes/interaction and robust reconnect state remain open. |
+| R113 | Shared Souvenirs and Scrapbooks | Not started | No opt-in joint tickets, shared keepsakes or co-owned scrapbook. |
+| R114 | Multiplayer Save and Ownership Integrity | Partially implemented | Local saves, balance, inventory and quest state remain browser-local, which avoids cross-player overwrite. Shared room persistence, atomic transfers and two-client isolation testing remain open. |
+| R115 | Reconnection and Session Recovery | Partially implemented | A guest timeout or dropped connection now returns to a clear retry path; reconnect is manual by re-entering the room code. Seamless recovery and visit persistence are not implemented. |
+| R116 | Reset Progress | Partially implemented | Confirmed single-player reset exists; save export/recovery work remains. |
+| R117 | Persistent Progress | Partially implemented | 3.7.8 illustrated visual inventory uses unchanged inventory and equipment save data. Mock checks passed. |
+| R118 | Performance Optimization | Partially implemented | Lazy streams/distance animation and capped gallery; actual profiling/asset optimization pending. |
+| R119 | Mandatory Actual Gameplay Testing | Partially implemented | 3.10.1 mocked startup/accessibility checks; 3.12.0 embedded-script syntax and focused mocked scrapbook/weather/bouquet checks. Browser launch unavailable in this environment, so actual gameplay, download, visual and audio checks remain pending. |
+| R120 | Mandatory Two-Client Multiplayer Testing | In development | Ratlaw 3.14.0 code-level checks do not substitute for two actual clients. Host/join, world clock, shows, discoveries, reconnect, Mac/Windows browser compatibility and save isolation remain unverified. |
+| R121 | REVISED DEVELOPMENT PRIORITY ORDER | In development | Owner makes the connected, expandable, vertically layered park geography/map the first major workstream after 3.13.1. This 3.13.2 pass adds expandable projection groundwork; actual topology redesign and the extensive gameplay/acceptance backlog remain. |
+| R122 | FINAL EXECUTION DIRECTIVE | Partially implemented | Active implementation continues with companion records updated and current 3.13.2 package; extensive implementation and acceptance work remains. |
+| R123 | Connected, Expansion-Ready and Vertical Park Geography | In development | 3.13.3 opens paired side gates and adds eight sloped side paths across the four existing joins; the central route stays open, forming alternate cross-park paths. The current map shows these connectors and elevation changes. Internal branches/loops, extensible graph data, accessible vertical alternatives, true upper/lower floors and real-browser route acceptance remain open. |
+
+## Ratlaw 3.7 — first correction increment
+
+- Backup `backup/park-life-3.6-before-ratlaw-directive`; code commit `c6d755c7abef8d556422bd620cb82c8c57b77d4d`. Original design retained; complete 122-section continuation directive appended to GAME_DESIGN.md. New order supersedes old phase order.
+- Source-level rebrand to Ratlaw Animal Sanctuary, shorter intro, legacy save/IndexedDB identifiers preserved. Compact F1 controls panel; visible key labels and additional shortcuts; Space jump with gravity and crouched airborne legs, same horizontal collision barriers. Targeting now considers screen projection/range/approximate collider occlusion and actual physical plaque position, separates centered livestream interaction. Non-quest guests do not stop just because player approaches; quest pause narrowed. Clock caps at 8 simulated minutes per second. Removed mirror labels/prompts; actual relocation pending. Removed intrusive camera clarifications.
+- 11 focused simulation checks passed (jump, repeat prevention, landing, seated/modal guards, projection/range/behind/wall rejection, capped clock); syntax and exact wildlife/museum/sky/registry/space-source parity checked on final commit. No full runtime regression on final 3.7 and no actual browser gameplay: local network DNS cannot resolve public GitHub Pages. No multiplayer or actual stream playback verified. Source baseline 68 wildlife, 34 museum, 4 sky, 3 spacecraft definitions; latest 3.6 reported 139 wildlife models, 105 NPCs, 44 pennies, 34 quests. Do not treat prior counts as visual verification. Continue Priority 2: journal clipping, map physical mode, signs, mirrors, bat cavern and mesh/stream issues. Priority 1 library concept reconciliation and per-exhibit verification remain open.
+
+
+## Ratlaw 3.7.5 — iterative playtest refinements
+
+- Final code commit `81b1c2e2598652179133a6472769fc33da0862ac`. Owner requested repeat grounded jumps while Space is held, photographs that include the actual visible wildlife stream, moderate interaction tolerances, and repeated use of shops and booths. Changes committed incrementally through 3.7.1–3.7.5; original data, registry, sky and spacecraft source parity verified against `backup/park-life-3.6-before-ratlaw-directive`.
+- Hold Space repeats only on landing; release stops after landing. Camera shutter unchanged. Six focused checks passed. Live photo capture uses opt-in browser current-tab sharing, verifies exact origin and per-tab capture handle, rejects other tabs/desktop, crops centered visible feed, stores JPEG with provider metadata in existing gallery. Permission required, no direct iframe access, no claim of verified animal recognition, no research payout. Seven focused tab identity/crop/reward checks passed; actual browser permission, playback and image capture untested.
+- Interaction profile now uses a middle-ground tolerance by object size: person/handler 4.4 m, benches/animals 3.6 m, ordinary services 4.7 m, small controls 3.7 m with tighter aim; plaque/liveview separately targetable. Nine focused checks passed. Counter target samples use physical booth fronts and width rather than only standing waypoint; applies to shop kiosks, photo labs, adoption, penny presses, florist, café, carnival, pottery, portraits and farmyard feed counter. Repeat purchase/keep shopping actions, active round cancellation and reset, pottery draft cleanup, coin/crank reset, stale action protection. Five target geometry and fourteen lifecycle checks passed, including four purchases at one counter, cancelled/completed game replay and multiple pottery saves. Intended single collectible/reward guards retained.
+- Held journal/map repositioned, journal pages flattened, separate depth rendering pass with camera-layer restoration, viewport sizing, odd final page fallback, physical map default with detailed map toggle. Signs have correctly oriented reverse faces with reversed directional arrows. Removed redundant coplanar water-habitat floor tile and shifted land substrate top slightly; three bat roost habitats move forward and receive subtle material fill. Five focused reading-render checks passed. These are source-level corrections, not actual visual acceptance. Mirror relocation, comprehensive sign/mesh audit and audio/stream testing remain outstanding.
+- No new streams or dependencies. Actual browser playtest, camera capture, visual alignment, storage reload and deployment unverified. Priority 2 remains open.
+
+
+## Ratlaw 3.7.6 — startup hotfix
+
+Owner reported `Cannot access 'hemi' before initialization` in 3.7.5. Confirmed temporal dead zone: initPhysical/initJourneyMap called readingLayer before the later `const hemi, sun` declaration. Removed lighting access from rig traversal and enabled the reading layer on each light immediately after creation. Game commit `86806b2445c6301ba8faf9833319853912006c77`. Syntax and focused early-initialization checks passed, plus full mocked module initialization, light/rig layer masks, entering the park, frame processing in all five districts, prior model/museum counts, and render-layer restoration (7 full-module checks). Real browser startup and rendered pixels still require owner retest. No other gameplay or source changes in this hotfix. Priority 2 remains open; mirror relocation, observatory controls, audio, unavailable-stream states and actual visual verification pending.
+
+
+## Ratlaw 3.7.7 — Quiet Connections
+
+Owner confirmed 3.7.6 working. Backup `backup/ratlaw-3.7.6-working-startup`; 3.7.7 game commit `57c56a7fd91e34ead8026624663db616ab81ae0d`. Five visitor washrooms replace freestanding mirrors; two physical telescope buttons, sign moved aside, elevation and heading change with camera selection. YouTube error/ended/stall fallback with retry, two prioritized nearby audio feeds and combined volume cap, quieter continuous ambient noise. Sky fallback is explicitly illustrated, not live. 18 full mock checks and 11 focused audio checks reported passed. Actual rendering, stream audio and Twitch outage detection remain unverified.
+
+## Ratlaw 3.7.8 — Camera & Collector's Bag
+
+Game commit `ae003e72904209a17498a78209ea9fa585c62f1d`. Owner requested clear camera control, first-use live-photo prompt, and visual inventory. Camera · K now in bottom controls; camera toolbar wraps at narrow sizes. First open prompts for explicit browser sharing of this specific game tab; retry via toolbar or attempted feed shutter, approved session persists while camera is put away, visible stop-sharing button, capture stopped on pagehide. No recording or upload. Current-tab identity verification retained. Visual bag has original locally drawn item illustrations for every catalog item, quantities, six equipment slots, selected item detail/action, five collection shortcuts and always-available camera. Existing inventory/save model retained. 50 focused checks passed (40 illustration paths and ten inventory/UI/permission-state checks), syntax and original camera/registry source parity checked. Real browser permission, rendered artwork and full 3.7.8 startup still unverified. No added dependencies. Priority 2 remains open.
+
+
+## Ratlaw 3.8 — Sanctuary in Concert
+
+- Backup `backup/ratlaw-3.7.8-before-presentations`; final game commit `82009e0d31ca539903680ca276959e682af680ef`. Incremental work toward revised Priorities 7–8, chosen to address owner-reported absent presentations and excessive dialogue options while preserving existing working single-player systems. Priority 2 actual visual/audio acceptance and Priorities 3–6 remain outstanding.
+- Ten scheduled activities: five existing ambassador encounters, three additional keeper talks at existing elephant/giraffe/penguin habitats, the existing aquarium diver, and Lantern Trio evening jazz. Actual times derived from existing progression clock and rounded down to reachable five-minute intervals; jazz uses walkable entrance coordinate. Events start when clock reaches advertised time even when player is absent, end after defined real-play durations, and permit optional encore on request once due. Printed physical district schedule boards, map directions, presentation facts, keeper gestures and browse/fish props; journal attendance deduplicated. No claim that virtual keepers interact with live-feed animals. Actual habitat feeding behavior, butterfly release, falconry, audible keeper narration and further events remain pending.
+- Jazz: original procedural stage on observatory terrace, three musicians, modeled keyboard/upright bass/saxophone-inspired instrument, lanterns, two benches, animated playing and original synthesized instrumental chord/melody patterns. Audio attenuates over 24 m and ducks when a nearby wildlife stream plays. Eligible ordinary guests may route to audience spots and restore their patrols afterward. Real instruments/audio quality and crowd movement not visually verified.
+- NPC dialogue revised to short contextual branches, generally <=4 response buttons (excluding generic Close). Quest help, hints and completion remain accessible; upfront pay/reward disclosure removed from conversation choices; affinity, humor, apology, dismissal, gifts, secret hints and contextual follow-ups preserved. Previously met ordinary visitors show status only in the E prompt, no new floating labels.
+- 25 full mocked module/runtime checks passed before final timing and crowd/audio refinements; nine focused checks passed for timing (sampled across whole route), guest route/restoration, original synthesized note scheduling, dedup, ducking, distance and mute. Final syntax and exact wildlife/museum/sky/space source and registry parity passed. Public deployment and final full real-browser gameplay/audio are not yet verified. New NPC count 111 in mocked runtime (105 existing plus 6). Existing 68 habitats, 139 modeled exhibit animals, 34 museum displays, 44 pennies and 34 quests preserved.
+
+
+## Ratlaw 3.9.1 — Welcome to Ratlaw / Friendly Faces
+
+- Final game commit `5654fc696402205bb2e2c0393d7661c96d7a2989`; rollback `backup/ratlaw-3.8-before-arrival`. Owner requested food-related facial/world reactions, unsolicited NPC check-ins, staff at every kiosk, removal of directory signs, correct bench orientation and audible jazz with advertised times. Owner also authorized geographic expansion when useful, preferring existing open space first.
+- Eating/drinking animates a temporary smile on the actual player avatar (9 seconds per bite/sip, 15 seconds at completion). Three completed solid snacks in 150 seconds may cause a nearby ordinary visitor who witnessed at least two to ask whether the player feels alright, without initiating an E interaction. No shaming, health penalty or forced modal. Witness expiry, distance/visibility checks and cooldowns keep it occasional. Ambient dialogue uses a temporary named subtitle and facial/attention reaction, not another overhead marker.
+- All 56 enumerated visitor service counters assigned NPC attendants in simulated runtime, including shops, quizzes, photo labs, adoption, pennies, carnival, pottery, portraits, stamps, rides and admission. Staff have small work gestures and open the associated service when approached; original service interactions remain. Actual staff mesh positions and animation require visual playtest. Removed physical park/court directory sign creation and map-directory boards, along with associated interactions; retain entrance, shop, exhibit and schedule signs and handheld map.
+- Added parking forecourt in negative-Z area (new land rather than displacing existing exhibits), seven parked cars plus player vehicle, parking bays, pedestrian path, landscaping, entrance guide, three arriving guests and staffed admission window. Short skippable arrival camera sequence; $5 game-credit day pass opens gate and enables quick travel. Legacy saves grandfathered into complimentary entry; normal new visit requires pass. Admission included in normal and photo-ledger saves. Basic pass display; personalized/downloadable ticket, complete entrance menu and wider remap remain pending. Map includes parking area and gate; existing district geography retained. New parking layout and arrival sequence are provisional and not visually verified.
+- Bench facing now uses composed world transform of local forward (rather than local rotation alone); applied to player sitting/standing, seated NPCs, body yaw and camera obstacle checks. Corrects nested parent rotation. Jazz physical sign and E interaction show scheduled 8:40 PM; show length 180 seconds of nearby play, no silent expiry while player distant, on-demand listen/encore also before showtime. Explicit audio gesture resumes audio context, unmutes if requested, separate Music volume, stronger 38 m distance attenuation and stream ducking. Actual audible playback not verified; synthesized instrumental remains, no copyrighted recordings.
+- Full mocked runtime passed 19 checks: module startup, directory removal, arrival start/finish, gate and travel lock, purchase/save/de-duplication, park entry, nested bench facing and stand, smile and expiration, witnessed comment and expiration, all 56 service attendants, preserved wildlife/museum counts and frames in all five districts. Seven focused jazz tests exercised actual oscillator scheduling through mocked WebAudio nodes, independent Music slider, range, mute, explicit resume/encore and gain restoration. Final small staff/map refinement syntax checked. Original wildlife/museum/sky/space/registry source parity verified before final presentation-only refinement. 169 NPCs and 52 benches in mock runtime. Real-browser visuals, audio, input, actual admission route and saved reload still unverified. Next: prioritize unoccupied spaces and only expand district bounds where needed for attractions; larger remap and genuine multiplayer remain open.
+
+
+## Pending owner layout requirement
+
+Audit aquarium inter-tank gaps during remapping. Enclose unused non-circulation areas with finished architecture, preserve viewing and access, and prioritize useful attractions in existing open space. Not implemented yet.
+
+
+## Ratlaw 3.10 — Starlight Loop
+
+- Game commit `5e85f2ac61a130b7e38d376b31b8a0c2cf06880e`; rollback `backup/ratlaw-3.9.1-before-observatory-loop`. Nine sky camera configurations: preserved four existing sources, added ALMA/Atacama `BVKRAzTSnB0`, Kiso ` _HZDjlfTuvQ` (without leading space), Kozushima `K00ZtM98fHs`, Fukushima `3hTVC5mhzZ0`, Reykjavík `6xOnr8Ukeb0`. Source listing evidence: provider YouTube watch pages, ALMA observatory website, University of Tokyo Kiso status page, Kozushima provider-linked camera listing. Actual embedding/playback remains unverified. No new wildlife or spacecraft source changes. Console moved to approach side with intended telescope/screen sightlines and numbered camera selection; all nine elevation/azimuth sectors selectable and wrapping. Real sightlines unverified.
+- Starlight Walk: physical west-side raised return promenade, opening in north observatory boundary, continuous gentle descent to existing parking forecourt; map expanded horizontally with route, parking and exit entries, navigation support and unchanged admission gate. Existing linear districts not yet folded into a compact circular geography; return path approximately 1 km and may be long in gameplay. 4,045 sampled points passed isolated route geometry check (without full actual-world colliders); seven route/height/admission checks, three camera cycling checks, JavaScript syntax, original data parity passed. Full module startup, actual route clearance, rendering and published deployment remain unverified.
+- Owner layout addendum appended to master design: during remapping, enclose unneeded inter-tank gaps after individually auditing circulation, viewing and attraction potential. Prefer meaningful use of existing open areas before expansion; do not wall off active paths, signage or exhibits. This aquarium interior audit remains pending.
+
+
+## Ratlaw 3.10.1 — Encore & Access
+
+- Owner requests: louder jazz, physical instrument set-down and departure after the performance, no inaccessible items/objects behind walls, use open space before expanding. Backup `backup/ratlaw-3.10-before-accessibility-and-jazz`; final game commit `364852238150c37e849db4b9f66217276c10414d`. Jazz synthesis gain increased from 1.5 to 2.8 before attenuation, radius 38 to 48 m, live-feed ducking less aggressive; master/music/mute controls retained. Musicians lower instruments over 1.3 seconds, leave stage instruments behind, descend the stage and follow collision-checked exit/rest paths. Encore resets stage positions and instruments. Stage and daily schedule retain advertised performance time. Actual sound level and visible movement remain unverified.
+- New attraction placement requires a walkable route from a district public path. Counter map destinations favor actual front-side unobstructed approaches; benches use checked forward/side exits and two fountain benches rotated away from the basin. No further expansion in this pass. All 88 amenity locations had a sampled walkable approach in the initial full mock audit (admission/lakeside special geography checked by valid position rather than full route). Six blocked forward bench approaches identified. Final full mock confirms all 52 bench sit/stand cycles and all 39 physical counter fronts have valid unobstructed approaches, 56 staffed amenities, three musicians leaving stage and restoring instruments on encore, module startup, and no directory amenities. Exact wildlife, nine sky, museum and spacecraft source parity verified against 3.10. Individual mesh intersections, every loose item, actual pixels, real audio and entire-world navigation remain unverified; aquarium gap audit and broader remap pending.
+
+
+## Ratlaw 3.11.0 — Evening at Ratlaw (2026-12-08)
+
+- Implemented a personalized day-admission ticket: visitor name entry at the staffed admission window, persisted name, branded preview and downloadable PNG with issue date and ticket identifier. Existing/legacy admission saves remain supported.
+- Added a seasonal Hanukkah Festival of Lights gathering using the Hebrew calendar date window (Kislev 24–30 and Tevet 1–2): physical menorah and lanterns, garden host, timed lighting, concise educational dialogue, synthesized musical cue, map destination and schedule listing. It is absent outside the festival window.
+- Added scheduled Moonlight Garden fountain sequence and an evening fireworks finale, with physical animated effects, event prompts, map directions, journal attendance, and original synthesized audio. Events begin on the park clock without player activation. No prerecorded footage or external media is used.
+- Added five physical district jukeboxes, each with four original synthesized melodies, each staffed. Selection starts nearby spatial playback and obeys the existing Music, master-volume and mute controls.
+- Made the existing birdwatching binoculars usable: equipping raises a modeled handheld pair, switches to magnified first-person view, adds an on-screen two-lens mask and supports B to raise/lower. It is disabled during rides, menus and camera capture.
+- Prior single-player content preserved. Directory signs remain removed. Multiplayer and co-op remain postponed.
+- Validation: `node --check` passes for the embedded application script and `git diff --check` passes. Runtime startup smoke check and actual browser rendering/audio, jukebox playback, flashlight beam, ticket download, save/reload and route feel remain to be verified. Controlled mocks passed binocular zoom/restore, camera-mode guard, jukebox note progression, and flashlight beam/view/hand-item toggle restoration. No dependencies or external assets added.
+- Still outstanding from the owner directive: park trains/trams, underwater tunnel, butterfly conservatory, interactive 3D pottery painting, comprehensive secret rooms, broad encounter-library implementation, weather simulation, scrapbook and several downloadable keepsakes, complete map redesign/aquarium-wall audit, and visual/audio/browser acceptance. This pass does not claim completion of the full directive.
+
+### Single-player sprint acceptance matrix
+
+This matrix reconciles the concrete feature lists in the 2026-12-08 directive. “Existing, partial” means code exists but the directive’s complete functional and browser acceptance standard has not been met. The 60-concept exhibit and 245 ambient / 75 dialogue encounter catalogs remain itemized in EXHIBIT_REGISTER.md and ENCOUNTER_REGISTER.md; their individual completion is not inferred from catalog presence.
+
+| Directive feature group | Current disposition |
+|---|---|
+| Personalized admission | Implemented in 3.11.0: named, saved pass; ticket preview and PNG export. Actual browser download not verified. |
+| Hanukkah, fountain, fireworks | Implemented in 3.11.0: seasonal Hanukkah event and nightly fountain/fireworks schedule with modeled effects/audio. Actual playback and visual acceptance pending. |
+| Jukeboxes | Implemented in 3.11.0: five physical, staffed stations; four original synthesized tracks each; proximity audio and volume controls. Actual playback and placement pending. |
+| Directory signs | Removed in 3.9.1 and retained absent in 3.10.1–3.12.0. Interpretive exhibit, business and event signs remain. |
+| Ferris wheel; swan boats; carnival games; pottery studio; portraits; wishing fountain | Existing, partial. Wheel and boats are rideable; carnival minigames are playable; pottery has a 2D customization and save flow; portrait booths and wishes persist. Third-person rides, hand-painted 3D pottery, full dining sequence and real browser interaction remain incomplete. |
+| Train and park trams; underwater observation tunnel; butterfly conservatory; wildlife documentary cinema; functional restaurants; driveable keeper Jeep | Outstanding. |
+| Custom flower arrangements; aquarium koi feeding; Hanukkah event; physical jazz set; fountain shows; fireworks | 3.12.0 adds a saved, color/wrap/stem-count bouquet maker and dynamic carry model. Aquarium koi feeding remains outstanding. Hanukkah/fountain/fireworks/jazz exist in part; audible and visual acceptance pending. |
+| Hillside viewfinder; beaver window; meerkat bubble; otter tunnel; treehouse aviary; canopy bridge; frog pond; insect hotel; ant wall; bee hive; butterfly nursery; jellyfish room; octopus enrichment; seahorse alcove; aquarium floor window; shark ceiling tank; restaurant habitat windows; veterinary nursery; waterfall cave; bird blind; rooftop habitat; duck island; moth garden; turtle bridge; submersible simulator; animal overpass; coral nursery; thermal viewing; eagle overlook | Reconcile item-by-item against EXHIBIT_REGISTER.md. Existing generic habitat models do not count as completion of these physical viewing experiences. Most requested architectural builds and livestream pairings remain outstanding. |
+| Falconry; armadillo ambassador; butterfly release; penguin/giraffe feeding; diver tasks; narrated keeper talks; nocturnal house; astronomer presentations; jazz; fountain and fireworks | Existing, partial. Keeper talks, diver and jazz are scheduled; several named events, genuine narration, live animal feeding behaviors and full start/end animation remain outstanding or unverified. |
+| Listed secret rooms and themed spaces | Five walk-in rooms now exist: retired carriage, greenhouse, photographer’s darkroom, archives and camera room, with unique interior meshes and saved discovery rewards. Additional monitoring-room functions, jazz lounge, museum, gift-shop back room, rooftop, cave, observatory platform, club, lost-and-found, break room, picnic area and viewpoints remain to build; real access and rendering are unverified. Five personal notes remain separate discoveries. |
+| Functional inventory objects | Existing camera, map, journal, food, camera equipment, carryables and selected toys have interactions. 3.11.0 binoculars can be equipped and raised with B for first-person optical magnification and a physical viewfinder; browser view acceptance pending. A purchasable, hand-carried trail flashlight has a real camera-directed spot beam and T-key toggle; browser light rendering remains pending. Specimen microscope, periscope, magnifier, sound toys, portable telescope, radio, mechanical bird, fortune dispenser, train controller, filters and wearable hat need individual reconciliation and implementation. |
+| 245 ambient events; 75 dialogue encounters | Not complete. Existing patrols, five duck discoveries, selected guest reactions and keeper routines are not substitutes for the full catalogs. Individual entries remain in ENCOUNTER_REGISTER.md; contextual/time/weather/inventory triggers and cooldown validation remain open. |
+| Living NPC world; staff all counters; borrowed animals; food/eating; journal; seating orientation | Staffed service counters, roving quest guests, animal return limits, visible eating, temporary smiles, witnessed comments, physical journal and corrected bench orientation exist in part. Full behavior, animation, dialogue follow-ups and visual acceptance remain open. |
+| Observatory | Existing physical telescope, nine camera stations, projected acquisition/static effect, simulated eyepiece and saved observations. True ephemerides, additional observatory staff/presentations, additional source verification, browser playback and the complete short accessible return-route acceptance remain open. |
+| Downloadable souvenirs and scrapbook | Admission ticket and 3.12.0 visit scrapbook are downloadable; scrapbook includes saved memories and up to six photos and can be printed to PDF. Adoption, guide, stars, postcards, penny album and photographs have partial exports. Receipts, attraction tickets, memberships, event programs, botanical guide, awards, certificates, letters, seasonal cards and park passport remain missing or superficial. |
+| Weather and nighttime environment | Time-based sky, fog and lighting plus one timed rain shower, animated rain, overcast fog, rain cues and a post-shower Wildlands rainbow. Multiple weather types, repeatable/dynamic forecasting, rain shelter effects, wet surfaces, broader nighttime lighting and actual browser acceptance remain outstanding. |
+| Audio and education | Original jazz and jukebox synthesis plus existing environmental cues. Actual browser audio, narrated talks, complete attraction and species-specific audio, full licensed/authorized livestream source verification, documentary playback and complete conservation/natural history content remain outstanding. |
+| Geography, map, paths and mesh polish | Parking forecourt, Starlight Walk, Willow Lake, benches, signs and several approach checks exist. Full circular redesign, aquarium gap-by-gap closure, district architecture, comprehensive collision/mesh audit, interaction accessibility and real rendered navigation acceptance remain outstanding. |
+| Save/progression; controls; complete park visit | Existing local save, quests, photo gallery, journal, park clock, access controls, arrival, evening exploration and observatory exist in part. Full persistence audit, end-to-end visit test and downloadable scrapbook finish remain outstanding. |
+| Multiplayer/co-op/networking | 3.13.0 starts the owner-authorized Phase XIV foundation: private two-person rooms using PeerJS Cloud signaling and peer-to-peer WebRTC data, with live player positions and text chat. Independent local saves remain isolated. Two-client gameplay, reconnects, connection reliability, shared activities/progression, gifting and accessibility are not yet verified or complete. |
+
+
+## Ratlaw 3.11.1 — Hidden Rooms (first sprint pass)
+
+- Added five walk-in, collision-enclosed rooms placed by existing route and obstruction checks: a retired visitor carriage, rescued-seedling glasshouse, photographer’s darkroom, sanctuary archives and camera room. The entry is left physically open, and the door is modeled swung clear of the approach. Each room has themed interior geometry, a physical E interaction, stable discovery ID, journal record and one-time $5 sanctuary-credit reward. The camera room labels its internal displays fictional and opens configured public feeds only through existing feed handling.
+- Kept the five separate personalized bench letters and five rubber-duck finds. Room discoveries share the persisted discovery journal; a new journal page lists the latest hidden finds, and rubber-duck progress now counts only duck sightings.
+- Validation: embedded ES module syntax and `git diff --check` pass. No new assets or dependencies. Real startup, room-by-room routing/collision, screen layout, stream playback and visual quality remain unverified because the browser runtime is unavailable in this workspace. This is an initial secret-room foundation, not completion of the extensive room catalog or full game.
+
+
+## Ratlaw 3.12.0 — Visit Keepsakes, Gardens & Weather (second sprint pass)
+
+- The journal now offers a downloadable, print-ready HTML visit scrapbook. It gathers the visitor name, park-time/progression summary, recent discoveries, completed guest requests, attended presentations, recent wishes and up to six locally saved photos. User-provided text is HTML-escaped; photo embeds are restricted to stored base64 JPEG/PNG data. The file is self-contained and can be printed to PDF. Native paginated PDF remains future work.
+- Petals & Lanterns and the Curiosity Shop now open a bouquet maker: four flower palettes, three wrapper colors and three stem counts. A completed $8 purchase equips and saves a modeled bouquet; reload retains the design.
+- A short one-time shower now runs in the Wildlands during the route’s late-morning progression window. It uses 320 camera-relative animated rain streaks, overcast fog and existing synthesized water cues; the following route window shows a six-band rainbow. The first sighting is saved in journey events. This is one scripted cycle, not a general weather simulator.
+- A hidden room enters the map/search list only after discovery; a saved discovery is included on map load without revealing it early.
+- Validation: embedded ES module syntax, `git diff --check`, focused mocked checks for weather state/visibility/saved first sighting, bouquet customization/purchase/equip/save, and scrapbook output/escaping/content all pass. Browser rendering, pointer interaction, actual download/print, saved reload, photo persistence and audio playback remain unverified. Multiplayer/co-op remain out of scope.
+
+
+## Ratlaw 3.13.0 — Shared Visits, Real Camera Room, Better Secrets & Economy (2026-12-11)
+
+- Added `CURRENT_OWNER_PRIORITIES.md` as the durable handoff for the owner’s latest date-night direction and specific corrections about secret design/rewards, photo economy, quest variety, real camera-room streams, and active multiplayer. It also itemizes how each existing game system must be audited and adapted for two-player play. This supplements, and does not replace, the full `GAME_DESIGN.md` specification and feature registers.
+
+- Multiplayer is active again under the existing Phase XIV design. Added a two-person private room flow: host creates a PeerJS Cloud room code; guest joins with that code; clients exchange player position, facing, district and display name over peer-to-peer data connections; each sees the other as a named 3D visitor and can text chat. PeerJS is loaded only when multiplayer is opened, preserving the offline single-player path. Local saves, credits, inventory and quest state are not shared. No credentials or paid service were added. Two separate real clients and end-to-end network behavior have not been tested; this is a multiplayer foundation, not completion of cooperative play.
+- The camera room now mounts four configured wildlife livestreams as physical screen surfaces while the player is inside. Each screen uses the current configured public provider embed and is unloaded on exit. Its direct feed list remains available in the room interaction. Stream availability, embed permission, audio and visual placement have not been confirmed in a real browser.
+- Secret-room exteriors now stay invisible until a visitor gets within eight meters of the hidden entrance; they are omitted from map landmarks until discovered, then become journaled and searchable. Each room and letter grants a one-time collectible; the rubber-duck easter eggs grant a collection pin. First room find grants only $1 park credit, keeping secrets valuable through unique keepsakes rather than repeatable cash.
+- Wildlife-photo discovery claims now pay $1–$3 each and other subjects $2. Collection challenge rewards have been reduced from $150–$1,000 to $12–$30. These changes limit future photo income; existing saved park balances are not retroactively reduced.
+- Added three different social-quest objectives: sit and pause in the aviary, find a hidden detail in the cave district, and leave a fountain wish at the observatory. Kept the existing photo, reading, stamp, quiz, escort and astronomy objectives. Quest variety now has multiple activity types, while the much larger 245 ambient and 75 dialogue encounter catalogs still need item-by-item implementation.
+- Owner product direction recorded in `GAME_DESIGN.md`: the zoo remains the central anchor as Ratlaw grows into a broad date-night destination, with planned go-karts, more live music and additional attractions.
+- Checks: `git diff --check` and embedded-module syntax are the local code checks for this pass. Browser visual/audio acceptance, room pathing, source playback, two-device multiplayer, reconnection, and persistent-save behavior remain unverified.
+
+### Next priorities
+
+1. Test the multiplayer room on two separate clients; improve join/leave/reconnect handling and player appearance before adding shared activities, gifting, rides, dining and cooperative quests.
+2. Verify all four in-room feeds and the screen orientation in-browser; audit which configured sources actually embed.
+3. Remap secret-room entrances so their visual clues, routes and one-time keepsakes feel like real discoveries.
+4. Continue the date-night destination build with the underwater tunnel, butterfly conservatory, functional dining, go-karts and expanded live music, while maintaining animal exhibits as the park’s anchor.
+5. Implement and reconcile the individual encounter library rather than counting catalog rows as working interactions.
+
+
+## Living-world and date-night owner expansion — December 10, 2026 (owner local date)
+
+Authority: [LIVING_WORLD_EXPANSION.md](LIVING_WORLD_EXPANSION.md) sections A and B; also read the latest master design and owner priorities. New requirements are open pending code audit. Existing overlapping tracker entries retain their own status.
+
+| ID | Requirement | Status | Acceptance / remaining work |
+|---|---|---|---|
+| LW-01 | Universal player/NPC item parity | Not started (full parity audit) | Inventory all current items, implement shared registry and appropriate NPC equip/use versions, validate every new item; existing partial NPC props do not prove parity. |
+| LW-02 | Procedural everyday NPC wardrobe and life | Partially implemented | Existing generic guests/routines are a foundation; full compatible wardrobe coverage, diverse procedural combinations, actual item use, activities, group behavior and multiplayer consistency pending. |
+| LW-03 | Authored signature outfits and special identities | Partially implemented | Existing named cast and staff are a foundation; audit every quest/story/rare/hidden NPC, lock intended outfits/props and implement distinct behavior. |
+| LW-04 | Ordinary and absurd encounter expansion | Not started (new owner examples) | Register Abraham Lincoln, Goldfish King and greaser archetype; implement distinct encounters, schedule/trigger, secret discovery and non-farmable rewards. Existing encounter catalog remains open. |
+| LW-05 | Large functional long-distance date destination | Partially implemented | Existing zoo and rides remain; broaden playable attractions, performances, social activities and mini-games, with real solo/co-op and NPC use; test real browser and two actual clients. |
+
+Proposed backlog D01–D07, A01–A12, C01–C14, P01–P12 and R01–R06 is preserved in LIVING_WORLD_EXPANSION.md, separately from owner-approved requirements. Individually review and promote candidates to implementation rows as authorized; reconcile duplicates with current tracker. Documentation only; no gameplay release or new acceptance claimed.
+
+## Jewish seasonal policy and Nightglass mystery — December 10, 2026 (owner local date)
+
+Authority: [NIGHTGLASS_AND_SEASONAL_REGISTER.md](NIGHTGLASS_AND_SEASONAL_REGISTER.md). New rows supplement existing requirements, not a new build.
+
+| ID | Requirement | Status | Remaining acceptance |
+|---|---|---|---|
+| SC-01 | Exclusively Jewish holiday-themed seasonal content | Partially implemented | Existing Hanukkah event untested in real browser; audit non-Jewish seasonal content, Hebrew-calendar/sunset accuracy, proposed Jewish festival mechanics and neutral weather distinction. |
+| SC-02 | Genuinely hidden Easter eggs and layered secrets | Partially implemented | Existing secret concepts/props are foundation; audit map spoiler leakage, implement varied concealed discoveries and meaningful one-time rewards, verify persistence and solo/co-op. |
+| SC-03 | Optional dark fictional institutional conspiracy | Not started (new directive) | Design coherent clue chain, scattered fictional anomalies, hidden research spaces, original lore, fair discovery and nonintrusive opt-in progression. |
+| SC-04 | Two original detectives and playable alien investigation | Not started (questline) | Reuse existing flashlight and camera; implement detective assets, investigations, evidence tools, NPC parity, solo solution, co-op roles, accessibility and actual two-client tests. |
+
+Candidate IDs J01–J10, NG-C01–02, NG-01–09, NG-T01–09 and SE-01–31 are documented in the linked register, not individually approved or playable. Reconcile overlapping existing entries; maintain item-level status as approved and built.
+
+## Ratlaw 3.13.1 working pass — cooperative avatar presence (2026-12-11)
+
+- Remote player packets now include skin tone, hair color/style, shirt, trousers, selected visible accessory slots and pose. A separate player-style model renders those choices, and position/heading are eased between packets. Held-item meshes are not yet transmitted.
+- Guest join now has a 12-second timeout; full-room and disconnect states identify the two-visitor limit and give a manual rejoin path. Local save ownership remains independent.
+- This is an un-published working pass. `DEVELOPMENT_TRACKER.md` multiplayer rows R93–R115 now report the actual partial/absent systems instead of the stale “postponed” status. The existing character customization choices are a baseline; broader customization is still open.
+- Validation: embedded-module syntax, `git diff --check`, and focused mocked checks for outgoing appearance payload, sanitized incoming style, and eased position/heading passed. An actual browser run was attempted, but the provided Chromium launcher points to a missing `/usr/lib/chromium/chromium`; no two-client browser or real network acceptance was performed. Remote visual quality, connection service availability, room recovery and all prior 3.13.0 acceptance limits remain open.
+
+### Next priorities
+
+1. Verify this pass with two actual clients: join, independent movement and appearance, disconnect, manual rejoin, leave, and save isolation.
+2. Adapt existing interactions into explicit personal, shared or cooperative rules, starting with encounter/dialogue ownership and co-presence at scheduled presentations.
+3. Add synchronized held-item appearance, group photography and participant-aware attraction boarding without sharing personal balances or saves.
+4. Verify the four Camera Room feeds and orientation in a real browser.
+5. Continue making secrets genuinely hidden and rewarding; audit photo payout exploit paths and item-level varied quest objectives.
+6. Continue the zoo-preserving date-night expansion with underwater viewing, dining, go-karts and more live music.
+
+
+## Ratlaw 3.13.2 — expandable map projection groundwork (2026-12-11)
+
+- Map projection bounds now derive from district dimensions and the current exhibit, museum, amenity and landmark coordinates, with padding for the entrance and Starlight Walk. The rendered visitor map grows vertically for north/south expansion and compresses its horizontal scale when the park widens beyond the original frame. The physical brochure map and PDF use the same drawing function.
+- Detailed-map clicks now invert the exact projection used to draw the current canvas; adding geography no longer leaves click-to-destination hard-coded to 1000×1930 and fixed origin/scales. Existing map icons, hidden-secret filtering, destinations and navigation state are retained.
+- Owner clarified the target: a huge but connected park with a legible overall zoo journey, frequent branches, loops, cross-links, multiple section entrances/exits and real upper/lower circulation, designed so future attractions can be woven into the network. This pass records that as first priority and is projection groundwork only; it does not redesign physical paths, add vertical routes or assert full map alignment.
+- Validation: embedded-module syntax and `git diff --check` pass; mocked north/south and wide expansion bounds plus projection/inverse round-trip pass. Visual appearance, canvas-click interaction, PDF/physical map, route graph and upper/lower navigation remain unverified in a real browser.
+
+### Next priorities
+
+1. Redesign the actual park route graph for branches, loops, cross-links and multiple entrances/exits while preserving every exhibit and the clear overall zoo journey.
+2. Design connected ground, elevated and below-ground routes, including accessible level changes, and give the visitor map clear layer/transition notation.
+3. Place future date-night attractions into the connected district plan rather than extending a single corridor; keep the animal sanctuary as the anchor.
+4. Verify map alignment, click projection and navigation with the complete layout in a real browser; test two clients after multiplayer access is available.
+5. Continue all open acceptance work: two-client co-op, camera-room feeds, secret rewards, photo anti-farming, varied quests, NPC life and preservation audits.
+
+
+## Ratlaw 3.13.3 — Cross-district routes and hidden-letter repair (2026-12-11)
+
+- Kept the continuous central visitor route and added paired east/west gates through the existing district end walls, plus sloped paths joining side promenades across all four district seams. The last seam connects into the observatory’s side entries. These eight alternate links let a visitor move between adjacent districts without returning to the central gate every time. Gap validation now follows the interpolated side path so the new routes are walkable.
+- Visitor-map artwork shows the new cross-links and marks existing elevation changes as ground level, lower gallery, lower caverns or hilltop, with rise/descent markers on changing-grade links. Existing secret filtering and attraction markers remain. This is the first route-network pass, not the completed multi-level park redesign: internal route loops, new district insertion, accessible grade alternatives and separately navigable upper/lower floors remain open.
+- Fixed hidden-letter targeting: letters are child meshes attached to benches, so their local position was being used for world-distance checks. The interaction object now resolves its world position for both proximity and aim checks. Placement prefers empty benches but still creates a letter if all seats in a district are occupied. Optional letter setup is isolated so an error is logged without preventing the sanctuary from starting. Reading rewards remain one-time.
+- Validation: embedded-module syntax and `git diff --check` pass. Focused mocks pass for eight cross-links, both side lanes, central and closed-gap walkability, five-letter placement in all districts, and letter world-coordinate/district lookup. Real game startup, rendered gates/ramps, browser map accuracy, actual letter interaction/read/save, Mac/Windows direct-file loading, and two-client play remain unverified; Chromium points to a missing system binary in this environment. The exact startup error has been requested.
+
+### Next priorities
+
+1. Verify the startup and hidden-letter fixes in a real browser; confirm prompts, reading, per-letter one-time rewards and save reload.
+2. Continue the park redesign with denser internal branches/loops and useful cross-links, keeping all existing habitats and the central arrival-to-observatory journey.
+3. Design real upper/lower route layers and accessible transitions; the current height values are existing district terrain changes, not separate navigable floors.
+4. Keep the expansion-ready map aligned to world routes and fit planned go-karts, more live music and future attractions into its connected graph.
+5. Continue two-client co-op verification and the remaining stream, secret, photo, quest, NPC and preservation acceptance work.
+
+## Ratlaw 3.13.4 — Hidden-letter startup scope fix (2026-12-11)
+
+- Fixed the owner-reported `Uncaught ReferenceError: buildHiddenLettersSafe is not defined`. A missing closing brace left the hidden-letter helpers nested inside `buildLivingWorld` even though startup calls them at module scope. The function now closes after district population; hidden-letter and secret-room builders are module-visible.
+- Retained the 3.13.3 world-coordinate interaction repair, all five district placements, setup-error containment, and first-read-only discovery reward.
+- Validation: embedded-module syntax, `git diff --check`, and a focused scope check for `buildHiddenLettersSafe` and `buildSecretRooms` pass. Live gameplay remains unverified: the cloud browser reports its WebGL renderer disabled by sandbox policy. Letter prompts/read/save, Mac/Windows gameplay and two-client testing remain open.
+
+### Next priorities
+
+1. Test the live site in a WebGL-enabled browser and verify hidden-letter prompts, reading, reward and reload persistence.
+2. Continue the expansion-ready park route redesign, then acceptance-test the new routes and map.
+3. Continue Mac/Windows and two-client acceptance; verify live Camera Room feeds and remaining co-op systems.
+4. Continue open secret, photo-income, varied-quest, NPC-life and preservation requirements.
+
+
+## Ratlaw 3.13.5 — Fireworks lights scope repair (2026-12-11)
+
+- Fixed the owner-reported `lights is not defined` error. The Hanukkah-only `lights` variable was block-scoped, but the separate fireworks event also used it as an object shorthand property. Removed that unrelated property; fireworks continue to use their own `sparks` collection and animation, while Hanukkah retains its own lights.
+- Validation: embedded-module syntax, `git diff --check`, and focused source assertions for the Hanukkah-only `lights` binding and independent fireworks spark data pass. Live startup, seasonal event rendering, Mac/Windows gameplay and two-client play remain unverified because the available browser disables WebGL.
+
+### Next priorities
+
+1. Verify live startup and the fireworks/Hanukkah events in a WebGL-enabled browser.
+2. Keep hidden-letter prompt/read/save acceptance open until tested in play.
+3. Continue the connected, expandable map redesign and cross-platform/two-client acceptance.
+4. Continue Camera Room feed, secret, photo-income, quest, NPC-life and preservation requirements.
+
+
+## NPC social simulation owner expansion — December 10, 2026 (owner local date)
+
+Authority: [NPC_SOCIAL_SIMULATION.md](NPC_SOCIAL_SIMULATION.md). Existing sections 62, 63 and 69 remain in force; reconcile overlaps rather than claiming implementation from player-NPC dialogue.
+
+| ID | Requirement | Status | Remaining acceptance |
+|---|---|---|---|
+| NS-01 | Autonomous NPC-to-NPC conversation | Not started (new requirement; code audit pending) | Both initiator directions and generic/generic, generic/authored, authored/authored pairings; contextual conversation, visible reactions, safe exits, resume routines, real browser/two-client tests. |
+| NS-02 | Integrated NPC attributes, items, outfits and interests | Partially implemented | Existing personality styles and props are foundations only; structured seeded/authored profiles, full item parity, context-based choice, meaningful effects of traits/outfits/inventory and dynamic state pending. |
+| NS-03 | Living independent social behavior | Partially implemented | Existing visitor routines and player affinity foundation; NPC relationship graph, conversations leading to activities, information propagation, bounded memory, accessible overhearing, performance and shared-room consistency pending. |
+
+Detailed proposed designs and example numeric stats are in the linked register. Documentation only; no new build, runtime testing or acceptance claimed.
+| R124 | Entrance Bulletin Board Change Log | Implemented but untested | 3.14.0 added a physical readable board and interaction panel at the park entrance with current and recent version notes. Future releases must add their change notes. Browser visibility and interaction remain unverified. |
+
+| R125 | Repeating Day and Week Calendar | Partially implemented | 3.15.0 working pass: a 24-hour park day lasts 60 real minutes, starts Monday at 8:00 AM for new saves, advances independently of travel, saves/migrates on the existing local record, and repeats a seven-day week. Host broadcasts weekday and time to a co-op guest. Browser save migration, long-run drift, reconnect and actual two-client agreement remain unverified. |
+| R126 | Rotating Weekly Events | Partially implemented | 3.15.0 configures the existing Lantern Trio stage for Saturday 8 PM jazz and Sunday 10 AM original gospel-style instrumental brunch, plus recurring daily/weekly event state and schedule-board rows. Full weekly programming, rotating rides/staff/animals and real-client event sync remain open. |
+| R127 | Hotel Rest and Time Advance | Partially implemented | 3.15.0 adds a procedural Lantern Inn exterior, front-desk interaction, one/two/four-hour rest and sleep-to-7-AM choices; solo rest preserves saved personal inventory and progress. Building placement/accessibility, rendered interior, room encounters, hotel NPCs, and actual browser interaction remain unverified. |
+| R128 | Shared Clock and Scheduled Presentation State | Partially implemented | Host snapshot now includes calendar weekday/day and updates at the existing 700 ms world-state interval; guest follows host time/event state. No two-client test; weather, NPC routines, attractions, rides, quests and transactions are still not comprehensively synchronized. |
+| R129 | Recurring NPC Daily and Weekly Lives | Not started | Owner requires regular recurring characters to follow physical daily/weekly schedules, visibly travel, work, perform, eat, rest, sleep and use attractions/vehicles. One rotating band schedule is not acceptance for general NPC lives. |
+| R130 | Hotel Rooms and Encounter Catalog | Not started | Owner requires a substantial hotel with meaningful, distinct room encounters and rest integrated with the recurring calendar. Current inn is only a procedural exterior/front-desk time-skip slice; planned room count/content and room-specific events remain open. |
+
+| R131 | Calendar Initialization Before Startup Builders | Implemented; static-checked | 3.15.1 moves `parkWeekdays` above startup construction; `buildScheduledExperiences()` draws weekly schedule signs before the later calendar helper definitions. Source-order assertion and embedded module syntax pass. Actual WebGL startup remains unverified in the cloud browser. |
+| R132 | Deterministic leisure adapter for an existing visitor | Partially implemented (3.15.26) | One pre-existing Wildlands visitor uses its stable NPC ID, the shared deterministic planner and one-hour planning windows to choose among registered local wildlife-viewing and refreshment targets. Latent bowling, mini-golf and garden-rest weights remain in a generic profile but do not become phantom activities. Existing route/movement and camera/drink prop routines execute the selected local choice. 3.15.28 adds a narrow host-authoritative state/pose sync for this actor; other NPC routines remain unchanged. Full schedules, saved profiles, cross-district travel and WebGL/two-client acceptance remain open. |
+| R133 | Capacity-aware activity reservations and travel buffers | Partially implemented (3.15.27) | The 3.15.26 visitor routine now reserves a venue before travel using route-distance/speed estimates in shared game-clock minutes, a two-minute arrival buffer, registered capacity and opening-window checks at the planned start. Flexible slots search up to 20 game minutes in 5-minute increments; arrive/start/complete/release/expire states and revisioned snapshots are tested. 3.15.28 transports active snapshots through the host world channel for this visitor. Crowd-wide reservations, closures during travel, save persistence, real gameplay and two-client acceptance remain open. |
+| R134 | Host-authoritative existing NPC activity sync | Partially implemented (3.15.28) | Host broadcasts a validated revisioned snapshot of one profile visitor’s district, pose, activity target, reservation and lifecycle; guests apply snapshots and smoothly follow host position while their local planner is paused. Other NPCs remain locally simulated; actor dialogue authority, full schedule, cross-district behavior, reconnect/save lifecycle and real two-client acceptance remain open. |
+| R135 | Context-responsive dialogue for every NPC | Partially implemented (3.15.39, continuing) | Permanent owner requirement LW-07/NS-04. A reusable deterministic context resolver now adapts the three ordinary conversation lines of one profile-enabled Wildlands visitor using activity/state, daypart, region and personality, retaining each original line as fallback. One repeated-snacking ambient remark now uses 16 authored personality/daypart variants filtered by observation state and current region/setting. Ambient speech beyond this case, encounter/social replies, NPC-to-NPC, scheduled and phone dialogue are not comprehensively integrated. Quest dialogue has contextual introductions, progress check-ins and reminders while preserving objective instructions and choices, but that is not complete quest dialogue coverage. The five scheduled keeper presentations now add context-matched framing based on keeper identity/role/personality, event state, daypart and region/setting; original animal facts remain unchanged. The five ambassador encounters now also contextualize keeper hold offers and hand-back requests by speaker, encounter phase, daypart and place, preserving safe original-line fallback and all outcomes. Ratlaw 3.15.38 now frames unmatched lines throughout the ordinary conversation panel across the existing NPC roster, including greetings, local advice, social responses and quest speech, using daypart, current registered region/setting, activity state and stable personality while preserving original text. Character-specific authored candidates still take precedence. NPC personality is cached at construction and region resolution queries the shared graph for future registered regions. The remaining NPC utterance channels are not comprehensively integrated; relationship/memory/event/weather and knowledge eligibility coverage, contradiction/spoiler checks and real acceptance remain open. Ratlaw 3.15.39 adds a bounded activity-description helper for work task/venue/role states and safe generic travel, replacing an undefined `venue` reference reachable through ordinary talk; the new helper passes dedicated cases within the 21-suite repository run recorded below. Browser and co-op acceptance remain open. Continue B3 context coverage, then D/E district packages. |
+| R136 | Living NPC population in every developed district | Partially implemented (3.15.37 population/spawn foundation; owner-browser startup check pending) | Permanent owner requirement LW-06/NS-05. `npc-population.js` registers every existing park-built NPC by stable identity, kind, role capabilities, authored home region, connected-public mobility, era access and optional weekly availability. Future public graph regions can query compatible earlier actors by role; secret destinations are excluded unless explicitly authorized, and existing instances can be excluded. `npc-presence.js` adds validated bounded spawn anchors, schedule/role/access-aware reserve/arrive/release lifecycle, one active presence per actor, atomic logical transfer, and revisioned snapshots that reject duplicate actors, over-capacity anchors, unauthorized regions or stale updates without partial application. Existing NPC construction now records each actor at its original home spawn position through this lifecycle. The owner’s 3.15.35 browser screenshot exposed the legacy Wildlands graph starting at z=0 while entrance attendants/guests spawn as far forward as z=-41; 3.15.37 extends the Wildlands graph-only interval to z=-48 through z=208 to cover the reported arrival and ride-attendant anchors, with exact coordinate tests; physical layout and original visible placements remain unchanged. Real owner-browser startup is not confirmed. The transfer is only logical: there is no cross-district mesh/path movement, saved position/schedule, crowd-density selection, actor sync in the multiplayer channel, new district or district population coverage yet. Browser and two-client acceptance remain open; continue reusable B3 work before D/E population packages, without a fixed quota. |
+
+## Owner-approved large-scale secrets expansion
+
+See [SECRET_CATALOG.md](SECRET_CATALOG.md) (RS-001–300) and [DISCOVERY_SYSTEM.md](DISCOVERY_SYSTEM.md). Preserve all existing requirements, HD candidate detail and SC/NG/SE entries. Owner has approved the broad framework and hundreds-of-secrets direction; detailed content designs remain proposals. Existing letter blocker is still active.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| RS-SYS-01 | Extensible discovery registry and authoring workflow | Not started (full framework) | Reusable typed definitions, stable IDs, validated world anchors, common interaction/reveal/ledger, safe optional failure, debug and regression tooling; migrate incrementally preserving saves. |
+| RS-SYS-02 | Hundreds of distinct functional secrets | Not started (new catalog) | RS-001–300 are individually enumerated planned concepts, not shipped content; reconcile overlaps with previous catalogs; implement in batches and record actual acceptance per ID. |
+| RS-SYS-03 | Continuous secret expansion without a fixed ceiling | Not started (formal workflow) | Add permanent IDs starting RS-301, validate data and links, preserve historical records, avoid repetitive filler, add secrets with new content; no player-facing total. |
+| RS-SYS-04 | Solo/co-op and discovery regression acceptance | Not started (full suite) | Verify actual browser paths, triggers, prompts, rewards, save/reload, two clients, reconnect, secrecy and old feature preservation. |
+
+Do not remove completed entries; update status and evidence in catalog or linked item-level status ledger. No code or runtime acceptance in this documentation pass.
+
+## Owner-approved continuous day/night, weekly calendar and hotel expansion
+
+Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Original sections 27–30, R51 and related event/weather/multiplayer rows remain historical and track existing code; the geographic time dependency and permanent finale are superseded, not deleted. All existing events and gameplay preserved. Source inspection only; no new implementation.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| TC-01 | Continuous repeating day/night and weekday/week | Partially implemented (3.15.0–3.15.1 slice) | Replace geographic clock dependency, preserve route progress, approximately 60 real minutes/day, absolute clock save/migration, rollover, lighting and HUD. |
+| TC-02 | Time-specific events, characters, encounters, quests, secrets | Partially implemented (old time predicates only) | Recurring predicates, day/night/weekday windows, fair reavailability, no permanent misses, hidden disclosure. |
+| TC-03 | Rotating weekly stages, performers, staff, rides and operations | Partially implemented (existing one-time shows and staff routines) | Recurrence/occurrence IDs, venues/actors, weekly schedules, physical signs and calendar, opening/closing and replay fallback; preserve current shows. |
+| TC-04 | Physical hotel and intentional rest/time advance | Partially implemented (3.15.0 slice) | Physical accessible lobby/rooms, rest targets and preview, safe transition, consent for co-op, no farming or save loss. |
+| TC-05 | Migrate existing time-dependent systems | Partially implemented (3.15.0 slice) | Retain lighting, weather/rainbow, keeper/diver/jazz/encore/animation, fountain/fireworks/Hanukkah, rides, quest/attendance/journal timestamps and legacy save progress. |
+| TC-06 | Extensible calendar and shared time acceptance | Partially implemented (3.15.0 slice) | Shared room clock, weather, occurrences, closure and actor states, two-client skip/pause/reconnect, solo fallback, future data-driven schedules and regression suite. |
+
+Exact sample schedules, phase boundaries, hotel name/rooms and new acts remain creative proposals. Test actual browser and two real clients; no feature completion inferred from tables.
+
+## Deep living-calendar and hotel expansion
+
+Authority: [GRAND_HOTEL_AND_LIVING_CALENDAR.md](GRAND_HOTEL_AND_LIVING_CALENDAR.md). All previous TC/LW/NS/SC/RS requirements remain; preserve existing exhibit presentation and hotel time advance requirements. New detailed concepts are planned, not implemented.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| LV-01 | Distinctive physical hotel rooms and encounters | Not started | Proposed 50 individual HT-R rooms, 20 HT-S services/encounters; unique gameplay, safe visits, guest privacy, NPC use, rest, solo/co-op. |
+| LV-02 | Diverse wildlife presentations by exhibit | Partially implemented | Existing keeper talks, diver and ambassadors retained; 136 proposed formats across W-001–068 include current retained formats; research, implement, verify each and rotate. |
+| LV-03 | Massive daily/weekly operations and entertainment | Partially implemented | Preserve existing stage/acts/routines; add 12 venue programs, 28 weekly slots, 32 rotating encounters, staff shifts and real time-specific actions. |
+| LV-04 | Ongoing data-driven content depth | Not started (formal workflow) | Unique room/exhibit/venue records, conflict/placement validation, extend indefinitely, maintain IDs and per-entry status. |
+| LV-05 | Real browser and co-op living-calendar acceptance | Not started (full suite) | Clock/skip, schedules, occupancy/privacy, event/quest access, animal education/stream integrity, performance and two clients. |
+
+Individual entries remain planned unless existing separate implementation evidence says otherwise. No new gameplay in this documentation update.
+
+## Persistent NPC lives and arrival/departure expansion
+
+Authority: [NPC_PERSISTENT_LIVES.md](NPC_PERSISTENT_LIVES.md). Existing routines are foundations only; no new gameplay in this documentation update.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| PL-01 | Every regular NPC has valid daily/weekly schedule | Partially implemented | Audit all actors and classify, assign residence/arrival, schedule, persistent identity and commitments. |
+| PL-02 | Actual full-day activities outside jobs | Partially implemented | Existing patrols and performance exit retained; hotel sleep, meals, rides, naps, clothing and return to show through real actions. |
+| PL-03 | Rare Easter egg character exception | Not started (formal classification) | Trigger, encounter, departure, cooldown and return; no full routine or public spoilers for genuinely rare event-only characters. |
+| PL-04 | Day/night/weekend/weekday/24-7 and multi-day presence | Not started (full model) | Recurring windows, private rest, arrival/departure, identity continuity and quest alternatives. |
+| PL-05 | Physical parking-lot arrivals and car departures | Not started (NPC lifecycle) | Reuse current parking/arrival foundation, vehicles, boarding, routes, traffic, off-map state and return. |
+| PL-06 | Rare surreal departures and return | Not started | Owner examples helicopter pickup and cartoon pit fall/return; safe authored sequences, stable identity and controlled recurrence. |
+| PL-07 | Shared schedule, social/quest, save and co-op acceptance | Not started (full suite) | Validate all actors, real browser and two clients, clock skips/reconnect, preserve existing features and rewards. |
+
+## Resort transport, map and quest expansion
+
+Authority: [RESORT_TRANSPORT_AND_QUESTS.md](RESORT_TRANSPORT_AND_QUESTS.md). Existing requirements remain; preserve prior IDs and implemented content. Catalog entries are proposals, no new runtime acceptance.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| RX-01 | Own-car departure cinematic and end active visit | Not started | Existing arrival/parking foundation; intentional save, board, drive away, title, reentry, co-op independent exit. |
+| RX-02 | Player-controlled and scheduled passenger transportation | Partially implemented | Existing ride/boat foundation; actual tram and route/stop/vehicle registry, NPC usage, safe boarding and synchronized trips. TR-01–25 proposed. |
+| RX-03 | Large diverse extensible quest catalog | Partially implemented | Preserve existing requests; reusable objective graph, QX-001–100 proposed, varied actual objectives, recurring availability, persistence, solo/co-op. |
+| RX-04 | Expanding connected layered resort geography | Partially implemented | Existing district links/return trail; 25 GX concepts including existing anchors, graph/portals/vertical routes, expansion sockets, meaningful populated content. |
+| RX-05 | Cross-system integration and acceptance | Not started (full suite) | Shared calendar, item/NPC parity, vehicles, discovery, save compatibility, actual browser and two-client testing. |
+| RX-06 | Merge-safe requirements and historical preservation | Partially implemented | Existing backups/commits and restored sections; verify stable IDs/headings and linked registers before every release; merge latest remote, no silent backlog deletions. |
+
+## Megaregions, companion animals, expeditions and era-layer expansion
+
+Authority: [MEGAREGIONS_AND_COMPANIONS.md](MEGAREGIONS_AND_COMPANIONS.md), [EXPEDITION_PROGRAM.md](EXPEDITION_PROGRAM.md), [TIME_MACHINE_AND_ERA_LAYERS.md](TIME_MACHINE_AND_ERA_LAYERS.md). Retain all existing features, catalogs and latest game status; 3.15.0–3.15.1 is a limited calendar slice, not full hotel/NPC acceptance.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| MW-01 | Giant central lake | Partially implemented (Willow Lake only) | Expand shoreline/islands and water activities, preserve swan boats. |
+| MW-02 | Ocean coast and beach | Not started | Ocean activities, coastal settlement and transport. |
+| MW-03 | Actual persistent animal companions | Not started | Regional and zoo-inspired companions, ownership, care, follow, housing, NPC parity, preserve symbolic adoption. |
+| MW-04 | Hidden underground city | Not started | Original fictional 1950s-belief civilization with schedules, stories and hidden entry. |
+| MW-05 | Functional skytower | Not started | Multi-level accessible landmark, lifts, activities. |
+| MW-06 | Functional airport | Not started | Passenger flights, schedules, civilian virtual flight gameplay. |
+| MW-07 | Ratlaw HQ | Not started | Offices, public operations, employee routines, archives, optional mystery. |
+| MW-08 | Continuing megaregions | Not started (full expansion) | Modular regions, travel, quests, pets, calendars, secrets. |
+| MW-09 | Controllable research submarine | Not started | Physical vessel, multi-station simulated controls, underwater missions, NPC crew and meaningful two-player roles. |
+| EP-SYS-01 | Reusable expedition architecture | Proposed / not started | Station, role, vehicle, world and mission registries; EP-001–042 concepts. |
+| EP-SYS-02 | Multi-objective expeditions | Proposed / not started | Free exploration, varied missions, safe recovery, crew, nonfarmable progression. |
+| EP-SYS-03 | Shared expedition simulation | Proposed / not started | Solo NPC crew, co-op role ownership, persistence and reconnect. |
+| TM-01 | Rare physical time machine | Not started | Discoverable gate, fair recurrence and hidden disclosure. |
+| TM-02 | Alternate era of same district | Not started | Distinct period assets, geometry, NPCs, quests, activities and return portal. |
+| TM-03 | Anachronistic character lore | Not started | Subtle links to greasers, Lincoln and other period characters; preserve identities. |
+| TM-04 | Safe era return and persistence | Not started | Return anchor, save/reload, recall, no duplicated rewards. |
+| TM-05 | Solo/co-op time travel | Not started | Consent, shared era state, independent saves and reconnect. |
+| TM-06 | Extensible region-era registry | Not started | TE-01–16 proposals, integrate calendar, travel, quests, pets and real browser/two-client acceptance. |
+
+Restore historical missing tracker material from the last intact owner-backlog commit while retaining later 3.15.1 updates. Never write tool-truncated content into the repository. Exact creative proposals are not shipped features.
+
+## Legacy map and universal feature expansion
+
+Authority: [FEATURE_EXPANSION_CONTRACT.md](FEATURE_EXPANSION_CONTRACT.md). Retain all previous requirements and progress. Source audit only; no new runtime implementation in this documentation pass.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| FX-01 | Rare time-machine destination recreates OG Version 13 map | Not started | Provisional 3.13.0 historical source, modern era manifest, recognizable original layout, safe return, saves and co-op. |
+| FX-02 | Existing systems expand with all new content | Partially implemented (existing systems only) | EXF-01–42 applicability matrix, supporting regional/era content and actual coverage; no orphaned features. |
+| FX-03 | Extensible stable IDs and legacy collection continuity | Partially implemented | Current fixed district/penny/photo/stamp/quest logic requires migration; preserve old definitions, progress and nonfarmable rewards. |
+| FX-04 | Per-expansion feature coverage ledger | Not started | Record applicable content IDs, status, N/A rationale, dependencies, actual evidence. |
+| FX-05 | Cross-system expansion integration | Partially implemented (existing foundations) | Calendar, NPC/item parity, save, real streams, ownership, accessibility, performance and two-client state. |
+| FX-06 | Expansion regression and documentation preservation | Partially implemented | Historical backups and restoration exist; enforce complete-content reads, ID comparison, actual browser and two-client acceptance. |
+
+No catalog entry proves implementation. Exact version reference and vintage items remain provisional.
+
+## Integrated phone, rooms, VR and ordered development
+
+Authority: [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md). D00–D13 is active dependency order; all earlier requirements and status evidence remain. No new runtime work in this documentation pass.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| UX-01 | Graphically integrated smartphone and unified app navigation | Not started | Shared action/router adapters for existing digital tools, held device, preserve physical tools and accessibility. |
+| UX-02 | NPC contacts, calls and texts | Not started | Persistent opt-in relationship/schedule-based fictional communication, actual invitations and quest consequences, privacy and quiet mode. |
+| UX-03 | Customizable persistent personal hotel rooms | Not started | Physical interior, occupancy, editable furniture/decor, save/ownership, shared consent, unique authored encounters retained. Existing inn exterior/rest is not completion. |
+| UX-04 | Physical display cases and collection decoration | Not started | Stable item-instance placement, functional shelves/frames/cases, retrieval and storage, actual photos, ownership and persistence. |
+| UX-05 | Designated in-game VR attraction and fictional headset | Not started | Physical venue, fictional headset equip/remove, playable nested simulated worlds using ordinary browser controls, solo/co-op, safe return and persistent rewards. Real hardware support explicitly not requested. |
+| UX-06 | Continued distinct regional photo/portrait booth expansion | Partially implemented (original booths only) | Preserve existing Penguin and Starlight Portraits, add actual local booths, frames/props/poses, partner/pet support and gallery/export across expansions. |
+| UX-07 | Multi-system integration across all expansions | Partially implemented (existing foundations) | EXF-01–42 coverage and IX-01–20 integration paths, cross-system state/ownership, actual meaningful links and testing. |
+| UX-08 | Dependency-ordered roadmap and modular vertical slices | Partially implemented (documentation only) | D00–D13 active order recorded; map each register and requirement, implement/verify interfaces and stage gates without regression. |
+
+Exact app names, decor, virtual-world themes and specific IX concepts remain proposals. Preserve all previous feature IDs, original achievements, current version and actual acceptance limitations.
+
+## Systems-first integrated district expansion and tenfold scope
+
+Authority: [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) active A–F order, [WORLD_SCALE_EXPANSION.md](WORLD_SCALE_EXPANSION.md), [CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md), [MINIGAMES_AND_DATE_NIGHTS.md](MINIGAMES_AND_DATE_NIGHTS.md). Original IDs, evidence and D00–D13 dependencies remain.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| WS-SYS-01 | Approximately tenfold long-term expansion of every category | Not started (expanded design only) | All older concepts retained; author unique new entries and track actual counts separately, no filler or exact release quota. |
+| WS-SYS-02 | Systems-first then master map and district-by-district production | Partially implemented (documentation only) | B representative systems, C master geography, D/E integrated district packages, relevant EXF/IX/MG/DN and actual tests. |
+| WS-SYS-03 | Conditional modular engine architecture | Proposed / architecture audit pending | Common runtime default; justified specialized simulation modules with adapters and shared identity, state, saves and co-op, not required separate engines. |
+| WS-SYS-04 | Expanded coherent geography | Partially implemented (existing map foundations) | 56 WS regional clusters include existing/proposed regions; connected topology, real activity and coverage gates. |
+| CE-SYS-01 | Expand every existing catalog without deleting ideas | Not started (formal growth ledger) | Preserve each ID, design meaningful new variants/entries as districts built; track all categories and distinct mechanic/content counts. |
+| CE-SYS-02 | Park-wide dynamic cross-district NPC/venue routing | Not started (full system) | Existing actor discovers newly registered venue by capabilities, plans route/reservation, performs/activity, returns, preserves save; two actual clients. |
+| CE-SYS-03 | Continuous integrated content packages | Not started (full workflow) | Apply previous and new checklists, distributed activities, cross-system links and actual acceptance. |
+| MG-SYS-01 | Shared varied minigame framework | Partially implemented (existing activities only) | 120 MG seeds, distinct mechanics, data-driven levels, NPC/solo/co-op, safe exits and nonfarmable rewards. |
+| MG-SYS-02 | Dynamic activity capability registry | Not started (formal registry) | Shared tags, routes, availability, roles, seat/equipment and NPC/player eligibility. |
+| MG-SYS-03 | Distributed date-night and minigame activities | Partially implemented (existing experiences only) | 100 DN seeds and existing dates, distributed local variants, unique regional experiences. |
+| MG-SYS-04 | Reusable game mechanics and distinct variants | Not started (full framework) | Shared mechanics, authored levels/rules, distinct counts and meaningful play. |
+| MG-SYS-05 | Integrated minigames and date memories | Not started (full integration) | Photo booths, collectible/room display, quests, contacts, calendar, companion and two-client integration. |
+
+No gameplay changed in this documentation pass. All proposed individual counts are planning targets/seed entries, not shipped features.
+
+## Visitor Welcome Center and lifelong tutorials
+
+Authority: [VISITOR_WELCOME_AND_TUTORIALS.md](VISITOR_WELCOME_AND_TUTORIALS.md). Extends R41; existing entrance guide remains partially implemented. No new runtime work.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| WC-01 | Required first-visit physical entrance Welcome Center | Partially implemented (existing entrance guide only) | Mandatory brief check-in and essential orientation before wider park access; persistent completion, returning visitors direct access, safe departure and accessible fallback. |
+| WC-02 | Hands-on introductory mechanics | Not started (full practice course) | Actual camera/portrait booth, penny press, one-time keepsake, optional quest, customization, phone and navigation. |
+| WC-03 | Distributed contextual tutorials | Partially implemented (existing guide) | Preserve R41 roles, add WC-L01–20 and future local mentors/lessons as mechanics ship. |
+| WC-04 | Skip/revisit, Help app and personal lesson persistence | Not started | Opt-in prompts, independent history, returning players, current controls and accessible fallback. |
+| WC-05 | Integrated NPC, solo/co-op and tutorial safety | Not started (full acceptance) | Scheduled mentors/substitutes, required first-visit orientation per player, optional advanced lessons, no forced partner progression, one-time rewards, privacy, real browser/two clients. |
+| WC-06 | Reusable lesson framework and dependency-ordered intake | Partially implemented (documentation only) | Stage B prototype, C/D entrance build, E/F expansion lessons; assign future ideas stable IDs and appropriate stages. |
+
+Exact layout and example lesson mechanics proposed; no new gameplay or browser acceptance claimed.
+
+
+## Stage A — 3.15.2 startup readiness implementation (partial; browser acceptance pending)
+
+- The Enter button remains disabled until the first actual 3D render returns successfully; initialization errors identify the startup phase and expose a safe reload action without deleting saves. Slow loads also offer retry; unrelated optional script resource errors do not automatically disable entry. Graphics context loss exposes the same retry path.
+- Added dependency-free `tests/startup-smoke.mjs` for module parsing and startup-controller state checks; six grouped controller checks passed with mock DOM/timers during authoring. The committed Node harness and real browser/WebGL, controls, Camera Room, old-save reload, and two-client acceptance have not yet been run. No browser acceptance is claimed.
+- Preserved the existing map, feature catalogs, save keys, admission, clock and multiplayer implementation. Updated entrance bulletin. Prior source remains recoverable from parent `8cc6b22d5cbd718a38faada63f721dee140d5673`. Stage A remains open; B1 world/action contracts follow baseline checks.
+
+## Stage B1 — 3.15.3 extensible world graph foundation (partial)
+
+- Added `world-graph.js`, a shared runtime registry for stable region, era, level, bounds, route, access, and accessibility records. It validates stable IDs and route references and can resolve an accessible route across registered regions. The five current districts are registered with additive IDs; their original numeric zone indices, geometry, content, save data, and route behavior remain unchanged. Existing west/east district ramps now carry graph link records.
+- Added `tests/world-graph-smoke.mjs`. The current five regions/eight ramps, accessible route lookup, registering a synthetic sixth region, secret-route filtering, duplicate IDs and unknown endpoints pass. `tests/startup-smoke.mjs`, embedded game-module syntax, world-graph syntax, and `git diff --check` also pass.
+- D00 browser acceptance remains open. The published canonical site loaded in the cloud browser, but the browser reports `GL_VENDOR = Disabled`, `GL_RENDERER = Disabled`, and could not create a WebGL context. The new safe startup error/retry appeared; one retry confirmed the same environment limitation. This does not verify gameplay in a WebGL-capable desktop browser. Two-client, saved-progress reload, Camera Room feeds, Mac/Windows, and live stream availability remain untested.
+- This is only the first B1 spatial-contract slice. Full D01 geography, portals/scene loading and vertical routing, D02 actions/identity/assets/ownership/versioned saves, NPC cross-district venue routing, and later A–F requirements remain open. Stage A is not marked complete and no extra district/content was added.
+
+
+## Stage B1 — 3.15.4 route accessibility metadata correction
+
+- Route definitions distinguish `accessible`, `not-accessible`, and `unverified`; accessible-only queries exclude the latter two. The eight existing district ramp links are now `unverified` pending physical grade and approach checks. Current geometry, save data, legacy zone indices, and ordinary route behavior are unchanged.
+- Tests cover the filter using a synthetic verified route; they do not certify any current park route. WebGL gameplay and two-client acceptance remain open.
+
+## Stage B1 — 3.15.5 shared semantic interaction action (partial)
+
+- Added `action-registry.js` with stable action IDs, explicit `personal`/`shared`/`cooperative`/`contextual` state-ownership labels, source context, duplicate-ID validation and unknown-action results. The existing desktop E key interaction dispatches `world.interact` through this shared registry; the original interaction target selection, physical interactions, economy, saves and multiplayer paths remain unchanged.
+- `tests/action-registry-smoke.mjs` covers stable IDs, contextual ownership, the same action ID from desktop/phone/simulation source labels, validation and removal. These source-label checks do not mean phone or in-game simulation adapters are implemented. Startup, world-graph and action-registry smoke checks and syntax/diff checks pass.
+- Real WebGL startup, interaction behavior in browser, phone/simulation adapters, save migration and two-client action ownership/synchronization remain untested. Stage A remains open; this is only one D02 action-contract slice.
+
+
+## Stage B1 — 3.15.6 versioned save compatibility envelope (partial)
+
+- Added `save-contract.js` at the existing `after-the-tide-life-v1` storage boundary. It reads the full legacy flat object without mutation and writes subsequent saves as schema-versioned `ratlaw.save` envelopes under the same key. This is additive wrapping, not an inventory/reward ownership migration or shared multiplayer save system.
+- Malformed, unrecognized, or newer-schema data is rejected by the adapter and guarded against overwrite by the runtime. New empty slots remain writable. Existing localStorage keys, photo IndexedDB, legacy IDs, and payload fields remain in place.
+- `tests/save-contract-smoke.mjs` checks legacy and envelope round-trips, empty storage, invalid/future records, and no decode mutation. Startup, world graph, action registry and save contract checks, syntax checks and diff checks are recorded with this release.
+- Save/reload in a real browser, old player profiles, storage quota/error behavior, migration on an actual save event, multiplayer ownership/reconnect, and two-client isolation remain untested. The cloud browser still cannot create a WebGL context; Stage A and D00 remain open.
+
+
+## Stage B1 — 3.15.7 save payload validation hardening
+
+- The compatibility adapter now validates the existing wallet field before accepting either legacy flat data or an envelope payload. Missing, nonnumeric, negative, malformed, unknown-format and newer-schema records are rejected and protected from writes; encoding also refuses invalid payloads.
+- `tests/save-contract-smoke.mjs` includes invalid wallet cases for both record formats. The canonical 3.15.7 title and startup diagnostic are browser-verified; WebGL gameplay, save migration/reload, and two-client ownership remain untested. Stage A/D00 stays open.
+
+
+## Stage B1 — 3.15.8 stable player identity and ownership contract (partial)
+
+- Added `identity-contract.js` for stable `player.*` IDs, extensible player/NPC/entity/item identity registration, duplicate and malformed ID checks, and explicit personal/shared/cooperative/contextual ownership references. The current local player receives a stable identity from the save owner metadata; older identity-free saves get an in-memory identity and persist it only on the next ordinary save.
+- The same player ID and personal owner reference are written into the existing schema-1 envelope and passed with desktop `world.interact` context. No save payload fields, legacy IDs, storage keys or rewards were removed. Existing identity-free envelopes remain readable.
+- Identity, save, action, world graph and startup smoke tests and syntax/diff checks pass. The canonical 3.15.8 page title and startup diagnostic are browser-verified, but this browser cannot create a WebGL context. Real browser save/reload, identity persistence, NPC identity registration and dynamic future-district scheduling, network authority, and two-client ownership remain open. Stage A/D00 remains open.
+
+
+## Stage B1 — 3.15.9 existing NPC identity migration (candidate)
+
+- Every NPC created through the existing `person()` builder receives a stable identity derived from its authored home-region ID, existing source seed and name. Its `homeRegionId` and `identityId` stay on the actor record, independent of its current district; collision fallbacks remain deterministic from authored spawn coordinates.
+- Conversation and relationship ledgers now use that stable identity. When an old `zone|name` record exists, it is copied to the new key on lookup and the legacy key remains intact; already-migrated stable progress is never replaced by an older alias. No quest rewards or NPC schedule behavior changed.
+- Identity tests cover stable IDs, runtime registration wiring, fallback inputs and preservation of legacy progress. This does not yet route NPCs to future venues, implement persistent schedules, or prove two-client actor state. Browser startup, WebGL gameplay and two-client verification remain open.
+
+
+## Stage A browser regression — Ratlaw 3.15.9
+
+- Actual browser verification found a startup failure: `identity-contract.js` was served from a cached earlier module that did not export `createNpcIdentity`. The page title rendered, but the park module failed before gameplay. This supersedes the prior candidate note; 3.15.9 is a published startup regression and must not be treated as playable acceptance.
+- No save migration or game interaction could run after that import error. Player progress was not intentionally modified by the failed startup. D00 remains open.
+
+## Stage B1 — 3.15.10 cache-safe module hotfix
+
+- Candidate adds a version query to the identity module URL in both the page and save adapter so browsers fetch the matching export set instead of reusing the older cached module.
+- Source smoke and syntax checks pass. The live browser now gets past the stale export and shows the environment’s WebGL context error; this verifies module startup but not gameplay. Save/reload and two-client acceptance remain open until a WebGL-capable client is available.
+
+
+## Stage B1 — 3.15.11 owner-scoped inventory stack contract (partial)
+
+- Added `inventory-contract.js`, which snapshots the live legacy bag into deterministic stacks keyed by exact existing item IDs. Each stack includes quantity, stable stack ID, and the personal player owner ID. The old `data.bag` representation stays intact and is still the runtime gameplay interface; decoder rejects snapshots that disagree with that bag.
+- New writes include inventory metadata in the existing save envelope. Legacy flat saves and 3.15.6–3.15.10 envelopes without inventory remain readable; metadata is created on the next normal write. The direct photo-discovery payout save path now uses the same envelope, preserving its wallet/ledger atomicity and preventing format downgrade.
+- Inventory, save, identity, action, world graph, and startup smoke suites pass, as do syntax/diff checks. The public browser confirms 3.15.11 module startup reaches the known WebGL limitation; real browser inventory/save migration, actual reward/purchase flows, and two-client ownership remain untested. No shared item transfer or online inventory authority is implemented.
+
+## Stage B1 — 3.15.12 owner-scoped journal and activity progress snapshot
+
+- Added `progress-contract.js` to record every existing completion key and active quest ID in an owner-tagged, deterministically ordered snapshot. The legacy `completed` and `questStates` payloads remain the exact gameplay source and are validated against the snapshot when loading; existing IDs and nested objective state remain intact.
+- This avoids interpreting the mixed completion map as a quest reward ledger. No reward claiming, reward deduplication transaction, shared authority or new content was introduced. Existing flat saves and schema-1 envelopes without progress metadata remain readable and migrate on the next normal save.
+- Progress, save, inventory, identity, action, world-graph and startup smoke suites pass; module syntax and embedded game module syntax pass; `git diff --check` passes. Browser game startup, actual quest/reward play, save reload and two-client behavior remain unverified because the available browser cannot create a WebGL context.
+- D02 is still partial, D00 acceptance is open, and D04 quest/journal migration remains in progress. Next: validate in a WebGL-capable browser with an existing save, then build the reward-claim transaction ledger with explicit quest reward IDs and duplicate-claim tests before expanding content.
+
+## Stage B1 — 3.15.13 idempotent quest reward claim contract
+
+- Added `reward-transaction.js`, which validates stable claim IDs, player ownership, currency and item outputs, and returns an atomic next-state result. Repeated claim IDs return no wallet, inventory or ledger mutation. The existing `finishQuest` path now uses `quest.<existing-id>.reward`; the existing completion map remains an independent compatibility gate.
+- Added a deterministic owner-scoped reward ledger snapshot to the existing save envelope and persisted `rewardClaims` in both ordinary saves and the special photography payout write. Older flat saves and schema-1 envelopes without reward metadata remain readable and acquire a snapshot only on a normal subsequent save. Historical completed quest flags are not retroactively treated as reward claims.
+- Reward transaction, save, progress, inventory, identity, action, world-graph and startup smoke suites pass; module and embedded app syntax plus diff checks pass. Actual quest payout, reconnect/reload, photography payout regression and two-client behavior remain untested in a WebGL-capable browser.
+- D00 acceptance remains open. Next: run an existing save through live quest completion, duplicate/reconnect and photo submission paths in WebGL-capable browser clients; then extend the same explicit transaction boundary to other one-time rewards without merging incompatible legacy ledgers.
+
+
+## 3.15.14 quest completion startup hotfix
+
+The first live browser check of 3.15.13 found a cut-off `finishQuest` reward message that prevented the game module from parsing. The complete completion path and one-time owner-scoped reward transaction have been restored; the entrance bulletin records both the 3.15.13 feature and this hotfix, and the 3.15.13 failure remains in release history. The targeted function syntax check passed. GitHub Pages deployment succeeded, and the live page loaded 3.15.14 and progressed past JavaScript parsing to renderer initialization; this browser then reported `Error creating WebGL context`, so gameplay could not start here. Quest payout, save/reload, photography regression and two-client behavior remain untested in WebGL-capable clients.
+
+## 3.15.15 Discovery Challenge reward transaction
+
+The five existing district quiz IDs (`quiz-0`–`quiz-4`) now issue stable `activity.<quiz-id>.reward` claims through `reward-transaction.js`. Correct answers commit wallet, district item, claim and the existing completion flag together; a matching pre-existing claim reconciles completion without paying twice, and claim conflicts leave progress untouched. Wrong answers, reward values, existing IDs and historical completion flags remain unchanged; old flags are not retroactively treated as claims. Reward transaction smoke coverage includes the activity claim namespace. Browser quiz play, existing-save reconciliation and two-client co-op remain untested in a WebGL-capable browser. D00 remains active; next validate reward/save flows in a supported browser and continue auditing other one-time award paths.
+
+## 3.15.16 discovery stamp reward transaction
+
+Existing first-time stamp IDs retain their `completed` keys and $2 payout, now recorded as `stamp.<stamp-id>.reward` claims owned by the current player. Wallet and claim update together before the original completion flag is saved. If a claim exists while the completion flag is absent, the flag is reconciled without another payout; conflicts leave the stamp incomplete and unchanged. Historical completion flags are not inferred as claims. The reward transaction smoke suite now covers zero-item currency claims and duplicate stamp claims. Actual stamp play, old-save reconciliation, save/reload and two-client behavior remain untested in WebGL-capable clients. D00 remains active; next continue live acceptance when a WebGL browser is available and audit the remaining one-time award paths.
+## 3.15.17 discovery reward transactions
+
+First-time discoveries for hidden rooms, letters and the existing rubber-duck Easter eggs now use stable discovery.<id>.reward owner-scoped claims. Existing reward amounts and items remain unchanged: a room grants $1 and its existing keepsake, a letter grants the field guide, and a duck grants its pin. The claim, wallet, inventory and discovery journal metadata are saved together. Existing saved discovery flags are not retroactively paid; a matching claim restores missing journal metadata without a duplicate payout, while a conflicting claim leaves new progress unchanged. Shared discovery visibility remains separate from each player’s personal reward ownership.
+
+The existing five walk-in rooms remain in place; the broader secret-location catalog and hidden-area acceptance are still open. Validation: embedded module syntax and focused reward-claim smoke checks pass. The live site displays the new version, but the cloud browser fails to create a WebGL context, so room/letter/Easter-egg play, save/reload and two-client co-op are untested. D00 remains active. Next priority: test in a WebGL-capable browser, then continue auditing remaining one-time awards.
+
+
+## 3.15.18 HTML document boundary cleanup
+
+Removed 297 KB of stale source text that followed the completed HTML document. The executable module, game features, player saves and all prior commits remain preserved; the extra text was parsed as page content and was not part of the running module. The startup smoke test now requires the HTML closing tags to be the end of the file.
+
+Validation: the live site displays 3.15.18 and the intro remains available. The cloud browser still cannot create a WebGL context, so gameplay, supported-browser rendering, saves and two-client co-op remain untested. D00 remains active; next priority is supported-browser gameplay acceptance and the remaining reward-path audit.
+
+
+## 3.15.19 — Ambassador hand-back reward claims
+
+- The five existing `keeper-0`–`keeper-4` encounters now commit the original $3 and one-badge payout through stable personal claims `encounter.<keeper-id>.reward`. Duplicate claims cannot pay twice; a matching prior claim restores a missing existing completion flag without a second payout, while a conflicting claim grants nothing.
+- Existing keeper encounter IDs, animal return behavior, reward amounts, completed flags and player saves remain compatible. Historical completion flags are not reinterpreted as reward claims, so already-completed encounters receive no retroactive reward.
+- The reward-transaction smoke suite now covers the keeper claim namespace and duplicate payout behavior. Actual keeper encounter play, old-save reload/reconciliation and two-client behavior remain untested because the available browser cannot create a WebGL context. D00 remains open.
+
+Post-deployment D00 check: GitHub Pages run #391 succeeded for source commit `c317f0de5aebabdaaa00e22eedb494f32a33fd62`. The canonical site serves 3.15.19 and loads the intro, but renderer initialization stops with `Error creating WebGL context`; keeper gameplay, save/reload and two-client checks were not possible in this cloud browser.
+
+
+## 3.15.20 — Penny collection bonus claims
+
+- Regional ($25), all-original-design ($100), and expansion-design ($20) completion bonuses now pass through separate owner-scoped claims: `penny.collection.region-<zone>.reward`, `penny.collection.all.reward`, and `penny.collection.expansion.reward`.
+- Original award amounts, collection IDs, `pennyAwards` compatibility flags, penny records and all existing save data are preserved. Existing flags remain authoritative and are not converted into new claims or paid retroactively. Matching claims reconcile a missing flag without a second payout; a claim conflict grants no additional bonus and is shown to the player.
+- The reward-transaction smoke suite covers all three claim IDs and duplicate attempts. Browser penny pressing, old-save persistence/reconciliation and two-client behavior remain untested; D00 remains open.
+
+Post-deployment D00 check: GitHub Pages run #398 succeeded for the 3.15.20 code commit. The canonical page serves the 3.15.20 title and intro, and the delivered source contains the penny completion-claim path. This cloud browser again fails at renderer startup with `Error creating WebGL context`; penny play, save/reload, and two-client acceptance remain open.
+
+
+## 3.15.21 — Photography payout transactions
+
+- Eligible photo subjects and existing photography challenges now settle through the shared owner-scoped reward ledger. Stable photo claim IDs safely encode each existing `photoLedger` key; both subject discoveries and challenge completion retain their current payout amounts and dedupe keys.
+- The existing `photoLedger` remains the gallery/challenge progress source and compatibility layer. Historical flags are not reinterpreted as new claims or paid retroactively. Matching reward claims can restore a missing legacy flag without a duplicate payout; conflicting records are skipped and surfaced. Both claim batches are staged before the existing local save write, which continues to roll back as a unit on storage failure.
+- Photo smoke checks cover stable key encoding, legacy suppression, subject and challenge rewards, missing-flag reconciliation, repeat claims, and conflict handling. Live camera/booth submission, existing-save reload, economy exploits, and two-client acceptance remain untested; D00 remains open.
+
+Post-deployment D00 check: GitHub Pages run #406 succeeded for the 3.15.21 code commit. The canonical page serves the 3.15.21 intro and module imports reach Three.js renderer initialization. The cloud browser reports `GL_VENDOR = Disabled` and `Error creating WebGL context`, so gameplay, photo submission, saved-progress testing, and two-client acceptance remain open.
+
+
+## 3.15.22 — Capability-based venue registry foundation
+
+- Added `venue-registry.js`, a reusable index over the existing stable world graph. Venue definitions carry stable IDs, region/era/access, capabilities, required equipment, weekly opening windows, preferences and capacity metadata. Actor matching checks capabilities, equipment, era/access, opening windows and a connected route, then ranks matches by preference and route cost.
+- Registered the existing Lantern Stage and assigned the existing trio only when each musician profile satisfies the venue requirements for both existing weekly performance windows. A synthetic future-region acceptance test confirms that a musician identity authored in an earlier region can discover a compatible newly registered connected stage without edits to that actor identity.
+- This is registry and route-eligibility groundwork only. It does not yet reserve capacity, calculate physical travel time, route an NPC through local paths, move the musician between districts, or execute a new-district performance. Schedules, existing story constraints and current event presentation remain unchanged.
+- Validation: venue-registry smoke suite passes 10 checks for future-region matching, region-graph routing, opening-hour boundaries, capability/equipment requirements, invalid references and duplicate IDs; venue module parses in Node. Canonical browser startup, live performances, saves and two-client state remain unverified in a WebGL-capable client; D00 remains open.
+
+Next: continue D00 browser acceptance; then add reservation and travel-buffer contracts before any NPC cross-district routing or newly authored content.
+
+## Forward-compatible content and weighted NPC profiles
+
+Authority: [FORWARD_COMPATIBLE_CONTENT.md](FORWARD_COMPATIBLE_CONTENT.md). Additive to CE-SYS-02; 3.15.22 venue registry groundwork remains preserved. No runtime changes in this specification pass.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| FC-01 | Planned capabilities independent of runnable content | Partially implemented (3.15.23–3.15.26) | Stable declared IDs, latent profile validation, runtime eligibility, deterministic planner selection and a bounded existing-routine adapter are implemented in slices. Full shared action execution and browser/two-client acceptance remain open. |
+| FC-02 | Authored future-compatible contextual NPC preference profiles | Partially implemented (3.15.26 slice) | A generic visitor profile keeps weekday/weekend weights for current and planned activities; only registered runnable local categories enter the current choice. Broad authoring, time/season context, exclusions/defaults, persistence and automatic activation across all recurring actors remain open. Eddie remains an example only. |
+| FC-03 | Available-only selection, normalization and safe fallback/replanning | Partially implemented (3.15.25–3.15.28) | Deterministic category-then-venue selection, empty-choice idle, allowed-target filtering, capacity-aware reservations, route-time estimates, arrival buffer, opening-window recheck and bounded lifecycle recovery are present in one existing visitor slice. Host activity/reservation snapshots reach guests for this actor. Closure during travel, profile persistence and broader fallback/replanning remain open. |
+| FC-04 | Universal incomplete-content resilience | Not started (full acceptance) | Every system functions without optional future instances, no phantom tasks or crashes, preserve genuine prerequisites, IDs and saves. |
+| FC-05 | Foundation-stage tests and future activation | Partially implemented (3.15.23–3.15.28) | Planner, reservation and NPC snapshot tests cover dormant-to-runnable content, eligibility, deterministic weights, capacity/travel buffers, lifecycle, snapshot revisions and safe empty fallback; startup/syntax checks cover host/guest wiring. WebGL movement, persisted profiles, multi-actor behavior and two-client lifecycle remain open. |
+
+## TC-07 calendar pacing clarification
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| TC-07 | Slower continuous park clock and coarse HUD display | Partially implemented (3.15.24 source; browser unverified) | Source rate is 0.2 game-minute/active real second, exact calendar remains continuous, HUD floors to 15-minute steps and labels the value approximate. Verify rollover, event start/end and duration, schedules, travel, rest, save/reload, WebGL browser and two real clients. |
+
+Authority: [TIME_AND_WEEKLY_CALENDAR.md](TIME_AND_WEEKLY_CALENDAR.md). Historical 3.15.0 60-minute implementation record remains unchanged; this is a new target, not a shipped rate. B2 calendar foundation; no gameplay changed.
+
+
+## 3.15.23 — Planned capabilities versus runnable venue activities
+
+- Extended the shared venue registry with stable semantic capability declarations, catalog references, authored-profile validation, and separate enabled activity-handler registration. A declared future preference can be valid and dormant without a venue or handler; an unknown/invalid reference is reported instead of causing a runtime lookup failure.
+- Venue matching now excludes disabled/unhandled activities, missing required venue assets, unavailable hours, incompatible actor equipment/capabilities, inaccessible or disconnected routes, and disallowed era/privacy access. The current Lantern Stage is bound to the existing live-event implementation and stage asset tag, preserving both current weekly show windows.
+- The synthetic Eddie profile uses the owner-approved bowling, mini-golf, wildlife-watching and garden-rest weekday/weekend weights. The profile validates while bowling and mini-golf have no venues or handlers. This is profile validation only: weighted selection, probabilistic behavior, fallback and real Eddie runtime behavior are not implemented.
+- Validation: venue-registry smoke suite passes 22 checks; module syntax passes Node. Browser still cannot create WebGL context, so in-world activity, save/reload and two-client behavior remain untested. D00 remains open.
+- Clock audit: current source advances the park calendar at 0.4 simulated minute per active real second (about 60 real minutes per full game day at 60 fps), while the approved TC-07 target is 120 real active minutes/day and a 15-minute HUD. 3.15.23 does not change the clock; implement the time-scale adapter next in B2 while preserving saved times and exact event timing.
+
+Next: complete D00 browser acceptance where possible; implement the approved continuous 120-minute/day clock rate and coarse HUD display in B2, then build deterministic shared activity choices before B3 weighted NPC scheduling.
+
+
+## 3.15.24 — Two-hour game day and approximate quarter-hour HUD
+
+- Added a shared calendar contract with the approved 0.2 simulated-minute per active real second rate and 15-minute HUD floor. At normal active frame cadence, the 1,440-minute day takes 120 real minutes and each in-game hour takes five real minutes. Existing long-frame cap remains in place.
+- The park clock keeps advancing continuously; the HUD shows a marked approximate time floored to the prior quarter hour. Exact calendar values remain in save state, scheduling checks and contextual schedule details. No save migration or event IDs changed. The host remains the only co-op clock authority.
+- Existing live presentation elapsed timers still advance in real seconds. This release does not retime animation/show durations; event start/end alignment, weather, hotel rest, reconnect and two-client pacing remain to be tested and reconciled where needed.
+- Eddie is only an illustrative FC-02 profile, not a required or hard-coded game character. The latent-preference system is intended for any authored NPC; no Eddie actor is added or claimed.
+- Validation: calendar-contract smoke suite passes 16 checks, including full-day math, frame clamp and 15-minute floor. Canonical browser serves 3.15.24 but cannot create a WebGL context; in-game clock progression, old-save reload and two-client behavior remain untested. D00 and TC-07 acceptance stay open.
+
+Next: validate clock/event behavior in a WebGL-capable browser and two clients; continue FC-01/02 foundation with shared deterministic activity decisions and latent actor profiles.
+
+
+## Stage B2 — 3.15.27 capacity reservation and travel-buffer lifecycle
+
+- Added `activity-reservations.js`, a reusable venue-capacity reservation service. It estimates travel minutes from map distance, movement speed and the shared `GAME_MINUTES_PER_REAL_SECOND` constant, then schedules a capacity-safe activity slot after an explicit arrival buffer. A caller-supplied opening-hours check revalidates the selected venue at the reserved start rather than only at departure.
+- The existing Wildlands visitor obtains its reservation before following the existing route. The current slice uses a two-game-minute buffer and ten-game-minute activity slot, searches up to twenty minutes of flexible wait in five-minute increments, waits at the venue for its slot, and transitions through reserved, arrived, active and completed/released/expired states. A missed/failed reservation returns the visitor to safe idle; the existing other NPC routines remain unchanged.
+- The reservation service exports/imports bounded revisioned snapshots and rejects stale, malformed or capacity-conflicting snapshots. This is a reusable sync contract only: the existing host/guest network snapshot does not yet send or apply NPC routine/reservation state, so multiplayer reservations are not yet authoritative. No save schema changed.
+- Validation: new reservation smoke coverage checks travel-rate math, buffer, capacity, flexible-slot search, opening windows, idempotency, actor double-booking, lifecycle, expiry, release, revision checks and invalid capacity-overbook snapshots. Full suite, embedded app syntax and `git diff --check` are run. Live WebGL routine movement, saved reservations and two-client operation remain untested.
+
+Next: carry host-authoritative activity/reservation snapshots through the existing shared-world channel and make guests render/follow the same NPC route and lifecycle before enabling broader schedules or cross-district travel.
+
+## Stage B2 — 3.15.26 existing-routine planner adapter
+
+- Connected the shared planner to one existing visitor in The Wildlands using that NPC’s stable identity, the existing route movement and the existing camera/drink routine presentation. The profile is generic and reusable; Eddie is not added or hard-coded.
+- Registered only real, existing wildlife-viewing approach points and the current shop refreshment stop as runnable planner venues. Future bowling, mini-golf and garden-rest preferences remain declared but dormant because no executable venues are registered for this slice. A runtime allowed-venue filter constrains the planner to targets this routine can actually perform.
+- The visitor makes at most one leisure choice per in-game hour. Empty eligibility safely waits for the next planning window; failed target resolution or pathing is bounded to three attempts. Existing routines for all other people are preserved. This is not a full schedule, reservation, travel-buffer, cross-district movement or authoritative multiplayer implementation.
+- Validation: all repository smoke suites pass, including focused planner eligibility tests, embedded startup/module syntax and diff checks. Live source availability and version text are verified after publishing; the available cloud browser cannot create a WebGL context, so in-game movement, save/reload and two-client runtime remain untested.
+- D00 and TC-07 acceptance remain open.
+
+Next: add a reusable reservation and travel-buffer lifecycle to flexible activity choices, then synchronize NPC activity state through the existing host-authoritative co-op snapshot before enabling broader NPC schedules or cross-district routing.
+
+## Stage B2 — 3.15.25 deterministic activity decision contract
+
+- Added `activity-decision.js` over the existing venue and world graph registries. A planning call validates the authored preference profile, filters to positive-weight capabilities with enabled handlers and compatible open/reachable venues, applies weekday/weekend weights only across eligible activity categories, then chooses a venue instance separately. This keeps adding same-category venues from multiplying the category probability.
+- Choices are reproducible for clients with the same shared world seed, stable actor identity, planning-window ID, context and registry snapshot. Valid future preferences remain dormant; unknown IDs return profile diagnostics; no eligible positive-weight option yields a safe idle decision rather than a placeholder venue or exception. At 3.15.25, actor records and gameplay routines were not yet edited; the limited 3.15.26 adapter is documented above.
+- The original planner contract intentionally stopped before movement, travel-time/capacity reservations, in-progress activity lifecycle, shared network authority, saved profile migration and NPC routine integration. 3.15.26 adds only one local routine adapter; the remaining lifecycle, persistence and live multiplayer requirements are still open.
+- Validation: all 11 repository smoke suites pass, including dormant-to-runnable future content, reachable new-region venue activation, weekday/weekend deterministic distribution sanity, multiple same-category venues, disabled/empty content, safe idle and invalid IDs; module/startup syntax and `git diff --check` pass. Canonical Pages serves 3.15.25 and the title/intro are browser-verified. The cloud browser cannot create a WebGL context, so in-world planner behavior, save/reload, actor movement and two-client runtime remain untested.
+- D00 and TC-07 acceptance remain open. Next: connect this planner to a bounded existing-park NPC leisure decision at a shared planning boundary, then add reservation/travel-buffer lifecycle and verify in a WebGL-capable browser with two clients.
+
+
+## Stage B2 — 3.15.28 host-authoritative visitor activity snapshots
+
+- The host shared-world snapshot now includes revisioned activity state for the single existing profile-enabled Wildlands visitor and a bounded active-reservation snapshot. Guest clients validate revision and actor data, apply reservation state to a guest replica, pause local planning for that actor and smoothly follow host position/heading and activity presentation. Existing world snapshot fields and personal save/reward ownership remain intact.
+- Leaving multiplayer resets the guest-controlled routine and local reservation managers so stale guest state does not leak into a later offline/host session. Other NPCs are not newly synchronized. This is a narrow shared-state vertical slice, not full NPC/co-op acceptance.
+- Validation: all repository `tests/*.mjs` smoke suites pass, including the new snapshot contract tests; the embedded app module syntax check and `git diff --check` pass. Cloud browser and two real-client gameplay tests remain unverified because WebGL context creation is unavailable in this environment. No save schema migration was made.
+
+Next: verify this exact host/guest lifecycle in a WebGL-capable two-client browser, including join during travel/work, reservation release, host disconnect and return to offline play; then broaden shared actor-state contracts before adding wider NPC schedules or cross-district travel.
+
+
+## Owner backlog intake — context-responsive NPC dialogue and district populations
+
+Recorded December 11, 2026. Added binding LW-06/LW-07 and NS-04/NS-05, with permanent acceptance rows R135/R136 and placement in Stage B3 foundations followed by Stage D/E district packages. Existing NPC and dialogue requirements remain intact; no runtime work or acceptance is claimed.
+
+
+## Supplemental district completion and world behavior checks
+
+Authority: [DISTRICT_COMPLETION_AND_WORLD_BEHAVIOR.md](DISTRICT_COMPLETION_AND_WORLD_BEHAVIOR.md). Additive to all existing EXF/UX/IX, FC, WC, NS/PL and other feature requirements. No runtime changes from this documentation pass; preserve existing partial implementations. Track individual DC/WB IDs in this register and each district's coverage ledger. A checklist entry does not imply a completed feature.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| DC-01 | Distinct district identity and purpose | Full acceptance pending (see existing linked feature statuses) | Apply DC-01 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-02 | Connected geography and return routes | Full acceptance pending (see existing linked feature statuses) | Apply DC-02 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-03 | Arrival orientation and public wayfinding | Full acceptance pending (see existing linked feature statuses) | Apply DC-03 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-04 | Functional public interiors and services | Full acceptance pending (see existing linked feature statuses) | Apply DC-04 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-05 | Physical collision and approach quality | Full acceptance pending (see existing linked feature statuses) | Apply DC-05 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-06 | Varied actual local activities | Full acceptance pending (see existing linked feature statuses) | Apply DC-06 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-07 | Appropriate shared visitor amenities | Full acceptance pending (see existing linked feature statuses) | Apply DC-07 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-08 | Day/evening operations and access | Full acceptance pending (see existing linked feature statuses) | Apply DC-08 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-09 | Living district population | Full acceptance pending (see existing linked feature statuses) | Apply DC-09 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-10 | Functional service operations | Full acceptance pending (see existing linked feature statuses) | Apply DC-10 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-11 | Dynamic runnable activity registration | Full acceptance pending (see existing linked feature statuses) | Apply DC-11 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-12 | Contextual local dialogue | Full acceptance pending (see existing linked feature statuses) | Apply DC-12 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-13 | Regional collections, crafting and display | Full acceptance pending (see existing linked feature statuses) | Apply DC-13 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-14 | Regional economy and free alternatives | Full acceptance pending (see existing linked feature statuses) | Apply DC-14 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-15 | Varied quests and fair discoveries | Full acceptance pending (see existing linked feature statuses) | Apply DC-15 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-16 | Meaningful return visits | Full acceptance pending (see existing linked feature statuses) | Apply DC-16 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-17 | Distributed date activities and solo parity | Full acceptance pending (see existing linked feature statuses) | Apply DC-17 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-18 | Animals and companion integration | Full acceptance pending (see existing linked feature statuses) | Apply DC-18 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-19 | Regional audio and atmosphere | Full acceptance pending (see existing linked feature statuses) | Apply DC-19 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-20 | Actual cross-system integration chains | Full acceptance pending (see existing linked feature statuses) | Apply DC-20 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-21 | Accessibility and contextual tutorials | Full acceptance pending (see existing linked feature statuses) | Apply DC-21 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-22 | State persistence and interruption recovery | Full acceptance pending (see existing linked feature statuses) | Apply DC-22 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-23 | Performance and real play acceptance | Full acceptance pending (see existing linked feature statuses) | Apply DC-23 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| DC-24 | Complete additive district release ledger | Full acceptance pending (see existing linked feature statuses) | Apply DC-24 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-01 | Consistent authoritative world state | Full acceptance pending (see existing linked feature statuses) | Apply WB-01 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-02 | Reusable activity lifecycle and cleanup | Full acceptance pending (see existing linked feature statuses) | Apply WB-02 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-03 | Consistent physical item and action behavior | Full acceptance pending (see existing linked feature statuses) | Apply WB-03 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-04 | Interaction/input priority and escape | Full acceptance pending (see existing linked feature statuses) | Apply WB-04 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-05 | NPC continuity across unloaded regions | Full acceptance pending (see existing linked feature statuses) | Apply WB-05 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-06 | Population and service rhythms | Full acceptance pending (see existing linked feature statuses) | Apply WB-06 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-07 | Social and memory continuity | Full acceptance pending (see existing linked feature statuses) | Apply WB-07 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-08 | Authored contextual variation and fair rarity | Full acceptance pending (see existing linked feature statuses) | Apply WB-08 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-09 | Fair economy and transaction integrity | Full acceptance pending (see existing linked feature statuses) | Apply WB-09 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-10 | Relaxed progress without chore pressure | Full acceptance pending (see existing linked feature statuses) | Apply WB-10 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-11 | Coherent calendar and event behavior | Full acceptance pending (see existing linked feature statuses) | Apply WB-11 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-12 | Safe travel and scene transitions | Full acceptance pending (see existing linked feature statuses) | Apply WB-12 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-13 | Consistent feedback and discovery visibility | Full acceptance pending (see existing linked feature statuses) | Apply WB-13 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-14 | Consent and independent player progress | Full acceptance pending (see existing linked feature statuses) | Apply WB-14 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-15 | Scalable bounded world simulation | Full acceptance pending (see existing linked feature statuses) | Apply WB-15 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+| WB-16 | Recovery, accessibility and honest acceptance | Full acceptance pending (see existing linked feature statuses) | Apply WB-16 criteria in supplemental specification; retain existing evidence and test relevant representative systems/district packages. |
+
+No fixed content count, new survival mechanics or claim that every checklist item is absent from the existing game. Exact examples remain proposals.
+
+## Stage B3 — 3.15.29 contextual dialogue resolver slice
+
+- Added `npc-dialogue-context.js`, a reusable bounded selector for authored NPC dialogue lines. It matches stable actor/line IDs against current activity and state, daypart, region/setting, personality, mood, affinity band and quest context, with deterministic tie-breaking and the existing line as a safe fallback. Malformed candidate definitions and duplicate IDs are rejected.
+- Connected the selector to one pre-existing profile-enabled Wildlands visitor’s three ordinary conversation lines. Authored variants cover that visitor’s wildlife observation, refreshment break and travel, with personality-specific openings for the first two contexts. Original visitor lines remain fallback text; all other actors and dialogue channels are unchanged.
+- Validation: focused context tests and the repository smoke suite pass; startup/module syntax and `git diff --check` pass. Browser WebGL play, conversation behavior, save/reload and two-client consistency remain untested.
+
+Next: verify both dialogue slices in a WebGL-capable browser and two clients, then extend the contract to quest/encounter branches and autonomous NPC dialogue without replacing authored material. District population remains scheduled for B3 interfaces and D/E packages; no population runtime was added here.
+
+
+## Stage B3 — 3.15.30 contextual ambient dialogue slice
+
+- The existing repeated-snacking ambient reaction now resolves through the shared dialogue context module. Sixteen authored lines vary by speaker personality and daypart; candidates require the live observed-snacking activity/state, concerned mood, and a valid region/setting. The original ambient line remains safe fallback. No new snack-trigger, reward, save state, or progression behavior was added.
+- Added focused checks for ambient activity/time/personality/setting selection and mismatch fallback; the full 15-suite repository smoke set, embedded module syntax and whitespace checks pass. No actual WebGL or two-client dialogue test was possible in the available browser.
+
+Next: verify the existing and ambient dialogue slices in a WebGL-capable browser with two clients, then extend shared context resolution to quest/encounter branches and autonomous NPC dialogue. Population/spawn runtime remains open.
+
+
+## Stage B3 — 3.15.31 contextual quest dialogue slice
+
+- Added a shared current-NPC context builder carrying stable identity and role, channel, activity and state, calendar daypart, region/setting/venue, personality, mood, affinity band, and quest state/type. The bounded resolver now validates actor, role, channel, and quest-type keys as well as its existing context fields.
+- Quest introductions, active and ready-to-return check-ins, and reminder/detail replies select authored framing by quest phase, speaker personality, daypart, known district and supported activity state. The selected line also notes the NPC’s current activity state and district. The exact existing objective/hint text and all action/reward/progression branches remain unchanged; the resolver falls back to the original line where no variant fits.
+- Added resolver checks for channel, quest phase/type, role, activity, time, district, personality, and fallback. All 15 repository smoke suites, source/module syntax and `git diff --check` pass. No browser gameplay, save/reload or two-client quest acceptance is claimed.
+
+Next: exercise the quest slice in a WebGL-capable browser with two clients, then extend context resolution to encounter dialogue and autonomous NPC exchanges. Continue district population/spawn foundations in B3; R136 remains open.
+
+## Stage B3 — 3.15.32 contextual scheduled keeper dialogue slice
+
+- Added `npc-presentation-dialogue.js` to frame each existing keeper fact with a deterministic, authored line matched against the keeper’s stable identity, role, personality, current calendar daypart, active presentation/event state, region and setting. The exact species education line remains a separate unchanged paragraph. The five existing presentation IDs, schedules, attendance, hand-back rewards and interactions are preserved.
+- Added focused tests for speaker voice, time, event state, district/setting and safe fallback. All 16 repository smoke suites, both NPC dialogue module syntax checks and `git diff --check` pass. Actual browser/WebGL play, save reload and two-client presentation dialogue remain unverified. R135 remains partial; all other NPCs, encounter/player branches, NPC-to-NPC and phone dialogue, broad contextual coverage and R136 population remain open.
+
+Next: verify presentation dialogue and earlier NPC context slices with two actual clients in a WebGL-capable browser; then continue B3 coverage for keeper hand-back/encounter branches and establish the reusable district NPC population/spawn contract. Do not advance into large district production before the reusable foundations are ready.
+
+## Stage B3 — 3.15.33 contextual keeper encounter dialogue slice
+
+- Routed the existing five keeper animal-care offers and held-animal return requests through `npc-encounter-dialogue.js`, using the shared context resolver. Variants are keyed to stable keeper identity, encounter channel/ID and phase, keeper role/personality, current daypart, district and setting. Exact original lines are retained as fallback.
+- Kept the existing species, holding constraints, R-key return flow, keeper interactions, personal save completion flags, one-time owner-scoped $3/badge reward and all quest/event outcomes unchanged.
+- Added focused encounter-context assertions and startup checks for the live adapter. All 17 `tests/*.mjs` suites, NPC module syntax checks and `git diff --check` pass. WebGL gameplay, old-save reload and two-client encounter dialogue remain unverified.
+
+Next: test contextual keeper talk and hand-back with two clients in a WebGL-capable browser; then implement the reusable B3 NPC population/spawn contract so existing characters can use future districts, before large-scale district content.
+
+## Stage B3 — 3.15.34 reusable NPC population eligibility contract
+
+- Added `npc-population.js` over the existing shared world graph. NPC profiles keep stable identity and original home region while declaring compatible public roles, future-public mobility, era access, optional weekly presence windows, and explicitly authorized secret-region access. A later connected public region can query compatible actors created before that region existed; role filtering and existing-instance exclusion avoid duplicate assignment.
+- Integrated registration with the existing `person()` actor builder so every park-built human NPC enters the registry exactly once and passes a home-region eligibility check. No visible NPC population, map geometry, source identity, schedule, save, reward, or multiplayer behavior changed. Future region packages can consume the registry alongside real anchors and spawn/return lifecycle work.
+- Focused tests cover existing actors, later connected public districts, visitor/keeper/performer role filtering, weekly availability, duplicate exclusion, hidden-region access and invalid homes. All 18 `tests/*.mjs` suites, module/startup syntax and `git diff --check` pass. Browser, visual density, route movement, persistence and two-client presence remain unverified. R136 is partial; full population/spawn lifecycle is still open.
+
+Next: establish a bounded spawn-anchor and actor-presence lifecycle on the existing park using this registry, then test one compatible existing actor entering a newly registered public district with shared ownership and two clients. Continue R135 dialogue coverage in parallel; no mass district production yet.
+
+
+## Stage B3 — 3.15.35 bounded NPC presence lifecycle
+
+- Added `npc-presence.js` over the shared world graph and 3.15.34 population profiles. Stable spawn anchors validate region bounds and optionally constrain roles/capacity. Reservation/arrival/release prevent duplicate actor instances and over-capacity placement. Transfers re-check role, schedule, era, route and secret access before changing one actor's logical anchor.
+- Revisioned presence snapshots are bounded and validated atomically for stale revisions, duplicate actors, known identities/anchors, capacity, route eligibility and secret access. Invalid snapshots leave the previous replica state untouched.
+- Integrated the existing NPC factory with an authored-home anchor generated from the actor's existing initial position. Current actor construction order, stable identities, visuals, routines, save records and multiplayer packets are otherwise unchanged; transfer is not yet hooked to pathing or mesh movement.
+- Focused presence checks and all 19 repository smoke suites pass, along with module/startup syntax and `git diff --check`. Actual browser gameplay, visual NPC positioning, saved continuity and two-client presence remain untested because the available browser cannot create a WebGL context.
+
+Next: connect presence transitions to a real route-following actor lifecycle and host-owned shared snapshots, then verify an existing NPC in a later connected public district with two clients. Continue R135 contextual-dialogue channel coverage; no mass district production yet.
+
+
+## Ratlaw 3.15.36 candidate — startup regression repair from owner browser report
+
+- Owner-provided screenshot showed `NPC spawn anchor must lie within its region bounds` during “building park attractions and restoring progress.” The entrance forecourt is part of the existing Wildlands visit, but arrival characters occupy z=-41 to z=-4.4 while that graph region began at z=0.
+- Added an explicit `graphMinZ:-48` extension to the existing Wildlands region bounds; all other district bounds, physical geometry, NPC positions, identities, schedules and saved data remain unchanged. Improved anchor-bound errors to identify the anchor, point and region.
+- Added source/startup and world-graph checks that retain the arrival extent. Run full smoke/syntax/diff suite after patch. This is a hotfix candidate and must not be described as browser-tested until the owner reopens the deployed site and confirms startup.
+
+Next: deploy this startup correction and ask the owner to retry once; then resume B3 NPC contextual-dialogue coverage and presence-to-route integration without moving entrance actors.
+
+
+## Ratlaw 3.15.37 — Wildlands ride-attendant startup repair follow-up
+
+The owner’s second browser screenshot showed 3.15.36 still stopping at `anchor.home.npc.wildlands.1844.ellie.rye-ride-attendant` at `(17.8, 200.4)`: the first correction covered the entrance forecourt but not the north edge of the same district. The Wildlands world-graph maximum is now explicitly 208 while its physical zone remains 0–196 and its graph minimum remains -48. This includes all coordinates reported so far without relocating the ride attendant or altering saved progress. Regression tests exercise the exact graph point and anchor lifecycle.
+
+All 19 repository smoke suites pass, including the exact-coordinate world-graph check and NPC-presence lifecycle check; module syntax, startup smoke and `git diff --check` also pass. The published canonical page identifies itself as 3.15.37. The cloud browser fails earlier at graphics-module initialization with `Error creating WebGL context`, so the new anchor is not verified in a running world. Owner-browser confirmation remains outstanding. R136 remains partial: the contract still does not move NPC meshes across districts, persist current presence, set density, or synchronize presence in multiplayer. Resume contextual dialogue coverage (R135) and route-linked presence after this startup blocker is confirmed fixed.
+
+
+## Ratlaw 3.15.38 — B3 roster-wide ordinary dialogue framing
+
+Added `npc-dialogue-framing.js`, a bounded deterministic context frame that keeps authored speech verbatim. The existing conversation panel now gives every current actor an activity-, time-, place- and personality-aware frame whenever a matching character-authored context line is unavailable. This includes ordinary greetings, nearby guidance, social replies and quest-related speech; existing contextual variants retain precedence. The live region is queried from the shared world graph using the actor’s current coordinates, and an NPC’s personality is set once at construction so it will not change when later movement systems move the actor. Travel context avoids naming an undiscovered destination.
+
+All 20 repository smoke suites pass, including new framing coverage, inline module syntax/startup checks and `git diff --check`. The canonical source is versioned 3.15.38. The cloud browser still cannot create WebGL, so in-world dialogue, save/reload, startup beyond scene construction and two-client behavior are untested. This is a bounded ordinary-conversation slice, not all NPC channels. R135 remains partial. R136 remains partial; visible cross-district NPC travel, persisted presence, population density and multiplayer presence synchronization are outstanding. Continue contextual coverage for ambient/NPC-to-NPC/phone dialogue, then route-linked presence and co-op acceptance in dependency order.
+
+
+## Stage B3 — Ratlaw 3.15.39 safe NPC activity descriptions
+
+- Extracted current-activity wording from the ordinary conversation adapter into `npc-dialogue-activity.js`. Work dialogue now names a known routine task or registered venue, unknown combinations safely fall back, and travel remains destination-neutral. This fixes the reachable undefined-`venue` reference without changing NPC lines, choices, rewards, saves, schedules or placements.
+- Added pure-function cases for task mapping, known/unknown venues, travel secrecy, waiting, roles, services, presentations and keeper handling, plus a startup integration assertion. All 21 `tests/*.mjs` suites pass, including helper cases and startup wiring; module/inline-script syntax checks and `git diff --check` also pass. The canonical page has not yet been live-verified. WebGL startup and two-client dialogue remain unverified.
+
+Next: continue R135 channel coverage (NPC-to-NPC, broader ambient, and phone dialogue) while keeping the anchor repair and current browser startup acceptance open; connect R136 presence to movement only after a route-following slice can be validated.
+
+## HIGH PRIORITY — Owner developer testing console
+
+Authority: [DEVELOPER_TEST_MODE.md](DEVELOPER_TEST_MODE.md). December 11 owner directive. 3.15.40 implements the first partial P0 console slice. 3.15.49 binds speed and paused-step controls to the bounded simulation clock and adds focused handler coverage; live browser acceptance remains open. P0 follows urgent startup repair and precedes broader NPC rollout; P1 extends incrementally.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| DEV-01 | Hidden DEVMENU activation and isolated test state | Partial (3.15.40) | Buffered activation, input exclusion, labeled local memory-only session, persistence/photo/network-write guards, multiplayer-peer entry denial and reload exit are implemented. Separate test namespace, full browser proof, boundary audit and private dev co-op remain open. |
+| DEV-02 | Exact clock/calendar and event control | Partial (3.15.40) | Forward-only exact day/minute setting and skips reconcile recurring routines/events; calendar freeze is labeled as calendar-only. Reverse-time restore, controlled test reset and browser checks remain open. |
+| DEV-03 | Whole simulation speed and pause/step | Partial (3.15.49) | DEVMENU rates 0, 0.25, 0.5, 1, 2, 5 and 10× plus a 25 ms paused step use a bounded local simulation clock. Calendar, player and active-district NPC movement/routines, event activity and supported local timers are scaled; UI, media and network remain real-time. Existing single-player offscreen waypoint movement and routine timers now advance coarsely; complete daily/weekly schedules, co-op speed/state sync, legacy timer audit and actual browser acceptance remain open. |
+| DEV-04 | Generic live NPC inspector | Partial (3.15.40) | Existing runtime roster, current available task/target/state, position, region, activity profile, reservation and dialogue context are inspected; unavailable weekly schedules are labeled. Preferences, full schedule model, route detail and browser checks remain open. |
+| DEV-05 | Lock-on spectator and dev navigation | Partial (3.15.42) | Registered-NPC follow now reveals the actor’s already-built district, masks/restores view-occluding meshes, cycles the live roster with arrows, and switches first/third person with V or inspector control. Player position is not moved. Camera quality, first-person accessibility, future/unloaded districts, browser proof and navigation tools remain open. |
+| DEV-06 | Reusable feature scenario harness | Not started (P1 incremental) | Register actual test scenarios per system; isolated test currency/items/quests/transport/events and failures. |
+| DEV-07 | Diagnostic logs, coverage and reports | Not started (P1 incremental) | Build, timing, actors, registry, performance, errors, saves, network, actual acceptance and export. |
+| DEV-08 | Priority and ongoing acceptance | Partial (3.15.40) | First slice is in the candidate and 22 smoke suites pass. Actual browser/WebGL startup and two-client acceptance are blocked/unverified; source control wiring is present, so P0 now centers on real-browser verification and remaining D00 repairs. |
+
+
+## DEVMENU implementation checkpoint — 3.15.40 candidate
+
+Added `dev-test-session.js`, hidden buffered activation, the labeled local memory-only console, forward-only precise park calendar controls, event/routine reconciliation, currently available roster/actor diagnostics and same-scene NPC follow. The main save, photo reward submission, photo IndexedDB store and shared-world publication paths are guarded while the session is active; normal multiplayer peer connections are denied. Exit reloads with guards still active through pagehide. This does not yet create a separate persistent sandbox namespace, scale/pause/step the whole simulation, support reverse-time restoration, expose a full weekly schedule, or provide P1 scenario/report systems. The park-calendar freeze does not freeze actor movement or real-time timers. All 22 repository smoke suites pass; current live WebGL startup and two-client behavior are unverified.
+
+
+## DEVMENU input regression fix — 3.15.41
+
+The first `D` keydown now remains available to the normal gameplay input handler while the hidden activation recognizer waits for the next characters. Only subsequent sequence characters are buffered; a failed sequence still replays its captured keys. A behavior-level smoke test invokes the actual embedded capture handler and confirms initial `D` is not prevented or consumed. Published-browser input and live walking still require an interactive WebGL-capable game test.
+
+
+## DEVMENU spectator follow improvement — 3.15.42 candidate
+
+The spectator camera no longer calls the player movement-boundary check that rejected otherwise valid camera points. Third-person tracking checks scene meshes between the NPC and camera and temporarily hides only intersecting objects for that rendered view; all hidden objects and original district visibility are restored on actor change or exit. Following an NPC reveals only that already-built current district scene and does not change the player’s coordinates. Arrow Up/Left cycle to the previous registered actor; Down/Right cycle to the next. `V` toggles first/third person; the console also offers a perspective button and an on-screen target/control hint. Stable identity remains the tracking key. This is an improved local spectator slice, not future-region streaming, free camera, or validated unobstructed gameplay. All 22 repository smoke suites pass; real WebGL camera quality, user input and two-client behavior remain unverified.
+
+
+## DEVMENU simulation speed checkpoint — 3.15.43 candidate (partial, not acceptance)
+
+Added `simulation-clock.js` with validated rates, a 25 ms bounded quantum, 50 ms real-frame clamp, substep cap, dropped-time reporting and one queued step per click while paused. The offline DEVMENU applies it to the current simulation loop: exact park calendar, player movement, loaded-district NPC movement/routines, event and activity logic, and migrated routine/presentation/ride/penny/journal timers. Rendering, camera controls, interface response, wildlife streams and network services continue on wall time. The memory-only test-session boundary still blocks entry from multiplayer and normal persistence writes.
+
+All 23 repository smoke suites, module syntax, startup-state checks and `git diff --check` pass. This does not yet simulate offscreen NPC schedules or accelerate co-op state; some legacy animation and timer paths need an in-world audit. Real-browser controls, movement-rate behavior, pause/step visuals, startup and two-client behavior remain unverified pending a WebGL-capable browser. Next: browser-check this candidate, then implement coarse offscreen NPC temporal updates against their registered profiles and schedules without constructing every district scene.
+
+
+## Ratlaw 3.15.44 candidate rollback
+
+The live 3.15.44 page failed before park entry with `Unexpected identifier 'waiting'`. The candidate rewrite had truncated the large inline source file, so the exact pre-change `index.html` blob was restored. The route-motion logic and entrance-board note from this candidate are not retained. Reconfirm the restored 3.15.43 browser build before the next runtime change. No in-world acceptance is claimed.
+
+## Startup blocker update — 3.15.43 source recovery
+
+The live `Unexpected identifier 'waiting'` startup failure came from a literal source truncation marker left inside the inline module by the candidate rewrite. The rollback blob was also damaged. The missing code span has now been restored from the intact 3.15.42 ancestor while preserving the 3.15.43 DEVMENU implementation. Local embedded-module syntax validation passes. Pages deployment succeeded; the live page reaches graphics initialization, but this browser cannot create a WebGL context. Full in-world play and two-client acceptance remain open.
+
+
+## Ratlaw 3.15.45 — Coarse offscreen NPC route continuity
+
+Existing local NPC route lists now progress in solo play when their district is outside the player’s current district. Route movement advances every 0.25 simulated seconds, and existing routine selection/reservation/work timers are evaluated across all built districts. The actor being followed by DEVMENU advances at each regular simulation step and receives basic walking limb motion. Active player-escort quest actors do not leave the player behind. Offscreen updates are disabled while a multiplayer peer is connected because shared actor authority for the full roster is not implemented. This does not create full daily/weekly schedules, needs/stat systems, cross-district movement, sleep/meals/transport, or new venues. Node embedded-module syntax and diff checks pass; the full smoke suite was not run for this slice. The published page and WebGL runtime are not yet checked for this release, and two-client acceptance remains open.
+
+
+## Ratlaw 3.15.46 — Weekly NPC schedule registry foundation
+
+- Added `npc-schedule.js`, a bounded registry keyed by stable actor IDs. Entries carry stable activity IDs, recurring weekdays, start minute, duration (including overnight), hard/flexible commitment, priority and optional venue/fallback references. Hard commitments are checked for overlaps across weekly and overnight boundaries.
+- Registry inspection resolves current, next, today and week occurrences against absolute park minutes and can classify activity availability with an injected runtime checker. It does not move actors, choose schedules, or execute activities.
+- DEVMENU now displays actual registry-backed schedule information for the selected existing NPC. The current roster has no weekly schedules registered; no placeholder routines were created.
+- Updated release title, module cache versions, entrance bulletin, player bulletin, and current implementation handoffs. Existing features and full requirements remain.
+- Validation planned for this release: syntax checks and `git diff --check` only; full repository smoke suites and WebGL gameplay were not run. Two-client and full NPC-life acceptance remain unverified.
+
+
+## Ratlaw 3.15.47 — Existing recurring performer schedule integration
+
+- The three established Lantern Stage musicians register two weekly hard commitments each: Saturday jazz at 20:00 for 180 minutes, and Sunday brunch at 10:00 for 150 minutes, using Monday-based weekday indexes to match the park calendar. The same venue, event and windows were already authored and are compatibility-checked for each performer before registration.
+- DEVMENU now checks the schedule activity through the existing venue capability registry and reports actual current/next/day schedule entries. No new activity or NPC behavior is fabricated.
+- The existing event scheduler still controls performance state and animations. The weekly schedule registry is descriptive/inspectable and does not execute activities or move performers. The rest of the roster has no authored weekly schedule coverage yet.
+- Source syntax and `git diff --check` are the release checks; repository smoke suites and WebGL gameplay were not run. Two-client behavior and broad NPC-life acceptance remain unverified.
+
+
+## Ratlaw 3.15.48 — Observed NPC district and schedule coverage audit
+
+- DEVMENU following now marks the followed NPC's district as observed. All NPCs there use the ordinary full local `lifeTick` path, including route movement and idle/service limb animation; supported event/performance animations use the observed zone. The avatar remains where the player left it. Other districts retain coarse offscreen updates.
+- In this build, all five park district scene groups are constructed at startup; observation reveals/activates the existing district. This is not new geometry or asset streaming. Co-op remains unavailable to the memory-only spectator.
+- `npc-schedule.js` now audits the live actor roster and reports scheduled, regular/transient missing schedule, unclassified, and rare-event lifecycle-unverified counts. Existing classes are read only from explicit actor metadata or registered schedule definitions.
+- Syntax and diff checks pass. Repository smoke suites and WebGL gameplay were not run; actual animation quality and two-client behavior remain unverified.
+
+
+## Ratlaw 3.15.82 — Waiting visitor plans track registry revisions
+
+- Added `getRevision()` to the activity-target registry and combined target, schedule and runnable-capability revisions with the current park-hour window for planner-backed visitor decisions.
+- Waiting actors can reconsider after weekly schedule/template edits, handlers becoming runnable, or local target registration/removal. Other authored interests remain the planner fallback when a newly preferred activity lacks a compatible local venue.
+- Planner-backed activity completion now completes and clears the old reservation and returns the actor to waiting before attempting a new plan. Travelling/working actors finish their current action; this does not interrupt them mid-routine.
+- Module/inline-script syntax and `git diff --check` pass. Automated smoke suites, WebGL gameplay, save/reload and two-client behavior were not run.
+
+
+## Ratlaw 3.15.83 — Scheduled activity identity in routine history
+
+The existing generic routine runner now retains the resolved schedule activity ID for non-profile actors. Its bounded activity history identifies a Groundskeeper's route, arrival and task completion as scheduled groundskeeping while preserving the specific sweep/inspect task separately. The developer inspector displays the same distinction and clears a removed or inactive assignment. This adds observability to an existing routine, not a new task, routine, or schedule. Inline module syntax and `git diff --check` passed; automated smoke suites and WebGL gameplay were not run.
+
+## Ratlaw 3.15.84 — Hard shifts gate generic routine movement
+
+The shared route movement checks now distinguish hard scheduled routine actors from profile-based flexible visitors. A generic staff route pauses outside its hard schedule in both the loaded local life tick and coarse offscreen movement, retaining actor location and route for later continuation. The existing schedule/capability revision cache covers time-window and same-minute registry changes. Tasks already in progress finish before a new planning attempt. Inline module syntax and `git diff --check` passed; repository smoke suites and WebGL play were not run.
+
+## Ratlaw 3.15.85 — Generic routine targets follow schedule activity
+
+The shared generic routine planner now filters to local targets matching an active schedule activity ID when matches exist. If none are registered, the actor safely retains the existing routine target set. The Groundskeeper targets are explicitly classified as `work.groundskeeping`, connecting its role schedule to the existing sweep/inspect destinations. Inline module syntax and `git diff --check` passed; automated smoke suites and WebGL gameplay were not run.
+
+## Ratlaw 3.15.86 — Scheduled Keeper care-round routes (partial)
+
+Added a runnable `work.animal-care` capability and shared flexible daytime Keeper template. After district content and Keeper presentation assignments are built, non-handler Keepers without an existing route receive up to four validated, nearby route points when at least three are walkable. Presentation actors hold position in loaded and offscreen ticks; handlers remain stationed. Active schedule intent is included in route-based dialogue context. This is not a full care task system, and districts with no valid local loop fall back to their original state. Inline module syntax and `git diff --check` passed; no smoke or WebGL gameplay verification.

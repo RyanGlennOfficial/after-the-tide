@@ -1,12 +1,12 @@
 # Ratlaw Master Geography
 
-## Ratlaw 3.16.15 · Independent region-based world
+## Ratlaw 3.16.16 · Clean master-world runtime
 
-The active map is a new world runtime built by `master-world.js`. It does not render the former five district shells or use their offsets to place the new geography. Play begins in the neutral **Arrival & Visitor Exchange** plaza; the animal sanctuary is a later destination along the new promenade. The new terrain, districts, regional sockets, local-stop links, visible gate structures and walkability are built from the master geography register.
+The live page starts from master-world-runtime.js, a standalone renderer and movement loop that imports the canonical register and master-world.js. The previous Classic scene, district construction, activity systems and player runtime are not loaded to create or introduce the active map. The renderer is served from the repository's local Three.js module. Play begins in the neutral Arrival & Visitor Exchange plaza; Ratlaw Animal Sanctuary is a later destination along the north promenade.
 
-The framework retains all 13 district anchors, 56 WS regions, 107 local stops, shoreline anchors, route polylines and gate states. The arrival promenade, sanctuary approach and central lake loop are open in normal play. The local memory-only `DEVMENU.` session reveals all non-secret expansion routes and removes their gate barriers. Planned attractions and district scenes still need to be rebuilt against this world. The old gameplay groups are dormant in this build; the preserved Classic copy remains the planned time-machine destination.
+The register retains all 13 district anchors, 56 WS regions, 107 local stops, shoreline anchors, route polylines and gate states. The in-game atlas lists and searches the full register, including undiscovered placeholders. Normal play opens the arrival promenade, sanctuary approach and central lake loop. Type DEVMENU. to open local session-only access to every non-secret expansion route. District attractions, animals, transport and activities still need to be rebuilt for this runtime. Classic 3.16.0 remains under classic-3.16/ for the future in-game time machine.
 
-Coordinates use +X east and +Z north; the map is drawn with north at the top. Secrets remain concealed until the existing discovery ledger reveals them.
+Coordinates use +X east and +Z north; north appears at the top of the map. Secret regions remain unmarked and inaccessible.
 
 ## Implemented framework
 
