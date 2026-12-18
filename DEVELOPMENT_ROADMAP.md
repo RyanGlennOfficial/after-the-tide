@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.31 · Diagnose room transport timeout · December 18, 2026
+
+The bounded B2 transport slice now shares one immutable diagnostic contract between the Classic room path and the [room harness](multiplayer-room-harness.html). A peer-open timeout, pre-ICE timeout, active negotiation, failed negotiation and connected data channel receive distinct classifications. The guest timeout computes the message before clearing the PeerJS object, so the UI returns to a reusable retry state without losing the reason.
+
+This is resilience and observability, not a workaround for the cloud-browser WebRTC limitation. Keep actual two-client/native WebRTC and shared-Inn acceptance open until a WebRTC-capable two-client run passes. No map geometry, models, movement, arrival, saves, single-player behavior or host-authority rules changed.
+
 ## Ratlaw Classic 3.16.30 · Expose WebRTC connection diagnostics · December 18, 2026
 
 The room harness now observes the underlying PeerJS `RTCPeerConnection` and reports bounded ICE, RTC, signaling and gathering states while a host or guest is dialing. This is the next narrow B2 acceptance step after the harness showed both peers reaching signaling but no data-channel open. Use the state evidence to distinguish an environment-level WebRTC/ICE failure from an integration defect before changing the game room implementation.
