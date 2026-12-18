@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.20 · Stable region schedule filters · December 18, 2026
+
+The weekly schedule now uses stable region IDs from the existing world graph for district filters and display labels. Event directions retain the current legacy-zone adapter, so the existing Classic routes and park layout are unchanged. Reminder identity, saved state and the shared clock are unchanged. This is a limited spatial-contract slice in support of the later Stage C geography replacement. No map geometry or gameplay system was modified. Browser, WebGL and two-client runtime acceptance were not performed for this pass.
+
 ## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
 
 Restored the exact 3.16.3 tree before continuing B2. The weekly schedule reads existing events and diver shows, with seven dates, district filtering, directions, one saved reminder per visitor and an optional wake-up at reception. Follow up with browser checks for midnight rollover, Saturday and Sunday stage slots, save reload, skipping past an event, and separate reminders during a two-person stay. No gameplay or two-client acceptance claimed for this pass.

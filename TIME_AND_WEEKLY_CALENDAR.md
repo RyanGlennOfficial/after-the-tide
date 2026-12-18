@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.20 · Stable region schedule filters · December 18, 2026
+
+Weekly schedule filters and region names now resolve through the stable region IDs in the shared world graph. Existing Classic show directions continue to use the current zone adapter. Event occurrence IDs, personal reminders, park time and shared rest behavior are unchanged.
+
 ## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
 
 Menu → Weekly schedule opens all districts. Physical boards start with their own district selected. A reminder identifies one occurrence by event ID and absolute park minute. It follows the personal save and is independent of the shared clock. The Lantern Inn offers a wake-up 15 park minutes before the pinned event when that time is still in the future. Shared rest uses the existing host proposal and partner consent. Skipping past a show clears its reminder without granting attendance.

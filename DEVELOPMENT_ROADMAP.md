@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.20 · Stable region schedule filters · December 18, 2026
+
+B2 continues on Classic. Weekly schedule district filters and display names now resolve through stable IDs in the existing world graph; the direction action still adapts to the existing Classic zone routes. This is a narrow spatial-contract improvement for the future geography pass, not the beginning of map construction. Keep the complete map replacement at Stage C after A and B1–B3, preserve every Classic gameplay system and the full parking-lot arrival, account for all registered future regions, and retain Classic geography for the Time Machine.
+
 ## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
 
 Resume the A–F production order in Classic. The rushed map-first effort and its priority instructions are paused. The owner still wants the entire park map rebuilt eventually, as a geography-only Stage C after the shared systems are prepared. Use the existing five districts for Stage B and keep the current map live during that work. Current B2 work connects the weekly schedule, personal reminders and Lantern Inn. Continue with shared calendar reliability, guest planning and activity availability.

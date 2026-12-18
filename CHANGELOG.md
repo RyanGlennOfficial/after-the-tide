@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.20 · Stable region schedule filters · December 18, 2026
+
+Weekly schedules now filter and label shows by stable world-graph region IDs. Current Classic districts keep their existing directions and layout. Reminder IDs, personal saves, calendar behavior, gameplay systems and map geometry are unchanged.
+
 ## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
 
 Returned to Classic 3.16.3 with the original park, car arrival, farm portraits, Camera Room repairs, Welcome Center, photo save fixes, Wildlands walk and shared Lantern Inn stays. The map experiment remains in Git history. Added a seven-day schedule in Menu and at the district boards. Choose a show for directions or a personal reminder. Bring that reminder to the Lantern Inn for a wake-up call.

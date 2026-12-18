@@ -1,10 +1,14 @@
+## Ratlaw Classic 3.16.20 · Stable region schedule filters · December 18, 2026
+
+Continue Ratlaw Classic from the 3.16.3 gameplay baseline. Stable world-graph region IDs now drive weekly schedule filters and labels, while the direction action retains the existing Classic zone adapter. Continue systems-first through A and B1–B3 with the current park and its full parking-lot arrival sequence intact. Keep the complete new geography as a geography-only Stage C after those system gates pass. Preserve Classic models, movement, camera, controls, saves, single-player, shared visits and all other gameplay systems; account for every catalogued and approved future region; retain the Classic geography for its Time Machine appearance. This pass changes no map geometry or gameplay systems.
+
 ## Ratlaw Classic 3.16.19 · Weekly schedule · December 18, 2026
 
 Continue Ratlaw Classic from the 3.16.3 gameplay baseline. The map-first push is paused, while the complete new park geography remains a Stage C goal after A and B1–B3. Preserve all Classic systems and content, particularly the full parking-lot arrival sequence, models, movement, camera, saves, single-player and shared visits. Use current geography for system work. Prepare stable spatial IDs and location adapters only. The future map pass replaces geography and reconnects existing content without recreating gameplay systems; include all catalogued regions and preserve the Classic map for a later Time Machine visit.
 
 ## Classic restored · December 17, 2026
 
-Classic 3.16.0 is again the gameplay baseline, with the current public build at 3.16.19. Preserve saves, districts as content, models, play style and features. Follow the owner-approved A–F sequence in [the roadmap](DEVELOPMENT_ROADMAP.md). Keep current geography through B. Stage C replaces the active map after shared systems are proven, while retaining the gameplay architecture and preserving the Classic map for its planned Time Machine appearance. All future feature requirements remain active.
+Classic 3.16.0 is again the gameplay baseline, with the current public build at 3.16.20. Preserve saves, districts as content, models, play style and features. Follow the owner-approved A–F sequence in [the roadmap](DEVELOPMENT_ROADMAP.md). Keep current geography through B. Stage C replaces the active map after shared systems are proven, while retaining the gameplay architecture and preserving the Classic map for its planned Time Machine appearance. All future feature requirements remain active.
 
 ## Physical garden-rest targets in 3.15.100
 

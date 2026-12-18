@@ -20,8 +20,8 @@ export function resolveReminder(record,events,now){
   .find(show=>show.event.id===record.id&&show.start===record.start)??null
 }
 
-export function showProgram({panel,choice,paragraph,events,zones,weekdayName,clockText,now,
-                             district,reminder,setReminder,directions}){
+export function showProgram({panel,choice,paragraph,events,weekdayName,clockText,now,
+                             regions,regionIdForEvent,district,reminder,setReminder,directions}){
  const div=(parent,cls)=>{
   const el=document.createElement('div')
   el.className=cls
@@ -34,7 +34,7 @@ export function showProgram({panel,choice,paragraph,events,zones,weekdayName,clo
  const select=document.createElement('select')
  select.setAttribute('aria-label','Filter by district')
  select.add(new Option('All districts','-1'))
- zones.forEach((z,i)=>select.add(new Option(z.name,String(i))))
+ regions.filter(region=>region.access!=='secret').forEach(region=>select.add(new Option(region.name,region.id)))
  select.value=String(district)
  filters.append(select)
  const clock=paragraph(filters,'')
@@ -42,6 +42,7 @@ export function showProgram({panel,choice,paragraph,events,zones,weekdayName,clo
  pinned.setAttribute('aria-live','polite')
  const list=div(root,'programList')
  let firstDay=Math.floor(now()/1440),day=firstDay,rows=[]
+ const regionName=event=>regions.find(region=>region.id===regionIdForEvent(event))?.name||'The sanctuary'
  const dayButtons=Array.from({length:7},(_,offset)=>choice(days,'',()=>{
   day=firstDay+offset
   render()
@@ -60,7 +61,7 @@ export function showProgram({panel,choice,paragraph,events,zones,weekdayName,clo
    return
   }
   const {day,start,title,event}=reminder
-  paragraph(pinned,'★ '+weekdayName(day)+' · '+clockText(start%1440)+' · '+title+' · '+zones[event.zone].name)
+  paragraph(pinned,'★ '+weekdayName(day)+' · '+clockText(start%1440)+' · '+title+' · '+regionName(event))
   const actions=div(pinned,'programActions')
   choice(actions,'Directions',()=>directions(reminder))
   choice(actions,'Clear',()=>pin(null))
@@ -73,7 +74,7 @@ export function showProgram({panel,choice,paragraph,events,zones,weekdayName,clo
   })
   list.replaceChildren()
   paragraph(list,weekdayName(day)+'   /   Day '+(day+1),'caption')
-  rows=programForDay(events,day).filter(s=>select.value==='-1'||s.event.zone===Number(select.value)).map(show=>{
+  rows=programForDay(events,day).filter(s=>select.value==='-1'||regionIdForEvent(s.event)===select.value).map(show=>{
    const {event,start,title}=show
    const card=div(list,'programRow')
    const time=document.createElement('strong')
@@ -110,7 +111,7 @@ export function showProgram({panel,choice,paragraph,events,zones,weekdayName,clo
    const live=day===today&&event.state==='show'
    const upcoming=start>total
    const label=live?'Now on':upcoming?'In '+durationText(total,start):'Past start time'
-   status.textContent=zones[event.zone].name+' · '+label
+   status.textContent=regionName(event)+' · '+label
    button.hidden=!upcoming
    button.disabled=!upcoming
    button.textContent=matches(show)?'★ Clear':reminder?'Replace reminder':'Remind me'
