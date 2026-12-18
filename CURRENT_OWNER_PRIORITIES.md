@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.30 · Expose WebRTC connection diagnostics · December 18, 2026
+
+Continue the bounded B2 acceptance investigation with the room harness's underlying ICE/RTC state readout. The initial harness run reached PeerJS signaling on both clients but timed out before the data channel opened; classify the transport result before changing the Classic room implementation. Preserve the Classic map, parking-lot arrival, separate saves, host-authoritative shared time and all existing single-player systems.
+
 ## Ratlaw Classic 3.16.29 · Isolate PeerJS room handshake diagnostics · December 18, 2026
 
 Continue B2 multiplayer reliability with the development-only [PeerJS room harness](multiplayer-room-harness.html). Test host creation, guest dialing, data-channel opening and a two-way hello/ack before changing broader co-op behavior. Keep actual in-game two-client/native WebRTC acceptance open until the transport harness and the Classic room path both pass. Preserve the Classic map, parking-lot arrival, separate saves, host-authoritative shared time and all existing single-player systems.
