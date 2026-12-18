@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.26 · Validate shared inn vote messages · December 18, 2026
+
+The Lantern Inn’s host-authoritative offer, accept, cancel and busy messages now pass through a strict shared-inn wire contract. UUIDs, future-time payloads and known actions are required; extra fields are discarded and malformed messages are ignored before they can affect the shared clock. The two-client PeerJS join remains an open acceptance item. No map geometry or single-player behavior changed.
+
 ## Ratlaw Classic 3.16.25 · Forward-valid shared world clock · December 18, 2026
 
 B2 now has a reusable shared-world-clock contract for co-op snapshots. Guests accept only newer revisions with valid day/minute values and non-decreasing absolute time, while a newly joined room can establish a fresh host clock. Stale or malformed snapshots are ignored. No map geometry or single-player behavior changed; two-client acceptance remains open.

@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.26 · Validate shared inn vote messages · December 18, 2026
+
+B2 shared rest now has a validated message boundary for offer, accept, cancel and busy actions. This is a narrow co-op reliability slice: it does not advance the clock or mutate a vote until the message is structurally valid. A real two-tab PeerJS attempt created the host room but the guest timed out; leave two-client/shared-inn acceptance open before the next B2 expansion. No map geometry or single-player behavior changed.
+
 ## Ratlaw Classic 3.16.25 · Forward-valid shared world clock · December 18, 2026
 
 B2 now guards the shared park clock at the world-snapshot boundary. New rooms may rebaseline a guest, but an active connection cannot move its calendar backward or accept an invalid day/minute pair. Continue with two-client and shared-inn acceptance before expanding the next B2 slice.

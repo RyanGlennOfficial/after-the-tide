@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.26 · Validate shared inn vote messages · December 18, 2026
+
+Continue B2 shared-time and multiplayer reliability. Shared Lantern Inn vote messages now use a small validated contract before the host can advance the clock, preserving the separate-save and host-authority rules. The live two-tab room check reached the host but the guest join timed out; keep actual two-client and native WebRTC acceptance open. Preserve the Classic map, parking-lot arrival and single-player path.
+
 ## Ratlaw Classic 3.16.25 · Forward-valid shared world clock · December 18, 2026
 
 Continue B2 shared time and multiplayer reliability. Host world snapshots now pass through a forward-valid clock contract before changing a guest’s calendar, preserving host authority while rejecting stale or malformed time state. Keep the Classic map and arrival sequence intact and continue B2/B3 before Stage C.

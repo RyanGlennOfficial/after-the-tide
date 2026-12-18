@@ -1,3 +1,6 @@
+## Ratlaw Classic 3.16.26 · Validate shared inn vote messages · December 18, 2026
+
+Added shared-inn-vote.js and routed shared Lantern Inn messages through it. Outbound offer/accept/cancel messages are normalized before sending; incoming messages must contain a valid UUID, known action and nonnegative safe-integer future-time payload before entering the vote logic. Local syntax and focused contract checks pass. The live host room was created, but the guest join timed out, so two-client acceptance remains open.
 ## Ratlaw Classic 3.16.25 · Forward-valid shared world clock · December 18, 2026
 
 Added a reusable shared-world-clock contract and connected it to guest world-snapshot application. Smoke coverage checks monotonic revisions, forward-only time, malformed clocks and fresh-room rebasing. Single-player startup and arrival remain unchanged; real two-client acceptance remains open.
