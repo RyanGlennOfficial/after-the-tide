@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.31 · Diagnose room transport timeout · December 18, 2026
+
+Continue B2 acceptance with one shared transport-diagnostics contract across the Classic room path and the room harness. Preserve the explicit distinction between a room-service peer opening and a usable data channel. Keep retry cleanup, separate saves, host-authoritative time, the Classic map and parking-lot arrival intact; require a real WebRTC-capable two-client run before expanding shared gameplay or beginning Stage C.
+
 ## Ratlaw Classic 3.16.30 · Expose WebRTC connection diagnostics · December 18, 2026
 
 Continue the bounded B2 acceptance investigation with the room harness's underlying ICE/RTC state readout. The live harness reached PeerJS signaling on both clients, but both RTCPeerConnections stayed ICE=new and RTC=new through timeout. Treat the cloud-browser WebRTC/ICE path as the current blocker and require a real WebRTC-capable two-client check before changing the Classic room implementation. Preserve the Classic map, parking-lot arrival, separate saves, host-authoritative shared time and all existing single-player systems.
