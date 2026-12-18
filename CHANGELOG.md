@@ -1,6 +1,10 @@
-## Ratlaw 3.16.16 · Clean master-world runtime · December 18, 2026
+## Ratlaw 3.16.17 · Hide the ready-state overlay · December 18, 2026
 
-Replaced the active page entry with a standalone runtime built from the master geography. The live page no longer loads the former Classic game systems to introduce or construct the new map, and its Three.js module is served locally. Play begins at the neutral Visitor Exchange; the sanctuary is a later destination along a new promenade. The world map covers all 13 districts, 56 regions and 107 local stops. Added walking, map search, waypoints, and memory-only DEVMENU access to all non-secret expansion gates. Classic 3.16.0 remains archived under classic-3.16 for the future time machine. Browser verification and publication follow this pass.
+Added an explicit hidden-state rule for the startup cover, so it disappears once the clean master-world runtime finishes building. The visible start now presents the Visitor Exchange and its new neutral spawn; the full atlas and local developer gate control remain part of this runtime. Live browser acceptance follows this correction.
+
+## Ratlaw 3.16.17 · Clean master-world runtime · December 18, 2026
+
+Replaced the active page entry with a standalone runtime built from the master geography. The live page no longer loads the former Classic game systems to introduce or construct the new map, and its Three.js module is served locally. Play begins at the neutral Visitor Exchange; the sanctuary is a later destination along a new promenade. The world map covers all 13 districts, 56 regions and 107 local stops. Added walking, map search, waypoints, and memory-only DEVMENU access to all non-secret expansion gates. Classic 3.16.0 remains archived under classic-3.16 for the future time machine. The first live browser check exposed a ready-state overlay visibility bug; the CSS correction is included in 3.16.17.
 
 ## Ratlaw 3.16.14 · District-correct seated guests · December 17, 2026
 

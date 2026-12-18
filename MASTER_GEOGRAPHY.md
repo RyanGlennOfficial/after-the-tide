@@ -1,8 +1,8 @@
 # Ratlaw Master Geography
 
-## Ratlaw 3.16.16 · Clean master-world runtime
+## Ratlaw 3.16.17 · Clean master-world runtime
 
-The live page starts from master-world-runtime.js, a standalone renderer and movement loop that imports the canonical register and master-world.js. The previous Classic scene, district construction, activity systems and player runtime are not loaded to create or introduce the active map. The renderer is served from the repository's local Three.js module. Play begins in the neutral Arrival & Visitor Exchange plaza; Ratlaw Animal Sanctuary is a later destination along the north promenade.
+The live page is build 3.16.17 and starts from master-world-runtime.js, a standalone renderer and movement loop that imports the canonical register and master-world.js. The previous Classic scene, district construction, activity systems and player runtime are not loaded to create or introduce the active map. The renderer is served from the repository's local Three.js module. Play begins in the neutral Arrival & Visitor Exchange plaza; Ratlaw Animal Sanctuary is a later destination along the north promenade.
 
 The register retains all 13 district anchors, 56 WS regions, 107 local stops, shoreline anchors, route polylines and gate states. The in-game atlas lists and searches the full register, including undiscovered placeholders. Normal play opens the arrival promenade, sanctuary approach and central lake loop. Type DEVMENU. to open local session-only access to every non-secret expansion route. District attractions, animals, transport and activities still need to be rebuilt for this runtime. Classic 3.16.0 remains under classic-3.16/ for the future in-game time machine.
 

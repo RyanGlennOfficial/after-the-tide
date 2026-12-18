@@ -1,6 +1,6 @@
-## Ratlaw 3.16.16 · Clean master-world runtime · December 18, 2026
+## Ratlaw 3.16.17 · Clean master-world runtime · December 18, 2026
 
-The live entry is now a separate map runtime; it does not load the old Classic game systems or hide their map to present the new geography. The new scene uses local Three.js plus the canonical register for all 13 districts, 56 regions, 107 local stops, routes and gates. Visitors start at the Visitor Exchange. The in-game atlas supports search and waypoints; DEVMENU opens session-only access to every non-secret expansion gate. Classic 3.16.0 remains archived for the future time machine. Browser verification and publication follow this pass.
+The live entry is now a separate map runtime; it does not load the old Classic game systems or hide their map to present the new geography. The new scene uses local Three.js plus the canonical register for all 13 districts, 56 regions, 107 local stops, routes and gates. Visitors start at the Visitor Exchange. The in-game atlas supports search and waypoints; DEVMENU opens session-only access to every non-secret expansion gate. Classic 3.16.0 remains archived for the future time machine. A ready-state CSS rule now clears the startup cover after runtime initialization. Browser verification and publication follow this pass.
 
 ## Ratlaw 3.16.14 · District-correct seated guests · December 17, 2026
 

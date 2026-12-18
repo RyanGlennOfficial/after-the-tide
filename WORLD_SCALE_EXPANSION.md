@@ -1,6 +1,6 @@
 # Ratlaw — Tenfold World Scale Expansion
 
-## Current access note — Ratlaw 3.16.16
+## Current access note — Ratlaw 3.16.17
 
 The active site is a clean runtime built from the master geography; it does not load the previous Classic game architecture to construct or introduce the map. Visitors spawn at the neutral Visitor Exchange, with the sanctuary later along the promenade. The atlas covers all 13 districts, 56 regions and 107 local stops. Normal play opens the arrival promenade, sanctuary approach and lake loop. The local DEVMENU session opens all non-secret expansion routes for inspection; it does not complete the reserved districts, activities or transport systems. The override resets when the session ends. Classic 3.16.0 remains archived at classic-3.16/ for future time-machine access.
 

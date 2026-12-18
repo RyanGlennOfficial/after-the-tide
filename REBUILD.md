@@ -1,4 +1,4 @@
-## Ratlaw 3.16.16 · Clean master-world runtime · December 18, 2026
+## Ratlaw 3.16.17 · Clean master-world runtime · December 18, 2026
 
 The live page now starts through master-world-runtime.js, a separate runtime that imports only the master geography, its map builder and the locally served Three.js renderer. It does not boot the old Classic scene or use Classic district systems to introduce the new map. Visitors spawn at the neutral Visitor Exchange and reach the sanctuary later along the north promenade. The map exposes all 13 districts, 56 regions and 107 local stops with search, waypoints and session-only dev access to non-secret gates. Classic 3.16.0 is archived at classic-3.16 for the future time machine. Continue against the roadmap.
 

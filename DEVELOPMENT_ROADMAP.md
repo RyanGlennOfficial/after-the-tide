@@ -1,6 +1,6 @@
-## Ratlaw 3.16.16 · Clean master-world runtime · December 18, 2026
+## Ratlaw 3.16.17 · Clean master-world runtime · December 18, 2026
 
-C · Replaced the live page entry with a separate, playable master-world runtime. The active page loads only the new geography framework and local rendering library; it does not boot or hide the previous Classic scene. Visitors begin at the neutral Visitor Exchange, with the sanctuary farther along the north promenade. The in-game map lists all 13 districts, 56 regions and 107 local stops; search, waypoints and session-only dev gate access are available. Continue rebuilding district packages directly for this runtime. Keep the archived Classic 3.16.0 build solely for the future time machine. See MASTER_GEOGRAPHY.md.
+C · Replaced the live page entry with a separate, playable master-world runtime. The active page loads only the new geography framework and local rendering library; it does not boot or hide the previous Classic scene. Visitors begin at the neutral Visitor Exchange, with the sanctuary farther along the north promenade. The in-game map lists all 13 districts, 56 regions and 107 local stops; search, waypoints and session-only dev gate access are available. A ready-state CSS rule now clears the startup cover after runtime initialization. Continue rebuilding district packages directly for this runtime. Keep the archived Classic 3.16.0 build solely for the future time machine. See MASTER_GEOGRAPHY.md.
 
 ## Ratlaw 3.16.14 · District-correct map anchors · December 17, 2026
 
