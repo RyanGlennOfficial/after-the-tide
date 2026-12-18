@@ -8,7 +8,8 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(html.startsWith('<!DOCTYPE html>'),'No diagnostic text before the document')
 assert.ok(html.includes('function devRefreshLiveReadouts()'),'the periodic HUD callback exists')
 assert.ok(html.trimEnd().endsWith('</script></body></html>'),'No content may follow the complete HTML document');
-assert.ok(html.includes('Desktop Park · 3.16.3'),'the canonical playable page identifies the current release');
+const release=html.match(/Desktop Park · (\d+\.\d+\.\d+)<\/title>/)?.[1];
+assert.ok(release&&html.includes('Desktop edition &nbsp; / &nbsp; '+release+'</small>'),'the page title and arrival screen agree on the release');
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');
@@ -16,7 +17,7 @@ assert.ok(moduleCode.includes("import {createActivityReservationManager} from '.
 assert.ok(moduleCode.includes("import {createVisitorLeisureProfile} from './visitor-leisure-profiles.js?v=3.15.82';"),'the live module imports stable personality-based visitor preferences');
 assert.ok(moduleCode.includes("import {createObservedDistrictScope} from './observed-district.js?v=3.15.51';"),'the live module imports the observed-district simulation scope');
 assert.ok(moduleCode.includes("import {createNpcScheduleRegistry} from './npc-schedule.js?v=3.15.79';"),'the live module imports reusable role-based schedule templates');
-assert.ok(moduleCode.includes("import {createActivityTargetRegistry} from './activity-targets.js?v=3.15.82';"),'the live module imports shared venue-to-routine targets');
+assert.ok(moduleCode.includes("import {createActivityTargetRegistry} from './activity-targets.js?v=3.16.24';"),'the live module imports shared venue-to-routine targets');
 assert.ok(moduleCode.includes("import {selectRoutineEligibleVisitors} from './npc-routine-enrollment.js?v=3.15.54';"),'the live module imports late-bound visitor enrollment');
 assert.ok(moduleCode.includes("import {filterNpcRoster} from './npc-inspector-filter.js?v=3.15.55';"),'the live module imports reusable NPC roster filtering');
 assert.ok(moduleCode.includes("import {createNpcActivityHistory} from './npc-activity-history.js?v=3.15.66';"),'the live module imports bounded NPC routine history');

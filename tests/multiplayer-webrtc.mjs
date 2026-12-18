@@ -1,0 +1,414 @@
+// Opt-in integration test. See MULTIPLAYER_TESTING.md for dependencies and scope.
+import assert from 'node:assert/strict'
+import {createSocket} from 'node:dgram'
+import {createRequire} from 'node:module'
+import {readFileSync} from 'node:fs'
+import {dirname, resolve, sep} from 'node:path'
+import {fileURLToPath} from 'node:url'
+
+const require = createRequire(import.meta.url)
+const {chromium} = require('playwright')
+const {PeerServer} = require('peer')
+const root = fileURLToPath(new URL('../', import.meta.url))
+const three = dirname(dirname(require.resolve('three'))) + sep
+const cdn = 'https://cdn.jsdelivr.net/npm/three@0.170.0/'
+const errors = []
+const browsers = []
+const pages = []
+const signaling = await new Promise(resolveServer => {
+  PeerServer({host:'127.0.0.1', port:0, path:'/'}, resolveServer)
+})
+const port = signaling.address().port
+const origin = 'http://127.0.0.1:' + port + '/'
+const stun = require('stun')
+const socket = createSocket('udp4')
+const discovery = stun.createServer({type:'udp4',socket})
+discovery.on(stun.constants.STUN_EVENT_BINDING_REQUEST, (request, sender) => {
+  const response = stun.createMessage(stun.constants.STUN_BINDING_RESPONSE, request.transactionId)
+  response.addXorAddress(sender.address, sender.port)
+  discovery.send(response, sender.port, sender.address)
+})
+await new Promise(resolve => socket.bind(0,'127.0.0.1',resolve))
+const ice = JSON.stringify({iceServers:[{urls:'stun:127.0.0.1:'+socket.address().port}]})
+
+// Injected by the test route only. Production never exposes these bindings.
+const fixtures = () => {
+  // Keep the real first frame. Skip subsequent GPU draws for software-rendered CI.
+  renderVisit = () => camera.updateMatrixWorld()
+  window.visit = {
+    disconnect: () => netPeer.disconnect(),
+    atDesk(kind,cash) {
+      const desk = amenities.find(a=>a.kind===kind)
+      if(kind==='admission')wallet=cash+5
+      if(zone!==desk.zone)jump(desk.zone)
+      const point = desk.interactRoot.localToWorld(new THREE.Vector3(0,0,2.4))
+      const counter = desk.interactRoot.localToWorld(new THREE.Vector3(0,0,0))
+      x=pxLast=footX=point.x
+      z=pzLast=footZ=point.z
+      third=0
+      yaw=bodyYaw=Math.atan2(counter.x-x,counter.z-z)
+      pitch=0
+      camMode=-1
+      cameraUpdate()
+      camera.updateMatrixWorld()
+      const target=interactionTarget()
+      return {walkable:valid(x,z),target:target?.service?.kind||target?.kind}
+    },
+    nearMidnight() {
+      // Advance the last quarter-hour in bounded active steps, then send the actual snapshot.
+      for(let i=0;i<800&&parkCalendar.minute<1439.95;i++)advanceParkCalendar(.1)
+      const snapshot=netWorldSnapshot()
+      netBroadcast(snapshot)
+      return {day:snapshot.day,minute:snapshot.minute,revision:snapshot.revision}
+    },
+    atStage() {
+      const stage=parkEvents.find(e=>e.id==='lantern-trio')
+      jump(stage.zone)
+      x=pxLast=footX=stage.x
+      z=pzLast=footZ=stage.z-2
+      third=0
+      yaw=bodyYaw=pitch=0
+      camMode=-1
+      cameraUpdate()
+      camera.updateMatrixWorld()
+      return {walkable:valid(x,z),target:interactionTarget()?.kind}
+    },
+    advanceToShow() {
+      const stage=parkEvents.find(e=>e.id==='lantern-trio')
+      for(let i=0;i<800&&parkCalendar.minute<stage.minute;i++)advanceParkCalendar(.1)
+    },
+    stage() {
+      const e=parkEvents.find(e=>e.id==='lantern-trio')
+      const atStage=u=>u.zone===e.zone && Math.hypot(u.x-e.x,u.z-e.z)<12
+      return {state:e.state,elapsed:e.elapsed,here:atStage({zone,x,z}),
+        partnerHere:[...netUsers.values()].some(atStage),attended:!!journey.events[e.id]}
+    },
+    read() {
+      const connection = netConnections.values().next().value
+      return {
+        role:netRole, status:netStatus, code:netRoomCode, state:netConnectionState.state,
+        transport:connection?.peerConnection?.connectionState, channel:connection?.dataChannel?.readyState,
+        visitors:remotePlayers.size, revision:netWorldRevision, ready:!!restPartner(), seats:netConnections.size, pending:netPending.size,
+        arrival:!!arrivalSequence, started, minute:calendarTotal(), cash:wallet,
+        vote:restVote && {id:restVote.id, total:restVote.total}, modal:modalKind,
+        save:JSON.parse(localStorage.getItem('after-the-tide-life-v1'))
+      }
+    }
+  }
+}
+
+async function client(name) {
+  const browser = await chromium.launch({
+    executablePath:process.env.RATLAW_CHROMIUM || undefined,
+    args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding','--allow-loopback-in-peer-connection']
+  })
+  browsers.push(browser)
+  const page = await browser.newPage({viewport:{width:1024,height:720}, deviceScaleFactor:0.5})
+  pages.push(page)
+  page.setDefaultTimeout(20000)
+  page.on('pageerror', e => { errors.push(name+' '+e.stack); console.error(name,e.message) })
+  await page.route('**/*', async route => {
+    const url = route.request().url()
+    if (url.startsWith(origin+'peerjs/')) return route.continue()
+    const base = url.startsWith(cdn) ? cdn : origin
+    if (!url.startsWith(base)) return route.abort()
+    const directory = base === cdn ? three : root
+    const path = resolve(directory,url.slice(base.length).split('?')[0] || 'index.html')
+    if (!path.startsWith(directory)) return route.abort()
+    const headers = {'Access-Control-Allow-Origin':'*'}
+    if (path === root+'peerjs.min.js') {
+      // Keep the bundled PeerJS and native WebRTC. All signaling and STUN are local.
+      const setup = 'window.Peer=class extends window.Peer{constructor(){super({host:"127.0.0.1",port:'+port+',path:"/",secure:false,config:{...'+ice+',iceTransportPolicy:window.requireRelay?"relay":"all"}})}}'
+      return route.fulfill({contentType:'application/javascript',body:readFileSync(path,'utf8')+'\n'+setup})
+    }
+    if (path === root+'index.html') {
+      const html = readFileSync(path,'utf8').replace('</script></body>',() => '\n('+fixtures.toString()+')()\n</script></body>')
+      return route.fulfill({contentType:'text/html',body:html})
+    }
+    return route.fulfill({path,headers})
+  })
+  return page
+}
+const wait = (page, condition, arg) => page.waitForFunction(condition,arg,{polling:100})
+const read = page => page.evaluate(() => visit.read())
+const click = (page, name) => page.getByRole('button',{name,exact:typeof name==='string'}).click()
+async function close(page) {
+  await page.keyboard.press('Escape')
+  await page.locator('#panel').waitFor({state:'hidden'})
+}
+
+async function harness(host, guest) {
+  await Promise.all([host,guest].map(p => p.goto(origin+'multiplayer-room-harness.html')))
+  await host.click('#hostBtn')
+  await wait(host, () => document.querySelector('#roomCode').value)
+  await guest.fill('#roomCode',await host.inputValue('#roomCode'))
+  await guest.click('#joinBtn')
+  for (const p of [host,guest]) {
+    await wait(p, () => document.querySelector('#state').textContent==='handshake-ok')
+    await p.click('#pingBtn')
+    await wait(p, () => document.querySelector('#log').textContent.includes('pong'))
+    assert.equal(await p.evaluate(() => localStorage.getItem('after-the-tide-life-v1')),null)
+  }
+  console.log('PASS harness handshake and ping/pong in both directions')
+  await guest.click('#leaveBtn')
+  await wait(host, () => document.querySelector('#state').textContent==='offline')
+  await host.click('#hostBtn')
+  await wait(host, () => document.querySelector('#state').textContent==='ready')
+  await host.click('#leaveBtn')
+  console.log('PASS harness clean restart')
+}
+
+async function menu(page,button) {
+  await page.evaluate(() => document.exitPointerLock())
+  await wait(page, () => !document.pointerLockElement)
+  if (!await page.isVisible(button)) await page.click('#more')
+  await page.click(button)
+}
+const room = page => menu(page,'#multiplayer')
+async function enter(page,name,cash) {
+  await page.goto(origin,{waitUntil:'commit'})
+  await page.click('#enter',{timeout:60000})
+  await wait(page, () => visit.read().arrival)
+  await page.keyboard.press('Escape')
+  await wait(page, () => visit.read().started && !visit.read().arrival)
+  assert.deepEqual(await page.evaluate(cash => visit.atDesk('admission',cash),cash),{walkable:true,target:'admission'})
+  await page.keyboard.press('e')
+  await page.locator('.welcomeChoices button').first().click()
+  await page.fill('.visitorName',name)
+  await click(page,/Purchase day pass/)
+  await click(page,'Continue without a marker')
+  await menu(page,'#program')
+  await page.locator('.programDays button').nth(name==='Harper'?5:6).click()
+  const show = page.locator('.programRow').filter({hasText:name==='Harper'?'Saturday jazz':'Sunday gospel-style brunch'})
+  await show.getByRole('button',{name:'Remind me',exact:true}).click()
+  await close(page)
+  await room(page)
+}
+async function join(host,guest,code) {
+  await guest.fill('#netJoinCode',code)
+  await click(guest,'Join')
+  for (const p of [host,guest]) {
+    await wait(p, () => {
+      const s = visit.read()
+      return s.ready && s.visitors===1 && s.revision>0 && s.transport==='connected' && s.channel==='open'
+    })
+  }
+  assert.match(await host.innerText('#netStatus'),/2\/2 visitors/)
+  assert.match(await guest.innerText('#netStatus'),/Connected to host/)
+}
+async function checkFull(guest,code) {
+  const result = await guest.evaluate(code => new Promise(resolve => {
+    const extra = new window.Peer()
+    const timer = setTimeout(()=>finish('timeout'),10000)
+    function finish(outcome) {
+      clearTimeout(timer)
+      resolve(outcome)
+      extra.destroy()
+    }
+    extra.on('error',e=>finish(e.type))
+    extra.on('open',()=>{
+      const conn=extra.connect(code,{reliable:true})
+      conn.on('data',msg=>finish(msg.type))
+      conn.on('close',()=>finish('closed'))
+    })
+  }),code)
+  assert.equal(result,'full')
+}
+async function game(host,guest) {
+  await Promise.all([enter(host,'Harper',37),enter(guest,'Kai',21)])
+  console.log('PASS Classic boot and parking lot arrival on both clients')
+  await click(host,'Host a room')
+  await wait(host, () => visit.read().code)
+  const code = (await read(host)).code
+  // Require a relay while deliberately providing only STUN. No data channel can open.
+  await guest.evaluate(()=>{window.requireRelay=true})
+  await guest.fill('#netJoinCode',code)
+  await click(guest,'Join')
+  await wait(host,()=>visit.read().pending)
+  assert.equal((await read(host)).seats,0)
+  assert.match(await host.innerText('#netStatus'),/1\/2 visitors/)
+  await wait(guest,()=>!visit.read().role)
+  await wait(host,()=>!visit.read().pending && visit.read().state==='ready')
+  assert.equal((await read(host)).code,code)
+  assert.equal((await read(host)).seats,0)
+  assert.equal(await guest.inputValue('#netJoinCode'),code)
+  console.log('PASS failed negotiation releases the seat and keeps the code ready to retry')
+  await click(guest,'Join')
+  await wait(host,()=>visit.read().pending===1)
+  await click(guest,'Cancel join')
+  assert.equal(await guest.inputValue('#netJoinCode'),code)
+  await guest.evaluate(()=>{window.requireRelay=false})
+  await join(host,guest,code)
+  assert.equal((await read(host)).pending,0)
+  console.log('PASS cancelled negotiation and immediate same-code retry')
+  console.log('PASS in-game native data channel, two avatars and world snapshot')
+  await checkFull(guest,code)
+  assert.equal((await read(host)).visitors,1)
+  console.log('PASS an additional peer is refused without displacing the guest')
+  for (const [a,b,message] of [[host,guest,'Meet at the inn'],[guest,host,'On my way']]) {
+    await a.fill('#netChatInput',message)
+    await click(a,'Send')
+    await wait(b, text => document.querySelector('#netLog').textContent.includes(text),message)
+  }
+  console.log('PASS two-way chat')
+  const hostSave=(await read(host)).save, guestSave=(await read(guest)).save
+  assert.notDeepEqual(hostSave.owner,guestSave.owner)
+  assert.ok(hostSave.data.showReminder && guestSave.data.showReminder)
+  assert.notEqual(hostSave.data.showReminder.start,guestSave.data.showReminder.start)
+  const personal = async () => {
+    for (const [p,original,name,cash] of [[host,hostSave,'Harper',37],[guest,guestSave,'Kai',21]]) {
+      const {save, cash:balance} = await read(p)
+      assert.deepEqual(save.owner,original.owner)
+      assert.equal(balance,cash)
+      assert.equal(save.data.wallet,cash)
+      assert.equal(save.data.admission.name,name)
+      assert.equal(save.data.showReminder.id,original.data.showReminder.id)
+      assert.equal(save.data.showReminder.start,original.data.showReminder.start)
+      assert.deepEqual(save.data.bag,original.data.bag)
+      assert.deepEqual(save.data.rewardClaims,original.data.rewardClaims)
+    }
+  }
+  await personal()
+  await Promise.all([host,guest].map(close))
+  const inn = async p => {
+    assert.deepEqual(await p.evaluate(()=>visit.atDesk('hotel')),{walkable:true,target:'hotel'})
+    await p.keyboard.press('e')
+    await wait(p, () => visit.read().modal==='inn')
+  }
+  const propose = async (option=/^Rest 1 hour/) => {
+    await inn(host)
+    await click(host,option)
+    if (option==='Choose a weekday and time') {
+      const fields = host.locator('.wakeFields select')
+      for (const [i,value] of ['4','23','3'].entries())await fields.nth(i).selectOption(value)
+      await click(host,'Review wake-up time')
+    }
+    await click(host,'I agree · Ask my partner')
+  }
+  const vote = async () => {
+    await wait(guest, () => !!visit.read().vote)
+    const {vote} = await read(host)
+    assert.deepEqual((await read(guest)).vote,vote)
+    return vote.total
+  }
+  const settled = () => Promise.all([host,guest].map(p=>wait(p,()=>!visit.read().vote)))
+  const before = (await read(host)).minute
+  await inn(guest)
+  assert.match(await guest.innerText('#panel'),/Your host chooses/)
+  assert.equal(await guest.getByRole('button',{name:/^Rest 1 hour/}).count(),0)
+  await close(guest)
+  await room(guest)
+  await propose()
+  await wait(host,()=>document.querySelector('#toast').textContent.includes('partner is busy'))
+  await settled()
+  await close(guest)
+  for (const [page,action] of [[guest,'Decline'],[host,'Cancel request']]) {
+    await propose()
+    await vote()
+    await click(page,action)
+    await settled()
+  }
+  assert.ok((await read(host)).minute < before+10)
+  assert.ok((await read(guest)).minute < before+10)
+  console.log('PASS physical front desk, host authority, busy, decline and cancel')
+  const agree = async (option) => {
+    await propose(option)
+    const total = await vote()
+    await click(guest,'I agree · Advance together')
+    await settled()
+    for (const p of [host,guest]) {
+      const {minute,save} = await read(p)
+      assert.ok(minute >= total && minute < total+2)
+      const calendar = save.data.calendar
+      assert.equal(Math.floor(calendar.day*1440+calendar.minute),total)
+    }
+    return total
+  }
+  const wake = await agree()
+  assert.ok(wake >= Math.floor(before)+60 && wake < before+70)
+  await personal()
+  console.log('PASS consent to one hour, matching clocks and separate wallets, reminders and saves')
+  await propose()
+  const interrupted = await vote()
+  await guest.evaluate(()=>visit.disconnect())
+  await wait(host,()=>visit.read().state==='ready' && !visit.read().visitors)
+  await wait(guest,()=>!visit.read().role && !visit.read().visitors)
+  await settled()
+  assert.ok((await read(host)).minute < interrupted)
+  assert.equal((await read(host)).code,code)
+  await Promise.all([host,guest].map(room))
+  await join(host,guest,code)
+  await Promise.all([host,guest].map(close))
+  assert.equal(await agree('Choose a weekday and time'),5*1440-15)
+  const last = await host.evaluate(()=>visit.nearMidnight())
+  assert.equal(last.day,4)
+  assert.equal(last.minute,1439.9)
+  await wait(guest,rev=>visit.read().revision>=rev && visit.read().minute>=5*1440,last.revision)
+  assert.ok((await read(guest)).minute<5*1440+2)
+  console.log('PASS Friday 11:45 pm rest and Saturday rollover')
+  assert.equal(await agree(/^Wake 15 minutes early/),hostSave.data.showReminder.start-15)
+  await personal()
+  console.log('PASS same-code rejoin and Saturday reminder wake-up')
+  assert.deepEqual(await guest.evaluate(()=>visit.atStage()),{walkable:true,target:'event'})
+  await wait(host,()=>visit.stage().partnerHere && !visit.stage().here)
+  await guest.keyboard.press('e')
+  await guest.locator('#panel').waitFor({state:'visible'})
+  const guestCouldStart=await guest.getByRole('button',{name:/Listen to the trio|Enable sound and listen/}).count()
+  await close(guest)
+  await host.evaluate(()=>visit.advanceToShow())
+  await wait(guest,()=>visit.stage().state==='show' && visit.stage().attended)
+  await guest.waitForFunction(()=>visit.stage().elapsed>0.2,null,{timeout:6000}).catch(async()=>{
+    throw Error('Guest at Saturday show, host still at inn. Stage did not advance. '+JSON.stringify(await host.evaluate(()=>visit.stage())))
+  })
+  assert.equal(guestCouldStart,0,'guest cannot start a shared performance early')
+  assert.equal((await host.evaluate(()=>visit.stage())).attended,false)
+  assert.equal((await read(guest)).save.data.journey.events['lantern-trio'],true)
+  assert.ok(!(await read(host)).save.data.journey.events['lantern-trio'])
+  assert.equal((await read(guest)).save.data.showReminder.start,guestSave.data.showReminder.start)
+  console.log('PASS guest-only Saturday stage visit, shared progress and personal attendance')
+  await room(host)
+  await click(host,'Leave shared visit')
+  await wait(guest,()=>!visit.read().role && !visit.read().visitors)
+  await close(host)
+  await inn(guest)
+  await click(guest,/^Rest 1 hour/)
+  await click(guest,'Confirm rest')
+  assert.ok((await read(guest)).minute > (await read(host)).minute+55)
+  console.log('PASS host departure and independent solo rest')
+  await Promise.all([host,guest].map(async (p)=>{
+    const before = await read(p)
+    await p.reload({waitUntil:'commit'})
+    await p.click('#enter',{timeout:60000})
+    const after = await read(p)
+    assert.equal(after.role,'')
+    assert.equal(after.arrival,false)
+    assert.equal(after.cash,before.cash)
+    assert.deepEqual(after.save.owner,before.save.owner)
+    assert.deepEqual(after.save.data.admission,before.save.data.admission)
+    assert.deepEqual(after.save.data.showReminder,before.save.data.showReminder)
+    assert.ok(Math.abs(after.minute-before.minute)<3)
+  }))
+  console.log('PASS independent save reloads, admission, personal reminders and offline clocks')
+}
+
+let failed = false
+try {
+  const [host, guest] = await Promise.all([client('host'),client('guest')])
+  if (!process.argv.includes('--game')) await harness(host,guest)
+  if (!process.argv.includes('--harness')) await game(host,guest)
+  assert.deepEqual(errors,[])
+} catch (e) {
+  failed = true
+  console.error(e.stack)
+  for (const p of pages) console.error(await p.evaluate(() => {
+    const state = window.visit?.read()
+    if (state) delete state.save
+    return [state, ['log','status','enter','panel','toast'].map(id=>document.getElementById(id)?.innerText?.slice(-450))]
+  }).catch(String))
+} finally {
+  await Promise.allSettled(browsers.map(b=>b.close()))
+  signaling.close()
+  socket.close()
+  // PeerServer keeps its internal expiry intervals alive.
+  process.exit(failed ? 1 : 0)
+}

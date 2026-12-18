@@ -5,6 +5,17 @@ import {
   updateRoomTransportDiagnostics,
 } from '../shared-room-diagnostics.js';
 
+const starting = createRoomTransportDiagnostics();
+const expired = current => updateRoomTransportDiagnostics(current, { type:'timeout', elapsedMs:12000 });
+if (classifyRoomTransport(expired(starting)) !== 'room-service-timeout') throw new Error('peer service timeout misclassified');
+const ready = updateRoomTransportDiagnostics(starting, { type:'peer-open' });
+const rtc = (iceState, rtcState) => updateRoomTransportDiagnostics(ready, { type:'rtc-state', iceState, rtcState });
+if (classifyRoomTransport(expired(rtc())) !== 'data-channel-timeout') throw new Error('missing states overclassified');
+if (classifyRoomTransport(rtc('new','connecting')) !== 'negotiating') throw new Error('native connecting state lost');
+if (classifyRoomTransport(rtc('completed','connected')) !== 'negotiating') throw new Error('transport alone admitted a visitor');
+if (classifyRoomTransport(expired(rtc('connected','connected'))) !== 'data-channel-timeout') throw new Error('unopened channel counted as connected');
+if (classifyRoomTransport(expired(rtc('completed','failed'))) !== 'negotiation-failed') throw new Error('failed RTC hidden by ICE');
+
 let state = createRoomTransportDiagnostics();
 state = updateRoomTransportDiagnostics(state, { type: 'peer-open' });
 state = updateRoomTransportDiagnostics(state, {

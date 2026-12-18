@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.32 · Private visits and Lantern Inn · December 18, 2026
+
+Continue B2 in Classic. Two local browser clients verified room retries, a two-person limit, shared-time consent, weekend reminders, independent saves, a guest-only concert visit and return to solo play. Keep the public two-device check open and test the next shared activity with the visitors in different districts. See [multiplayer testing](MULTIPLAYER_TESTING.md) for what the local run covers. Preserve the existing systems and parking-lot arrival through any later geography work.
+
 ## Ratlaw Classic 3.16.31 · Diagnose room transport timeout · December 18, 2026
 
 Continue B2 acceptance with one shared transport-diagnostics contract across the Classic room path and the room harness. Preserve the explicit distinction between a room-service peer opening and a usable data channel. Keep retry cleanup, separate saves, host-authoritative time, the Classic map and parking-lot arrival intact; require a real WebRTC-capable two-client run before expanding shared gameplay or beginning Stage C.

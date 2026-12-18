@@ -1,3 +1,11 @@
+## Ratlaw Classic 3.16.32 · Private visits and Lantern Inn · December 18, 2026
+
+A guest can cancel a stalled join and retry with the room code still filled in. Failed attempts no longer occupy the second seat indefinitely. The host can keep the same room open for a returning partner. Leaving during a Lantern Inn vote cancels the proposed skip. Shared clock snapshots now stay within the current day in the final seconds before midnight.
+
+At the Lantern Stage, the concert clock now runs when either visitor is nearby. Only the attendee gets credit. A guest can listen to a running performance while the host handles early starts and encores.
+
+The [browser test](MULTIPLAYER_TESTING.md) runs two isolated Chromium clients through admission, room recovery, chat, shared rests, rollover and personal save reloads. The development harness now waits for two-way confirmation and can restart after departure. Public signaling and connections across separate networks remain unverified.
+
 ## Ratlaw Classic 3.16.31 · Diagnose room transport timeout · December 18, 2026
 
 Added a bounded shared-room transport-diagnostics contract and wired it into both the development harness and the Classic guest timeout path. The room flow now distinguishes an ICE negotiation that never starts from an active negotiation, a failed negotiation, and a normal data-channel timeout; the diagnosis is computed before cleanup so retry still returns to a clean room-entry state. The harness and Classic path now use the same normalized evidence rather than maintaining separate interpretations.

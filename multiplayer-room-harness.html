@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ratlaw multiplayer room harness · 3.16.31</title>
+  <title>Ratlaw multiplayer room harness · 3.16.32</title>
   <style>
     :root{color-scheme:dark;--bg:#0c1918;--card:#142a26;--line:#8ea69666;--gold:#e5c993;--muted:#bfd0c5;--bad:#ffb29f;--good:#bce6c8}
     *{box-sizing:border-box}
@@ -81,7 +81,7 @@
 
   <script src="./peerjs.min.js?v=1.5.5"></script>
   <script type="module">
-  import { classifyRoomTransport, createRoomTransportDiagnostics, roomTransportFailureMessage, updateRoomTransportDiagnostics } from './shared-room-diagnostics.js?v=3.16.31';
+  import { classifyRoomTransport, createRoomTransportDiagnostics, roomTransportFailureMessage, updateRoomTransportDiagnostics } from './shared-room-diagnostics.js?v=3.16.32';
   (()=>{
     const ROOM_KEY='ratlaw.room-harness.v1';
     const $=id=>document.getElementById(id);
@@ -132,10 +132,12 @@
     };
     const fail=reason=>{
       const detail=bounded(reason)||'connection';
-      const diagnosis=classifyRoomTransport(diagnostics);
-      destroyTransport();state='failed';handshake=false;status(`Failed · ${roomTransportFailureMessage(diagnostics)} · ready to retry`);log('failure',`${detail}; diagnosis=${diagnosis}`);render();
+      const diagnosis=detail==='room-full'||detail==='handshake-timeout'?detail:classifyRoomTransport(diagnostics);
+      const message=diagnosis==='handshake-timeout'?'Channel opened but the handshake did not finish.':
+        diagnosis==='room-full'?'The room is full.':roomTransportFailureMessage(diagnostics);
+      destroyTransport();state='failed';handshake=false;status(`Failed · ${message} · ready to retry`);log('failure',`${detail}; diagnosis=${diagnosis}`);render();
     };
-    const markHandshake=detail=>{handshake=true;state='handshake-ok';status(`Handshake passed · ${role}`);log('handshake-ok',detail);render()};
+    const markHandshake=detail=>{clearTimeout(connectionTimer);connectionTimer=0;handshake=true;state='handshake-ok';status(`Handshake passed · ${role}`);log('handshake-ok',detail);render()};
     const send=message=>{if(connection?.open)try{connection.send(message);return true}catch(error){fail(`send-${errorName(error)}`)}return false};
     const watchPeerConnection=next=>{
       clearInterval(rtcTimer);
@@ -143,6 +145,7 @@
       const attach=pc=>{
         if(connection!==expected||!pc)return false;
         const update=()=>{
+          if(connection!==expected)return;
           const nextIce=String(pc.iceConnectionState||'unknown');
           const nextRtc=String(pc.connectionState||'unknown');
           const changed=nextIce!==diagnostics.iceState||nextRtc!==diagnostics.rtcState||pc.signalingState!==diagnostics.signalingState||pc.iceGatheringState!==diagnostics.gatheringState;
@@ -154,36 +157,36 @@
         return true;
       };
       if(attach(next.peerConnection))return;
-      rtcTimer=setInterval(()=>{
-        if(attach(expected.peerConnection))clearInterval(rtcTimer);
+      const timer=rtcTimer=setInterval(()=>{
+        if(connection!==expected||attach(expected.peerConnection))clearInterval(timer);
       },100);
-      setTimeout(()=>clearInterval(rtcTimer),10000);
+      setTimeout(()=>clearInterval(timer),10000);
     };
     const attachConnection=next=>{
       connection=next;
       const expected=next;
-      iceState='waiting';rtcState='waiting';
       state=role==='host'?'ready':'dialing';
       status(role==='host'?'Waiting for data channel…':'Contacting host…');
       log('dial',next.peer||'unknown-peer');
-      connectionTimer=setTimeout(()=>{if(connection===expected&&!handshake){diagnosticsEvent('timeout',{elapsedMs:15000});fail('data-channel-timeout')}},15000);
+      connectionTimer=setTimeout(()=>{if(connection===expected&&!handshake){diagnosticsEvent('timeout',{elapsedMs:15000});fail(diagnostics.dataOpen?'handshake-timeout':'data-channel-timeout')}},15000);
       next.on('open',()=>{
         if(connection!==expected)return;
-        clearTimeout(connectionTimer);connectionTimer=0;diagnosticsEvent('data-open');state='connected';status(`Data channel open · ${role}`);log('data-open',next.peer||'unknown-peer');
-        if(role==='host')send({type:'harness-host-ready'});else send({type:'harness-guest-hello'});
+        diagnosticsEvent('data-open');state='connected';status(`Data channel open · ${role}`);log('data-open',next.peer||'unknown-peer');
+        if(role==='guest')send({type:'harness-guest-hello'});
         render();
       });
       watchPeerConnection(next);
       next.on('data',message=>{
         if(connection!==expected||!message||typeof message.type!=='string')return;
-        if(message.type==='harness-host-ready'&&role==='guest'){log('host-ready');send({type:'harness-guest-hello'});return}
-        if(message.type==='harness-guest-hello'&&role==='host'){log('guest-hello');send({type:'harness-hello-ack'});markHandshake('host received guest hello');return}
-        if(message.type==='harness-hello-ack'&&role==='guest'){markHandshake('guest received host acknowledgement');return}
+        if(message.type==='harness-guest-hello'&&role==='host'){log('guest-hello');send({type:'harness-hello-ack'});return}
+        if(message.type==='harness-hello-ack'&&role==='guest'){if(send({type:'harness-confirm'}))markHandshake('guest received host acknowledgement');return}
+        if(message.type==='harness-confirm'&&role==='host'){markHandshake('guest confirmed receipt of host acknowledgement');return}
+        if(message.type==='harness-room-full'&&role==='guest'){fail('room-full');return}
         if(message.type==='harness-ping'){send({type:'harness-pong',sentAt:message.sentAt});return}
         if(message.type==='harness-pong')log('pong',`${Math.max(0,Date.now()-Number(message.sentAt||Date.now()))}ms`);
       });
       next.on('error',error=>{if(connection===expected)fail(`data-error-${errorName(error)}`)});
-      next.on('close',()=>{if(connection===expected){connection=null;handshake=false;state='offline';status('Data channel closed · ready for a new test');log('data-close');render()}});
+      next.on('close',()=>{if(connection===expected){reset('data-close');status('Data channel closed · ready for a new test')}});
       render();
     };
     const startPeer=(nextRole,code='')=>{
@@ -191,7 +194,7 @@
       if(typeof window.Peer!=='function'){fail('peerjs-not-loaded');return}
       role=nextRole;joinCode=code;attempt+=1;state='starting';peerId='';roomCode=nextRole==='host'?'':'';diagnostics=createRoomTransportDiagnostics();handshake=false;status(`Starting ${nextRole} peer…`);log('start',`${nextRole} attempt ${attempt}`);render();
       const created=new window.Peer();peer=created;
-      peerTimer=setTimeout(()=>{if(peer===created&&!peerId)fail('peer-open-timeout')},15000);
+      peerTimer=setTimeout(()=>{if(peer===created&&!peerId){diagnosticsEvent('timeout',{elapsedMs:15000});fail('peer-open-timeout')}},15000);
       created.on('open',id=>{
         if(peer!==created)return;
         clearTimeout(peerTimer);peerTimer=0;peerId=bounded(id);diagnosticsEvent('peer-open');log('peer-open',peerId);

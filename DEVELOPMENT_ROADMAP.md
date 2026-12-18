@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.32 · Private visits and Lantern Inn · December 18, 2026
+
+B2 now has [repeatable two-client evidence](MULTIPLAYER_TESTING.md) for native WebRTC, room capacity and recovery, two-way chat, separate admission and reminders, consent at the physical Lantern Inn desk, a host-led weekend rollover, guest-only concert attendance and solo fallback. Two isolated Chromium processes used loopback PeerServer and STUN. The earlier timeout is still specific to the environment in which it occurred. The 3.16.31 harness also had an independent JavaScript error, fixed in this release.
+
+Continue B2 with split-district tests for additional presentations and reservations, reconnect during an active event, and a two-device public-network check. Keep personal attendance, rewards, inventory and saves separate. Continue to use the Classic map, movement, camera and parking-lot sequence. Stage C remains later in the roadmap.
+
 ## Ratlaw Classic 3.16.31 · Diagnose room transport timeout · December 18, 2026
 
 The bounded B2 transport slice now shares one immutable diagnostic contract between the Classic room path and the [room harness](multiplayer-room-harness.html). A peer-open timeout, pre-ICE timeout, active negotiation, failed negotiation and connected data channel receive distinct classifications. The guest timeout computes the message before clearing the PeerJS object, so the UI returns to a reusable retry state without losing the reason.
