@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ratlaw multiplayer room harness · 3.16.29</title>
+  <title>Ratlaw multiplayer room harness · 3.16.30</title>
   <style>
     :root{color-scheme:dark;--bg:#0c1918;--card:#142a26;--line:#8ea69666;--gold:#e5c993;--muted:#bfd0c5;--bad:#ffb29f;--good:#bce6c8}
     *{box-sizing:border-box}
@@ -64,6 +64,8 @@
           <dt>State</dt><dd id="state">offline</dd>
           <dt>Peer ID</dt><dd id="peerId">—</dd>
           <dt>Room code</dt><dd id="roomReadout">—</dd>
+          <dt>ICE state</dt><dd id="iceState">—</dd>
+          <dt>RTC state</dt><dd id="rtcState">—</dd>
           <dt>Attempt</dt><dd id="attempt">0</dd>
         </dl>
         <p id="handshake">Two-way data handshake: not tested</p>
@@ -83,7 +85,7 @@
     const ROOM_KEY='ratlaw.room-harness.v1';
     const $=id=>document.getElementById(id);
     let peer=null,connection=null,role='offline',state='offline',peerId='',roomCode='',joinCode='',attempt=0,handshake=false;
-    let peerTimer=0,connectionTimer=0;
+    let iceState='',rtcState='',peerTimer=0,connectionTimer=0,rtcTimer=0;
     const entries=[];
     const bounded=value=>String(value||'').trim().slice(0,140);
     const errorName=value=>bounded(value?.type||value?.message||value||'connection')||'connection';
@@ -93,7 +95,7 @@
       while(entries.length>120)entries.shift();
       $('log').textContent=entries.join('\n');
     };
-    const clearTimers=()=>{clearTimeout(peerTimer);clearTimeout(connectionTimer);peerTimer=0;connectionTimer=0};
+    const clearTimers=()=>{clearTimeout(peerTimer);clearTimeout(connectionTimer);clearInterval(rtcTimer);peerTimer=0;connectionTimer=0;rtcTimer=0};
     const storedCode=()=>{
       try{const record=JSON.parse(localStorage.getItem(ROOM_KEY)||'');return typeof record?.code==='string'?record.code.trim():''}catch{return ''}
     };
@@ -104,6 +106,8 @@
       $('state').textContent=state;
       $('peerId').textContent=peerId||'—';
       $('roomReadout').textContent=roomCode||'—';
+      $('iceState').textContent=iceState||'—';
+      $('rtcState').textContent=rtcState||'—';
       $('attempt').textContent=String(attempt);
       $('handshake').textContent=`Two-way data handshake: ${handshake?'passed':'not tested'}`;
       $('handshake').className=handshake?'ok':state==='failed'?'bad':'';
@@ -121,18 +125,42 @@
       try{p?.destroy()}catch{}
     };
     const reset=(reason='manual reset')=>{
-      destroyTransport();role='offline';state='offline';peerId='';roomCode='';joinCode='';handshake=false;
+      destroyTransport();role='offline';state='offline';peerId='';roomCode='';joinCode='';iceState='';rtcState='';handshake=false;
       status('Offline · ready for a test');log('reset',reason);render();
     };
     const fail=reason=>{
       const detail=bounded(reason)||'connection';
-      destroyTransport();state='failed';handshake=false;status(`Failed · ${detail} · ready to retry`);log('failure',detail);render();
+      destroyTransport();state='failed';iceState=iceState||'unavailable';rtcState=rtcState||'unavailable';handshake=false;status(`Failed · ${detail} · ready to retry`);log('failure',detail);render();
     };
     const markHandshake=detail=>{handshake=true;state='handshake-ok';status(`Handshake passed · ${role}`);log('handshake-ok',detail);render()};
     const send=message=>{if(connection?.open)try{connection.send(message);return true}catch(error){fail(`send-${errorName(error)}`)}return false};
+    const watchPeerConnection=next=>{
+      clearInterval(rtcTimer);
+      const expected=next;
+      const attach=pc=>{
+        if(connection!==expected||!pc)return false;
+        const update=()=>{
+          const nextIce=String(pc.iceConnectionState||'unknown');
+          const nextRtc=String(pc.connectionState||'unknown');
+          const changed=nextIce!==iceState||nextRtc!==rtcState;
+          iceState=nextIce;rtcState=nextRtc;
+          if(changed)log('rtc-state',`ice=${nextIce}, connection=${nextRtc}, signaling=${pc.signalingState||'unknown'}, gathering=${pc.iceGatheringState||'unknown'}`);
+          render();
+        };
+        ['iceconnectionstatechange','connectionstatechange','icegatheringstatechange','signalingstatechange'].forEach(type=>pc.addEventListener(type,update));
+        update();
+        return true;
+      };
+      if(attach(next.peerConnection))return;
+      rtcTimer=setInterval(()=>{
+        if(attach(expected.peerConnection))clearInterval(rtcTimer);
+      },100);
+      setTimeout(()=>clearInterval(rtcTimer),10000);
+    };
     const attachConnection=next=>{
       connection=next;
       const expected=next;
+      iceState='waiting';rtcState='waiting';
       state=role==='host'?'ready':'dialing';
       status(role==='host'?'Waiting for data channel…':'Contacting host…');
       log('dial',next.peer||'unknown-peer');
@@ -143,6 +171,7 @@
         if(role==='host')send({type:'harness-host-ready'});else send({type:'harness-guest-hello'});
         render();
       });
+      watchPeerConnection(next);
       next.on('data',message=>{
         if(connection!==expected||!message||typeof message.type!=='string')return;
         if(message.type==='harness-host-ready'&&role==='guest'){log('host-ready');send({type:'harness-guest-hello'});return}
@@ -158,7 +187,7 @@
     const startPeer=(nextRole,code='')=>{
       if(peer||connection){status('Leave the current test before starting another');return}
       if(typeof window.Peer!=='function'){fail('peerjs-not-loaded');return}
-      role=nextRole;joinCode=code;attempt+=1;state='starting';peerId='';roomCode=nextRole==='host'?'':'';handshake=false;status(`Starting ${nextRole} peer…`);log('start',`${nextRole} attempt ${attempt}`);render();
+      role=nextRole;joinCode=code;attempt+=1;state='starting';peerId='';roomCode=nextRole==='host'?'':'';iceState='';rtcState='';handshake=false;status(`Starting ${nextRole} peer…`);log('start',`${nextRole} attempt ${attempt}`);render();
       const created=new window.Peer();peer=created;
       peerTimer=setTimeout(()=>{if(peer===created&&!peerId)fail('peer-open-timeout')},15000);
       created.on('open',id=>{
