@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.43 · Schedule-aware NPC check-ins · December 20, 2026
+
+B3/UX-02 now supports one authored player check-in in personal Messages. The NPC response is saved as pending, waits at least five park minutes, and is delivered only when the registered actor's current activity and runnable hard schedule commitments allow it. Relationship state selects a warm, neutral or restrained response. A pending request expires after two park days; blocking or removing a contact cancels it. Quiet-hours notification controls are now exposed, and blocked contacts retain existing message history across reloads.
+
+The 52 dependency-free smoke tests pass, including real schedule-overlap, save/reload, reply deduplication, expiry, blocking and notification behavior. The focused browser walkthrough has been updated but remains unrun because the local Chromium executable is unavailable. The next communication slice is a genuinely scheduled invitation backed by real actor availability, a runnable venue and a durable, cancellable world commitment. Calls, quest consequences, co-op communication and the separate-device public-network check remain open. Preserve Classic geography, arrival, controls, saves and host authority; Stage C remains later.
+
 ## Ratlaw Classic 3.16.42 · NPC welcome messages · December 20, 2026
 
 B3/UX-02 now has a bounded fictional message slice. Adding a met NPC to Contacts creates one authored welcome message in the personal Messages app. Threads use stable actor/message IDs, bounded history, explicit delivered/accepted state, read tracking, contact blocking, mute/notification state and player quiet hours. Messages remain save-local and never contact an external service or expose private history to a co-op partner.

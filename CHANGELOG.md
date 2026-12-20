@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.43 · Schedule-aware NPC check-ins · December 20, 2026
+
+Send a friendly authored check-in through a personal message thread. The recipient responds once available, with wording informed by the relationship; pending requests survive reload, expire if unanswered, and are cancelled when a contact is blocked or removed. Quiet-hours controls are now available, and blocking preserves existing conversation history across reloads.
+
+All 52 smoke tests pass. The updated phone browser walkthrough and this build's local two-client regression remain unrun because Chromium is unavailable. Invitations and calls are not yet implemented.
+
 ## Ratlaw Classic 3.16.40 · A working park phone · December 20, 2026
 
 The first Ratlaw phone is available from the bottom toolbar or X while exploring. Its launcher opens the existing map, schedule, quests, physical journal, bag, photo gallery, private visit and visitor guide. Each destination uses the current game tool and offers a return to the phone; the phone shows the park's live time and current district. A held phone appears in first- and third-person views. X continues to toggle the camera grid while photographing.

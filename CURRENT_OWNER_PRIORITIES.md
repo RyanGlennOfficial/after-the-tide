@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.43 · Schedule-aware NPC check-ins · December 20, 2026
+
+Continue B3 in Classic. Personal check-ins now wait on actual NPC availability and choose an authored reply by relationship; pending requests survive reload, expire, and are cancelled on block or removal. The next communication dependency is an invitation backed by a real schedulable venue and a durable world commitment, including decline, expiry, conflict and cancellation. Rerun the phone and current two-client browser checks when Chromium is available. Keep the separate-device public-network test open and preserve the Classic map, arrival, controls, saves and host authority.
+
 ## Ratlaw Classic 3.16.42 · NPC welcome messages · December 20, 2026
 
 Continue B3 in Classic. Contacts now produce one authored, save-local welcome message in the new Messages app, with read state, bounded history, quiet-hours notification state and block/mute/privacy rules behind it. The next dependency is an authored reply or invitation rule that checks actual NPC availability and relationship state; do not turn this into a generic chatbot or expose personal threads to co-op. Rerun the focused browser phone check when the local Chromium runtime returns, keep the public-network test open, and preserve the Classic map, arrival sequence, saves and host authority.

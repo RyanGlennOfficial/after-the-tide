@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.43 · Schedule-aware NPC check-ins · December 20, 2026
+
+- B3/UX-02. A player can send an authored check-in; the personal save retains the pending request, and the NPC replies once free of runnable hard schedule commitments and active work, presentation or social activity. Relationship state affects the response. Requests have a minimum delay, cooldown, expiry and cancellation; they do not modify shared NPC plans.
+- Quiet-hours notification control is available in Messages. Blocking stops new messages while preserving past history through reload. All 52 smoke tests pass; the updated browser walkthrough and current two-client regression remain unrun until a compatible local browser is available.
+
 ## Ratlaw Classic 3.16.42 · NPC welcome messages · December 20, 2026
 
 - UX-02 and B3. Added a save-local fictional message contract with bounded personal threads, stable IDs, delivered/accepted states, read markers, quiet-hours notification states, contact blocking, and malformed-history recovery.

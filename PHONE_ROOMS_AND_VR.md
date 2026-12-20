@@ -2,6 +2,10 @@
 
 Owner direction, December 10, 2026 (local date). Additive to all existing registers, especially FEATURE_EXPANSION_CONTRACT.md, GRAND_HOTEL_AND_LIVING_CALENDAR.md, NPC_SOCIAL_SIMULATION.md, NPC_PERSISTENT_LIVES.md and TIME_AND_WEEKLY_CALENDAR.md. Implementation order is governed by DEVELOPMENT_ROADMAP.md. No runtime changes or tests claimed.
 
+## Runtime progress — 3.16.43 schedule-aware check-ins
+
+Players can send one authored check-in from a contact's personal thread. A saved pending request waits for a minimum delay and actual NPC availability; active work, presentations, social activity and runnable hard commitments defer the response. The authored response reflects relationship state. Cooldown, cancellation, expiry, quiet-hours notification control and blocked-history reload are included. This does not yet schedule an invitation or alter NPC plans; calls, quest consequences, co-op communication and separate-device acceptance remain open. The 52 smoke tests pass; the current browser walkthrough and two-client regression remain unrun in the missing-Chromium environment.
+
 ## Runtime progress — 3.16.42 NPC welcome messages
 
 The first fictional message slice is now wired to the personal save. Adding a met NPC creates one authored welcome message; the Messages app shows the personal thread, unread/read state and the message body. The underlying contract enforces stable actor/message IDs, bounded threads, contact blocking, mute/notification state, quiet hours, malformed-history recovery and reply honesty: outgoing player text is locally accepted but no NPC reply is invented, and no external service is contacted. Calls, invitations, schedule consequences, co-op visibility and richer authored reply rules remain open.

@@ -211,9 +211,9 @@ export function createNpcMessageBook({
     for (const row of snapshot.threads.slice(-maxThreads)) {
       try {
         const current = contact(row.actorId);
-        if (!current || current.blocked) continue;
+        if (!current) continue;
         const id = stableId(row.id, THREAD_ID, 'Thread ID');
-        if (restored.has(id) || !Array.isArray(row.messages)) continue;
+        if (id !== threadId(row.actorId) || restored.has(id) || !Array.isArray(row.messages)) continue;
         const messages = [];
         for (const item of row.messages.slice(-maxMessagesPerThread)) {
           try {
