@@ -2,6 +2,10 @@
 
 Owner direction, December 10, 2026 (local date). Additive to all existing registers, especially FEATURE_EXPANSION_CONTRACT.md, GRAND_HOTEL_AND_LIVING_CALENDAR.md, NPC_SOCIAL_SIMULATION.md, NPC_PERSISTENT_LIVES.md and TIME_AND_WEEKLY_CALENDAR.md. Implementation order is governed by DEVELOPMENT_ROADMAP.md. No runtime changes or tests claimed.
 
+## Runtime progress — 3.16.41 personal NPC contacts
+
+The phone now includes a real opt-in Contacts app. A character must be encountered through the existing conversation path before enrollment is offered. Each saved contact carries a stable NPC identity, role, home region, enrollment/last-interaction minutes, preferred fictional channel and personal notification, mute and block preferences. The detail view reads the current NPC region/activity, relationship visits/affinity and registered weekly schedule from existing runtime systems. Contacts are personal to the save and are not projected to a co-op partner. Calls, messages, unread/reply state, quiet hours and schedule-triggered invitations remain unimplemented by design.
+
 ## Runtime progress — 3.16.40 first working phone
 
 A first phone launcher opens the existing map, schedule, quests, physical journal, bag, gallery, visit-together panel and visitor guide via registered actions. It shows the live park time/district and provides a return to the phone from each initial destination. The local player holds a phone in first and third person; the existing X camera-grid control remains active while photographing. This is a partial slice: phone contacts, calls/messages, notifications, preferences, remote-player phone animation, and more complete app navigation remain open. Existing tools and their save/authority rules remain the source of truth.

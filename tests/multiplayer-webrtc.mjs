@@ -77,7 +77,6 @@ const fixtures = () => {
       third=0
       yaw=bodyYaw=Math.atan2(counter.x-x,counter.z-z)
       pitch=0
-      camMode=-1
       cameraUpdate()
       camera.updateMatrixWorld()
       const target=interactionTarget()
@@ -236,6 +235,14 @@ const fixtures = () => {
       return {state:e.state,elapsed:e.elapsed,phase:e.stagePhase,day:e.calendarDay,here:atStage({zone,x,z}),
         partnerHere:[...netUsers.values()].some(atStage),attended:!!journey.events[e.id]}
     },
+    meetContact() {
+      const actor=people.find(o=>o.identityId&&o.role==='Visitor'&&!o.job&&Array.isArray(o.lines)&&o.lines.length&&!o.service&&!o.handler&&!o.presentation)
+      if(!actor)throw Error('No ordinary visitor NPC is available for contact testing')
+      cameraUpdate()
+      camera.updateMatrixWorld()
+      talkPanel(actor)
+      return {id:actor.identityId,name:actor.name,role:actor.role}
+    },
     read() {
       const connection = netConnections.values().next().value
       return {
@@ -344,6 +351,26 @@ async function phone(page) {
   await page.evaluate(()=>visit.advancePhoneClock())
   assert.notEqual(await page.locator('#phoneStatus').innerText(),clockBefore,'phone time follows the park clock')
   if(process.env.RATLAW_PHONE_SCREENSHOT)await page.screenshot({path:process.env.RATLAW_PHONE_SCREENSHOT})
+  await page.locator('.phoneApps').getByRole('button',{name:'Contacts',exact:true}).click()
+  assert.equal(await page.locator('#panel h2').innerText(),'Contacts')
+  assert.match(await page.locator('#panel').innerText(),/No characters are added automatically/)
+  await page.getByRole('button',{name:'Phone home',exact:true}).click()
+  const contact=await page.evaluate(()=>visit.meetContact())
+  assert.equal(await page.locator('#panel h2').innerText(),contact.name)
+  await page.getByRole('button',{name:/Add .* to contacts/}).click()
+  await page.keyboard.press('Escape')
+  await page.locator('#panel').waitFor({state:'hidden'})
+  await page.keyboard.press('x')
+  await page.locator('#panel.phoneMode').waitFor({state:'visible'})
+  await page.locator('.phoneApps').getByRole('button',{name:'Contacts',exact:true}).click()
+  await page.getByRole('button',{name:`${contact.name} · ${contact.role}`,exact:true}).click()
+  assert.match(await page.locator('#panel').innerText(),/Personal contact/)
+  assert.match(await page.locator('#panel').innerText(),/Calls and messages are not active yet/)
+  await page.getByRole('button',{name:'Mute this contact',exact:true}).click()
+  assert.match(await page.locator('#panel').innerText(),/muted/)
+  const contactSave=(await read(page)).save.data.phoneContacts.contacts.find(row=>row.actorId===contact.id)
+  assert.equal(contactSave.muted,true)
+  await page.getByRole('button',{name:'Phone home',exact:true}).click()
   const apps = [
     ['Map','Sanctuary visitor map'],
     ['Schedule','Weekly schedule'],

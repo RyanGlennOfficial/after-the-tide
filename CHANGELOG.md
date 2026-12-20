@@ -1061,3 +1061,10 @@ Existing first-time stamp IDs retain their `completed` keys and $2 payout, now r
 - Dialogue location now resolves against registered world-region bounds, so an actor’s context can follow a future region registration instead of remaining tied to its authored home district. Travel dialogue describes the current action without naming an undiscovered destination. NPC personality is fixed when the character is constructed, keeping their voice stable across future movement.
 - This does not complete every dialogue channel: ambient exchanges beyond the existing snack case, NPC-to-NPC talk, phone communications, weather/event memory and broad secret-knowledge checks remain open. The NPC population registry also does not yet create district populations.
 - All 20 repository smoke suites, inline startup syntax, module syntax and `git diff --check` pass. Real WebGL play, the 3.15.37 startup repair in the owner’s browser and two-client conversation synchronization remain unverified.
+## Ratlaw Classic 3.16.41 · Personal NPC contacts · December 20, 2026
+
+The phone now has a personal Contacts app. After meeting an ordinary NPC, the player can choose to add that character, inspect live relationship/schedule/activity information, and persist notification, mute or block preferences. The contact book is bounded, stable-ID based and save-compatible; malformed old contact rows are ignored without discarding the rest of the save.
+
+The focused phone walkthrough passes enrollment, detail rendering, mute persistence and the existing phone/camera navigation. Calls, messages and invitations are not claimed yet, and the separate-device public-network check remains open.
+
+## Ratlaw Classic 3.16.40 · A working park phone · December 20, 2026

@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.41 · Personal NPC contacts · December 20, 2026
+
+B3/UX-02 now has its first real communications foundation in Classic. After an in-person conversation, a player may explicitly add that NPC to a personal Contacts app. The app reads the existing relationship, current district/activity and registered schedule, and persists notification, mute and block preferences inside the same personal save. No contact is added automatically, and no partner can see another player's contacts.
+
+The focused phone walkthrough and contact smoke test pass. Calls, messages, delivery/reply rules, quiet hours, schedule-linked invitations, co-op visibility and the separate-device public-network check remain open. Define those communication contracts next, then add one bounded message/invitation slice. Preserve the Classic geography, controls, arrival sequence, saves and host-authority rules; Stage C still follows the A/B minimum gates.
+
 ## Ratlaw Classic 3.16.40 · A working park phone · December 20, 2026
 
 B2 now has a first usable smartphone slice in the existing park. The launcher routes map, schedule, quests, journal, bag, gallery, visit-together and guide actions to their current implementations. It displays the current park time and district and provides a route back to the phone. The local avatar holds a phone in first- and third-person views; the camera grid retains its X shortcut while the camera is raised. The local phone walkthrough and two-client game regression pass, including a guest using the phone while connected; the separate-device internet check is still required.

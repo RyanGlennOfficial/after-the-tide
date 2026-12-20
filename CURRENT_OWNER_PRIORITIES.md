@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.41 · Personal NPC contacts · December 20, 2026
+
+Continue B3 in Classic. Contacts is now a real opt-in personal app: meet a character, add them deliberately, inspect their actual relationship/schedule/activity state, and save notification, mute or block choices. The next dependency is the communication contract for threads, messages, delivery, quiet hours, decline and invitations; do not add simulated calls or texts until those personal/shared authority rules are explicit. Keep the separate-device public-network test open and preserve the Classic map, controls, arrival sequence, saves and host authority. Stage C geography remains later.
+
 ## Ratlaw Classic 3.16.40 · A working park phone · December 20, 2026
 
 Continue B2 in Classic. A first held phone and accessible launcher connect the current map, schedule, quests, journal, bag, photos, shared visit and visitor guide through shared actions. NPC messaging, calls, notifications, peer-visible phone use and full phone navigation are still future work. Keep the separate-device public-network test open and preserve existing personal saves, game controls and parking-lot arrival. Continue B2/B3 reusable slices before Stage C geography.
