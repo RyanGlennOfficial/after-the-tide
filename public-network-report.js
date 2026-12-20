@@ -117,3 +117,90 @@ export function formatPublicNetworkReport(report) {
   ];
   return lines.join('\n');
 }
+
+const REPORT_CONTEXT = 'not measured by browser; do not infer separate networks or NAT/TURN success from this report alone.';
+const RESULT_VALUES = new Set(['not-run', 'pass', 'fail']);
+
+function reportFields(text) {
+  const fields = new Map();
+  if (typeof text !== 'string') return fields;
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line === 'Ratlaw public-network harness report') continue;
+    const separator = line.indexOf(':');
+    if (separator <= 0) continue;
+    fields.set(line.slice(0, separator), line.slice(separator + 1).trim());
+  }
+  return fields;
+}
+
+/** Parse only the allowlisted lines emitted by formatPublicNetworkReport. */
+export function parsePublicNetworkReport(text) {
+  const fields = reportFields(text);
+  const required = ['Format', 'Generated', 'Browser', 'Role', 'Result', 'State', 'Handshake', 'Peer service', 'Data channel', 'RTC observed', 'ICE', 'RTC', 'Signaling', 'Gathering', 'Network context'];
+  if (required.some(key => !fields.has(key)) || fields.get('Format') !== 'ratlaw-public-network-report/v1' || fields.get('Network context') !== REPORT_CONTEXT) return null;
+  const generated = new Date(fields.get('Generated'));
+  const role = safeEnum(fields.get('Role'), ROLES, '');
+  const result = safeEnum(fields.get('Result'), RESULT_VALUES, '');
+  const state = safeEnum(fields.get('State'), STATES, '');
+  const handshake = fields.get('Handshake');
+  const peerService = fields.get('Peer service');
+  const dataChannel = fields.get('Data channel');
+  const rtcObserved = fields.get('RTC observed');
+  const elapsed = fields.get('Elapsed')?.match(/^(\d+) ms$/);
+  const attempt = Number(fields.get('Attempt'));
+  if (Number.isNaN(generated.valueOf()) || !role || !result || !state || !RESULT_VALUES.has(result) || !['passed', 'not-passed'].includes(handshake) || !['open', 'not-open'].includes(peerService) || !['open', 'not-open'].includes(dataChannel) || !['yes', 'no'].includes(rtcObserved) || !elapsed || !Number.isInteger(attempt) || attempt < 0) return null;
+  return Object.freeze({
+    format: 'ratlaw-public-network-report/v1',
+    generatedAt: generated.toISOString(),
+    browser: safeBrowserLabel(fields.get('Browser')),
+    role,
+    result,
+    state,
+    diagnosis: safeEnum(fields.get('Diagnosis') || '', DIAGNOSES, ''),
+    attempt: safeInteger(attempt, 99),
+    elapsedMs: safeInteger(Number(elapsed[1])),
+    handshake,
+    peerService,
+    dataChannel,
+    rtcObserved: rtcObserved === 'yes',
+    iceState: safeEnum(fields.get('ICE'), ICE_STATES, 'unobserved'),
+    rtcState: safeEnum(fields.get('RTC'), RTC_STATES, 'unobserved'),
+    signalingState: safeEnum(fields.get('Signaling'), SIGNALING_STATES, 'unobserved'),
+    gatheringState: safeEnum(fields.get('Gathering'), GATHERING_STATES, 'unobserved'),
+    networkContext: 'not-measured-by-browser',
+  });
+}
+
+export function comparePublicNetworkReports(first, second) {
+  const left = typeof first === 'string' ? parsePublicNetworkReport(first) : first;
+  const right = typeof second === 'string' ? parsePublicNetworkReport(second) : second;
+  if (!left || !right) return Object.freeze({valid: false, passed: false, checks: [], networkClaim: 'not-proven'});
+  const roles = new Set([left.role, right.role]);
+  const checks = [
+    {id: 'roles', label: 'One host and one guest report are present', passed: roles.size === 2 && roles.has('host') && roles.has('guest')},
+    {id: 'results', label: 'Both attempts report pass', passed: left.result === 'pass' && right.result === 'pass'},
+    {id: 'handshake', label: 'Both two-way handshakes passed', passed: left.handshake === 'passed' && right.handshake === 'passed'},
+    {id: 'channels', label: 'Both data channels opened', passed: left.dataChannel === 'open' && right.dataChannel === 'open'},
+    {id: 'rtc', label: 'Both clients observed an RTC connection state', passed: left.rtcObserved && right.rtcObserved},
+  ].map(check => Object.freeze(check));
+  return Object.freeze({
+    valid: true,
+    passed: checks.every(check => check.passed),
+    checks,
+    browsers: Object.freeze([left.browser, right.browser]),
+    networkClaim: 'not-proven',
+  });
+}
+
+export function formatPublicNetworkComparison(comparison) {
+  if (!comparison?.valid) return 'Paste two complete sanitized reports before comparing them.';
+  const lines = [
+    'Ratlaw public-network report comparison',
+    `Transport result: ${comparison.passed ? 'both sanitized reports passed the required checks.' : 'manual review needed.'}`,
+  ];
+  for (const check of comparison.checks || []) lines.push(`${check.passed ? 'PASS' : 'FAIL'} · ${check.label}`);
+  lines.push(`Browsers: ${(comparison.browsers || []).map(safeBrowserLabel).join(' / ')}`);
+  lines.push('Network claim: not established; separate networks and NAT/TURN still require the physical-device test.');
+  return lines.join('\n');
+}

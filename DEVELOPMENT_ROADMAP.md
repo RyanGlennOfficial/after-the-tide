@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.39 · Compare public-network reports · December 20, 2026
+
+The room harness now compares the two copied sanitized reports before the manual public-network run is recorded. It verifies the expected host/guest pair, successful handshakes, opened data channels and observed RTC states, while keeping the network claim explicitly unproven. This is still B2 evidence tooling, not cross-network acceptance.
+
+Next, use the deployed harness on two WebRTC-capable devices with separate networks, paste both reports into the comparison panel, then run the Classic **Menu → Play together** flow and record the result. Keep the Classic map, arrival sequence, independent saves and local two-week evidence intact. Stage C remains later in the roadmap.
+
 ## Ratlaw Classic 3.16.38 · Public-network test reporting · December 20, 2026
 
 B2 now has a sanitized evidence path for the remaining two-device check. The development-only room harness can copy a bounded report from each client, including coarse browser version, handshake/result, timing and transport states without including room codes, peer IDs or addresses. It explicitly does not infer separate networks or NAT/TURN success. This is a preparation step, not public-network acceptance.

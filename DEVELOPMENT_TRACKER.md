@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.39 · Compare public-network reports · December 20, 2026
+
+- R94–95 and TC-06. Added allowlisted parsing and comparison for the two copied room-harness reports. The panel checks host/guest roles, pass results, both handshakes, both data channels and RTC observation, then states that separate networks and NAT/TURN remain unproven.
+- The parser rejects incomplete or malformed summaries and never reconstructs room codes, peer IDs, addresses or raw errors. All 48 dependency-free smoke tests and the focused two-client harness run pass. No multiplayer gameplay, map, save or authority behavior changed.
+
 ## Ratlaw Classic 3.16.38 · Public-network test reporting · December 20, 2026
 
 - R94–95 and TC-06. Added `public-network-report.js` and connected it to the development-only room harness. Each client can copy a bounded report with browser, role, result, attempt, timing, handshake, PeerJS, data-channel and ICE/RTC/signaling/gathering states. The allowlisted output excludes room codes, peer IDs, addresses and raw error text.

@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.39 · Compare public-network reports · December 20, 2026
+
+Stay in B2. The harness can now compare the sanitized host and guest summaries and confirm that the transport evidence is internally complete without pretending to prove separate networks or NAT/TURN. Run that comparison during the next physical-device check, then exercise **Menu → Play together** and close the audiovisual/NAT evidence. Preserve the Classic map, movement, camera, parking-lot arrival, independent saves and host authority.
+
 ## Ratlaw Classic 3.16.38 · Public-network test reporting · December 20, 2026
 
 Stay in B2. The room harness now gives each host or guest a sanitized, copyable transport report, so the next two-device run can preserve browser versions, results and ICE/RTC evidence without retaining room codes or addresses. This prepares the manual public-network check; it does not replace it. After that check, close audiovisual/NAT evidence before any broader multiplayer or geography work. Keep the Classic map, movement, camera, parking-lot arrival and independent save path intact.

@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.39 · Compare public-network reports · December 20, 2026
+
+The development-only room harness now accepts the two copied sanitized client reports and compares the bounded host/guest transport evidence. It checks that one report is host and one guest, both attempts passed, both handshakes and data channels opened, and both clients observed an RTC state. The comparison still marks separate networks and NAT/TURN success as unproven.
+
+All 48 dependency-free smoke tests and the focused two-client harness run pass, including the report parser and comparison UI. This remains preparation for the physical-device test; no multiplayer gameplay or map behavior changed.
+
 ## Ratlaw Classic 3.16.38 · Public-network test reporting · December 20, 2026
 
 The development-only room harness now produces a copyable, privacy-limited report for each host or guest attempt. It records a coarse browser version, role, result, timing, handshake, PeerJS service, data-channel and ICE/RTC/signaling states, plus the bounded diagnosis. Room codes, peer IDs and network addresses are excluded, and the report explicitly says that separate networks and NAT/TURN success are not measured by the browser.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ratlaw multiplayer room harness · 3.16.38</title>
+  <title>Ratlaw multiplayer room harness · 3.16.39</title>
   <style>
     :root{color-scheme:dark;--bg:#0c1918;--card:#142a26;--line:#8ea69666;--gold:#e5c993;--muted:#bfd0c5;--bad:#ffb29f;--good:#bce6c8}
     *{box-sizing:border-box}
@@ -16,8 +16,9 @@
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .card{background:#142a26e8;border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 12px 40px #0004}
     label{display:block;color:#ead9b1;font-weight:650;margin:12px 0 5px}
-    input,button{font:inherit;border-radius:6px;border:1px solid #aabda966}
+    input,textarea,button{font:inherit;border-radius:6px;border:1px solid #aabda966}
     input{width:100%;padding:10px 11px;background:#0b1a18;color:#fff3d5}
+    textarea{width:100%;min-height:180px;padding:10px 11px;background:#0b1a18;color:#fff3d5;resize:vertical}
     button{padding:9px 12px;background:#203c33;color:#f4ead7;cursor:pointer}
     button:hover:not(:disabled){background:#315849}
     button:disabled{opacity:.45;cursor:default}
@@ -32,9 +33,10 @@
     pre{min-height:240px;max-height:430px;overflow:auto;background:#081311;border:1px solid var(--line);border-radius:6px;padding:11px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9e7d9;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
     #summary{min-height:0;max-height:none;margin:0}
     .report-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+    .compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     #copyStatus{min-height:1.4em;margin:0}
     .note{font-size:12px;color:#9eb7a8}
-    @media(max-width:700px){.grid{grid-template-columns:1fr}.readout{grid-template-columns:105px 1fr}}
+    @media(max-width:700px){.grid,.compare-grid{grid-template-columns:1fr}.readout{grid-template-columns:105px 1fr}}
   </style>
 </head>
 <body>
@@ -87,6 +89,20 @@
     </section>
 
     <section class="card" style="margin-top:14px">
+      <h2>Compare two client reports</h2>
+      <p class="note">Paste the copied summary from each physical client here. The comparison checks only the sanitized host/guest transport evidence; it never upgrades the result into proof of separate networks or NAT/TURN success.</p>
+      <div class="compare-grid">
+        <label for="reportA">Client A summary<textarea id="reportA" spellcheck="false" placeholder="Paste the first copied summary"></textarea></label>
+        <label for="reportB">Client B summary<textarea id="reportB" spellcheck="false" placeholder="Paste the second copied summary"></textarea></label>
+      </div>
+      <div class="report-actions">
+        <button id="compareReportsBtn" class="primary" type="button">Compare reports</button>
+        <button id="clearReportsBtn" type="button">Clear reports</button>
+      </div>
+      <pre id="comparison" aria-live="polite">No comparison yet.</pre>
+    </section>
+
+    <section class="card" style="margin-top:14px">
       <h2>Event log</h2>
       <pre id="log" aria-live="polite">Harness ready. PeerJS will be loaded from the pinned local copy.</pre>
     </section>
@@ -94,8 +110,8 @@
 
   <script src="./peerjs.min.js?v=1.5.5"></script>
   <script type="module">
-  import { classifyRoomTransport, createRoomTransportDiagnostics, roomTransportFailureMessage, updateRoomTransportDiagnostics } from './shared-room-diagnostics.js?v=3.16.38';
-  import { createPublicNetworkReport, formatPublicNetworkReport } from './public-network-report.js?v=3.16.38';
+  import { classifyRoomTransport, createRoomTransportDiagnostics, roomTransportFailureMessage, updateRoomTransportDiagnostics } from './shared-room-diagnostics.js?v=3.16.39';
+  import { comparePublicNetworkReports, createPublicNetworkReport, formatPublicNetworkComparison, formatPublicNetworkReport } from './public-network-report.js?v=3.16.39';
   (()=>{
     const ROOM_KEY='ratlaw.room-harness.v1';
     const $=id=>document.getElementById(id);
@@ -248,6 +264,12 @@
         }
         $('copyStatus').textContent='Summary copied. Paste one report from each client into the test record.';
       }catch{$('copyStatus').textContent='Could not copy automatically. Select the summary text and copy it manually.'}
+    });
+    $('compareReportsBtn').addEventListener('click',()=>{
+      $('comparison').textContent=formatPublicNetworkComparison(comparePublicNetworkReports($('reportA').value,$('reportB').value));
+    });
+    $('clearReportsBtn').addEventListener('click',()=>{
+      $('reportA').value='';$('reportB').value='';$('comparison').textContent='No comparison yet.';
     });
     window.addEventListener('storage',event=>{if(event.key!==ROOM_KEY)return;const code=storedCode();if(code&&!$('roomCode').value){$('roomCode').value=code;log('storage-event',code);render()}});
     const initial=storedCode();if(initial)$('roomCode').value=initial;

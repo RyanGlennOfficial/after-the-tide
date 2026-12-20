@@ -286,6 +286,7 @@ async function harness(host, guest) {
   await wait(host, () => document.querySelector('#roomCode').value)
   await guest.fill('#roomCode',await host.inputValue('#roomCode'))
   await guest.click('#joinBtn')
+  const summaries=[]
   for (const p of [host,guest]) {
     await wait(p, () => document.querySelector('#state').textContent==='handshake-ok')
     await p.click('#pingBtn')
@@ -296,9 +297,16 @@ async function harness(host, guest) {
     assert.equal(report.data.result,'pass')
     assert.equal(Object.hasOwn(report.data,'roomCode'),false)
     assert.equal(Object.hasOwn(report.data,'peerId'),false)
+    summaries.push(report.text)
     assert.equal(await p.evaluate(() => localStorage.getItem('after-the-tide-life-v1')),null)
   }
   console.log('PASS harness handshake, ping/pong and sanitized reports in both directions')
+  await host.fill('#reportA',summaries[0])
+  await host.fill('#reportB',summaries[1])
+  await host.click('#compareReportsBtn')
+  await wait(host,()=>document.querySelector('#comparison').textContent.includes('both sanitized reports passed'))
+  assert.match(await host.innerText('#comparison'),/separate networks and NAT\/TURN still require the physical-device test/)
+  console.log('PASS harness compares two sanitized reports without claiming public-network success')
   await guest.click('#leaveBtn')
   await wait(host, () => document.querySelector('#state').textContent==='offline')
   await host.click('#hostBtn')
