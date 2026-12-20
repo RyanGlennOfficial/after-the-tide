@@ -1,3 +1,11 @@
+## Ratlaw Classic 3.16.36 · Venue-rescheduled NPC bookings · December 19, 2026
+
+Changing an active reservation’s venue now returns it to the reserved/travel lifecycle, clearing prior arrival and start markers. This lets the host safely retarget an NPC rather than leaving the new destination paired with an already-active booking.
+
+The two-browser acceptance run shifts a booking later, moves it to a reachable alternate venue during the aquarium demonstration, verifies the guest receives the new venue, timing and actor target, then reconnects and restores that state. After host expiry, the guest must adopt the host’s current reservation snapshot and cannot retain the old venue/time record. All 47 smoke tests and the full native-WebRTC run passed.
+
+The deployed page now requests the changed reservation module with a 3.16.36 cache key. Separate devices, public networks, audiovisual playback and long-duration drift remain open.
+
 ## Ratlaw Classic 3.16.35 · Reservation rescheduling and reconnect recovery · December 19, 2026
 
 Activity reservations now expose a validated reschedule operation. It preserves the stable reservation ID and duration when shifting a booking, rejects destination capacity conflicts, and can change the venue and start window without losing the host's authoritative record.

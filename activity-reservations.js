@@ -166,8 +166,10 @@ export function createActivityReservationManager({ maxRecords = 512 } = {}) {
     const occupying = [...reservations.values()].filter(other => other.id !== record.id && other.venueId === venueId &&
       ACTIVE_STATES.has(other.state) && other.startMinute < nextEnd && nextStart < other.endMinute);
     if (occupying.length >= nextCapacity) return Object.freeze({ ok: false, reason: 'capacity-window-full' });
+    const venueChanged = venueId !== record.venueId;
     return update(id, current => ({ ok: true, reservation: {
-      ...current, venueId, capacity: nextCapacity, startMinute: nextStart, endMinute: nextEnd
+      ...current, venueId, capacity: nextCapacity, startMinute: nextStart, endMinute: nextEnd,
+      ...(venueChanged ? { state: 'reserved', arrivedAtMinute: null, startedAtMinute: null, finishedAtMinute: null, releaseReason: null } : {})
     } }));
   }
 

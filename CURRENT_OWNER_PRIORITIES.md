@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.36 · Venue-rescheduled NPC bookings · December 19, 2026
+
+Stay in B2. Host-authoritative NPC bookings can now move to a reachable alternate venue during a live activity. A venue move resets the booking to its travel lifecycle, and the guest receives the new venue, time and route target before and after reconnect. The next step is the separate-device public-network check, followed by long-duration drift coverage. The Classic map, movement, camera and parking-lot arrival remain in place.
+
 ## Ratlaw Classic 3.16.35 · Reservation rescheduling and reconnect recovery · December 19, 2026
 
 Stay in B2. Host-authoritative NPC reservations now have a validated reschedule contract, and the two-browser run confirms a later start time reaches the guest during a live aquarium activity and survives reconnect. Continue with a venue-change case and the separate-device internet check. The Classic map, movement, camera and parking-lot arrival remain in place.

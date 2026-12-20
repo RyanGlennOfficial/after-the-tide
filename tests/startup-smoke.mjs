@@ -13,7 +13,7 @@ assert.ok(release&&html.includes('Desktop edition &nbsp; / &nbsp; '+release+'</s
 const boot=html.match(/<script id="ratlaw-boot">([\s\S]*?)<\/script>/)?.[1];
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(boot&&moduleCode,'Both scripts exist');
-assert.ok(moduleCode.includes("import {createActivityReservationManager} from './activity-reservations.js?v=3.15.28';"),'the live module imports the versioned reservation service');
+assert.ok(moduleCode.includes("import {createActivityReservationManager} from './activity-reservations.js?v=3.16.36';"),'the live module imports the versioned reservation service');
 assert.ok(moduleCode.includes("import {createVisitorLeisureProfile} from './visitor-leisure-profiles.js?v=3.15.82';"),'the live module imports stable personality-based visitor preferences');
 assert.ok(moduleCode.includes("import {createObservedDistrictScope} from './observed-district.js?v=3.15.51';"),'the live module imports the observed-district simulation scope');
 assert.ok(moduleCode.includes("import {createNpcScheduleRegistry} from './npc-schedule.js?v=3.15.79';"),'the live module imports reusable role-based schedule templates');

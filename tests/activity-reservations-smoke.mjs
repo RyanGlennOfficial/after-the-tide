@@ -77,6 +77,20 @@ assert.equal(moved.reservation.venueId, 'venue.movable.destination');
 assert.equal(moved.reservation.startMinute, 740);
 assert.equal(moved.reservation.endMinute, 745, 'omitting the end keeps the original duration');
 
+const rerouting = manager.reserve({
+  actorId: 'npc.visitor.rerouting', planningWindowId: 'park-day.2.hour.11', venueId: 'venue.rerouting.source',
+  capacity: 1, nowMinute: 770, activityDurationMinutes: 10, arrivalBufferMinutes: 0
+});
+assert.equal(manager.arrive(rerouting.reservation.id, 770).ok, true);
+assert.equal(manager.start(rerouting.reservation.id, 770).ok, true);
+const rerouted = manager.reschedule(rerouting.reservation.id, {
+  venueId: 'venue.rerouting.destination', startMinute: 780
+});
+assert.equal(rerouted.ok, true);
+assert.equal(rerouted.reservation.state, 'reserved', 'a venue move returns an in-progress booking to the travel lifecycle');
+assert.equal(rerouted.reservation.arrivedAtMinute, null);
+assert.equal(rerouted.reservation.startedAtMinute, null);
+
 const expiring = manager.reserve({
   actorId: 'npc.visitor.four', planningWindowId: 'park-day.2.hour.8', venueId: 'venue.garden',
   capacity: 2, nowMinute: 700, activityDurationMinutes: 5
