@@ -43,6 +43,17 @@ const fixtures = () => {
     keeperTargetId=selected?.id||''
     return selected
   }
+  const worldTrace=[]
+  const receiveWorld=netWorldApply
+  netWorldApply=msg=>{
+    const before=netWorldRevision
+    const result=receiveWorld(msg)
+    if(netRole==='guest'&&msg?.type==='world'&&netWorldRevision>before){
+      worldTrace.push({revision:msg.revision,absoluteMinute:msg.day*1440+msg.minute,events:(msg.events||[]).map(({id,state,elapsed})=>({id,state,elapsed}))})
+      if(worldTrace.length>256)worldTrace.splice(0,worldTrace.length-256)
+    }
+    return result
+  }
   window.visit = {
     disconnect: () => netPeer.disconnect(),
     atDesk(kind,cash) {
@@ -190,6 +201,24 @@ const fixtures = () => {
       netWorldPublish()
       return snapshot
     },
+    clearWorldTrace:()=>{worldTrace.length=0},
+    worldTrace:()=>worldTrace.map(row=>({...row,events:row.events.map(event=>({...event}))})),
+    runDrift(days=14) {
+      if(netRole!=='host')throw Error('Only the host may advance the shared clock')
+      // Match the production 0.25-second frame cap: 100 frames are five game
+      // minutes at the current calendar contract. Do not fake a long frame.
+      const start=Math.floor(calendarTotal()*10)/10,checkpoints=[],stepMinutes=5,framesPerStep=100,steps=days*1440/stepMinutes
+      for(let step=1;step<=steps;step++){
+        for(let frame=0;frame<framesPerStep;frame++)advanceParkCalendar(.25)
+        eventTick(25)
+        if(step%(360/stepMinutes)===0){
+          const snapshot=netWorldSnapshot()
+          netBroadcast(snapshot)
+          checkpoints.push({revision:snapshot.revision,day:snapshot.day,minute:snapshot.minute,absoluteMinute:snapshot.day*1440+snapshot.minute,events:snapshot.events})
+        }
+      }
+      return {start,end:Math.floor(calendarTotal()*10)/10,checkpoints}
+    },
     journal:()=>journalPages().find(p=>p[0]==='Presentations')[1],
     stage() {
       const e=parkEvents.find(e=>e.id==='lantern-trio')
@@ -219,7 +248,7 @@ async function client(name) {
   browsers.push(browser)
   const page = await browser.newPage({viewport:{width:1024,height:720}, deviceScaleFactor:0.5})
   pages.push(page)
-  page.setDefaultTimeout(20000)
+  page.setDefaultTimeout(60000)
   page.on('pageerror', e => { errors.push(name+' '+e.stack); console.error(name,e.message) })
   await page.route('**/*', async route => {
     const url = route.request().url()
@@ -289,7 +318,9 @@ async function room(page) {
 }
 async function enter(page,name,cash) {
   await page.goto(origin,{waitUntil:'commit'})
-  await page.click('#enter',{timeout:60000})
+  await page.locator('#enter').waitFor({state:'visible',timeout:180000})
+  await page.waitForFunction(()=>!document.querySelector('#enter').disabled,null,{timeout:180000,polling:100})
+  await page.click('#enter',{timeout:10000})
   await wait(page, () => visit.read().arrival)
   await page.keyboard.press('Escape')
   await wait(page, () => visit.read().started && !visit.read().arrival)
@@ -617,6 +648,30 @@ async function game(host,guest) {
   assert.match(await journal(guest),/Saturday jazz/)
   assert.doesNotMatch(await journal(host),/Saturday jazz|Sunday gospel|Aquarium window maintenance/)
   console.log('PASS Sunday stage reset and separate weekend attendance')
+  await guest.evaluate(()=>visit.clearWorldTrace())
+  const drift=await host.evaluate(()=>visit.runDrift(14))
+  assert.ok(Math.abs(drift.end-(drift.start+14*1440))<1e-7)
+  assert.equal(drift.checkpoints.length,56)
+  for(let index=0;index<drift.checkpoints.length;index++){
+    const checkpoint=drift.checkpoints[index]
+    assert.ok(Math.abs(checkpoint.absoluteMinute-(drift.start+(index+1)*360))<1e-7)
+    assert.ok(checkpoint.events.every(event=>['waiting','show','ended'].includes(event.state)&&Number.isFinite(event.elapsed)&&event.elapsed>=0))
+  }
+  for(let index=0;index<28;index++){
+    const first=drift.checkpoints[index],repeat=drift.checkpoints[index+28]
+    assert.ok(Math.abs((repeat.absoluteMinute-first.absoluteMinute)-7*1440)<1e-7)
+    assert.deepEqual(repeat.events.map(({id,state})=>({id,state})),first.events.map(({id,state})=>({id,state})))
+  }
+  const finalDrift=drift.checkpoints.at(-1)
+  await wait(guest,checkpoints=>{
+    const rows=new Map(visit.worldTrace().map(row=>[row.revision,row]))
+    return checkpoints.every(checkpoint=>{
+      const row=rows.get(checkpoint.revision)
+      return row&&row.absoluteMinute===checkpoint.absoluteMinute&&JSON.stringify(row.events)===JSON.stringify(checkpoint.events)
+    })
+  },drift.checkpoints)
+  await wait(guest,checkpoint=>visit.read().revision>=checkpoint.revision&&visit.read().minute>=checkpoint.absoluteMinute,finalDrift)
+  console.log('PASS fourteen-day shared clock and recurring-event drift trace')
   await room(host)
   await click(host,'Leave shared visit')
   await wait(guest,()=>!visit.read().role && !visit.read().visitors)
@@ -629,7 +684,9 @@ async function game(host,guest) {
   await Promise.all([host,guest].map(async (p)=>{
     const before = await read(p)
     await p.reload({waitUntil:'commit'})
-    await p.click('#enter',{timeout:60000})
+    await p.locator('#enter').waitFor({state:'visible',timeout:180000})
+    await p.waitForFunction(()=>!document.querySelector('#enter').disabled,null,{timeout:180000,polling:100})
+    await p.click('#enter',{timeout:10000})
     const after = await read(p)
     assert.equal(after.role,'')
     assert.equal(after.arrival,false)
@@ -658,7 +715,7 @@ try {
   for (const p of pages) console.error(await p.evaluate(() => {
     const state = window.visit?.read()
     if (state) delete state.save
-    return [state, ['log','status','enter','panel','toast'].map(id=>document.getElementById(id)?.innerText?.slice(-450))]
+    return [state, window.RatlawBoot?.status?.(), ['log','status','enter','error','panel','toast'].map(id=>document.getElementById(id)?.innerText?.slice(-450))]
   }).catch(String))
 } finally {
   await Promise.allSettled(browsers.map(b=>b.close()))

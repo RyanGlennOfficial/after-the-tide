@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.37 · Two-week shared clock and event drift · December 20, 2026
+
+The native two-browser acceptance run now advances the host through two virtual weeks with the same bounded clock increments used by the game, publishes 56 six-hour world snapshots, and verifies that the guest receives every revision in order. Recurring presentation state is compared across a seven-day repeat, while final personal save/reload checks remain intact.
+
+All 47 smoke tests and the full local native-WebRTC run passed. This confirms local long-duration clock and event continuity; separate devices, public networks, audiovisual playback and real-world NAT/TURN behavior remain open.
+
 ## Ratlaw Classic 3.16.36 · Venue-rescheduled NPC bookings · December 19, 2026
 
 Changing an active reservation’s venue now returns it to the reserved/travel lifecycle, clearing prior arrival and start markers. This lets the host safely retarget an NPC rather than leaving the new destination paired with an already-active booking.

@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.37 · Two-week shared clock and event drift · December 20, 2026
+
+Stay in B2. The local native-WebRTC run now advances the host clock through two virtual weeks using bounded production-sized time steps, sends 56 six-hour world snapshots, and verifies that the guest receives every revision and that recurring presentation states repeat after seven days. The separate-device public-network check remains next. The Classic map, movement, camera and parking-lot arrival remain in place.
+
 ## Ratlaw Classic 3.16.36 · Venue-rescheduled NPC bookings · December 19, 2026
 
 Stay in B2. Host-authoritative NPC bookings can now move to a reachable alternate venue during a live activity. A venue move resets the booking to its travel lifecycle, and the guest receives the new venue, time and route target before and after reconnect. The next step is the separate-device public-network check, followed by long-duration drift coverage. The Classic map, movement, camera and parking-lot arrival remain in place.

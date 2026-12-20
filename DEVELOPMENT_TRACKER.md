@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.37 · Two-week shared clock and event drift · December 20, 2026
+
+- R110, R126, R134, TC-06 and LV-05. The local native-WebRTC pair now advances the host through two virtual weeks with bounded production-sized clock steps, publishes 56 six-hour snapshots, verifies ordered guest receipt and confirms recurring presentation states repeat after seven days. Final personal save/reload, attendance and reminder checks remain green.
+- All 47 smoke tests and [the Chromium pair](MULTIPLAYER_TESTING.md) passed. The run still uses loopback signaling/STUN and scripted local positions; separate devices, public networks, audiovisual playback and NAT/TURN behavior remain open.
+
 ## Ratlaw Classic 3.16.36 · Venue-rescheduled NPC bookings · December 19, 2026
 
 - R120, R134, TC-06 and LV-05. A venue change now resets an in-progress booking to reserved/travel state. The local two-browser run retargets an NPC during the aquarium activity, verifies the guest receives the new venue, time and route target, and restores that state after reconnect. After expiry, the guest adopts the host’s current snapshot without retaining the old venue/time record.

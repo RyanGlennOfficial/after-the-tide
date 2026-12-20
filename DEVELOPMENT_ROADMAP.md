@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.37 · Two-week shared clock and event drift · December 20, 2026
+
+B2 now has local long-duration evidence: the [two-browser run](MULTIPLAYER_TESTING.md) advances the host clock through two virtual weeks using bounded production-sized steps, sends 56 six-hour snapshots, verifies every guest revision arrives in order, and compares recurring presentation state after a seven-day cycle. Personal admission, reminders, attendance and save reloads still pass.
+
+Continue B2 with the separate-device public-network check described in [multiplayer testing](MULTIPLAYER_TESTING.md), then close the remaining audiovisual/NAT evidence. Preserve Classic’s existing park, movement, camera and parking-lot arrival. Stage C remains later in the roadmap.
+
 ## Ratlaw Classic 3.16.36 · Venue-rescheduled NPC bookings · December 19, 2026
 
 B2 now covers a host-side NPC booking that changes both time and venue while the aquarium presentation is live. The [two-browser run](MULTIPLAYER_TESTING.md) confirms the guest receives the new target and window, then restores the same state after reconnect. A venue change returns the booking to its travel lifecycle before the host publishes it.
