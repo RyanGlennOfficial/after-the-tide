@@ -2,6 +2,10 @@
 
 Owner direction, December 10, 2026 (local date). Additive to all existing registers, especially FEATURE_EXPANSION_CONTRACT.md, GRAND_HOTEL_AND_LIVING_CALENDAR.md, NPC_SOCIAL_SIMULATION.md, NPC_PERSISTENT_LIVES.md and TIME_AND_WEEKLY_CALENDAR.md. Implementation order is governed by DEVELOPMENT_ROADMAP.md. No runtime changes or tests claimed.
 
+## Runtime progress — 3.16.44 solo garden meet-ups
+
+An available visitor contact can offer a real same-district garden break in Messages during a solo visit. A flexible schedule must cover the full window without a runnable hard conflict; the venue must have two free slots and both routes must be reachable. Accepting reserves both participants, routes the NPC and marks the destination. The player can decline or cancel; offers expire and missed or interrupted plans release capacity. A finished break increases the relationship once. Accepted plans are saved and revalidated/rebooked after reload or cancelled if recovery fails. Only one solo invitation can be active; joining co-op cancels it. All 54 smoke tests, the staged phone walkthrough and the local two-client game regression pass. Co-op invitation authority, unassisted walking and visual acceptance remain open.
+
 ## Runtime progress — 3.16.43 schedule-aware check-ins
 
 Players can send one authored check-in from a contact's personal thread. A saved pending request waits for a minimum delay and actual NPC availability; active work, presentations, social activity and runnable hard commitments defer the response. The authored response reflects relationship state. Cooldown, cancellation, expiry, quiet-hours notification control and blocked-history reload are included. This does not yet schedule an invitation or alter NPC plans; calls, quest consequences, co-op communication and separate-device acceptance remain open. The 52 smoke tests pass; the current browser walkthrough and two-client regression remain unrun in the missing-Chromium environment.

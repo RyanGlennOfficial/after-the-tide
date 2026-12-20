@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.44 · Solo garden meet-ups · December 20, 2026
+
+Continue B3 in Classic. A visitor contact can now propose a real garden stop during a solo visit; acceptance holds capacity, routes the NPC, marks the player's destination and records the outcome. Plans are restored only when still valid. Next, add consented co-op invitations through host authority and verify an unassisted walking/visual visit; retain the separate-device public-network test. Preserve Classic geography, arrival, controls and saves.
+
 ## Ratlaw Classic 3.16.43 · Schedule-aware NPC check-ins · December 20, 2026
 
 Continue B3 in Classic. Personal check-ins now wait on actual NPC availability and choose an authored reply by relationship; pending requests survive reload, expire, and are cancelled on block or removal. The next communication dependency is an invitation backed by a real schedulable venue and a durable world commitment, including decline, expiry, conflict and cancellation. Rerun the phone and current two-client browser checks when Chromium is available. Keep the separate-device public-network test open and preserve the Classic map, arrival, controls, saves and host authority.

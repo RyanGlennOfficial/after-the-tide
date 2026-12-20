@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.44 · Solo garden meet-ups · December 20, 2026
+
+- B3/UX-02. One same-district visitor may offer a garden break through Messages when the contact, flexible schedule, actual route and registered venue are eligible. Acceptance atomically reserves two places and assigns an NPC route and player destination; decline, expiry, cancellation, missed arrival and relationship credit are tracked.
+- Accepted plans survive in the personal save and revalidate/rebook on reload. Block, contact removal, changed plans and joining co-op release the world commitment safely. This is solo-only; co-op invitation authority, unassisted walking/visual acceptance and public-network evidence remain open.
+- All 54 smoke tests, the staged local-browser phone walkthrough and the local two-client game regression pass. The phone fixture positions both visitors and advances the clock; it is not unassisted walking evidence.
+
 ## Ratlaw Classic 3.16.43 · Schedule-aware NPC check-ins · December 20, 2026
 
 - B3/UX-02. A player can send an authored check-in; the personal save retains the pending request, and the NPC replies once free of runnable hard schedule commitments and active work, presentation or social activity. Relationship state affects the response. Requests have a minimum delay, cooldown, expiry and cancellation; they do not modify shared NPC plans.

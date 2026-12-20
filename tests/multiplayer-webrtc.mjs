@@ -45,6 +45,23 @@ const fixtures = () => {
     return selected
   }
   const worldTrace=[]
+  const meetupTrace=[]
+  const originalMeetPlan=phoneMeetPlan
+  phoneMeetPlan=(actorId,invitation)=>{
+    const result=originalMeetPlan(actorId,invitation)
+    const actor=people.find(o=>o.identityId===actorId)
+    meetupTrace.push({kind:'plan',ok:!!result,minute:Math.floor(routineAbsoluteMinute()),fixed:!!invitation,
+      state:actor?.routine?.state,reservationId:actor?.routine?.reservationId,route:actor?.route?.length,
+      conversation:!!actor?.npcConversation,outing:!!actor?.npcSharedOuting,window:actor&&npcOutingWindow(actor)})
+    return result
+  }
+  const originalMeetClaim=phoneMeetClaim
+  phoneMeetClaim=(invitation,plan)=>{
+    const before=activityReservations.snapshot({activeOnly:true}).reservations.filter(row=>row.actorId===invitation.actorId||row.actorId==='player.meetup.slot.'+invitation.id)
+    const result=originalMeetClaim(invitation,plan)
+    meetupTrace.push({kind:'claim',...result,before})
+    return result
+  }
   const receiveWorld=netWorldApply
   netWorldApply=msg=>{
     const before=netWorldRevision
@@ -62,6 +79,7 @@ const fixtures = () => {
       return {firstPerson:!!phoneRig?.visible,worldPhone:!!worldPhone?.visible,avatar:!!avatar?.g.visible,modal:modalKind}
     },
     phoneViewState:()=>({avatar:!!avatar?.g.visible,modal:modalKind}),
+    meetupTrace:()=>meetupTrace,
     advancePhoneClock() {
       for(let i=0;i<100;i++)advanceParkCalendar(.25)
       updatePhoneStatus()
@@ -243,6 +261,41 @@ const fixtures = () => {
       talkPanel(actor)
       return {id:actor.identityId,name:actor.name,role:actor.role}
     },
+    prepareMeetup(actorId) {
+      const actor=people.find(o=>o.identityId===actorId)
+      if(!actor?.routine||!actor.activityProfile)throw Error('Test contact has no registered leisure routine')
+      if(actor.npcConversation)finishNpcConversation(actor.npcConversation,simulationTime,'test-interrupted')
+      if(actor.npcSharedOuting)finishNpcSharedOuting(actor.npcSharedOuting,simulationTime,'test-interrupted')
+      admission=admission||{legacy:true,name:'Browser test',issued:null}
+      setCalendarTotal(Math.max(600,Math.ceil(calendarTotal())),true)
+      if(actor.routine.reservationId)activityReservations.release(actor.routine.reservationId,'test-reset')
+      for(const row of activityReservations.snapshot({activeOnly:true}).reservations)if(row.actorId===actorId)activityReservations.release(row.id,'test-reset')
+      if(zone!==actor.zone)jump(actor.zone)
+      actor.routine.state='waiting';actor.routine.reservationId='';actor.routine.retry=simulationTime+60000
+      actor.route=[];actor.pause=simulationTime+60000;actor.wait=simulationTime+60000
+      const targets=activityTargetsForActor(actor).filter(target=>target.activityId==='leisure.garden-rest')
+      for(const target of targets)for(const [dx,dz] of [[4,0],[-4,0],[0,4],[0,-4]]){
+        const xx=target.pt[0]+dx,zz=target.pt[1]+dz
+        if(!valid(xx,zz))continue
+        x=pxLast=footX=xx;z=pzLast=footZ=zz
+        const plan=phoneMeetPlan(actorId)
+        if(plan)return {venueId:plan.venue.id,name:plan.venue.name}
+      }
+      throw Error('No reachable real garden venue was available: '+JSON.stringify({trace:meetupTrace,actorId,
+        active:activityReservations.snapshot({activeOnly:true}).reservations.filter(row=>row.actorId===actorId),
+        targetCount:targets.length,position:{x:actor.g.position.x,z:actor.g.position.z},zone,admission:!!admission}))
+    },
+    completeMeetup() {
+      const invitation=phoneInvitations.active(),run=phoneMeetRuntime
+      if(!invitation||!run)throw Error('No accepted meet-up is active')
+      run.actor.g.position.x=run.npcPoint[0];run.actor.g.position.z=run.npcPoint[1]
+      x=pxLast=footX=run.target.pt[0];z=pzLast=footZ=run.target.pt[1]
+      setCalendarTotal(invitation.startMinute-1);phoneMeetTick()
+      setCalendarTotal(invitation.startMinute);phoneMeetTick()
+      if(phoneMeetRuntime?.phase!=='active')throw Error('Both visitors did not start the meet-up')
+      setCalendarTotal(invitation.endMinute);phoneMeetTick()
+      return {status:phoneInvitations.forActor(invitation.actorId)?.status,activeBookings:activityReservations.snapshot({activeOnly:true}).reservations.filter(row=>row.planningWindowId==='phone.meet.'+invitation.id).length}
+    },
     read() {
       const connection = netConnections.values().next().value
       return {
@@ -373,6 +426,18 @@ async function phone(page) {
   assert.match(await page.locator('#panel').innerText(),/Waiting for .* to have time to reply/)
   assert.equal((await read(page)).save.data.phoneReplies.requests.find(row=>row.actorId===contact.id).status,'pending')
   assert.match(await page.locator('#panel').innerText(),/Hi! How is your day going/)
+  const garden=await page.evaluate(id=>visit.prepareMeetup(id),contact.id)
+  await page.getByRole('button',{name:'Ask about a garden meet-up',exact:true}).click()
+  assert.match(await page.locator('#panel').innerText(),/Invitation ·/)
+  assert.ok((await page.locator('#panel').innerText()).includes(garden.name))
+  await page.getByRole('button',{name:'Accept invitation',exact:true}).click()
+  const meetingPanel=await page.locator('#panel').innerText()
+  assert.match(meetingPanel,/Meet-up arranged/,JSON.stringify(await page.evaluate(()=>visit.meetupTrace())))
+  assert.equal((await read(page)).save.data.phoneInvitations.invitations.at(-1).status,'accepted')
+  const meeting=await page.evaluate(()=>visit.completeMeetup())
+  assert.equal(meeting.status,'completed')
+  assert.equal(meeting.activeBookings,0)
+  assert.match(await page.locator('#panel').innerText(),/Last meet-up · enjoyed together/)
   await page.getByRole('button',{name:'Phone home',exact:true}).click()
   await page.locator('.phoneApps').getByRole('button',{name:'Contacts',exact:true}).click()
   await page.getByRole('button',{name:`${contact.name} · ${contact.role}`,exact:true}).click()
@@ -430,7 +495,7 @@ async function phone(page) {
   assert.equal(await page.locator('#panel').isHidden(),true,'X remains the camera grid control while photographing')
   assert.equal(await page.locator('#photoFrame').evaluate(el=>el.classList.contains('grid')),!gridBefore)
   await page.keyboard.press('Escape')
-  console.log('PASS phone launcher opens existing tools, returns home, restores its prop and preserves the camera shortcut')
+  console.log('PASS phone, personal messages and garden meet-up; launcher, props and camera shortcut remain intact')
 }
 
 async function menu(page,button) {

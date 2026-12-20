@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.44 · Solo garden meet-ups · December 20, 2026
+
+Ask an available visitor contact about a quiet garden break. An accepted invitation holds space for both visitors, sends the NPC toward the registered venue and marks your route. You can decline or cancel; missed or interrupted meetings release their reservations. A completed break improves the relationship once, and saved plans are rechecked when the game reloads.
+
+This first invitation is available during solo visits. Joining a co-op room cancels an active solo plan; co-op invitations remain future work. All 54 smoke tests, the staged phone walkthrough and the local two-client game regression passed. Unassisted walking and the separate-device public-network test remain open.
+
 ## Ratlaw Classic 3.16.43 · Schedule-aware NPC check-ins · December 20, 2026
 
 Send a friendly authored check-in through a personal message thread. The recipient responds once available, with wording informed by the relationship; pending requests survive reload, expire if unanswered, and are cancelled when a contact is blocked or removed. Quiet-hours controls are now available, and blocking preserves existing conversation history across reloads.
