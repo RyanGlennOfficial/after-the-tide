@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.34 · Keeper talks and reservation recovery · December 19, 2026
+
+Stay in B2. Split-district keeper talks now follow the host clock, active NPC reservations and actor state return after reconnect, and expired host bookings clear from the guest replica. Continue with reservation changes during longer activities and the separate-device internet check. The Classic map, movement, camera and parking-lot arrival remain in place.
+
 ## Ratlaw Classic 3.16.33 · Shared performances and weekend journals · December 18, 2026
 
 Stay in B2. Shared presentations now follow the host through a reconnect, and distinct weekend performances retain their names in personal journals. Continue with keeper talks and reservation recovery across districts. The [local two-browser checks](MULTIPLAYER_TESTING.md) leave two-device internet testing open. The Classic map and parking-lot arrival remain in place.

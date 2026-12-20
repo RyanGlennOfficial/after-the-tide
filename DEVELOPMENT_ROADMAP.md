@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.34 · Keeper talks and reservation recovery · December 19, 2026
+
+B2 now covers a split-district keeper presentation, active NPC reservation and actor restoration after reconnect, and host-side booking expiry while the guest is away. The [two-browser run](MULTIPLAYER_TESTING.md) checks that the guest receives the same reservation ID, actor state and time window, then clears the stale replica after expiry.
+
+Continue B2 with a reservation that changes venue or start time during an active activity, followed by a recovery check. Keep the separate-device public network check open. Preserve Classic’s existing park, movement, camera and parking-lot arrival. Stage C remains later in the roadmap.
+
 ## Ratlaw Classic 3.16.33 · Shared performances and weekend journals · December 18, 2026
 
 B2 now covers joining a Saturday set in progress, the end of a concert, the next Sunday performance, and an aquarium demonstration while the host stays at the inn. In [the two-browser run](MULTIPLAYER_TESTING.md), the guest also held a matching copy of a live NPC reservation. Only the visitor who attended received the journal entries.

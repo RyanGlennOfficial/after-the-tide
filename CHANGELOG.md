@@ -1,3 +1,11 @@
+## Ratlaw Classic 3.16.34 · Keeper talks and reservation recovery · December 19, 2026
+
+The two-client acceptance run now covers a keeper presentation with the host and guest in different districts. The host controls the presentation clock, and only the visitor who attends receives the personal attendance record.
+
+An active NPC reservation and its actor state return to the guest after a same-code reconnect. If the host expires the booking while the guest is away, the reconnect clears the guest’s stale reservation replica and leaves the room ready for new capacity.
+
+All 47 smoke tests and the local native-WebRTC two-browser run passed. Public signaling, cross-network connectivity, real-time audiovisual playback and long-duration drift remain unverified.
+
 ## Ratlaw Classic 3.16.33 · Shared performances and weekend journals · December 18, 2026
 
 A guest who rejoins a concert picks up at the host’s current point in the set. The musicians pack up when the set ends and take the stage for the next performance. The aquarium diver disappears for both visitors when the demonstration ends.

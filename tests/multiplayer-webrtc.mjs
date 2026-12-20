@@ -35,6 +35,14 @@ const ice = JSON.stringify({iceServers:[{urls:'stun:127.0.0.1:'+socket.address()
 const fixtures = () => {
   // Keep the real first frame. Skip subsequent GPU draws for software-rendered CI.
   renderVisit = () => camera.updateMatrixWorld()
+  let keeperTargetId=''
+  const chooseKeeper = () => {
+    if(keeperTargetId) return parkEvents.find(a=>a.id===keeperTargetId)
+    const candidates=parkEvents.filter(a=>a.kind==='exhibitTalk').sort((a,b)=>a.minute-b.minute)
+    const selected=candidates.find(a=>a.minute>parkCalendar.minute+15)||candidates[0]
+    keeperTargetId=selected?.id||''
+    return selected
+  }
   window.visit = {
     disconnect: () => netPeer.disconnect(),
     atDesk(kind,cash) {
@@ -80,22 +88,56 @@ const fixtures = () => {
       z=pzLast=footZ=e.z
       return valid(x,z)
     },
+    atKeeper() {
+      const e=chooseKeeper()
+      if(!e)throw Error('No keeper presentation exists')
+      jump(e.zone)
+      x=pxLast=footX=e.x
+      z=pzLast=footZ=e.z-2
+      yaw=bodyYaw=Math.atan2(e.x-x,e.z-z)
+      pitch=0
+      camMode=-1
+      cameraUpdate()
+      camera.updateMatrixWorld()
+      return {walkable:valid(x,z),target:interactionTarget()?.kind,event:e.id,minute:e.minute}
+    },
+    keeper() {
+      const e=chooseKeeper()
+      return {id:e.id,state:e.state,elapsed:e.elapsed,minute:e.minute,x:e.x,z:e.z,here:zone===e.zone&&Math.hypot(x-e.x,z-e.z)<12,attended:!!journey.events[e.id],district:zone}
+    },
     diver() {
       const e=diverShows[0]
       return {visible:e.g.visible,elapsed:e.elapsed,state:e.state,attended:!!journey.events[e.id],district:zone}
     },
     advanceToShow(kind='jazz') {
-      const stage=kind==='diver'?diverShows[0]:parkEvents.find(e=>e.id==='lantern-trio')
-      for(let i=0;i<800&&parkCalendar.minute<stage.minute;i++)advanceParkCalendar(.1)
+      const stage=kind==='diver'?diverShows[0]:kind==='keeper'?chooseKeeper():parkEvents.find(e=>e.id==='lantern-trio')
+      for(let i=0;i<10000&&parkCalendar.minute<stage.minute;i++)advanceParkCalendar(.1)
     },
     finishShow(kind) {
-      const event=kind==='diver'?diverShows[0]:parkEvents.find(e=>e.id==='lantern-trio')
+      const event=kind==='diver'?diverShows[0]:kind==='keeper'?chooseKeeper():parkEvents.find(e=>e.id==='lantern-trio')
       if(netRole!=='host'||event.state!=='show')throw Error('No active show to finish')
       for(let i=0;i<7400&&event.elapsed<event.duration-.4;i++)eventTick(.025)
     },
     bookings() {
       const manager=netRole==='guest'?activityReservationReplica:activityReservations
       return manager.snapshot({activeOnly:true})
+    },
+    npc(actorId) {
+      const actor=worldRoutines.find(a=>a.identityId===actorId)
+      return actor?.routine ? {
+        id:actor.identityId,
+        state:actor.routine.state,
+        reservationId:actor.routine.reservationId||'',
+        networkControlled:!!actor.networkControlled
+      } : null
+    },
+    expireBookings() {
+      if(netRole!=='host')throw Error('Only the host may expire bookings')
+      const before=activityReservations.snapshot({activeOnly:true})
+      const expired=activityReservations.expire(calendarTotal()+10000)
+      const after=activityReservations.snapshot({activeOnly:true})
+      netWorldPublish()
+      return {before,expired,after}
     },
     journal:()=>journalPages().find(p=>p[0]==='Presentations')[1],
     stage() {
@@ -290,6 +332,17 @@ async function game(host,guest) {
     }
   }
   await personal()
+  assert.equal((await guest.evaluate(()=>visit.atKeeper())).walkable,true)
+  await host.evaluate(()=>visit.atDesk('hotel'))
+  assert.notEqual((await host.evaluate(()=>visit.keeper())).district,(await guest.evaluate(()=>visit.keeper())).district)
+  await host.evaluate(()=>visit.advanceToShow('keeper'))
+  await wait(guest,()=>visit.keeper().state==='show')
+  await wait(guest,()=>visit.keeper().attended)
+  assert.equal((await host.evaluate(()=>visit.keeper())).attended,false)
+  await host.evaluate(()=>visit.finishShow('keeper'))
+  await wait(guest,()=>visit.keeper().state==='ended')
+  assert.equal((await guest.evaluate(()=>visit.keeper())).attended,true)
+  console.log('PASS split-district keeper talk, host timing and personal attendance')
   await Promise.all([host,guest].map(close))
   const inn = async p => {
     assert.deepEqual(await p.evaluate(()=>visit.atDesk('hotel')),{walkable:true,target:'hotel'})
@@ -371,6 +424,35 @@ async function game(host,guest) {
   assert.equal(diverAfter.visible,false,'guest must hide the diver after the host finishes')
   assert.equal((await host.evaluate(()=>visit.diver())).visible,false)
   console.log('PASS separate districts, shared NPC booking, aquarium attendance and diver exit')
+  const reservationBeforeRecovery=await host.evaluate(()=>visit.bookings())
+  assert.ok(reservationBeforeRecovery.reservations.length>0)
+  const actorId=reservationBeforeRecovery.reservations[0].actorId
+  await guest.evaluate(()=>visit.disconnect())
+  await wait(host,()=>visit.read().state==='ready' && !visit.read().visitors)
+  await wait(guest,()=>!visit.read().role)
+  await Promise.all([host,guest].map(room))
+  await join(host,guest,code)
+  await Promise.all([host,guest].map(close))
+  const hostActor=await host.evaluate(id=>visit.npc(id),actorId)
+  await wait(guest,([id,state])=> {
+    const actor=visit.npc(id)
+    return actor?.networkControlled && actor.state===state
+  },[actorId,hostActor.state])
+  const guestActor=await guest.evaluate(id=>visit.npc(id),actorId)
+  assert.equal(guestActor.reservationId,hostActor.reservationId)
+  console.log('PASS reconnect restores the active NPC reservation and actor state')
+  await guest.evaluate(()=>visit.disconnect())
+  await wait(host,()=>visit.read().state==='ready' && !visit.read().visitors)
+  await wait(guest,()=>!visit.read().role)
+  const expired=await host.evaluate(()=>visit.expireBookings())
+  assert.ok(expired.expired>0)
+  assert.equal(expired.after.reservations.length,0)
+  await Promise.all([host,guest].map(room))
+  await join(host,guest,code)
+  await Promise.all([host,guest].map(close))
+  await wait(guest,revision=>visit.bookings().revision>=revision,expired.after.revision)
+  assert.equal((await guest.evaluate(()=>visit.bookings())).reservations.length,0)
+  console.log('PASS reconnect clears expired host reservations and releases stale guest capacity')
   await propose()
   const interrupted = await vote()
   await guest.evaluate(()=>visit.disconnect())
