@@ -85,6 +85,7 @@
 #panel.phoneMode .phoneAppMark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#d2b77c;color:#17302a;font:bold 11px system-ui;letter-spacing:.04em}
 #panel.phoneMode .phoneHint{color:#c9d8ce}
 #panel.phoneMode .phoneContactState{margin:2px 0 10px;color:#e6c780;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+#panel.phoneMode .phoneMessagePreview{color:#d7e4db;font-size:12px}
 @media(max-width:480px){#hud #panel.phoneMode{top:52px;right:8px;max-height:calc(100vh - 68px)}}
 .programInfo b{font-size:15px;font-weight:550;color:var(--paper)}
 @media(max-width:720px){

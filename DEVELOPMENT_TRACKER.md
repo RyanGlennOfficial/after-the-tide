@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.42 · NPC welcome messages · December 20, 2026
+
+- UX-02 and B3. Added a save-local fictional message contract with bounded personal threads, stable IDs, delivered/accepted states, read markers, quiet-hours notification states, contact blocking, and malformed-history recovery.
+- Adding a met NPC now creates one authored welcome message and exposes it through the phone's Messages app. The first browser rerun is pending because the local Chromium executable is temporarily unavailable; standalone messaging and startup checks pass. NPC replies, calls, invitations, quest consequences and co-op visibility remain open.
+
 ## Ratlaw Classic 3.16.41 · Personal NPC contacts · December 20, 2026
 
 - UX-02 and B3. Added a bounded personal NPC contact book. Only a character the player has actually spoken with can be enrolled; the Contacts app displays the current NPC region/activity, relationship visits/affinity and available weekly schedule without fabricating communications.
@@ -1121,7 +1126,7 @@ Authority: [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADM
 | ID | Requirement | Status | Remaining work |
 |---|---|---|---|
 | UX-01 | Graphically integrated smartphone and unified app navigation | Partially implemented (3.16.41) | Launcher now includes the personal Contacts app alongside the existing map, schedule, quests, journal, bag, photos, shared-visit and guide tools. Local held phone and X shortcut remain intact; complete navigation, peer-visible phone use, accessibility review and further integrations remain open. |
-| UX-02 | NPC contacts, calls and texts | Partially implemented (3.16.41) | Met NPCs can be added explicitly to a personal contact book with relationship, current activity/region, registered schedule and persisted notification/mute/block preferences. Calls, messages, quiet hours, invitations, delivery/reply state, quest consequences and co-op visibility remain open. |
+| UX-02 | NPC contacts, calls and texts | Partially implemented (3.16.42) | Met NPCs can be added explicitly to a personal contact book; one authored welcome message now appears in a personal bounded thread with read tracking, quiet-hours notification state and privacy rules. Replies, calls, invitations, delivery/reply consequences, quest effects and co-op visibility remain open. |
 | UX-03 | Customizable persistent personal hotel rooms | Not started | Physical interior, occupancy, editable furniture/decor, save/ownership, shared consent, unique authored encounters retained. Existing inn exterior/rest is not completion. |
 | UX-04 | Physical display cases and collection decoration | Not started | Stable item-instance placement, functional shelves/frames/cases, retrieval and storage, actual photos, ownership and persistence. |
 | UX-05 | Designated in-game VR attraction and fictional headset | Not started | Physical venue, fictional headset equip/remove, playable nested simulated worlds using ordinary browser controls, solo/co-op, safe return and persistent rewards. Real hardware support explicitly not requested. |

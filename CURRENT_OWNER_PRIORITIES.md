@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.42 · NPC welcome messages · December 20, 2026
+
+Continue B3 in Classic. Contacts now produce one authored, save-local welcome message in the new Messages app, with read state, bounded history, quiet-hours notification state and block/mute/privacy rules behind it. The next dependency is an authored reply or invitation rule that checks actual NPC availability and relationship state; do not turn this into a generic chatbot or expose personal threads to co-op. Rerun the focused browser phone check when the local Chromium runtime returns, keep the public-network test open, and preserve the Classic map, arrival sequence, saves and host authority.
+
 ## Ratlaw Classic 3.16.41 · Personal NPC contacts · December 20, 2026
 
 Continue B3 in Classic. Contacts is now a real opt-in personal app: meet a character, add them deliberately, inspect their actual relationship/schedule/activity state, and save notification, mute or block choices. The next dependency is the communication contract for threads, messages, delivery, quiet hours, decline and invitations; do not add simulated calls or texts until those personal/shared authority rules are explicit. Keep the separate-device public-network test open and preserve the Classic map, controls, arrival sequence, saves and host authority. Stage C geography remains later.

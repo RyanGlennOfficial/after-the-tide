@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.42 · NPC welcome messages · December 20, 2026
+
+B3/UX-02 now has a bounded fictional message slice. Adding a met NPC to Contacts creates one authored welcome message in the personal Messages app. Threads use stable actor/message IDs, bounded history, explicit delivered/accepted state, read tracking, contact blocking, mute/notification state and player quiet hours. Messages remain save-local and never contact an external service or expose private history to a co-op partner.
+
+The message contract, malformed-history recovery and startup checks pass. NPC replies, calls, schedule-linked invitations, quest consequences, co-op communication and the separate-device public-network check remain open. The next communication step is an authored reply/invitation rule tied to actual NPC availability—not a generic chatbot. Preserve the Classic geography, controls, arrival sequence, saves and host authority; Stage C remains later.
+
 ## Ratlaw Classic 3.16.41 · Personal NPC contacts · December 20, 2026
 
 B3/UX-02 now has its first real communications foundation in Classic. After an in-person conversation, a player may explicitly add that NPC to a personal Contacts app. The app reads the existing relationship, current district/activity and registered schedule, and persists notification, mute and block preferences inside the same personal save. No contact is added automatically, and no partner can see another player's contacts.

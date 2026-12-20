@@ -2,6 +2,10 @@
 
 Owner direction, December 10, 2026 (local date). Additive to all existing registers, especially FEATURE_EXPANSION_CONTRACT.md, GRAND_HOTEL_AND_LIVING_CALENDAR.md, NPC_SOCIAL_SIMULATION.md, NPC_PERSISTENT_LIVES.md and TIME_AND_WEEKLY_CALENDAR.md. Implementation order is governed by DEVELOPMENT_ROADMAP.md. No runtime changes or tests claimed.
 
+## Runtime progress — 3.16.42 NPC welcome messages
+
+The first fictional message slice is now wired to the personal save. Adding a met NPC creates one authored welcome message; the Messages app shows the personal thread, unread/read state and the message body. The underlying contract enforces stable actor/message IDs, bounded threads, contact blocking, mute/notification state, quiet hours, malformed-history recovery and reply honesty: outgoing player text is locally accepted but no NPC reply is invented, and no external service is contacted. Calls, invitations, schedule consequences, co-op visibility and richer authored reply rules remain open.
+
 ## Runtime progress — 3.16.41 personal NPC contacts
 
 The phone now includes a real opt-in Contacts app. A character must be encountered through the existing conversation path before enrollment is offered. Each saved contact carries a stable NPC identity, role, home region, enrollment/last-interaction minutes, preferred fictional channel and personal notification, mute and block preferences. The detail view reads the current NPC region/activity, relationship visits/affinity and registered weekly schedule from existing runtime systems. Contacts are personal to the save and are not projected to a co-op partner. Calls, messages, unread/reply state, quiet hours and schedule-triggered invitations remain unimplemented by design.

@@ -1068,3 +1068,10 @@ The phone now has a personal Contacts app. After meeting an ordinary NPC, the pl
 The focused phone walkthrough passes enrollment, detail rendering, mute persistence and the existing phone/camera navigation. Calls, messages and invitations are not claimed yet, and the separate-device public-network check remains open.
 
 ## Ratlaw Classic 3.16.40 · A working park phone · December 20, 2026
+## Ratlaw Classic 3.16.42 · NPC welcome messages · December 20, 2026
+
+Adding a met NPC to Contacts now creates one authored welcome message in a personal Messages app. Threads are bounded and save-compatible, with stable IDs, read tracking, quiet-hours notification states, mute/block/privacy rules and malformed-history recovery. The message contract never calls an external service or fabricates an NPC reply.
+
+Standalone messaging and startup checks pass. The focused browser rerun is pending because the local Chromium executable is temporarily unavailable. Calls, invitations, schedule-linked replies and the separate-device public-network test remain open.
+
+## Ratlaw Classic 3.16.41 · Personal NPC contacts · December 20, 2026
