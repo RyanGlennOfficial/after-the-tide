@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.45 · Shared garden breaks · December 20, 2026
+
+Continue Classic in B3. Shared garden invitations now require a separate yes from each player and a real booking by the host. A partner can participate without receiving a copy of the proposer’s contact or messages. Keep the complete normal-speed visit and separate-device network checks open. The next UX-02 slice is a short, authored in-game call tied to the same availability, relationship and privacy rules. Continue using existing venue anchors and preserve arrival, controls and personal saves. Stage C geography remains later.
+
 ## Ratlaw Classic 3.16.44 · Solo garden meet-ups · December 20, 2026
 
 Continue B3 in Classic. A visitor contact can now propose a real garden stop during a solo visit; acceptance holds capacity, routes the NPC, marks the player's destination and records the outcome. Plans are restored only when still valid. Next, add consented co-op invitations through host authority and verify an unassisted walking/visual visit; retain the separate-device public-network test. Preserve Classic geography, arrival, controls and saves.

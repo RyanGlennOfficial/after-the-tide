@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.45 · Shared garden breaks · December 20, 2026
+
+Either player can propose a garden break from an available visitor’s Messages thread. Open **Visit together** to review the place and time. Both players must agree before the host reserves three spots and marks the routes. At the bench, the navigation display shows when the break starts and how long to stay.
+
+The partner can join without adding the visitor. Each participant who already has the visitor in Contacts can gain one relationship point on completion, up to the existing limit. Personal threads stay private. Either player can cancel. Leaving the room clears the plan, so reconnecting requires a fresh invitation. Solo invitations still save and recover separately.
+
 ## Ratlaw Classic 3.16.44 · Solo garden meet-ups · December 20, 2026
 
 Ask an available visitor contact about a quiet garden break. An accepted invitation holds space for both visitors, sends the NPC toward the registered venue and marks your route. You can decline or cancel; missed or interrupted meetings release their reservations. A completed break improves the relationship once, and saved plans are rechecked when the game reloads.

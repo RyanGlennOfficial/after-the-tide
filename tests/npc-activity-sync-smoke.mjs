@@ -14,6 +14,8 @@ assert.equal(snapshot.actors[0].actorId, moving.actorId);
 assert.equal(Object.isFrozen(snapshot.actors[0]), true);
 assert.equal(readNpcActivitySnapshot(snapshot, { afterRevision: 3 }).applied, true);
 assert.equal(readNpcActivitySnapshot(snapshot, { afterRevision: 4 }).reason, 'stale-snapshot');
+const garden = createNpcActivitySnapshot([{...moving, state:'working', task:'rest', activityId:'leisure.garden-rest'}], 5);
+assert.equal(readNpcActivitySnapshot(garden, {afterRevision:4}).snapshot.actors[0].task, 'rest');
 
 assert.throws(() => createNpcActivitySnapshot([moving, moving], 5), /duplicate actors/);
 assert.throws(() => createNpcActivitySnapshot([{ ...moving, state: 'teleport' }], 5), /state is invalid/);

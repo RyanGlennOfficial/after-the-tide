@@ -46,9 +46,15 @@ const fixtures = () => {
   }
   const worldTrace=[]
   const meetupTrace=[]
+  const gardenTrace=[]
+  const originalGardenChanged=gardenChanged
+  gardenChanged=(row,previous,outcome)=>{
+    gardenTrace.push({at:Math.round(performance.now()),minute:calendarTotal(),phase:row?.phase||outcome,peerAge:performance.now()-gardenRoom?.seenAt})
+    originalGardenChanged(row,previous,outcome)
+  }
   const originalMeetPlan=phoneMeetPlan
-  phoneMeetPlan=(actorId,invitation)=>{
-    const result=originalMeetPlan(actorId,invitation)
+  phoneMeetPlan=(actorId,invitation,partner)=>{
+    const result=originalMeetPlan(actorId,invitation,partner)
     const actor=people.find(o=>o.identityId===actorId)
     meetupTrace.push({kind:'plan',ok:!!result,minute:Math.floor(routineAbsoluteMinute()),fixed:!!invitation,
       state:actor?.routine?.state,reservationId:actor?.routine?.reservationId,route:actor?.route?.length,
@@ -261,7 +267,7 @@ const fixtures = () => {
       talkPanel(actor)
       return {id:actor.identityId,name:actor.name,role:actor.role}
     },
-    prepareMeetup(actorId) {
+    prepareMeetup(actorId,shared=false) {
       const actor=people.find(o=>o.identityId===actorId)
       if(!actor?.routine||!actor.activityProfile)throw Error('Test contact has no registered leisure routine')
       if(actor.npcConversation)finishNpcConversation(actor.npcConversation,simulationTime,'test-interrupted')
@@ -274,16 +280,84 @@ const fixtures = () => {
       actor.routine.state='waiting';actor.routine.reservationId='';actor.routine.retry=simulationTime+60000
       actor.route=[];actor.pause=simulationTime+60000;actor.wait=simulationTime+60000
       const targets=activityTargetsForActor(actor).filter(target=>target.activityId==='leisure.garden-rest')
-      for(const target of targets)for(const [dx,dz] of [[4,0],[-4,0],[0,4],[0,-4]]){
+      for(const target of targets)for(const [dx,dz] of [[0,-5],[0,5],[-5,0],[5,0]]){
         const xx=target.pt[0]+dx,zz=target.pt[1]+dz
-        if(!valid(xx,zz))continue
+        if(!valid(xx,zz)||routeTo(zone,[xx,zz],target.pt).length!==1)continue
         x=pxLast=footX=xx;z=pzLast=footZ=zz
-        const plan=phoneMeetPlan(actorId)
-        if(plan)return {venueId:plan.venue.id,name:plan.venue.name}
+        const plan=phoneMeetPlan(actorId,null,shared?{x,z,zone}:null)
+        if(plan&&plan.venue.id===target.venueId){
+          yaw=Math.atan2(-dx,-dz)
+          return {venueId:plan.venue.id,name:plan.venue.name,x,z,zone,yaw,origin:[actor.g.position.x,actor.g.position.z]}
+        }
       }
       throw Error('No reachable real garden venue was available: '+JSON.stringify({trace:meetupTrace,actorId,
         active:activityReservations.snapshot({activeOnly:true}).reservations.filter(row=>row.actorId===actorId),
         targetCount:targets.length,position:{x:actor.g.position.x,z:actor.g.position.z},zone,admission:!!admission}))
+    },
+    standWithHost(point) {
+      if(zone!==point.zone)jump(point.zone)
+      x=pxLast=footX=point.x;z=pzLast=footZ=point.z;yaw=point.yaw
+    },
+    offlineGarden() {
+      // The isolated browser cannot load external live feeds. Avoid spawning
+      // failing third-party iframes while waiting for the full walking route.
+      closeFeed();openFeed=()=>{}
+    },
+    walkGarden() {
+      if(netRole!=='host')throw Error('Only the host advances NPC movement')
+      // Advance the real movement, clock and reservation checks in 25 ms
+      // steps. Yield between batches so the guest keeps exchanging state.
+      for(let i=0;i<160&&phoneMeetRuntime?.actor.routine.state==='travel';i++){
+        simulationTime+=25
+        advanceParkCalendar(.025)
+        gardenTick()
+        lifeTick(simulationTime,.025)
+      }
+      netWorldPublish()
+      return phoneMeetRuntime?.actor.routine.state
+    },
+    faceGarden() {
+      const [xx,zz]=destination.pt
+      // Point toward opposite sides of the bench to keep the two avatars apart.
+      yaw=Math.atan2(xx-x,zz-z)+(netRole==='host'?.17:-.17);pitch=-.12
+      // Release on the arrival frame even when the Playwright process is slow
+      // to receive an update from the browser. Movement still uses real input.
+      const stop=()=>{
+        if(!gardenRoom?.visit.current()||Math.hypot(xx-x,zz-z)<1.7){
+          window.dispatchEvent(new KeyboardEvent('keyup',{key:'w'}))
+        }else requestAnimationFrame(stop)
+      }
+      requestAnimationFrame(stop)
+    },
+    gardenState(actorId) {
+      const row=gardenRoom?.visit.current(),actor=people.find(o=>o.identityId===(actorId||row?.actorId))
+      const manager=netRole==='host'?activityReservations:activityReservationReplica
+      const seats=manager.snapshot({activeOnly:true}).reservations.filter(r=>r.planningWindowId.startsWith('phone.meet.garden.'))
+      const other=netRole==='host'?gardenPartner():null
+      return {row,seats,gardenTrace,task:actor?.routine?.task,actorState:actor?.routine?.state,
+        target:phoneMeetRuntime?.npcPoint,waypoints:actor?.route?.length,index:actor?.routeIndex,
+        actorPos:actor&&[actor.g.position.x,actor.g.position.z],
+        credit:actor?relationships[actor.identityId]?.affinity||0:0,
+        contact:!!phoneContacts.get(actorId),route:destination?.invitationId,
+        distance:destination&&Math.hypot(x-destination.pt[0],z-destination.pt[1]),
+        together:!!other&&other.zone===zone&&Math.hypot(x-other.x,z-other.z)<.5,
+        hud:document.querySelector('#destinationHUD').innerText}
+    },
+    gardenTime(key) {
+      const row=gardenRoom.visit.current()
+      if(netRole!=='host'||!row)throw Error('No shared host booking')
+      setCalendarTotal(row[key]);gardenTick()
+    },
+    pauseForFrame(paused) {
+      devSimulationClock.setRate(paused?0:1)
+    },
+    partnerFresh:()=>!!gardenPartner(1000),
+    renderGarden() {
+      const row=gardenRoom.visit.current()
+      const actor=people.find(o=>o.identityId===row.actorId)
+      yaw=Math.atan2(actor.g.position.x-x,actor.g.position.z-z)
+      pitch=-.18
+      cameraUpdate();camera.updateMatrixWorld();renderFullVisit()
     },
     completeMeetup() {
       const invitation=phoneInvitations.active(),run=phoneMeetRuntime
@@ -304,6 +378,7 @@ const fixtures = () => {
         visitors:remotePlayers.size, revision:netWorldRevision, ready:!!restPartner(), seats:netConnections.size, pending:netPending.size,
         arrival:!!arrivalSequence, started, minute:calendarTotal(), cash:wallet,
         vote:restVote && {id:restVote.id, total:restVote.total}, modal:modalKind,
+        garden:gardenRoom?.visit.current(),lastPlan:meetupTrace.at(-1),
         save:JSON.parse(localStorage.getItem('after-the-tide-life-v1'))
       }
     }
@@ -320,6 +395,7 @@ async function client(name) {
   pages.push(page)
   page.setDefaultTimeout(60000)
   page.on('pageerror', e => { errors.push(name+' '+e.stack); console.error(name,e.message) })
+  page.on('crash',()=>console.error(name+' browser crashed'))
   await page.route('**/*', async route => {
     const url = route.request().url()
     if (url.startsWith(origin+'peerjs/')) return route.continue()
@@ -564,6 +640,160 @@ async function checkFull(guest,code) {
   }),code)
   assert.equal(result,'full')
 }
+async function garden(host,guest) {
+  await Promise.all([enter(host,'Harper',37),enter(guest,'Kai',21)])
+  await Promise.all([host,guest].map(p=>p.evaluate(()=>visit.offlineGarden())))
+  await click(host,'Host a room')
+  await wait(host,()=>visit.read().code)
+  const code=(await read(host)).code
+  await join(host,guest,code)
+  async function addVisitor(p) {
+    const actor=await p.evaluate(()=>visit.meetContact())
+    await click(p,/Add .* to contacts/)
+    await close(p)
+    await p.keyboard.press('x')
+    await p.locator('.phoneApps').getByRole('button',{name:'Messages',exact:true}).click()
+    await click(p,actor.name+' · '+actor.role)
+    return actor
+  }
+  const contact=await addVisitor(guest)
+  const state=p=>p.evaluate(id=>visit.gardenState(id),contact.id)
+  const setup=async()=>{
+    const source=await host.evaluate(id=>visit.prepareMeetup(id,true),contact.id)
+    await guest.evaluate(point=>visit.standWithHost(point),source)
+    await wait(host,()=>visit.gardenState().together)
+    return source
+  }
+  const phase=async value=>Promise.all([host,guest].map(p=>wait(p,
+    phase=>(visit.gardenState().row?.phase||null)===phase, value)))
+  const source=await setup()
+  const originalHost=(await read(host)).save.data
+  const originalGuest=(await read(guest)).save.data
+  const before=(await state(guest)).credit
+  assert.equal((await state(host)).contact,false)
+  await click(guest,'Propose a shared garden break')
+  await phase('offered')
+  assert.ok((await host.innerText('#gardenPlan')).includes(source.name))
+  assert.doesNotMatch(await host.innerText('#panel'),/It was nice meeting you/)
+  await click(guest,'Accept shared break')
+  await wait(host,()=>visit.gardenState().row?.partnerAgreed)
+  assert.equal((await state(host)).seats.length,0)
+  await click(host,'Decline shared break')
+  await phase(null)
+  assert.equal((await state(guest)).route,undefined)
+  console.log('PASS guest proposal, one-sided acceptance and host decline leave the garden free')
+  await click(guest,'Propose a shared garden break')
+  await phase('offered')
+  if(process.env.RATLAW_GARDEN_SCREENSHOT)await host.screenshot({path:process.env.RATLAW_GARDEN_SCREENSHOT+'-offer.png'})
+  await click(host,'Accept shared break')
+  assert.equal((await state(host)).seats.length,0)
+  await click(guest,'Accept shared break')
+  await phase('booked')
+  const booked=await state(host),copy=await state(guest)
+  assert.equal(booked.seats.length,3)
+  assert.deepEqual(copy.seats,booked.seats)
+  assert.equal(copy.route,booked.row.id)
+  assert.equal(booked.route,booked.row.id)
+  assert.equal(copy.task,'rest')
+  await Promise.all([close(host),close(guest)])
+  // Walk both players to the bench with ordinary movement before the NPC
+  // arrives. Neither the NPC route nor its position is edited after booking.
+  await Promise.all([host,guest].map(async p=>{
+    // Closing the panel can restore pointer lock. Its change handler clears
+    // held keys, so settle that transition before pressing W.
+    await p.evaluate(async()=>{
+      const frame=()=>new Promise(resolve=>requestAnimationFrame(()=>resolve()))
+      await frame()
+      document.exitPointerLock?.()
+      await frame()
+    })
+    await wait(p,()=>!document.pointerLockElement)
+    await p.evaluate(()=>visit.faceGarden())
+    await p.keyboard.down('w')
+    try {await p.waitForFunction(()=>{
+      const s=visit.gardenState()
+      if(!s.row)throw Error('Invitation interrupted during the player walk')
+      return Number.isFinite(s.distance)&&s.distance<1.7
+    },null,{polling:25,timeout:30000})}
+    finally {await p.keyboard.up('w')}
+    await wait(p,()=>visit.gardenState().hud.includes('Meet at'))
+  }))
+  await wait(host,()=>visit.gardenState().seats.filter(s=>s.state==='arrived').length>=2)
+  console.log('PASS both players walked to the bench and saw the meeting time')
+  console.log('Waiting for NPC walk from',source.origin,'to',booked.target,'via',booked.waypoints,'waypoints')
+  if(process.argv.includes('--realtime')){
+    await host.waitForFunction(()=>!visit.gardenState().row||visit.gardenState().actorState==='waiting-slot',null,{polling:250,timeout:300000})
+  }else{
+    for(let i=0;i<48;i++){
+      if(await host.evaluate(()=>visit.walkGarden())!=='travel')break
+      await host.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>resolve())))
+    }
+  }
+  const reached=await state(host)
+  assert.equal(reached.actorState,'waiting-slot',JSON.stringify(reached))
+  assert.ok(Math.hypot(reached.actorPos[0]-source.origin[0],reached.actorPos[1]-source.origin[1])>1)
+  console.log('PASS NPC arrived under its own movement from the starting point')
+  await wait(host,()=>{
+    const s=visit.gardenState()
+    return s.seats.length===3&&s.seats.every(seat=>seat.state==='arrived')
+  })
+  await host.evaluate(()=>visit.gardenTime('startMinute'))
+  await phase('active')
+  await wait(guest,()=>visit.gardenState().hud.includes('Stay together until'))
+  assert.equal((await state(guest)).actorState,'working')
+  // Test freshness and advance in the same browser task. A round trip to
+  // Playwright between those operations can exceed the position timeout.
+  const finishWhilePresent=()=>wait(host,()=>{
+    if(!visit.partnerFresh())return false
+    visit.gardenTime('endMinute')
+    return true
+  })
+  if(process.env.RATLAW_GARDEN_SCREENSHOT){
+    // A synchronous software GPU draw can take longer than the attendance
+    // timeout. Freeze only the test clocks for this optional still frame.
+    const pause=paused=>Promise.all([host,guest].map(p=>p.evaluate(flag=>visit.pauseForFrame(flag),paused)))
+    await pause(true)
+    try {
+      await guest.evaluate(()=>visit.renderGarden())
+      await guest.screenshot({path:process.env.RATLAW_GARDEN_SCREENSHOT+'-arrived.png'})
+      await finishWhilePresent()
+    }finally{await pause(false)}
+  }else await finishWhilePresent()
+  await phase(null)
+  for(const p of [host,guest]){
+    const result=await state(p)
+    assert.equal(result.seats.length,0)
+    assert.equal(result.route,undefined)
+  }
+  assert.equal((await state(guest)).credit,before+1)
+  assert.equal((await state(host)).contact,false)
+  for(const [p,original] of [[host,originalHost],[guest,originalGuest]]){
+    const saved=(await read(p)).save.data
+    for(const key of ['phoneContacts','phoneMessages','phoneInvitations','phoneReplies'])assert.deepEqual(saved[key],original[key])
+  }
+  assert.equal((await read(guest)).save.data.relationships[contact.id].affinity,before+1)
+  console.log('PASS three replicated seats, NPC walking, both players walking, shared break and private save credit')
+  await room(guest)
+  assert.equal((await addVisitor(host)).id,contact.id)
+  await setup()
+  await click(host,'Propose a shared garden break')
+  await phase('offered')
+  await click(host,'Accept shared break')
+  await click(guest,'Accept shared break')
+  await phase('booked')
+  await click(guest,'Leave shared visit')
+  await wait(host,()=>!visit.read().ready)
+  assert.equal((await state(host)).seats.length,0)
+  assert.equal((await state(host)).route,undefined)
+  assert.equal((await state(guest)).route,undefined)
+  await room(host);await room(guest)
+  await join(host,guest,code)
+  await phase(null)
+  assert.equal((await state(guest)).seats.length,0)
+  assert.equal((await state(guest)).credit,before+1)
+  console.log('PASS host proposal, disconnect cleanup and reconnect without inherited consent')
+}
+
 async function game(host,guest) {
   await Promise.all([enter(host,'Harper',37),enter(guest,'Kai',21)])
   console.log('PASS Classic boot and parking lot arrival on both clients')
@@ -914,6 +1144,7 @@ async function game(host,guest) {
 let failed = false
 try {
   if (process.argv.includes('--phone')) await phone(await client('phone'))
+  else if (process.argv.includes('--garden')) await garden(...await Promise.all([client('host'),client('guest')]))
   else {
     const [host, guest] = await Promise.all([client('host'),client('guest')])
     if (!process.argv.includes('--game')) await harness(host,guest)
@@ -926,7 +1157,7 @@ try {
   for (const p of pages) console.error(await p.evaluate(() => {
     const state = window.visit?.read()
     if (state) delete state.save
-    return [state, window.RatlawBoot?.status?.(), ['log','status','enter','error','panel','toast'].map(id=>document.getElementById(id)?.innerText?.slice(-450))]
+    return [state, JSON.stringify(window.visit?.gardenState()), window.RatlawBoot?.status?.(), ['log','status','enter','error','panel','toast'].map(id=>document.getElementById(id)?.innerText?.slice(-550))]
   }).catch(String))
 } finally {
   await Promise.allSettled(browsers.map(b=>b.close()))

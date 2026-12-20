@@ -2,6 +2,12 @@
 
 Owner direction, December 10, 2026 (local date). Additive to all existing registers, especially FEATURE_EXPANSION_CONTRACT.md, GRAND_HOTEL_AND_LIVING_CALENDAR.md, NPC_SOCIAL_SIMULATION.md, NPC_PERSISTENT_LIVES.md and TIME_AND_WEEKLY_CALENDAR.md. Implementation order is governed by DEVELOPMENT_ROADMAP.md. No runtime changes or tests claimed.
 
+## Runtime progress — 3.16.45 shared garden breaks
+
+From a visitor contact’s personal thread, either player can choose **Propose a shared garden break**. This shares the visitor identity with the partner. The host checks the current NPC, schedule, both players’ district and routes, and available capacity at a registered garden. Each player reviews the same place, start time and response deadline and explicitly agrees. The partner can use **Visit together** without needing that contact. No contacts, messages, check-ins, mute settings, relationship values or save IDs are copied.
+
+The host rechecks the offer and reserves all three places together. Both devices resolve the route from the venue ID. The host checks actual arrival, current reservations and continued presence through the break. Each player with an existing, unblocked contact receives one personal affinity increase on completion, capped at eight. Shared plans last for one connection. Declining, cancelling, blocking, removing a contact, missing the window or losing the connection ends the plan. Rejoining takes a new invitation and two new votes. A solo plan still ends when a player joins co-op. The inn and a shared garden plan cannot advance at the same time.
+
 ## Runtime progress — 3.16.44 solo garden meet-ups
 
 An available visitor contact can offer a real same-district garden break in Messages during a solo visit. A flexible schedule must cover the full window without a runnable hard conflict; the venue must have two free slots and both routes must be reachable. Accepting reserves both participants, routes the NPC and marks the destination. The player can decline or cancel; offers expire and missed or interrupted plans release capacity. A finished break increases the relationship once. Accepted plans are saved and revalidated/rebooked after reload or cancelled if recovery fails. Only one solo invitation can be active; joining co-op cancels it. All 54 smoke tests, the staged phone walkthrough and the local two-client game regression pass. Co-op invitation authority, unassisted walking and visual acceptance remain open.

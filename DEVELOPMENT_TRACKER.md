@@ -1,3 +1,10 @@
+## Ratlaw Classic 3.16.45 · Shared garden breaks · December 20, 2026
+
+- B3/UX-02. Host and guest can propose from a visitor’s Messages thread. The partner reviews the offer in Visit together. Both must agree to the same proposal before the host rechecks the actor, schedule, travel and venue and claims three places. The invitation protocol carries no personal threads, affinity, save IDs or contact records.
+- Shared plans end with the connection. Fresh partner position updates are required for attendance. Cancellations, missed arrivals, changed bookings and lost connections free the seats. Completing the visit can increase affinity once in each save that has the contact. Joining a room still cancels solo invitations.
+- The NPC sync contract now supports garden rest. The route marker uses the same 2.5 m radius as attendance. It shows the start time while waiting and the end time during the break.
+- Passed 55 smoke tests, the solo phone test, a two-browser garden walkthrough and the broader local two-client game regression. The garden test prepares the visitor and player starting positions, runs normal NPC movement in batches, walks both players with keyboard input and advances the clock. Earlier software-rendered runs stalled or crashed. The full multiplayer retry passed with reduced Chromium memory settings. Keep a fully unstaged, normal-speed visual visit and the separate-device public-network check open.
+
 ## Ratlaw Classic 3.16.44 · Solo garden meet-ups · December 20, 2026
 
 - B3/UX-02. One same-district visitor may offer a garden break through Messages when the contact, flexible schedule, actual route and registered venue are eligible. Acceptance atomically reserves two places and assigns an NPC route and player destination; decline, expiry, cancellation, missed arrival and relationship credit are tracked.

@@ -1,3 +1,11 @@
+## Ratlaw Classic 3.16.45 · Shared garden breaks · December 20, 2026
+
+B3/UX-02 now supports a host-managed garden visit for two players and one NPC. Either player can propose through a visitor contact’s thread. Each player reviews the host’s time and venue and must accept independently before the host reserves three places. The plan is specific to the room connection. Each save retains its own contacts, conversation history and relationship credit. Solo invitations keep their own save and recovery rules.
+
+The focused local browser walkthrough covered proposals in both directions, a decline, three synchronized reservations, the NPC walking its assigned route, player keyboard movement, completion, a disconnect and a fresh join. It used a prepared visitor and starting positions, accelerated movement simulation and time changes. Keep the normal-speed, unstaged visit and the separate-device public-network test open.
+
+Continue B3 with a brief fictional phone call for an existing contact. Check real availability and the current relationship, provide captions, respect blocking and quiet hours, and leave the other player’s save and private conversations untouched. Authored quest consequences remain a later communication step. Preserve Classic geography, arrival, controls and saves through the A/B minimum gates. Stage C remains later.
+
 ## Ratlaw Classic 3.16.44 · Solo garden meet-ups · December 20, 2026
 
 B3/UX-02 now has a first playable, opt-in invitation. During a solo visit, ask an available visitor contact in the same district about a garden meet-up. The offer uses a registered garden venue, a walkable route, the visitor's real flexible schedule and capacity for both participants. Accepting reserves both places, sends the NPC toward the venue and marks the player's route; declining, blocking, leaving, missed arrivals and changes to availability are handled explicitly. A completed shared break increases that relationship once.

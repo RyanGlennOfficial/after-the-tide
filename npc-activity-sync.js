@@ -1,6 +1,6 @@
 const ID_PATTERN = /^[a-z0-9][a-z0-9._:-]*$/;
 const ACTIVITY_STATES = new Set(['waiting', 'travel', 'waiting-slot', 'working']);
-const ROUTINE_TASKS = new Set(['camera', 'drink']);
+const ROUTINE_TASKS = new Set(['camera', 'drink', 'rest']);
 const RESERVATION_STATES = new Set(['reserved', 'arrived', 'active', 'completed', 'released', 'expired']);
 const MAX_ACTORS = 64;
 

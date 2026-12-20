@@ -3,9 +3,10 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {createNpcContactBook} from '../npc-communications.js';
 import {createNpcMessageBook} from '../npc-messaging.js';
-import {createNpcInvitationBook, reserveInvitationPair, scheduleAllowsInvitation} from '../npc-invitations.js';
+import {createNpcInvitationBook, reserveInvitationGroup, scheduleAllowsInvitation} from '../npc-invitations.js';
 import {createActivityReservationManager} from '../activity-reservations.js';
 import {createNpcScheduleRegistry} from '../npc-schedule.js';
+import {createSharedGardenVisit} from '../shared-garden.js';
 
 // Execute the production adapter itself with a small, deterministic park and real
 // reservation, schedule, contact, message and invitation services.
@@ -31,12 +32,12 @@ function makeWorld({invitationSave, messageSave, atMinute = 600} = {}) {
     {id: 'leisure', activityId: 'leisure.garden-rest', days: [0], startMinute: 0, durationMinutes: 1440, commitment: 'flexible'}
   ]});
   const actor = {identityId: actorId, name: 'Maya', role: 'Visitor', zone: 0, activityProfile: {}, speed: 1,
-    g: {position: {x: 0, z: 0}}, route: [], routine: {state: 'waiting', reservationId: ''}, scheduleRoleIds: []};
+    g: {position: {x: 0, z: 0}, rotation:{y:0}}, route: [], routine: {state: 'waiting', reservationId: ''}, scheduleRoleIds: []};
   const target = {venueId, activityId: 'leisure.garden-rest', task: 'rest', pt: [12, 0], face: null};
   const venue = {id: venueId, name: 'Quiet garden', capacity: 2};
   const relationship = {affinity: 0, visits: 1};
   const ctx = {
-    reserveInvitationPair, scheduleAllowsInvitation, phoneContacts: contacts, phoneMessages: messages,
+    reserveInvitationGroup, scheduleAllowsInvitation, phoneContacts: contacts, phoneMessages: messages,
     phoneInvitations: invitations, activityReservations: reservations, npcSchedules: schedules,
     people: [actor], zone: 0, x: -5, z: 0, admission: {}, netPeer: null, saveWriteBlocked: false,
     nowMinute: atMinute, simulationTime: 1000, GAME_MINUTES_PER_REAL_SECOND: .2,
@@ -56,7 +57,7 @@ function makeWorld({invitationSave, messageSave, atMinute = 600} = {}) {
   ctx.routineAbsoluteMinute = () => ctx.nowMinute;
   vm.createContext(ctx);
   vm.runInContext(adapter, ctx, {filename: 'index.html invitation adapter'});
-  return {ctx, actor, target, contacts, messages, invitations, reservations, relationship};
+  return {ctx, actor, target, venue, contacts, messages, invitations, reservations, relationship};
 }
 
 const first = makeWorld();
@@ -169,3 +170,78 @@ recoveryFailed.ctx.phoneMeetTick();
 assert.equal(recoveryFailed.invitations.forActor(actorId).status, 'cancelled', 'an unrecoverable old route is not falsely promised');
 assert.equal(recoveryFailed.reservations.snapshot({activeOnly: true}).reservations.length, 0);
 console.log('The live meet-up adapter books, routes, completes, restores and cancels against real reservation services.');
+
+// Exercise the actual room adapter on a controlled host, including interruption
+// paths which would otherwise require deliberately dropping individual frames.
+const roomCode=html.slice(html.indexOf('let gardenRoom=null;'),html.indexOf('function restPartner('));
+function sharedWorld(){
+  const world=makeWorld(),{ctx,venue,actor,relationship}=world;
+  const conn={peer:'partner',open:true},partner={zone:0,x:-10,z:0},wire=[];
+  venue.capacity=3;
+  Object.assign(ctx,{
+    createSharedGardenVisit, netPeer:{}, netRole:'host', netUsers:new Map([[conn.peer,partner]]),
+    netTimeoutMs:12000,netWorldPublish:()=>{},netSend:(channel,msg)=>{assert.equal(channel,conn);wire.push(msg)},
+    restPartner:()=>conn, restVote:null, performance:{now:()=>ctx.time},time:0,
+    activityTargets:{getTarget:()=>({activityId:'leisure.garden-rest',districtIndex:0,point:[12,0]})},
+    npcKey:o=>o.identityId,relationships:{[actor.identityId]:relationship}, $:()=>null, conn
+  });
+  vm.runInContext(roomCode+'\ngardenConnect(conn);gardenRoom.seenAt=time;this.visit=gardenRoom.visit;',ctx);
+  assert.ok(ctx.visit.propose(actorId));
+  const offer=wire.at(-1);
+  assert.equal(offer.action,'offer');
+  assert.ok(ctx.visit.accept(offer.id));
+  assert.equal(ctx.phoneMeetRuntime,null,'host vote alone cannot start an NPC route');
+  ctx.visit.receive({type:'garden',id:offer.id,action:'accept'});
+  assert.equal(ctx.visit.current().phase,'booked');
+  assert.equal(world.reservations.snapshot({activeOnly:true}).reservations.length,3);
+  return {...world,partner,wire,offer};
+}
+{
+  const {ctx,actor,partner,reservations}=sharedWorld();
+  partner.x=12;
+  ctx.time=6000;ctx.gardenTick();
+  assert.equal(ctx.visit.current().phase,'booked','a temporary telemetry gap during travel is tolerated');
+  assert.equal(reservations.get(ctx.phoneMeetRuntime.partnerReservationId).state,'reserved','a stale position is not attendance');
+  ctx.time=13000;ctx.gardenTick();
+  assert.equal(ctx.visit.current(),null);
+  assert.equal(actor.routine.state,'waiting');
+  assert.equal(reservations.snapshot({activeOnly:true}).reservations.length,0);
+}
+for(const scenario of ['late','stale','blocked','removed','rescheduled','lost','left','disconnect','complete']){
+  const {ctx,partner,actor,offer,wire,relationship,reservations,contacts,messages,invitations}=sharedWorld();
+  const run=ctx.phoneMeetRuntime,thread=messages.snapshot();
+  ctx.x=12;actor.g.position.x=run.npcPoint[0];actor.g.position.z=run.npcPoint[1];
+  if(scenario!=='late')partner.x=12;
+  ctx.gardenTick();
+  assert.match(ctx.phoneMeetArrivalLabel(),/Meet at 625/);
+  ctx.nowMinute=offer.startMinute;ctx.gardenTick();
+  if(scenario==='late'){
+    assert.equal(ctx.visit.current().phase,'booked');
+    ctx.nowMinute++;ctx.gardenTick();
+    assert.equal(wire.at(-1).action,'missed');
+  }else{
+    assert.equal(ctx.visit.current().phase,'active');
+    assert.match(ctx.phoneMeetArrivalLabel(),/Stay together until 631/);
+    assert.equal(actor.g.rotation.y,-Math.PI/2,'the visitor faces the group during the break');
+    assert.ok(reservations.snapshot({activeOnly:true}).reservations.every(r=>r.state==='active'));
+    if(scenario==='stale')ctx.time=30000;
+    if(scenario==='blocked')contacts.setPreferences(actorId,{blocked:true});
+    if(scenario==='removed'){ctx.gardenCancelContact(actorId);contacts.remove(actorId)}
+    if(scenario==='rescheduled')reservations.reschedule(run.partnerReservationId,{startMinute:offer.startMinute+1});
+    if(scenario==='lost')reservations.release(run.partnerReservationId,'test-interruption');
+    if(scenario==='left')partner.x=15;
+    if(scenario==='disconnect')ctx.gardenDisconnect();
+    if(scenario==='complete')ctx.nowMinute=offer.endMinute;
+    ctx.gardenTick();ctx.gardenTick();
+  }
+  assert.equal(ctx.visit.current(),null,scenario);
+  assert.equal(actor.routine.state,'waiting',scenario);
+  assert.equal(ctx.destination,null,scenario);
+  assert.equal(ctx.phoneMeetRuntime,null,scenario);
+  assert.equal(relationship.affinity,scenario==='complete'?1:0,scenario);
+  assert.equal(reservations.snapshot({activeOnly:true}).reservations.length,0,scenario);
+  if(scenario==='removed')assert.deepEqual(messages.snapshot().threads,[],'removing a contact removes its thread');
+  else assert.deepEqual(messages.snapshot(),thread,scenario);
+  assert.deepEqual(invitations.snapshot().invitations,[],scenario);
+}
+console.log('Room meet-ups require three present participants and live reservations. Interruptions release every seat.');

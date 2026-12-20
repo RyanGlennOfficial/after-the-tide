@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createNpcContactBook} from '../npc-communications.js';
 import {createActivityReservationManager} from '../activity-reservations.js';
 import {createNpcScheduleRegistry} from '../npc-schedule.js';
-import {createNpcInvitationBook, reserveInvitationPair, scheduleAllowsInvitation} from '../npc-invitations.js';
+import {createNpcInvitationBook, reserveInvitationPair, reserveInvitationGroup, scheduleAllowsInvitation} from '../npc-invitations.js';
 
 const actorId = 'npc.wildlands.maya.fern';
 const contacts = createNpcContactBook();
@@ -54,6 +54,19 @@ const throwingManager = {reserve: options => {if (++attempts === 2) throw new Er
   release: (...args) => errorManager.release(...args)};
 assert.equal(reserveInvitationPair({manager: throwingManager, invitation: crowdedPlan, nowMinute: 200, npcTravelMinutes: 2, playerTravelMinutes: 2, capacity: 2, isOpenAt: () => true}).reason, 'reservation-error');
 assert.equal(errorManager.snapshot({activeOnly: true}).reservations.length, 0, 'an exception during the second claim rolls back the first');
+
+const shared = {manager:crowded, invitation:crowdedPlan, nowMinute:200, npcTravelMinutes:2,
+  playerTravelMinutes:3, partnerTravelMinutes:7, capacity:3, isOpenAt:()=>true};
+assert.equal(reserveInvitationGroup(shared).reason, 'partner-unavailable');
+assert.deepEqual(crowded.snapshot({activeOnly:true}).reservations.map(r=>r.actorId), ['npc.blocker'],
+  'all new seats roll back if the third place is taken');
+assert.equal(reserveInvitationGroup({...shared, partnerTravelMinutes:11}).reason, 'unreachable');
+assert.equal(reserveInvitationGroup({...shared, capacity:2}).ok, false);
+const group = reserveInvitationGroup({...shared, capacity:4});
+assert.equal(group.ok, true);
+assert.equal(crowded.get(group.partnerReservationId).estimatedArrivalMinute, 207);
+assert.deepEqual([group.npcReservationId,group.playerReservationId,group.partnerReservationId]
+  .map(id=>crowded.get(id).startMinute), [210,210,210]);
 
 const pending = book.offer({actorId, venueId: 'venue.garden', createdAtMinute: 200, expiresAtMinute: 205, startMinute: 220, endMinute: 230});
 contacts.setPreferences(actorId, {blocked: true});

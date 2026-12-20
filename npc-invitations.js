@@ -19,12 +19,24 @@ export function scheduleAllowsInvitation(occurrences, fromMinute, endMinute) {
 }
 
 /** Reserve both participants or release the first reservation if the second fails. */
-export function reserveInvitationPair({manager, invitation, nowMinute, npcTravelMinutes, playerTravelMinutes, capacity, isOpenAt} = {}) {
+export function reserveInvitationPair(options) {
+  return reserveInvitationGroup({...options, partnerTravelMinutes: undefined});
+}
+
+/** All-or-nothing booking for one NPC, one player and optionally a partner. */
+export function reserveInvitationGroup({manager, invitation, nowMinute, npcTravelMinutes, playerTravelMinutes,
+    partnerTravelMinutes, capacity, isOpenAt} = {}) {
+  const travellers = [
+    ['npc', invitation?.actorId, npcTravelMinutes],
+    ['player', 'player.meetup.slot.' + invitation?.id, playerTravelMinutes]
+  ];
+  if (partnerTravelMinutes !== undefined) travellers.push(['partner', 'player.meetup.partner.' + invitation?.id, partnerTravelMinutes]);
   if (!manager || typeof manager.reserve !== 'function' || typeof manager.release !== 'function' ||
       !invitation || !minute(nowMinute) || !minute(invitation.startMinute) || !minute(invitation.endMinute) ||
-      !Number.isInteger(capacity) || capacity < 2 || typeof isOpenAt !== 'function' ||
-      !Number.isFinite(npcTravelMinutes) || npcTravelMinutes < 0 || !Number.isFinite(playerTravelMinutes) || playerTravelMinutes < 0 ||
-      nowMinute + Math.max(npcTravelMinutes, playerTravelMinutes) > invitation.startMinute) return {ok: false, reason: 'unreachable'};
+      !Number.isInteger(capacity) || capacity < travellers.length || typeof isOpenAt !== 'function' ||
+      travellers.some(([, , travel]) => !Number.isFinite(travel) || travel < 0 || nowMinute + travel > invitation.startMinute)) {
+    return {ok: false, reason: 'unreachable'};
+  }
   const common = {
     planningWindowId: 'phone.meet.' + invitation.id,
     venueId: invitation.venueId, capacity, nowMinute,
@@ -32,28 +44,24 @@ export function reserveInvitationPair({manager, invitation, nowMinute, npcTravel
     activityDurationMinutes: invitation.endMinute - invitation.startMinute,
     maxWaitMinutes: 0, isOpenAt
   };
-  let npc;
-  try {
-    npc = manager.reserve({...common, actorId: invitation.actorId, travelDistance: npcTravelMinutes,
-      arrivalBufferMinutes: invitation.startMinute - nowMinute - npcTravelMinutes});
-  } catch { return {ok: false, reason: 'reservation-error'}; }
-  if (npc.status !== 'reserved') return {ok: false, reason: 'npc-' + npc.status};
-  let player;
-  try {
-    player = manager.reserve({...common, actorId: 'player.meetup.slot.' + invitation.id, travelDistance: playerTravelMinutes,
-      arrivalBufferMinutes: invitation.startMinute - nowMinute - playerTravelMinutes});
-  } catch {
-    manager.release(npc.reservation.id, 'invitation-pair-failed');
-    return {ok: false, reason: 'reservation-error'};
+  const held = {};
+  function rollback(reason) {
+    for (const id of Object.values(held)) manager.release(id, 'invitation-claim-failed');
+    return {ok: false, reason};
   }
-  if (player.status !== 'reserved') {
-    manager.release(npc.reservation.id, 'invitation-pair-failed');
-    return {ok: false, reason: 'player-' + player.status};
+  for (const [role, actorId, travelDistance] of travellers) {
+    let result;
+    try {
+      result = manager.reserve({...common, actorId, travelDistance,
+        arrivalBufferMinutes: invitation.startMinute - nowMinute - travelDistance});
+    } catch { return rollback('reservation-error'); }
+    if (result.status !== 'reserved') return rollback(role + '-' + result.status);
+    held[role + 'ReservationId'] = result.reservation.id;
   }
-  return {ok: true, npcReservationId: npc.reservation.id, playerReservationId: player.reservation.id};
+  return {ok: true, ...held};
 }
 
-/** A personal, bounded invitation ledger; world commitments are claimed separately. */
+/** A personal, bounded invitation ledger. World commitments are claimed separately. */
 export function createNpcInvitationBook({contacts} = {}) {
   if (!contacts || typeof contacts.get !== 'function') throw new TypeError('A contact book is required');
   let records = [], sequence = 0;

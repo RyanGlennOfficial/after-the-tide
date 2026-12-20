@@ -42,7 +42,7 @@ assert.ok(moduleCode.includes("ev.scheduleActors.push(o)")&&moduleCode.includes(
 assert.ok(moduleCode.includes('npcSchedules.inspect({id:o.identityId,scheduleRoleIds:o.scheduleRoleIds||[],role:o.role}'),'the developer inspector resolves schedules from both stable role IDs and actor roles');
 assert.ok(moduleCode.includes('(${counts.templateScheduled} via shared templates)'),'the developer schedule audit shows how many actors inherit a shared schedule');
 assert.ok(moduleCode.includes('Observed district active; NPCs receive full local simulation'),'the inspector reports the followed NPC district as active');
-assert.ok(moduleCode.includes("import {createNpcActivitySnapshot,readNpcActivitySnapshot} from './npc-activity-sync.js?v=3.15.28';"),'the live module imports the versioned NPC activity sync contract');
+assert.ok(moduleCode.includes("import {createNpcActivitySnapshot,readNpcActivitySnapshot} from './npc-activity-sync.js?v=3.16.45';"),'the live module imports the versioned NPC activity sync contract');
 assert.ok(moduleCode.includes("import {resolveNpcDialogueLine} from './npc-dialogue-context.js?v=3.15.33';"),'the live module imports the versioned dialogue context resolver');
 assert.ok(moduleCode.includes("import {frameNpcDialogueLine} from './npc-dialogue-framing.js?v=3.15.92';"),'the live module imports the shared personality/activity/time/setting dialogue frame');
 assert.ok(moduleCode.includes("import {describeNpcActivity} from './npc-dialogue-activity.js?v=3.15.92';"),'NPC dialogue derives activity descriptions from a bounded reusable helper');
