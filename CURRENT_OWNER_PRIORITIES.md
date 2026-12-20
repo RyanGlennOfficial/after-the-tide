@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.38 · Public-network test reporting · December 20, 2026
+
+Stay in B2. The room harness now gives each host or guest a sanitized, copyable transport report, so the next two-device run can preserve browser versions, results and ICE/RTC evidence without retaining room codes or addresses. This prepares the manual public-network check; it does not replace it. After that check, close audiovisual/NAT evidence before any broader multiplayer or geography work. Keep the Classic map, movement, camera, parking-lot arrival and independent save path intact.
+
 ## Ratlaw Classic 3.16.37 · Two-week shared clock and event drift · December 20, 2026
 
 Stay in B2. The local native-WebRTC run now advances the host clock through two virtual weeks using bounded production-sized time steps, sends 56 six-hour world snapshots, and verifies that the guest receives every revision and that recurring presentation states repeat after seven days. The separate-device public-network check remains next. The Classic map, movement, camera and parking-lot arrival remain in place.

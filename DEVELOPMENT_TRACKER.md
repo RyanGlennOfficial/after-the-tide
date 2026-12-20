@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.38 · Public-network test reporting · December 20, 2026
+
+- R94–95 and TC-06. Added `public-network-report.js` and connected it to the development-only room harness. Each client can copy a bounded report with browser, role, result, attempt, timing, handshake, PeerJS, data-channel and ICE/RTC/signaling/gathering states. The allowlisted output excludes room codes, peer IDs, addresses and raw error text.
+- The report states that browser-side evidence cannot measure whether the clients used separate networks or whether NAT/TURN succeeded. The harness now tells the manual follow-up to save one report from each device. All 48 dependency-free smoke tests and the focused two-client harness run pass; no public-network acceptance is claimed.
+
 ## Ratlaw Classic 3.16.37 · Two-week shared clock and event drift · December 20, 2026
 
 - R110, R126, R134, TC-06 and LV-05. The local native-WebRTC pair now advances the host through two virtual weeks with bounded production-sized clock steps, publishes 56 six-hour snapshots, verifies ordered guest receipt and confirms recurring presentation states repeat after seven days. Final personal save/reload, attendance and reminder checks remain green.

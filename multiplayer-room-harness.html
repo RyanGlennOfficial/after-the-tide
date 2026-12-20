@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ratlaw multiplayer room harness · 3.16.32</title>
+  <title>Ratlaw multiplayer room harness · 3.16.38</title>
   <style>
     :root{color-scheme:dark;--bg:#0c1918;--card:#142a26;--line:#8ea69666;--gold:#e5c993;--muted:#bfd0c5;--bad:#ffb29f;--good:#bce6c8}
     *{box-sizing:border-box}
@@ -30,6 +30,9 @@
     #handshake.ok{color:var(--good);border-color:#8fd6a077}
     #handshake.bad{color:var(--bad);border-color:#df9b8b77}
     pre{min-height:240px;max-height:430px;overflow:auto;background:#081311;border:1px solid var(--line);border-radius:6px;padding:11px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9e7d9;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+    #summary{min-height:0;max-height:none;margin:0}
+    .report-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+    #copyStatus{min-height:1.4em;margin:0}
     .note{font-size:12px;color:#9eb7a8}
     @media(max-width:700px){.grid{grid-template-columns:1fr}.readout{grid-template-columns:105px 1fr}}
   </style>
@@ -69,8 +72,18 @@
           <dt>Attempt</dt><dd id="attempt">0</dd>
         </dl>
         <p id="handshake">Two-way data handshake: not tested</p>
-        <p class="note">Open this page in two separate clients. Host first; then use the shown code in the guest client. When both sides report <em>handshake-ok</em>, the PeerJS transport path is passing independently of the game.</p>
+        <p class="note">Open this page in two separate clients on separate networks. Host first; then use the shown code in the guest client. When both sides report <em>handshake-ok</em>, the PeerJS transport path is passing independently of the game.</p>
       </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Sanitized test summary</h2>
+      <p class="note">Copy this report from each client after the attempt. It includes only bounded browser and transport states; it omits peer IDs, room codes and network addresses. It cannot prove that the clients used separate networks or that NAT/TURN succeeded.</p>
+      <div class="report-actions">
+        <button id="copyReportBtn" type="button">Copy test summary</button>
+      </div>
+      <p id="copyStatus" class="note" role="status" aria-live="polite"></p>
+      <pre id="summary" aria-live="polite">No test run yet.</pre>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -81,11 +94,12 @@
 
   <script src="./peerjs.min.js?v=1.5.5"></script>
   <script type="module">
-  import { classifyRoomTransport, createRoomTransportDiagnostics, roomTransportFailureMessage, updateRoomTransportDiagnostics } from './shared-room-diagnostics.js?v=3.16.32';
+  import { classifyRoomTransport, createRoomTransportDiagnostics, roomTransportFailureMessage, updateRoomTransportDiagnostics } from './shared-room-diagnostics.js?v=3.16.38';
+  import { createPublicNetworkReport, formatPublicNetworkReport } from './public-network-report.js?v=3.16.38';
   (()=>{
     const ROOM_KEY='ratlaw.room-harness.v1';
     const $=id=>document.getElementById(id);
-    let peer=null,connection=null,role='offline',state='offline',peerId='',roomCode='',joinCode='',attempt=0,handshake=false;
+    let peer=null,connection=null,role='offline',state='offline',peerId='',roomCode='',joinCode='',attempt=0,handshake=false,startedAt=0,diagnosis='';
     let diagnostics=createRoomTransportDiagnostics(),peerTimer=0,connectionTimer=0,rtcTimer=0;
     const entries=[];
     const bounded=value=>String(value||'').trim().slice(0,140);
@@ -113,6 +127,9 @@
       $('attempt').textContent=String(attempt);
       $('handshake').textContent=`Two-way data handshake: ${handshake?'passed':'not tested'}`;
       $('handshake').className=handshake?'ok':state==='failed'?'bad':'';
+      const report=createPublicNetworkReport({role,state,attempt,handshake,diagnostics,diagnosis,startedAt});
+      $('summary').textContent=formatPublicNetworkReport(report);
+      window.ratlawPublicNetworkReport=()=>createPublicNetworkReport({role,state,attempt,handshake,diagnostics,diagnosis,startedAt});
       const busy=['starting','ready','dialing','connected','handshake-ok'].includes(state);
       $('hostBtn').disabled=busy;
       $('joinBtn').disabled=busy;
@@ -127,17 +144,17 @@
       try{p?.destroy()}catch{}
     };
     const reset=(reason='manual reset')=>{
-      destroyTransport();role='offline';state='offline';peerId='';roomCode='';joinCode='';diagnostics=createRoomTransportDiagnostics();handshake=false;
+      destroyTransport();role='offline';state='offline';peerId='';roomCode='';joinCode='';diagnostics=createRoomTransportDiagnostics();handshake=false;startedAt=0;diagnosis='';
       status('Offline · ready for a test');log('reset',reason);render();
     };
     const fail=reason=>{
       const detail=bounded(reason)||'connection';
-      const diagnosis=detail==='room-full'||detail==='handshake-timeout'?detail:classifyRoomTransport(diagnostics);
-      const message=diagnosis==='handshake-timeout'?'Channel opened but the handshake did not finish.':
-        diagnosis==='room-full'?'The room is full.':roomTransportFailureMessage(diagnostics);
-      destroyTransport();state='failed';handshake=false;status(`Failed · ${message} · ready to retry`);log('failure',`${detail}; diagnosis=${diagnosis}`);render();
+      const classified=detail==='room-full'||detail==='handshake-timeout'?detail:classifyRoomTransport(diagnostics);
+      const message=classified==='handshake-timeout'?'Channel opened but the handshake did not finish.':
+        classified==='room-full'?'The room is full.':roomTransportFailureMessage(diagnostics);
+      destroyTransport();state='failed';handshake=false;diagnosis=classified;status(`Failed · ${message} · ready to retry`);log('failure',`${detail}; diagnosis=${classified}`);render();
     };
-    const markHandshake=detail=>{clearTimeout(connectionTimer);connectionTimer=0;handshake=true;state='handshake-ok';status(`Handshake passed · ${role}`);log('handshake-ok',detail);render()};
+    const markHandshake=detail=>{clearTimeout(connectionTimer);connectionTimer=0;handshake=true;diagnosis='connected';state='handshake-ok';status(`Handshake passed · ${role}`);log('handshake-ok',detail);render()};
     const send=message=>{if(connection?.open)try{connection.send(message);return true}catch(error){fail(`send-${errorName(error)}`)}return false};
     const watchPeerConnection=next=>{
       clearInterval(rtcTimer);
@@ -192,7 +209,7 @@
     const startPeer=(nextRole,code='')=>{
       if(peer||connection){status('Leave the current test before starting another');return}
       if(typeof window.Peer!=='function'){fail('peerjs-not-loaded');return}
-      role=nextRole;joinCode=code;attempt+=1;state='starting';peerId='';roomCode=nextRole==='host'?'':'';diagnostics=createRoomTransportDiagnostics();handshake=false;status(`Starting ${nextRole} peer…`);log('start',`${nextRole} attempt ${attempt}`);render();
+      role=nextRole;joinCode=code;attempt+=1;state='starting';peerId='';roomCode=nextRole==='host'?'':'';diagnostics=createRoomTransportDiagnostics();handshake=false;startedAt=Date.now();diagnosis='';status(`Starting ${nextRole} peer…`);log('start',`${nextRole} attempt ${attempt}`);render();
       const created=new window.Peer();peer=created;
       peerTimer=setTimeout(()=>{if(peer===created&&!peerId){diagnosticsEvent('timeout',{elapsedMs:15000});fail('peer-open-timeout')}},15000);
       created.on('open',id=>{
@@ -223,6 +240,15 @@
     });
     $('leaveBtn').addEventListener('click',()=>reset());
     $('pingBtn').addEventListener('click',()=>{const sentAt=Date.now();if(send({type:'harness-ping',sentAt}))log('ping',String(sentAt))});
+    $('copyReportBtn').addEventListener('click',async()=>{
+      const report=formatPublicNetworkReport(window.ratlawPublicNetworkReport?.()||createPublicNetworkReport());
+      try{
+        if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(report)}else{
+          const area=document.createElement('textarea');area.value=report;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const copied=document.execCommand?.('copy')===true;area.remove();if(!copied)throw new Error('clipboard-unavailable');
+        }
+        $('copyStatus').textContent='Summary copied. Paste one report from each client into the test record.';
+      }catch{$('copyStatus').textContent='Could not copy automatically. Select the summary text and copy it manually.'}
+    });
     window.addEventListener('storage',event=>{if(event.key!==ROOM_KEY)return;const code=storedCode();if(code&&!$('roomCode').value){$('roomCode').value=code;log('storage-event',code);render()}});
     const initial=storedCode();if(initial)$('roomCode').value=initial;
     log('ready',typeof window.Peer==='function'?'peerjs-loaded':'peerjs-not-loaded');render();

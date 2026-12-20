@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.38 · Public-network test reporting · December 20, 2026
+
+B2 now has a sanitized evidence path for the remaining two-device check. The development-only room harness can copy a bounded report from each client, including coarse browser version, handshake/result, timing and transport states without including room codes, peer IDs or addresses. It explicitly does not infer separate networks or NAT/TURN success. This is a preparation step, not public-network acceptance.
+
+Next, run the harness on two WebRTC-capable devices using separate networks, save both summaries, then repeat the core Classic room flow through **Menu → Play together**. Keep the local two-week drift evidence, independent saves and Classic map/arrival intact. Stage C remains later in the roadmap.
+
 ## Ratlaw Classic 3.16.37 · Two-week shared clock and event drift · December 20, 2026
 
 B2 now has local long-duration evidence: the [two-browser run](MULTIPLAYER_TESTING.md) advances the host clock through two virtual weeks using bounded production-sized steps, sends 56 six-hour snapshots, verifies every guest revision arrives in order, and compares recurring presentation state after a seven-day cycle. Personal admission, reminders, attendance and save reloads still pass.

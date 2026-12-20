@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.38 · Public-network test reporting · December 20, 2026
+
+The development-only room harness now produces a copyable, privacy-limited report for each host or guest attempt. It records a coarse browser version, role, result, timing, handshake, PeerJS service, data-channel and ICE/RTC/signaling states, plus the bounded diagnosis. Room codes, peer IDs and network addresses are excluded, and the report explicitly says that separate networks and NAT/TURN success are not measured by the browser.
+
+The harness now instructs the two-device follow-up to save one report from each client. All 48 dependency-free smoke tests and the focused two-client harness run pass; this remains test infrastructure and does not claim public-network acceptance.
+
 ## Ratlaw Classic 3.16.37 · Two-week shared clock and event drift · December 20, 2026
 
 The native two-browser acceptance run now advances the host through two virtual weeks with the same bounded clock increments used by the game, publishes 56 six-hour world snapshots, and verifies that the guest receives every revision in order. Recurring presentation state is compared across a seven-day repeat, while final personal save/reload checks remain intact.
