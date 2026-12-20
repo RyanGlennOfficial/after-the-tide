@@ -54,6 +54,29 @@ const openingWindow = manager.reserve({
 assert.equal(openingWindow.status, 'reserved');
 assert.equal(openingWindow.reservation.startMinute, 810, 'reservation search rechecks venue opening hours at arrival time');
 
+const moveBlocker = manager.reserve({
+  actorId: 'npc.visitor.blocker', planningWindowId: 'park-day.2.hour.10', venueId: 'venue.movable.destination',
+  capacity: 1, nowMinute: 730, activityDurationMinutes: 5, arrivalBufferMinutes: 0
+});
+const movable = manager.reserve({
+  actorId: 'npc.visitor.movable', planningWindowId: 'park-day.2.hour.10', venueId: 'venue.movable.source',
+  capacity: 1, nowMinute: 720, activityDurationMinutes: 5, arrivalBufferMinutes: 0
+});
+assert.equal(moveBlocker.status, 'reserved');
+assert.equal(movable.status, 'reserved');
+const blockedMove = manager.reschedule(movable.reservation.id, {
+  venueId: 'venue.movable.destination', startMinute: moveBlocker.reservation.startMinute, endMinute: moveBlocker.reservation.endMinute
+});
+assert.equal(blockedMove.reason, 'capacity-window-full', 'rescheduling cannot overbook the destination venue');
+const moved = manager.reschedule(movable.reservation.id, {
+  venueId: 'venue.movable.destination', startMinute: 740
+});
+assert.equal(moved.ok, true, 'an active reservation can move to a later venue/time slot');
+assert.equal(moved.reservation.id, movable.reservation.id, 'rescheduling preserves the stable reservation ID');
+assert.equal(moved.reservation.venueId, 'venue.movable.destination');
+assert.equal(moved.reservation.startMinute, 740);
+assert.equal(moved.reservation.endMinute, 745, 'omitting the end keeps the original duration');
+
 const expiring = manager.reserve({
   actorId: 'npc.visitor.four', planningWindowId: 'park-day.2.hour.8', venueId: 'venue.garden',
   capacity: 2, nowMinute: 700, activityDurationMinutes: 5

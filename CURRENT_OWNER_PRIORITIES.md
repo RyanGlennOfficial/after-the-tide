@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.35 · Reservation rescheduling and reconnect recovery · December 19, 2026
+
+Stay in B2. Host-authoritative NPC reservations now have a validated reschedule contract, and the two-browser run confirms a later start time reaches the guest during a live aquarium activity and survives reconnect. Continue with a venue-change case and the separate-device internet check. The Classic map, movement, camera and parking-lot arrival remain in place.
+
 ## Ratlaw Classic 3.16.34 · Keeper talks and reservation recovery · December 19, 2026
 
 Stay in B2. Split-district keeper talks now follow the host clock, active NPC reservations and actor state return after reconnect, and expired host bookings clear from the guest replica. Continue with reservation changes during longer activities and the separate-device internet check. The Classic map, movement, camera and parking-lot arrival remain in place.

@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.35 · Reservation rescheduling and reconnect recovery · December 19, 2026
+
+B2 now covers a host-side NPC reservation moving to a later start time while another scheduled activity is live. The [two-browser run](MULTIPLAYER_TESTING.md) verifies the guest receives the new window and restores the same reservation ID and actor timing after reconnect.
+
+Continue B2 with a reservation venue change during an active activity, then perform the separate-device public-network check. Keep long-duration clock drift open. Preserve Classic’s existing park, movement, camera and parking-lot arrival. Stage C remains later in the roadmap.
+
 ## Ratlaw Classic 3.16.34 · Keeper talks and reservation recovery · December 19, 2026
 
 B2 now covers a split-district keeper presentation, active NPC reservation and actor restoration after reconnect, and host-side booking expiry while the guest is away. The [two-browser run](MULTIPLAYER_TESTING.md) checks that the guest receives the same reservation ID, actor state and time window, then clears the stale replica after expiry.

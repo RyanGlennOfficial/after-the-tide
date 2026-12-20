@@ -128,8 +128,24 @@ const fixtures = () => {
         id:actor.identityId,
         state:actor.routine.state,
         reservationId:actor.routine.reservationId||'',
+        reservationStartMinute:actor.routine.reservationStartMinute||0,
+        venueId:actor.routine.target?.venueId||'',
         networkControlled:!!actor.networkControlled
       } : null
+    },
+    rescheduleBooking() {
+      if(netRole!=='host')throw Error('Only the host may reschedule bookings')
+      const before=activityReservations.snapshot({activeOnly:true}).reservations[0]
+      if(!before)throw Error('No active reservation exists')
+      const duration=before.endMinute-before.startMinute
+      const startMinute=before.endMinute+5
+      const changed=activityReservations.reschedule(before.id,{startMinute,endMinute:startMinute+duration})
+      if(!changed.ok)throw Error('Could not reschedule booking: '+changed.reason)
+      const actor=worldRoutines.find(o=>o.identityId===before.actorId)
+      if(actor?.routine)actor.routine.reservationStartMinute=changed.reservation.startMinute
+      const after=activityReservations.snapshot({activeOnly:true})
+      netWorldPublish()
+      return {before,after:changed.reservation,revision:after.revision,actor:actor?.routine?{state:actor.routine.state,venueId:actor.routine.target?.venueId||'',reservationStartMinute:actor.routine.reservationStartMinute||0}:null}
     },
     expireBookings() {
       if(netRole!=='host')throw Error('Only the host may expire bookings')
@@ -418,6 +434,29 @@ async function game(host,guest) {
   const mirrored=await guest.evaluate(()=>visit.bookings())
   assert.ok(bookings.reservations.some(r=>mirrored.reservations.some(m=>m.id===r.id &&
     m.actorId===r.actorId && m.venueId===r.venueId && m.startMinute===r.startMinute && m.endMinute===r.endMinute)))
+  const changed=await host.evaluate(()=>visit.rescheduleBooking())
+  await wait(guest, revision=>visit.bookings().revision>=revision,changed.revision)
+  const changedGuest=await guest.evaluate(()=>visit.bookings())
+  const mirroredChange=changedGuest.reservations.find(r=>r.id===changed.after.id)
+  assert.ok(mirroredChange)
+  assert.equal(mirroredChange.venueId,changed.after.venueId)
+  assert.equal(mirroredChange.startMinute,changed.after.startMinute)
+  assert.equal(mirroredChange.endMinute,changed.after.endMinute)
+  const changedActor=await guest.evaluate(id=>visit.npc(id),changed.after.actorId)
+  assert.equal(changedActor.reservationStartMinute,changed.after.startMinute)
+  await guest.evaluate(()=>visit.disconnect())
+  await wait(host,()=>visit.read().state==='ready' && !visit.read().visitors)
+  await wait(guest,()=>!visit.read().role)
+  await Promise.all([host,guest].map(room))
+  await join(host,guest,code)
+  await Promise.all([host,guest].map(close))
+  await wait(guest,revision=>visit.bookings().revision>=revision,changed.revision)
+  const recoveredChange=await guest.evaluate(()=>visit.bookings()).then(snapshot=>snapshot.reservations.find(r=>r.id===changed.after.id))
+  assert.deepEqual({venueId:recoveredChange.venueId,startMinute:recoveredChange.startMinute,endMinute:recoveredChange.endMinute},
+    {venueId:changed.after.venueId,startMinute:changed.after.startMinute,endMinute:changed.after.endMinute})
+  const recoveredActor=await guest.evaluate(id=>visit.npc(id),changed.after.actorId)
+  assert.equal(recoveredActor.reservationStartMinute,changed.after.startMinute)
+  console.log('PASS active aquarium booking reschedule and reconnect recovery')
   await host.evaluate(()=>visit.finishShow('diver'))
   await wait(guest,()=>visit.diver().state==='ended')
   const diverAfter=await guest.evaluate(()=>visit.diver())

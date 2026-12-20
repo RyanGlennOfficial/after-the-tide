@@ -148,6 +148,29 @@ export function createActivityReservationManager({ maxRecords = 512 } = {}) {
     return Object.freeze({ ok: true, reservation: put(normalizeRecord(result.reservation)) });
   }
 
+  function reschedule(id, { venueId: venueValue, capacity, startMinute, endMinute } = {}) {
+    const record = reservations.get(id);
+    if (!record) return Object.freeze({ ok: false, reason: 'unknown-reservation' });
+    if (!ACTIVE_STATES.has(record.state)) return Object.freeze({ ok: false, reason: 'reservation-not-active' });
+    const venueId = venueValue === undefined ? record.venueId : stableId(venueValue, 'Venue ID');
+    const nextCapacity = capacity === undefined ? record.capacity : capacity;
+    if (!Number.isInteger(nextCapacity) || nextCapacity < 1) return Object.freeze({ ok: false, reason: 'invalid-capacity' });
+    if (startMinute !== undefined) finiteNonnegative(startMinute, 'Reservation start');
+    if (endMinute !== undefined) finiteNonnegative(endMinute, 'Reservation end');
+    const duration = record.endMinute - record.startMinute;
+    const nextStart = startMinute === undefined ? record.startMinute : startMinute;
+    const nextEnd = endMinute === undefined ? nextStart + duration : endMinute;
+    if (nextEnd <= nextStart || record.estimatedArrivalMinute > nextStart || nextStart < record.requestedAtMinute) {
+      return Object.freeze({ ok: false, reason: 'invalid-reschedule-window' });
+    }
+    const occupying = [...reservations.values()].filter(other => other.id !== record.id && other.venueId === venueId &&
+      ACTIVE_STATES.has(other.state) && other.startMinute < nextEnd && nextStart < other.endMinute);
+    if (occupying.length >= nextCapacity) return Object.freeze({ ok: false, reason: 'capacity-window-full' });
+    return update(id, current => ({ ok: true, reservation: {
+      ...current, venueId, capacity: nextCapacity, startMinute: nextStart, endMinute: nextEnd
+    } }));
+  }
+
   function arrive(id, atMinute) {
     finiteNonnegative(atMinute, 'Arrival time');
     return update(id, record => {
@@ -227,5 +250,5 @@ export function createActivityReservationManager({ maxRecords = 512 } = {}) {
     return Object.freeze({ applied: true, revision });
   }
 
-  return Object.freeze({ reserve, get, arrive, start, complete, release, expire, snapshot, applySnapshot });
+  return Object.freeze({ reserve, get, arrive, start, complete, release, reschedule, expire, snapshot, applySnapshot });
 }

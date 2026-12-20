@@ -1,3 +1,11 @@
+## Ratlaw Classic 3.16.35 · Reservation rescheduling and reconnect recovery · December 19, 2026
+
+Activity reservations now expose a validated reschedule operation. It preserves the stable reservation ID and duration when shifting a booking, rejects destination capacity conflicts, and can change the venue and start window without losing the host's authoritative record.
+
+The local two-client run shifts an NPC booking to a later start while the aquarium demonstration is live. The guest receives the changed time, disconnects, reconnects to the same room and restores the changed reservation and actor timing. All 47 smoke tests and the full native-WebRTC run passed.
+
+Public signaling, cross-network connectivity, audiovisual playback and long-duration drift remain unverified. The next B2 case is a venue change during an active activity.
+
 ## Ratlaw Classic 3.16.34 · Keeper talks and reservation recovery · December 19, 2026
 
 The two-client acceptance run now covers a keeper presentation with the host and guest in different districts. The host controls the presentation clock, and only the visitor who attends receives the personal attendance record.
