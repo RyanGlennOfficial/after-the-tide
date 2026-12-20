@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.40 · A working park phone · December 20, 2026
+
+B2 now has a first usable smartphone slice in the existing park. The launcher routes map, schedule, quests, journal, bag, gallery, visit-together and guide actions to their current implementations. It displays the current park time and district and provides a route back to the phone. The local avatar holds a phone in first- and third-person views; the camera grid retains its X shortcut while the camera is raised. The local phone walkthrough and two-client game regression pass, including a guest using the phone while connected; the separate-device internet check is still required.
+
+Continue the B2/B3 shared-system work in Classic, retaining the open separate-device public-network test. Phone calls, messages, notification and preference controls, peer-visible phone use and navigation beyond these first existing tools remain open. Preserve the existing geography, controls, arrival and saves; Stage C follows the A/B minimum gates.
+
 ## Ratlaw Classic 3.16.39 · Compare public-network reports · December 20, 2026
 
 The room harness now compares the two copied sanitized reports before the manual public-network run is recorded. It verifies the expected host/guest pair, successful handshakes, opened data channels and observed RTC states, while keeping the network claim explicitly unproven. This is still B2 evidence tooling, not cross-network acceptance.

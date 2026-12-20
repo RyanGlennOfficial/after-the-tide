@@ -2,6 +2,10 @@
 
 Owner direction, December 10, 2026 (local date). Additive to all existing registers, especially FEATURE_EXPANSION_CONTRACT.md, GRAND_HOTEL_AND_LIVING_CALENDAR.md, NPC_SOCIAL_SIMULATION.md, NPC_PERSISTENT_LIVES.md and TIME_AND_WEEKLY_CALENDAR.md. Implementation order is governed by DEVELOPMENT_ROADMAP.md. No runtime changes or tests claimed.
 
+## Runtime progress — 3.16.40 first working phone
+
+A first phone launcher opens the existing map, schedule, quests, physical journal, bag, gallery, visit-together panel and visitor guide via registered actions. It shows the live park time/district and provides a return to the phone from each initial destination. The local player holds a phone in first and third person; the existing X camera-grid control remains active while photographing. This is a partial slice: phone contacts, calls/messages, notifications, preferences, remote-player phone animation, and more complete app navigation remain open. Existing tools and their save/authority rules remain the source of truth.
+
 ## Runtime progress — 3.15.5 shared action contract
 
 `action-registry.js` now provides a DOM-independent semantic action service, and the existing desktop E interaction dispatches the stable `world.interact` ID through it. State ownership is marked contextual for this mixed set of current targets. The service accepts source context for phone or in-game simulated dispatch, but neither runtime adapter exists yet. No business logic, interaction result, phone UI, ownership, save or co-op behavior is claimed as migrated or tested in a real browser.

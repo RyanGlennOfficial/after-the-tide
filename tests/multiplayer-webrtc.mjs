@@ -34,6 +34,7 @@ const ice = JSON.stringify({iceServers:[{urls:'stun:127.0.0.1:'+socket.address()
 // Injected by the test route only. Production never exposes these bindings.
 const fixtures = () => {
   // Keep the real first frame. Skip subsequent GPU draws for software-rendered CI.
+  const renderFullVisit = renderVisit
   renderVisit = () => camera.updateMatrixWorld()
   let keeperTargetId=''
   const chooseKeeper = () => {
@@ -56,6 +57,15 @@ const fixtures = () => {
   }
   window.visit = {
     disconnect: () => netPeer.disconnect(),
+    phoneVisual() {
+      renderFullVisit()
+      return {firstPerson:!!phoneRig?.visible,worldPhone:!!worldPhone?.visible,avatar:!!avatar?.g.visible,modal:modalKind}
+    },
+    phoneViewState:()=>({avatar:!!avatar?.g.visible,modal:modalKind}),
+    advancePhoneClock() {
+      for(let i=0;i<100;i++)advanceParkCalendar(.25)
+      updatePhoneStatus()
+    },
     atDesk(kind,cash) {
       const desk = amenities.find(a=>a.kind===kind)
       if(kind==='admission')wallet=cash+5
@@ -315,6 +325,75 @@ async function harness(host, guest) {
   console.log('PASS harness clean restart')
 }
 
+async function phone(page) {
+  await page.goto(origin,{waitUntil:'commit'})
+  await page.locator('#enter').waitFor({state:'visible',timeout:180000})
+  await page.waitForFunction(()=>!document.querySelector('#enter').disabled,null,{timeout:180000,polling:100})
+  await page.click('#enter',{timeout:10000})
+  await wait(page,()=>visit.read().arrival)
+  await page.keyboard.press('Escape')
+  await wait(page,()=>visit.read().started && !visit.read().arrival)
+  await page.keyboard.press('x')
+  await page.locator('#panel.phoneMode').waitFor({state:'visible'})
+  assert.match(await page.locator('#panel h2').innerText(),/Ratlaw phone/)
+  const first = await page.evaluate(()=>visit.phoneVisual())
+  assert.equal(first.modal,'phone')
+  assert.equal(first.firstPerson,!first.avatar)
+  assert.equal(first.worldPhone,true)
+  const clockBefore=await page.locator('#phoneStatus').innerText()
+  await page.evaluate(()=>visit.advancePhoneClock())
+  assert.notEqual(await page.locator('#phoneStatus').innerText(),clockBefore,'phone time follows the park clock')
+  if(process.env.RATLAW_PHONE_SCREENSHOT)await page.screenshot({path:process.env.RATLAW_PHONE_SCREENSHOT})
+  const apps = [
+    ['Map','Sanctuary visitor map'],
+    ['Schedule','Weekly schedule'],
+    ['Quests','Quest journal'],
+    ['Bag','Your evening bag'],
+    ['Photos','Your photo gallery'],
+    ['Visit together','Visit together'],
+    ['Visitor guide','Visitor guide'],
+  ]
+  for(const [label,heading] of apps){
+    await page.locator('.phoneApps').getByRole('button',{name:label,exact:true}).click()
+    assert.equal(await page.locator('#panel h2').first().innerText(),heading)
+    assert.equal(await page.locator('#panel').evaluate(el=>el.classList.contains('phoneMode')),false)
+    if(label==='Schedule'){
+      await page.locator('.programDays button').nth(5).click()
+      const show=page.locator('.programRow').filter({hasText:'Saturday jazz'})
+      await show.getByRole('button',{name:'Remind me',exact:true}).click()
+      assert.ok((await read(page)).save.data.showReminder,'the phone uses the real personal reminder')
+    }
+    await page.getByRole('button',{name:'Phone home',exact:true}).click()
+    await page.locator('#panel.phoneMode').waitFor({state:'visible'})
+  }
+  await page.locator('.phoneApps').getByRole('button',{name:'Journal',exact:true}).click()
+  assert.equal(await page.locator('#panel').evaluate(el=>el.classList.contains('journalMode')),true)
+  await page.getByRole('button',{name:'Phone home',exact:true}).click()
+  await page.keyboard.press('x')
+  await page.locator('#panel').waitFor({state:'hidden'})
+  const closed = await page.evaluate(()=>visit.phoneVisual())
+  assert.equal(closed.firstPerson,false)
+  assert.equal(closed.worldPhone,false)
+  await page.keyboard.press('v')
+  await wait(page,()=>visit.phoneViewState().avatar)
+  await page.keyboard.press('x')
+  await page.locator('#panel.phoneMode').waitFor({state:'visible'})
+  const third=await page.evaluate(()=>visit.phoneVisual())
+  assert.equal(third.avatar,true)
+  assert.equal(third.firstPerson,false)
+  assert.equal(third.worldPhone,true)
+  await page.keyboard.press('x')
+  await page.locator('#panel').waitFor({state:'hidden'})
+  await page.keyboard.press('k')
+  await page.locator('#photoHUD').waitFor({state:'visible'})
+  const gridBefore=await page.locator('#photoFrame').evaluate(el=>el.classList.contains('grid'))
+  await page.keyboard.press('x')
+  assert.equal(await page.locator('#panel').isHidden(),true,'X remains the camera grid control while photographing')
+  assert.equal(await page.locator('#photoFrame').evaluate(el=>el.classList.contains('grid')),!gridBefore)
+  await page.keyboard.press('Escape')
+  console.log('PASS phone launcher opens existing tools, returns home, restores its prop and preserves the camera shortcut')
+}
+
 async function menu(page,button) {
   await page.evaluate(selector => {
     document.exitPointerLock?.()
@@ -418,6 +497,17 @@ async function game(host,guest) {
     await wait(b, text => document.querySelector('#netLog').textContent.includes(text),message)
   }
   console.log('PASS two-way chat')
+  await close(guest)
+  await guest.keyboard.press('x')
+  await guest.locator('#panel.phoneMode').waitFor({state:'visible'})
+  assert.equal((await read(guest)).ready,true)
+  await guest.locator('.phoneApps').getByRole('button',{name:'Visit together',exact:true}).click()
+  assert.match(await guest.innerText('#netStatus'),/Connected to host/)
+  await guest.getByRole('button',{name:'Phone home',exact:true}).click()
+  await close(guest)
+  await room(guest)
+  assert.equal((await read(host)).visitors,1)
+  console.log('PASS guest opens the phone during a shared visit without losing the room')
   const hostSave=(await read(host)).save, guestSave=(await read(guest)).save
   assert.notDeepEqual(hostSave.owner,guestSave.owner)
   assert.ok(hostSave.data.showReminder && guestSave.data.showReminder)
@@ -719,9 +809,12 @@ async function game(host,guest) {
 
 let failed = false
 try {
-  const [host, guest] = await Promise.all([client('host'),client('guest')])
-  if (!process.argv.includes('--game')) await harness(host,guest)
-  if (!process.argv.includes('--harness')) await game(host,guest)
+  if (process.argv.includes('--phone')) await phone(await client('phone'))
+  else {
+    const [host, guest] = await Promise.all([client('host'),client('guest')])
+    if (!process.argv.includes('--game')) await harness(host,guest)
+    if (!process.argv.includes('--harness')) await game(host,guest)
+  }
   assert.deepEqual(errors,[])
 } catch (e) {
   failed = true

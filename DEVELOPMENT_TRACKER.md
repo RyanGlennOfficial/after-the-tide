@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.40 · A working park phone · December 20, 2026
+
+- UX-01 and D04/B2. The phone launcher uses registered actions to open the existing map, weekly schedule, quests, physical journal, bag, gallery, private-visit and guide panels. It shows the current park time and district, can return from each initial destination and provides local held-device models in first and third person. X opens it while exploring and continues to toggle the camera grid in photography mode.
+- All 49 smoke tests and local Chromium phone and two-client game runs passed. The phone check opens the eight existing destinations, returns home, saves a real reminder, checks local first/third-person props and preserves the camera-grid shortcut. The game run includes the connected guest opening the phone, the existing shared-clock cases and separate save reloads. Full navigation, persistent preferences, NPC calls/messages/notifications, a phone visible to the other player and the separate-device internet check remain open.
+
 ## Ratlaw Classic 3.16.39 · Compare public-network reports · December 20, 2026
 
 - R94–95 and TC-06. Added allowlisted parsing and comparison for the two copied room-harness reports. The panel checks host/guest roles, pass results, both handshakes, both data channels and RTC observation, then states that separate networks and NAT/TURN remain unproven.
@@ -1110,7 +1115,7 @@ Authority: [PHONE_ROOMS_AND_VR.md](PHONE_ROOMS_AND_VR.md) and [DEVELOPMENT_ROADM
 
 | ID | Requirement | Status | Remaining work |
 |---|---|---|---|
-| UX-01 | Graphically integrated smartphone and unified app navigation | Not started | Shared action/router adapters for existing digital tools, held device, preserve physical tools and accessibility. |
+| UX-01 | Graphically integrated smartphone and unified app navigation | Partially implemented (3.16.40) | First launcher routes existing map, schedule, quests, journal, bag, photos, shared-visit and guide tools through shared actions; local first/third-person held phone and X shortcut added. Complete app navigation, peer-visible phone use, accessibility review and further tool integrations remain open. |
 | UX-02 | NPC contacts, calls and texts | Not started | Persistent opt-in relationship/schedule-based fictional communication, actual invitations and quest consequences, privacy and quiet mode. |
 | UX-03 | Customizable persistent personal hotel rooms | Not started | Physical interior, occupancy, editable furniture/decor, save/ownership, shared consent, unique authored encounters retained. Existing inn exterior/rest is not completion. |
 | UX-04 | Physical display cases and collection decoration | Not started | Stable item-instance placement, functional shelves/frames/cases, retrieval and storage, actual photos, ownership and persistence. |

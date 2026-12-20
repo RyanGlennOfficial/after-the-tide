@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.40 · A working park phone · December 20, 2026
+
+The first Ratlaw phone is available from the bottom toolbar or X while exploring. Its launcher opens the existing map, schedule, quests, physical journal, bag, photo gallery, private visit and visitor guide. Each destination uses the current game tool and offers a return to the phone; the phone shows the park's live time and current district. A held phone appears in first- and third-person views. X continues to toggle the camera grid while photographing.
+
+All 49 smoke tests, a focused Chromium phone walkthrough and the local two-client game regression passed. The latter includes a guest opening the phone while connected and the independent save reloads. This is the first phone slice: NPC calls/messages, notifications, persistent phone preferences, and a phone visible to the other player remain future work. The existing two-device public-network acceptance remains open.
+
 ## Ratlaw Classic 3.16.39 · Compare public-network reports · December 20, 2026
 
 The development-only room harness now accepts the two copied sanitized client reports and compares the bounded host/guest transport evidence. It checks that one report is host and one guest, both attempts passed, both handshakes and data channels opened, and both clients observed an RTC state. The comparison still marks separate networks and NAT/TURN success as unproven.

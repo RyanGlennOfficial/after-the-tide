@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.40 · A working park phone · December 20, 2026
+
+Continue B2 in Classic. A first held phone and accessible launcher connect the current map, schedule, quests, journal, bag, photos, shared visit and visitor guide through shared actions. NPC messaging, calls, notifications, peer-visible phone use and full phone navigation are still future work. Keep the separate-device public-network test open and preserve existing personal saves, game controls and parking-lot arrival. Continue B2/B3 reusable slices before Stage C geography.
+
 ## Ratlaw Classic 3.16.39 · Compare public-network reports · December 20, 2026
 
 Stay in B2. The harness can now compare the sanitized host and guest summaries and confirm that the transport evidence is internally complete without pretending to prove separate networks or NAT/TURN. Run that comparison during the next physical-device check, then exercise **Menu → Play together** and close the audiovisual/NAT evidence. Preserve the Classic map, movement, camera, parking-lot arrival, independent saves and host authority.

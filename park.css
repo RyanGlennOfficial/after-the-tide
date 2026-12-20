@@ -72,6 +72,19 @@
 .programRow{border-top:var(--rim);padding:14px 0;display:grid;align-items:center;grid-template-columns:84px 1fr auto;gap:12px}
 .programRow strong{font:17px Georgia;color:var(--honey);font-variant-numeric:tabular-nums}
 #panel .programInfo p{color:var(--muted);font-size:13px;margin:4px 0 0}
+
+/* The phone is an accessible launcher for the existing park tools. */
+#hud #panel.phoneMode{width:min(342px,calc(100vw - 32px));max-width:none;top:58px;right:16px;padding:22px 18px;border:5px solid #b4a17b;border-radius:30px;background:linear-gradient(155deg,#143d3a,#091d21 72%);box-shadow:0 14px 42px #001a1acc,inset 0 0 0 2px #061619;scrollbar-color:#bdaa81 #102524}
+#panel.phoneMode::before{content:'';display:block;width:54px;height:5px;margin:0 auto 12px;border-radius:6px;background:#061619}
+#panel.phoneMode h2{font-size:25px;margin:8px 0}
+#panel.phoneMode p{font-size:12px;margin:6px 0 12px}
+#panel.phoneMode .modalHint{font-size:11px;opacity:.85}
+#panel.phoneMode .phoneApps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+#hud #panel.phoneMode .phoneApps .choice{width:100%;min-height:84px;margin:0;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:11px;line-height:1.2;background:#163c3ae8}
+#hud #panel.phoneMode .phoneApps .choice:hover,#hud #panel.phoneMode .phoneApps .choice:focus-visible{background:#315e53;outline:2px solid var(--honey);outline-offset:2px}
+#panel.phoneMode .phoneAppMark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#d2b77c;color:#17302a;font:bold 11px system-ui;letter-spacing:.04em}
+#panel.phoneMode .phoneHint{color:#c9d8ce}
+@media(max-width:480px){#hud #panel.phoneMode{top:52px;right:8px;max-height:calc(100vh - 68px)}}
 .programInfo b{font-size:15px;font-weight:550;color:var(--paper)}
 @media(max-width:720px){
  .programRow{grid-template-columns:80px 1fr;gap:8px}
