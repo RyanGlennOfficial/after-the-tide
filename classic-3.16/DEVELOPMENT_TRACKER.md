@@ -354,6 +354,37 @@ Status vocabulary: Not started; In development; Partially implemented; Implement
 | 133 | DEVELOPMENT PRIORITY ORDER | Partially implemented | Superseded by Ratlaw revised 14-priority order; initial reconciliation and critical corrections underway. |
 | 134 | FINAL EXECUTION REQUIREMENTS | Partially implemented | 3.6 backup branch, exact existing wildlife/museum/sky/space source and registry parity, no new dependencies, no new live animal or sky exhibits. |
 
+## Owner addition — Dollhouse life simulation (December 22, 2026)
+
+Authority: [DOLLHOUSE_LIFE_SIMULATION.md](DOLLHOUSE_LIFE_SIMULATION.md), sequenced by [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md). This is an additive design/register update. No runtime implementation or gameplay acceptance is claimed.
+
+| ID | Requirement | Status | Remaining work |
+|---|---|---|---|
+| DH-00 | Physical dollhouse table in the player’s personal room | Not started | Add stable room object, model, collision, placement, interaction prompt, lighting, route protection and safe recovery. |
+| DH-01 | Enter/exit nested miniature simulation | Not started | Add stable simulation/anchor IDs, scene lifecycle, camera/input restoration, pause, cancel and safe return. |
+| DH-02 | Persistent independent dollhouse save namespace | Not started | Define versioned schema, migration, bounded history, ownership scopes, export/recovery and old-save compatibility. |
+| DH-03 | Resident creator | Not started | Build appearance, life stage, name/pronoun, traits, interests, outfits, goals, autonomy, accessibility and preset flows. |
+| DH-04 | Households, lots and build/buy | Not started | Add household membership, homes, lots, placement, furniture, object affordances, path validation, undo/recovery and permissions. |
+| DH-05 | Autonomous/direct resident life simulation | Not started | Add needs with safe fallback, emotions, skills, routines, schedules, jobs/classes, travel, relationships, memories and event handling. |
+| DH-06 | Miniature Ratlaw park | Not started | Build content manifest and actual miniature counterparts for relevant exhibits, aquarium, photography, shops, food, rides, music, observatory, crafts, collections, transit, quests, secrets, weather and events. |
+| DH-07 | Player management/observer tools | Not started | Add direct control, household manager, story director, build mode, inspectors, time controls and resident/lot/venue diagnostics. |
+| DH-08 | Pets, companions and family systems | Not started | Add safe pet care, companion compatibility, family/household transitions, aging settings and non-punitive recovery. |
+| DH-09 | Collections, photos, keepsakes and room display | Not started | Integrate miniature photos, albums, souvenirs, displays, ownership ledgers, scrapbook and explicit main-room transfer. |
+| DH-10 | Stories, secrets and procedural events | Not started | Add authored scenario packs, fair hidden content, bounded procedural goals, fail-forward outcomes and stable history. |
+| DH-11 | Accessibility and comfort | Not started | Add pause, speed/step, reduced motion/audio, captions, scalable text, remapping, story mode, simplified needs/economy and safe exits. |
+| DH-12 | Optional co-op | Not started | Add explicit session permissions, host authority, privacy, independent saves, shared actions, disconnect/reconnect and two-client acceptance. |
+| DH-13 | Content expansion contract | Not started | Link each future full-size district/content package to miniature actions, assets, routes, schedules, rewards, save fields, accessibility and tests. |
+
+### First vertical-slice acceptance
+
+- [ ] Table is reachable and interactable in the personal room without breaking existing room routes.
+- [ ] One miniature lot/home, one resident, creator, direct control and autonomous mode work.
+- [ ] One job/class, one park destination, one social relationship, one build/purchase action and one park activity work.
+- [ ] Save/reload, room exit, safe recovery, pause/speed and accessible text/caption controls work.
+- [ ] No main-world item, reward, save, or unique collection is duplicated or consumed.
+- [ ] Actual browser verification is performed before any slice is marked implemented/tested.
+- [ ] Two-client/co-op work remains separate from solo acceptance and is not claimed without two actual clients.
+
 ## Preservation and regression gate
 
 - [x] Snapshot source commit on `backup/park-life-2.3-before-master-plan`.
