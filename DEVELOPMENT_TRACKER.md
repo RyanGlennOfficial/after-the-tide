@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.47 · Private call history · December 22, 2026
+
+- B3/UX-02 source slice: added a Calls phone app listing completed local captioned calls by contact and park time. Each row can open the contact or initiate another call. The history does not show transcript text and follows contact removal.
+- Browser/gameplay, repository smoke, personal save/reload and co-op privacy acceptance were not checked. Keep these open alongside the 3.16.46 call-start/end checks.
+
 ## Ratlaw Classic 3.16.46 · Captioned NPC calls · December 22, 2026
 
 - B3/UX-02 source slice: added a personal Contacts call action with authored captions shaped by current relationship and activity. Calls require an opted-in, unblocked contact and available NPC; hard schedule conflicts, busy activities, quiet hours and a short cooldown are checked. No external phone service or network is used.
