@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.50 · Observatory host-session prototype · December 23, 2026
+
+Added an optional guided host session to the existing physical observatory telescope. Three authored visitor requests ask players to center specific objects in the existing simulated training sky. A correct introduction adds a new observation to the astronomy journal; completed session and visitor totals are saved. The normal telescope controls and connected remote sky screens remain in place.
+
+This is a partial MG-142 source slice, not a complete host role. No smoke or browser acceptance was run. Visible guest NPCs, schedules, interruption/save recovery, multiplayer operation and the live telescope/feed boundary still need acceptance.
+
 ## Ratlaw Classic 3.16.49 · Contextual NPC conversations · December 23, 2026
 
 Existing NPC-to-NPC conversations now frame each speaker’s authored line with their personality, park daypart, current public setting and conversation topic. The original line is preserved. Gift offers and place-knowledge exchanges keep their existing authored wording and outcomes.
