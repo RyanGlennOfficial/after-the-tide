@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.49 · Contextual NPC conversations · December 23, 2026
+
+- B3/R135 source slice: existing NPC-to-NPC conversation lines now use the shared contextual frame for personality, daypart, public setting and topic. Original authored lines remain. Gift offers and public-place knowledge exchanges keep existing wording and outcomes.
+- Smoke tests and browser acceptance were not run. Conversation turn timing, saves, visuals and co-op remain open.
+
 ## Ratlaw Classic 3.16.48 · Contextual call captions · December 22, 2026
 
 - B3/UX-02/R135 source slice: captioned calls now use the contact’s current public setting and park daypart in addition to relationship and activity. Missing context falls back to a general public setting; secret regions are not named.
