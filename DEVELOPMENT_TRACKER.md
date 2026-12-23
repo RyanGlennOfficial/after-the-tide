@@ -1681,3 +1681,41 @@ The shared generic routine planner now filters to local targets matching an acti
 ## Ratlaw 3.15.86 — Scheduled Keeper care-round routes (partial)
 
 Added a runnable `work.animal-care` capability and shared flexible daytime Keeper template. After district content and Keeper presentation assignments are built, non-handler Keepers without an existing route receive up to four validated, nearby route points when at least three are walkable. Presentation actors hold position in loaded and offscreen ticks; handlers remain stationed. Active schedule intent is included in route-based dialogue context. This is not a full care task system, and districts with no valid local loop fall back to their original state. Inline module syntax and `git diff --check` passed; no smoke or WebGL gameplay verification.
+
+## Owner-approved game-within-game backlog (MG-121–MG-150)
+
+Source: `MINIGAMES_AND_DATE_NIGHTS.md`, owner-requested integrated expansion. All rows below are **PLANNED — NOT IMPLEMENTED**. MG-121–MG-144 must be entered and played at their real Ratlaw buildings, equipment and guest flows; only MG-145–MG-150 are hotel-room computer games. This backlog adds scope without changing the active A–F production order. Build each activity on existing systems and when its physical venue is available. Preserve current attractions and NPC routines, avoid duplicate mechanics, and record actual playtest evidence before changing a status.
+
+| ID | Planned game | Status | Acceptance still required |
+|---|---|---|---|
+| MG-121 | Pizzeria shift | Planned — not implemented | A complete in-world multi-station restaurant shift with orders, topping, oven timing, serving and feedback. |
+| MG-122 | Hotel front desk shift | Planned — not implemented | Check-ins, room availability, keys, reservations and guest requests respond to hotel state. |
+| MG-123 | Room-service delivery shift | Planned — not implemented | Assemble a tray and deliver through actual hotel routes with timed food quality and NPC response. |
+| MG-124 | Housekeeping room turnover | Planned — not implemented | Clean, restock and prepare a physical room for the next guest, including lost-property handling. |
+| MG-125 | Keeper kitchen prep shift | Planned — not implemented | Prepare authored species-specific game meals and deliver them to correct keeper stations and feeding rounds. |
+| MG-126 | Wildlife clinic triage | Planned — not implemented | Solve an authored, non-graphic fictional case through observation, clinic stations and staff routing. |
+| MG-127 | Rescue response | Planned — not implemented | Use world clues, safe routes and keeper coordination to return an animal to the correct habitat. |
+| MG-128 | Conservatory grower | Planned — not implemented | Grow plants through in-world planting, care and harvest affected by park time and weather. |
+| MG-129 | Flower shop florist shift | Planned — not implemented | Fulfill walk-in and NPC bouquet orders; outputs can be purchased, gifted and displayed. |
+| MG-130 | Park tram driver | Planned — not implemented | Drive the existing passenger tram and serve real platforms and guests; link to existing timetable gameplay. |
+| MG-131 | Swan-boat dock steward | Planned — not implemented | Operate the real rental dock while preserving rideable boats and normal visitor access. |
+| MG-132 | Carnival ride operator | Planned — not implemented | Run an existing physical ride, managing queues, seating, cycles and guest boarding. |
+| MG-133 | Ride maintenance technician | Planned — not implemented | Diagnose and repair a visible ride fault in the workshop, then return the ride to service. |
+| MG-134 | Gift shop clerk and stocker | Planned — not implemented | Serve guests, wrap purchases and restock the existing shop from consistent inventory. |
+| MG-135 | Photo lab technician | Planned — not implemented | Fulfill physical photo print orders integrated with the player's real gallery and photo systems. |
+| MG-136 | Retro Row radio DJ | Planned — not implemented | Host an in-world radio shift with original/authorized music and broadcasts NPCs can hear. |
+| MG-137 | Lantern Stage technician | Planned — not implemented | Prepare the real stage and run recoverable lighting and sound cues during scheduled performances. |
+| MG-138 | Post-office sorting and delivery | Planned — not implemented | Sort mail by real districts and recipients, then deliver through the built world with NPC/quest effects. |
+| MG-139 | Bicycle courier | Planned — not implemented | Ride a physical delivery route through the actual park and connected districts within a delivery window. |
+| MG-140 | Ranger-led walking tour | Planned — not implemented | Lead guests between actual exhibits and answer context-sensitive questions from visible content. |
+| MG-141 | Museum conservation workshop | Planned — not implemented | Restore a fictional artifact at a physical bench and update its existing museum display. |
+| MG-142 | Observatory host shift | Planned — not implemented | Help guests use the physical telescope while preserving existing telescope and genuine-feed behavior. |
+| MG-143 | Festival operations coordinator | Planned — not implemented | Arrange a physical festival site, resolve schedule conflicts and keep performers and visitors moving. |
+| MG-144 | Night ranger patrol | Planned — not implemented | Explore the actual park after dark and respond to wildlife or lost-property reports without combat. |
+| MG-145 | Hotel-room Minesweeper | Planned — not implemented | Complete classic grid rules, safe first click, flags, difficulties, win/loss, timer and saved records on the room PC. |
+| MG-146 | Hotel-room Snake | Planned — not implemented | Complete playable snake rules, speed options, restart and saved high scores on the room PC. |
+| MG-147 | Hotel-room Solitaire | Planned — not implemented | Complete Klondike with draw options, legal moves, undo, hints, save/resume and win detection. |
+| MG-148 | Hotel-room Sudoku | Planned — not implemented | Validated puzzles, difficulty options, pencil marks, undo and completion records. |
+| MG-149 | Hotel-room Nonogram | Planned — not implemented | Picture-logic clues, mark/cross controls, multiple grid sizes, undo and pixel-art completion. |
+| MG-150 | Hotel-room retro text adventure | Planned — not implemented | A saveable Ratlaw computer adventure with authored rooms, commands, clues and multiple outcomes. |
+
