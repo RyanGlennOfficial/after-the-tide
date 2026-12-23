@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.46 · Captioned NPC calls · December 22, 2026
+
+Contacts now have an in-game **Call** action. The fictional, captioned exchange is available only when the contact is unblocked, unmuted, outside quiet hours, present and free of a conflicting hard commitment or active busy state. The call uses the current relationship and activity context, stays inside the personal save, and never uses device telephony or sends data outside Ratlaw. Ending or closing the call clears the active session; removing the contact clears its saved call history.
+
+The source integration is in place. Repository smoke tests and browser gameplay were not run for this slice; call behavior, save recovery and single-player/co-op acceptance remain unverified. Keep personal calls private, retain Classic geography and arrival, and leave the separate-device public-network check open.
+
 ## Ratlaw Classic 3.16.45 · Shared garden breaks · December 20, 2026
 
 Either player can propose a garden break from an available visitor’s Messages thread. Open **Visit together** to review the place and time. Both players must agree before the host reserves three spots and marks the routes. At the bench, the navigation display shows when the break starts and how long to stay.
