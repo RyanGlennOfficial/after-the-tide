@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.53 · Physical Observatory guest flow · December 23, 2026
+
+Continue B3/MG-142 in Classic. Three named visitors now walk to clear spots around the existing telescope and return to their prior routes on completion, cancellation or panel close. Their routine simulation pauses during the session. Next carry the host session through persistence and interruption recovery, then complete co-op and gameplay acceptance. Preserve the current observatory, telescope controls, feeds and Classic geography.
+
 ## Ratlaw Classic 3.16.52 · Observatory quest connection · December 23, 2026
 
 Continue B3/MG-142 in Classic. Host requests now use named Observatory visitors and connect an active astronomy request to its real NPC and target, so the existing quest can be turned in after the observation. Guests keep their regular routes; next add visible telescope-side guest flow and session lifecycle handling while preserving the telescope and feed behavior. Acceptance remains open.
