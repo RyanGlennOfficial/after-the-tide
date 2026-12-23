@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.48 · Contextual call captions · December 22, 2026
+
+- B3/UX-02/R135 source slice: captioned calls now use the contact’s current public setting and park daypart in addition to relationship and activity. Missing context falls back to a general public setting; secret regions are not named.
+- No repository smoke tests or browser acceptance were run. Contextual dialogue quality, save/reload and co-op privacy remain open.
+
 ## Ratlaw Classic 3.16.47 · Private call history · December 22, 2026
 
 - B3/UX-02 source slice: added a Calls phone app listing completed local captioned calls by contact and park time. Each row can open the contact or initiate another call. The history does not show transcript text and follows contact removal.
