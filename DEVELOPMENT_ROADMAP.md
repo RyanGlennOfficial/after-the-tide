@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.54 · Observatory session recovery · December 23, 2026
+
+B3/MG-142 now stores the active host requesters, target sequence, current step and latest response in the personal save. Starting and advancing a shift save progress; explicit end, completion and closing the panel clear the saved active session. After a reload, visitors are restaged when the player returns to the telescope, so Observatory NPCs keep their ordinary routes while that district is offscreen. If a returning requester is in a leisure activity, its reservation is released and the routine can resume after the guest returns.
+
+This remains partial and unverified. Requester recovery is implemented in source but has not been exercised in browser gameplay. Co-op ownership and synchronization, unusual interruption/save failures, and full MG-142 acceptance remain open. No tests were run.
+
 ## Ratlaw Classic 3.16.53 · Physical Observatory guest flow · December 23, 2026
 
 B3/MG-142 now stages its three named Observatory visitors at clear spots around the existing telescope. They follow valid local routes, pause their ordinary leisure routine while the shift is active, and resume it after returning to their original area. Completion, explicit cancellation and closing the panel all release the guests. The active astronomy-request connection remains in place; no map or telescope/feed behavior was replaced.
