@@ -756,6 +756,10 @@ function phoneReplyContext(actorId){
  let o=people.find(actor=>actor.identityId===actorId);if(!o)return null;
  try{let context=npcDialogueContext(o,{channel:'phone-message'}),schedule=contactSchedule(o);if(!schedule)return null;return {present:true,activityState:context.activityState,affinityBand:context.affinityBand,schedule,busy:!!o.phoneInvitation||gardenRoom?.visit.current()?.actorId===actorId||!!o.npcSharedOuting||!!o.networkGroupOuting||!!scheduledEventForActor(o)}}catch{return null}
 }
+function phoneCallContext(actorId){
+ let o=people.find(actor=>actor.identityId===actorId);if(!o)return null;
+ try{let context=npcDialogueContext(o,{channel:'phone-call'});return {...context,present:true,schedule:contactSchedule(o),busy:!!o.phoneInvitation||gardenRoom?.visit.current()?.actorId===actorId||!!o.npcSharedOuting||!!o.networkGroupOuting||!!scheduledEventForActor(o)}}catch{return null}
+}
 function npcPhoneReplyTick(){
  let now=Math.floor(routineAbsoluteMinute());if(now===lastPhoneReplyMinute)return;lastPhoneReplyMinute=now;
  let changes=phoneReplies.process(now,phoneReplyContext);if(!changes.length)return;saveLife();
@@ -806,7 +810,7 @@ function messagesPanel(withPhoneHome=false){
  if(withPhoneHome)choice(p,'Phone home',phonePanel)
 }
 function phoneCallStart(actorId){
- let now=Math.floor(routineAbsoluteMinute()),result=phoneCalls.start(actorId,now,phoneReplyContext);
+ let now=Math.floor(routineAbsoluteMinute()),result=phoneCalls.start(actorId,now,phoneCallContext);
  if(!result.ok){notice(result.reason==='quiet-hours'?'Calls are unavailable during your quiet hours.':result.reason==='blocked'?'Unblock this contact before calling.':result.reason==='muted'?'Turn on this contact’s notifications before calling.':result.reason==='busy'?'This contact is busy right now.':result.reason==='unavailable'?'This contact is not available for a call right now.':result.reason==='cooldown'?'Give this contact a little time before calling again.':'You cannot start another call right now.');return}
  phoneCallPanel(result.call)
 }
