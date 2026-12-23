@@ -1,7 +1,4 @@
-## Ratlaw Classic 3.16.50 · Observatory host-session prototype · December 23, 2026
-
-Continue B3 with MG-142 at the existing telescope: three optional, skill-based visitor requests use the real telescope controls and simulated training sky; successful centered observations are added to the astronomy journal, and completed totals save per player. This is an unverified partial source prototype. Visible guests, schedule/arrival, save/recovery, multiplayer and the telescope/feed boundary remain open. Preserve the observatory and current streams; do not promote this to complete MG-142 or start a geography rebuild.
-
+2
 ## Ratlaw Classic 3.16.49 · Contextual NPC conversations · December 23, 2026
 
 Continue B3/R135 in Classic. Existing NPC-to-NPC conversations now use the shared framing layer for personality, daypart, public setting and topic while retaining their authored lines and preserving gift/place-knowledge outcomes. Tests and browser acceptance remain open; verify timing, saves, visuals and co-op before counting this channel complete. Keep Classic geography and arrival intact; Stage C remains gated.
