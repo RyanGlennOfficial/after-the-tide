@@ -20,11 +20,18 @@ function captions(contact, context) {
     : context.affinityBand === 'strained'
       ? 'Hi. I have a few minutes to talk.'
       : 'Hi! I am glad you called.';
+  const place = typeof context.regionName === 'string' && context.regionName.trim()
+    ? context.regionName.trim()
+    : 'the sanctuary';
+  const daypart = ({morning: 'morning', afternoon: 'afternoon', evening: 'evening', night: 'night'})[context.daypart] || null;
+  const setting = daypart
+    ? 'It is ' + (daypart === 'afternoon' ? 'a nice ' : daypart === 'evening' ? 'a quiet ' : 'a calm ') + daypart + ' here at ' + place + '.'
+    : 'I am at ' + place + ' right now.';
   const activity = context.activityState === 'working' || context.activityState === 'presenting'
-    ? 'I am between things at the moment, but I wanted to say hello.'
-    : context.activityState === 'travelling'
-      ? 'I am on my way across the sanctuary, so this is a nice chance to talk while I walk.'
-      : 'I have a little quiet time, and it is nice to hear how your visit is going.';
+    ? 'I am between things at the moment. ' + setting
+    : context.activityState === 'travelling' || context.activityState === 'travel'
+      ? 'I am on my way across the sanctuary. ' + setting
+      : 'I have a little time to talk. ' + setting;
   const close = context.affinityBand === 'strained'
     ? 'Thanks for checking in. I will see you around.'
     : context.affinityBand === 'close'
