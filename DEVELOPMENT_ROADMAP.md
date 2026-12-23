@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.47 · Private call history · December 22, 2026
+
+B3/UX-02 now exposes completed captioned calls through a personal Calls app. Players can review contact and park time, open that contact, or start another call. The list omits transcript content and is stored in the player's save. Removing a contact removes the saved call record.
+
+The source integration is in place; repository smoke tests and browser gameplay were not run. Next, review call and history save/recovery in a browser, especially panel closing, contact removal and co-op privacy. Continue B3 communication coverage while keeping Classic geography, arrival, controls and the Stage C gate intact.
+
 ## Ratlaw Classic 3.16.46 · Captioned NPC calls · December 22, 2026
 
 B3/UX-02 now has the first bounded fictional phone call for an existing opt-in contact. The player starts it from Contacts. Availability checks use the current NPC activity and registered hard schedule commitments; the current relationship shapes the authored captioned exchange. Blocking, mute, quiet hours, busy activities, absence and a per-contact cooldown prevent a call from starting. The call remains personal to the save and uses no external service; removing the contact clears its call history.
