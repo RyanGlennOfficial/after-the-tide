@@ -1,4 +1,21 @@
-0
+## Ratlaw Classic 3.16.52 · Observatory quest connection · December 23, 2026
+
+B3/MG-142 now connects the host session to the Observatory district’s existing Visitor NPCs and, when present, an active astronomy request. That questing visitor is selected for the first host request, and the session uses their existing target. Recording the centered target adds it to the astronomy journal and makes the related request ready to turn in. Other requesters rotate through available Observatory visitors.
+
+Guests still follow their existing routes; there is no telescope-side staging or dedicated host schedule. Requester IDs remain transient. Interrupted-session recovery, save/reload, co-op, browser gameplay and telescope/feed acceptance remain open. Continue MG-142 with visible guest flow and a safe session lifecycle before calling it complete.
+
+## Ratlaw Classic 3.16.51 · Named Observatory visitors · December 23, 2026
+
+B3/MG-142 now selects three available Visitor NPCs from the existing Observatory district for each optional host session. The eyepiece panel identifies each requester and addresses them by name after a successful introduction. Requests use the physical telescope controls and simulated training sky; centered observations still enter the astronomy journal. Existing visitor routines, telescope behavior and linked remote sky screens are preserved.
+
+Guests continue their normal routes; the session does not stage them beside the telescope or add a dedicated host schedule. Requester IDs are transient, and interrupted-session recovery, save/reload, co-op, browser gameplay and feed acceptance remain open. Continue MG-142 with visible guest flow and a safe session lifecycle before calling it complete.
+
+## Ratlaw Classic 3.16.50 · Observatory host-session prototype · December 23, 2026
+
+B3/MG-142 now has a small in-world source prototype at the existing Meridian telescope. The optional host session uses the physical telescope controls and simulated training sky for three visitor requests. Players must center the requested object; a successful introduction adds the authored observation to the existing astronomy journal. Completed session and visitor totals use the personal save. The existing telescope flow and linked remote sky screens are preserved.
+
+This is not the complete Observatory host shift. It does not yet stage visible guest NPCs or connect a guest schedule and staffing flow. Repository smoke tests and browser gameplay were not run, so alignment, interruption, save/reload and feed preservation remain unverified. Continue the MG-142 integration in B3 without adding geography or bypassing existing telescope behavior.
+
 ## Ratlaw Classic 3.16.49 · Contextual NPC conversations · December 23, 2026
 
 B3/R135 now routes existing NPC-to-NPC conversation lines through the shared contextual framing layer. Each line keeps its authored content and adds framing based on the speaking NPC’s stable personality, park daypart, current public setting and shared conversation topic. Gift offers and public-place knowledge exchanges retain their existing wording and outcomes.
