@@ -1894,7 +1894,7 @@ function observatoryHostEnsureGuests(){
  let plans=observatoryHostStageGuests(observatoryHostShift.visitorIds,!!observatoryHostShift.resuming);if(!plans)return false;observatoryHostShift.guestSnapshots=plans;observatoryHostShift.resuming=false;return true
 }
 function observatoryHostGuestAvailable(o,allowQuest=false,allowRoutineInterrupt=false){
- return !!(o&&o.zone===4&&o.role==='Visitor'&&o.g?.visible!==false&&o.route?.length&&!o.returnLegs&&!o.seated&&!o.handler&&!o.npcConversation&&!o.networkSocial&&!o.networkControlled&&!o.npcSharedOuting&&!o.phoneInvitation&&!scheduledEventForActor(o)&&(!o.job||allowQuest)&&(!o.routine||allowRoutineInterrupt||o.routine.state==='waiting'&&!o.routine.reservationId))
+ return !!(o&&o.zone===4&&o.role==='Visitor'&&o.g?.visible!==false&&(o.route?.length||allowRoutineInterrupt&&o.routine)&&!o.returnLegs&&!o.seated&&!o.handler&&!o.npcConversation&&!o.networkSocial&&!o.networkControlled&&!o.npcSharedOuting&&!o.phoneInvitation&&!scheduledEventForActor(o)&&(!o.job||allowQuest)&&(!o.routine||allowRoutineInterrupt||o.routine.state==='waiting'&&!o.routine.reservationId))
 }
 function observatoryHostStageGuests(visitorIds,allowRoutineInterrupt=false){
  let center=(zones[4].a+zones[4].b)/2+3,offsets=[[-9,0],[9,0],[0,-10],[-12,9],[12,9],[-12,-9],[12,-9],[0,14],[0,-15],[-15,0],[15,0],[-9,14],[9,14],[-9,-14],[9,-14]],used=[],plans=[];
