@@ -1885,22 +1885,25 @@ const observatoryHostClues=Object.freeze({
  cassiopeia:'A constellation whose bright stars form a W.'
 });
 function observatoryHostStart(){
- let first=(observatoryHostStats.shifts*3)%skyTargets.length;
- observatoryHostShift={targetIds:Array.from({length:3},(_,i)=>skyTargets[(first+i*3)%skyTargets.length].id),index:0,message:''};
+ let guests=people.filter(o=>o.zone===4&&o.role==='Visitor'&&!o.job&&!o.seated&&!o.npcConversation&&o.g?.visible!==false);
+ if(guests.length<3){notice('There are not enough available Observatory visitors to start a host session right now.');return}
+ let first=(observatoryHostStats.shifts*3)%guests.length;
+ observatoryHostShift={targetIds:Array.from({length:3},(_,i)=>skyTargets[(observatoryHostStats.shifts*3+i*3)%skyTargets.length].id),visitorIds:Array.from({length:3},(_,i)=>guests[(first+i)%guests.length].identityId),index:0,message:''};
  eyepiecePanel()
 }
+function observatoryHostVisitor(){if(!observatoryHostShift)return null;let id=observatoryHostShift.visitorIds?.[observatoryHostShift.index];return id?people.find(o=>o.identityId===id&&o.zone===4)||null:null}
 function observatoryHostCancel(){
  observatoryHostShift=null;
  eyepiecePanel()
 }
 function observatoryHostGuide(){
  if(!observatoryHostShift||observatoryHostShift.index>=observatoryHostShift.targetIds.length)return;
- let expected=skyTargets.find(target=>target.id===observatoryHostShift.targetIds[observatoryHostShift.index]),centered=scopeCentered();
+ let visitor=observatoryHostVisitor(),expected=skyTargets.find(target=>target.id===observatoryHostShift.targetIds[observatoryHostShift.index]),centered=scopeCentered();
  if(slew||!centered){observatoryHostShift.message='Let the telescope settle and center a training-sky object first.';eyepiecePanel();return}
- if(centered.id!==expected.id){observatoryHostShift.message='The visitor is still looking for a different target. Keep aiming, or try another object.';eyepiecePanel();return}
+ if(centered.id!==expected.id){observatoryHostShift.message=(visitor?visitor.name+' is ':'The visitor is ')+'still looking for a different target. Keep aiming, or try another object.';eyepiecePanel();return}
  if(!astronomyRecords[expected.id])astronomyRecords[expected.id]={name:expected.name,time:calendarDateTime(),zoom:scopeAim.zoom};
  observatoryHostShift.index++;
- observatoryHostShift.message='You introduced '+expected.name+'. '+expected.fact;
+ observatoryHostShift.message='You introduced '+expected.name+(visitor?' to '+visitor.name:' to the visitor')+'. '+expected.fact;
  if(observatoryHostShift.index>=observatoryHostShift.targetIds.length){
   observatoryHostStats={schema:1,shifts:Math.min(1000000,observatoryHostStats.shifts+1),visitors:Math.min(3000000,observatoryHostStats.visitors+observatoryHostShift.targetIds.length)};
   observatoryHostShift.complete=true;
@@ -1913,7 +1916,8 @@ function observatoryHostCard(p){
  paragraph(p,'Observatory host record · '+observatoryHostStats.shifts+' completed session'+(observatoryHostStats.shifts===1?'':'s')+' · '+observatoryHostStats.visitors+' visitors guided.');
  if(!observatoryHostShift){choice(p,'Start a three-visitor host session',observatoryHostStart);return}
  if(observatoryHostShift.complete){paragraph(p,'Session complete. The astronomy journal keeps any new centered observations.');choice(p,'Start another host session',observatoryHostStart);return}
- let target=skyTargets.find(item=>item.id===observatoryHostShift.targetIds[observatoryHostShift.index]);
+ let target=skyTargets.find(item=>item.id===observatoryHostShift.targetIds[observatoryHostShift.index]),visitor=observatoryHostVisitor();
+ paragraph(p,(visitor?visitor.name:'A visitor')+' asks for help finding '+(target?.name||'a training-sky object')+'.');
  paragraph(p,'Visitor request '+(observatoryHostShift.index+1)+' of '+observatoryHostShift.targetIds.length+' · '+(observatoryHostClues[target?.id]||'Help the visitor find a training-sky object.'));
  paragraph(p,'Aim the physical telescope until the requested object is centered, then introduce it. There is no time limit.');
  if(observatoryHostShift.message)paragraph(p,observatoryHostShift.message,'dialog');
