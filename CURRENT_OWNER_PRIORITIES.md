@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.54 · Observatory session recovery · December 23, 2026
+
+Continue B3/MG-142 in Classic. Active telescope shifts now save requester identities, target order and progress, then restage guests when the player returns after reload. Completion, cancellation and panel close clear the active record and route guests back. Next address co-op ownership and remaining interruption cases while preserving the observatory, telescope, feeds and Classic geography. Source acceptance remains open.
+
 ## Ratlaw Classic 3.16.53 · Physical Observatory guest flow · December 23, 2026
 
 Continue B3/MG-142 in Classic. Three named visitors now walk to clear spots around the existing telescope and return to their prior routes on completion, cancellation or panel close. Their routine simulation pauses during the session. Next carry the host session through persistence and interruption recovery, then complete co-op and gameplay acceptance. Preserve the current observatory, telescope controls, feeds and Classic geography.
