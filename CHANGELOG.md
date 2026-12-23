@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.47 · Private call history · December 22, 2026
+
+Added a **Calls** app to the personal phone. It lists completed captioned calls by contact and park time, opens a contact, and lets the player call again. The record contains no transcript preview and remains in that player’s save; removing a contact clears their record.
+
+This source change has not had repository smoke or browser acceptance. Keep call-history privacy, removal, save/reload and co-op behavior open for review.
+
 ## Ratlaw Classic 3.16.46 · Captioned NPC calls · December 22, 2026
 
 Contacts now have an in-game **Call** action. The fictional, captioned exchange is available only when the contact is unblocked, unmuted, outside quiet hours, present and free of a conflicting hard commitment or active busy state. The call uses the current relationship and activity context, stays inside the personal save, and never uses device telephony or sends data outside Ratlaw. Ending or closing the call clears the active session; removing the contact clears its saved call history.
