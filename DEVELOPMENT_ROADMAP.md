@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.48 · Contextual call captions · December 22, 2026
+
+B3 dialogue coverage now passes the contact's current public setting and park daypart into the authored call captions alongside relationship and activity state. The resolver uses a safe general setting when live context is unavailable and only names graph-resolved non-secret settings.
+
+The source change is in place. Repository smoke tests and browser dialogue acceptance were not run, so contextual fit, save recovery and co-op privacy remain open. Continue B3 communication and dialogue-channel work; preserve Classic geography and the Stage C gate.
+
 ## Ratlaw Classic 3.16.47 · Private call history · December 22, 2026
 
 B3/UX-02 now exposes completed captioned calls through a personal Calls app. Players can review contact and park time, open that contact, or start another call. The list omits transcript content and is stored in the player's save. Removing a contact removes the saved call record.
