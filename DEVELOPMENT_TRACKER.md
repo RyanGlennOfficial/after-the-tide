@@ -1,8 +1,4 @@
-## Ratlaw Classic 3.16.50 · Observatory host-session prototype · December 23, 2026
-
-- B3/MG-142 partial source slice: optional session at the existing physical telescope; three authored training-sky requests; correct centered targets add to the existing astronomy journal; completed session and request totals persist in the personal save. No unrelated map or telescope/feed system was replaced.
-- This is not complete MG-142. Visible guest NPCs, guest schedule/arrival, interruption and save recovery, co-op, actual gameplay and telescope/feed acceptance remain open. No tests were run for this slice.
-
+1
 ## Ratlaw Classic 3.16.49 · Contextual NPC conversations · December 23, 2026
 
 - B3/R135 source slice: existing NPC-to-NPC conversation lines now use the shared contextual frame for personality, daypart, public setting and topic. Original authored lines remain. Gift offers and public-place knowledge exchanges keep existing wording and outcomes.
@@ -1714,7 +1710,7 @@ Source: `MINIGAMES_AND_DATE_NIGHTS.md`, owner-requested integrated expansion. Al
 | MG-139 | Bicycle courier | Planned — not implemented | Ride a physical delivery route through the actual park and connected districts within a delivery window. |
 | MG-140 | Ranger-led walking tour | Planned — not implemented | Lead guests between actual exhibits and answer context-sensitive questions from visible content. |
 | MG-141 | Museum conservation workshop | Planned — not implemented | Restore a fictional artifact at a physical bench and update its existing museum display. |
-| MG-142 | Observatory host shift | Planned — not implemented | Help guests use the physical telescope while preserving existing telescope and genuine-feed behavior. |
+| MG-142 | Observatory host shift | Partial source prototype · 3.16.51 | Three existing Observatory visitor NPCs can make named requests through the physical telescope; guest staging, host schedule, session recovery and acceptance remain open. |
 | MG-143 | Festival operations coordinator | Planned — not implemented | Arrange a physical festival site, resolve schedule conflicts and keep performers and visitors moving. |
 | MG-144 | Night ranger patrol | Planned — not implemented | Explore the actual park after dark and respond to wildlife or lost-property reports without combat. |
 | MG-145 | Hotel-room Minesweeper | Planned — not implemented | Complete classic grid rules, safe first click, flags, difficulties, win/loss, timer and saved records on the room PC. |
