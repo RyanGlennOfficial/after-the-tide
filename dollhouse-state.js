@@ -1,7 +1,7 @@
 /** Personal miniature simulation boundary; no main-park wallet, NPC or reward mutations. */
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=2;
+export const DOLLHOUSE_VERSION=3;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -11,7 +11,11 @@ export const DOLLHOUSE_ROOFS=Object.freeze(['Cedar','Moss','Rose']);
 export const DOLLHOUSE_DECOR=Object.freeze(['None','Flower boxes','Reading bench']);
 const lotIds=new Set(DOLLHOUSE_LOTS.map(x=>x.id));
 const defaultLots=()=>DOLLHOUSE_LOTS.map((v,i)=>({id:v.id,roof:DOLLHOUSE_ROOFS[i],decor:'None'}));
-const MAX_RESIDENTS=12,MAX_MINUTES=60*24*365*100;
+const MAX_RESIDENTS=12,MAX_MINUTES=60*24*365*100,MAX_RELATIONSHIPS=MAX_RESIDENTS*(MAX_RESIDENTS-1)/2,MAX_MEMORIES=4;
+export const DOLLHOUSE_SOCIAL_ACTIONS=Object.freeze(['chat','encourage','garden']);
+const socialActions=new Set(DOLLHOUSE_SOCIAL_ACTIONS);
+const relationshipId=(a,b)=>'dollhouse.relationship.'+[a,b].sort().map(v=>v.split('.').at(-1)).join('.');
+const knownPlace=id=>lotIds.has(id)||id===DOLLHOUSE_IDS.park;
 const MODES=new Set(['paused','calendar-step','independent-live','park-linked','story']);
 const NEEDS=['energy','hunger','social','fun'];
 const ACTIONS=new Set(['rest','eat','visit','work','socialize']);
@@ -20,26 +24,39 @@ const short=v=>typeof v==='string'&&v.trim().length>0&&v.length<=80;
 function ownerRef(id){return createOwnershipRef(id,'personal')}
 export function createDollhouse(ownerId){
  const owner=ownerRef(ownerId);
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',nextId:1,credits:50,lots:defaultLots(),residents:[]};
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',nextId:1,credits:50,lots:defaultLots(),residents:[],relationships:[]};
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
- const legacy=src.version===1;
+ if(!src||![1,2,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ const legacy=src.version===1,legacySocial=src.version<3;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
  const ids=new Set(),residents=[];
  for(const r of src.residents){
-  if(!r||typeof r.id!=='string'||!/^dollhouse\.resident\.[1-9][0-9]*$/.test(r.id)||Number(r.id.split('.').at(-1))>=src.nextId||ids.has(r.id)||![r.name,r.appearance,r.outfit,r.stage,r.goal].every(short)||!Array.isArray(r.traits)||r.traits.length>3||!r.traits.every(short)||typeof r.autonomy!=='boolean'||(!lotIds.has(r.location)&&r.location!==DOLLHOUSE_IDS.park)||(!legacy&&!lotIds.has(r.homeId))||!NEEDS.every(n=>bounded(r.needs?.[n],0,100)))return null;
-  ids.add(r.id);residents.push({id:r.id,name:r.name,appearance:r.appearance,outfit:r.outfit,stage:r.stage,goal:r.goal,traits:[...r.traits],autonomy:r.autonomy,homeId:legacy?DOLLHOUSE_IDS.lot:r.homeId,location:r.location,needs:Object.fromEntries(NEEDS.map(n=>[n,r.needs[n]]))});
+  if(!r||typeof r.id!=='string'||!/^dollhouse\.resident\.[1-9][0-9]*$/.test(r.id)||Number(r.id.split('.').at(-1))>=src.nextId||ids.has(r.id)||![r.name,r.appearance,r.outfit,r.stage,r.goal].every(short)||!Array.isArray(r.traits)||r.traits.length>3||!r.traits.every(short)||typeof r.autonomy!=='boolean'||(!legacySocial&&typeof r.socialOpen!=='boolean')||(!lotIds.has(r.location)&&r.location!==DOLLHOUSE_IDS.park)||(!legacy&&!lotIds.has(r.homeId))||!NEEDS.every(n=>bounded(r.needs?.[n],0,100)))return null;
+  ids.add(r.id);residents.push({id:r.id,name:r.name,appearance:r.appearance,outfit:r.outfit,stage:r.stage,goal:r.goal,traits:[...r.traits],autonomy:r.autonomy,socialOpen:legacySocial?true:r.socialOpen,homeId:legacy?DOLLHOUSE_IDS.lot:r.homeId,location:r.location,needs:Object.fromEntries(NEEDS.map(n=>[n,r.needs[n]]))});
  }
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,credits:src.credits,lots:lots.map(v=>({...v})),residents};
+ // Every current relationship belongs to exactly two extant miniature residents.
+ const relationships=[],pairIds=new Set(),savedRelations=legacySocial?[]:src.relationships;
+ if(!Array.isArray(savedRelations)||savedRelations.length>MAX_RELATIONSHIPS)return null;
+ for(const rel of savedRelations){
+  if(!rel||!ids.has(rel.first)||!ids.has(rel.second)||rel.first>=rel.second||rel.id!==relationshipId(rel.first,rel.second)||pairIds.has(rel.id)||!['familiarity','affinity','trust'].every(k=>bounded(rel[k],0,100))||!bounded(rel.encounters,1,1000000)||!bounded(rel.lastMinute,0,src.minute)||!Array.isArray(rel.memories)||rel.memories.length!==Math.min(MAX_MEMORIES,rel.encounters))return null;
+  let previous=-1;const memories=[];
+  for(const memory of rel.memories){
+   if(!memory||!socialActions.has(memory.kind)||![rel.first,rel.second].includes(memory.initiator)||!knownPlace(memory.location)||memory.kind==='garden'&&memory.location!==DOLLHOUSE_IDS.park||!bounded(memory.minute,0,rel.lastMinute)||memory.minute<previous)return null;
+   previous=memory.minute;memories.push({kind:memory.kind,initiator:memory.initiator,location:memory.location,minute:memory.minute});
+  }
+  if(memories.at(-1).minute!==rel.lastMinute)return null;
+  pairIds.add(rel.id);relationships.push({id:rel.id,first:rel.first,second:rel.second,familiarity:rel.familiarity,affinity:rel.affinity,trust:rel.trust,encounters:rel.encounters,lastMinute:rel.lastMinute,memories});
+ }
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships};
 }
 function assertState(state){const valid=readDollhouse(state,state?.owner?.id);if(!valid)throw new TypeError('Invalid or unsupported dollhouse state');return valid}
 export function createResident(state,profile){
  const s=assertState(state);
  if(s.residents.length>=MAX_RESIDENTS||s.nextId>=1000000)return null;
- const r={id:'dollhouse.resident.'+s.nextId++,name:profile?.name,appearance:profile?.appearance,outfit:profile?.outfit,stage:profile?.stage,goal:profile?.goal,traits:profile?.traits||[],autonomy:true,homeId:DOLLHOUSE_IDS.lot,location:DOLLHOUSE_IDS.lot,needs:{energy:80,hunger:80,social:80,fun:80}};
+ const r={id:'dollhouse.resident.'+s.nextId++,name:profile?.name,appearance:profile?.appearance,outfit:profile?.outfit,stage:profile?.stage,goal:profile?.goal,traits:profile?.traits||[],autonomy:true,socialOpen:true,homeId:DOLLHOUSE_IDS.lot,location:DOLLHOUSE_IDS.lot,needs:{energy:80,hunger:80,social:80,fun:80}};
  s.residents.push(r);return readDollhouse(s,s.owner.id);
 }
 export function moveResident(state,id,lotId){
@@ -58,13 +75,44 @@ export function furnishDollhouseLot(state,lotId,{roof,decor}={}){
 }
 export function setDollhouseMode(state,mode){const s=assertState(state);if(!MODES.has(mode))return null;s.mode=mode;return s}
 export function setResidentAutonomy(state,id,autonomy){const s=assertState(state),r=s.residents.find(r=>r.id===id);if(!r||typeof autonomy!=='boolean')return null;r.autonomy=autonomy;return s}
+/** A reversible, resident-specific boundary on ordinary social encounters. */
+export function setResidentSocialOpen(state,id,open){const s=assertState(state),r=s.residents.find(r=>r.id===id);if(!r||typeof open!=='boolean')return null;r.socialOpen=open;return s}
+export function describeDollhouseRelationship(rel){
+ if(!rel)return 'Not yet acquainted';
+ if(rel.affinity>=65&&rel.trust>=35)return 'Close friends';
+ if(rel.affinity>=30&&rel.trust>=15)return 'Friends';
+ return 'Acquaintances';
+}
+function recordSocialEncounter(s,r,other,kind,{automatic=false}={}){
+ if(!r||!other||r===other||!r.socialOpen||!other.socialOpen||r.location!==other.location||!socialActions.has(kind)||kind==='garden'&&r.location!==DOLLHOUSE_IDS.park)return false;
+ const id=relationshipId(r.id,other.id),existing=s.relationships.find(v=>v.id===id);
+ if(automatic&&existing?.lastMinute===s.minute)return false;
+ const [first,second]=[r.id,other.id].sort(),rel=existing||{id,first,second,familiarity:0,affinity:0,trust:0,encounters:0,lastMinute:s.minute,memories:[]};
+ const gain=kind==='chat'?{affinity:7,trust:4}:kind==='encourage'?{affinity:6,trust:7}:{affinity:10,trust:5};
+ const bound=value=>Math.min(100,value);
+ rel.familiarity=bound(rel.familiarity+10);rel.affinity=bound(rel.affinity+gain.affinity);rel.trust=bound(rel.trust+gain.trust);
+ rel.encounters=Math.min(1000000,rel.encounters+1);rel.lastMinute=s.minute;rel.memories.push({kind,initiator:r.id,location:r.location,minute:s.minute});rel.memories=rel.memories.slice(-MAX_MEMORIES);
+ // Keep the most recent pair last so same-minute physical poses reflect the latest encounter.
+ if(existing)s.relationships.splice(s.relationships.indexOf(existing),1);s.relationships.push(rel);
+ updateNeeds(r,{social:20,fun:kind==='garden'?10:0});updateNeeds(other,{social:15,fun:kind==='garden'?10:0});
+ return true;
+}
+export function directSocialEncounter(state,id,otherId,kind){
+ const s=assertState(state),r=s.residents.find(v=>v.id===id),other=s.residents.find(v=>v.id===otherId);
+ if(!recordSocialEncounter(s,r,other,kind))return null;
+ return s;
+}
 function updateNeeds(r,changes){for(const n of NEEDS)r.needs[n]=Math.max(0,Math.min(100,r.needs[n]+(changes[n]||0)))}
-function action(s,r,kind){
+function action(s,r,kind,automatic=false){
  if(kind==='rest'){r.location=r.homeId;updateNeeds(r,{energy:25})}
  else if(kind==='eat'){r.location=r.homeId;updateNeeds(r,{hunger:25})}
  else if(kind==='visit'){r.location=DOLLHOUSE_IDS.park;updateNeeds(r,{fun:20,energy:-5})}
  else if(kind==='work'){r.location=DOLLHOUSE_IDS.park;updateNeeds(r,{energy:-10,hunger:-5});s.credits=Math.min(1000000,s.credits+5)}
- else if(kind==='socialize'){if(!s.residents.some(other=>other.id!==r.id&&other.location===r.location))return false;updateNeeds(r,{social:20})}
+ else if(kind==='socialize'){
+  // An automatic encounter is only with someone nearby who welcomes company.
+  const others=s.residents.filter(other=>other.id!==r.id&&other.location===r.location&&other.socialOpen).sort((a,b)=>a.needs.social-b.needs.social||a.id.localeCompare(b.id));
+  return others.some(other=>recordSocialEncounter(s,r,other,automatic&&r.location===DOLLHOUSE_IDS.park?'garden':'chat',{automatic}));
+ }
  return true;
 }
 export function directResident(state,id,kind){const s=assertState(state),r=s.residents.find(r=>r.id===id);if(!r||!ACTIONS.has(kind)||!action(s,r,kind))return null;return s}
@@ -82,7 +130,7 @@ export function stepDollhouse(state,{minutes=60,source='player',open=false}={}){
    if(r.needs.energy<30)action(s,r,'rest');
    else if(r.needs.hunger<30)action(s,r,'eat');
    else if(r.needs.fun<45)action(s,r,'visit');
-   else if(r.needs.social<45)action(s,r,'socialize');
+   else if(r.needs.social<45)action(s,r,'socialize',true);
   }
  }
  return s;
