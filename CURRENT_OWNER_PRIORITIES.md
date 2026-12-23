@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.46 · Captioned NPC calls · December 22, 2026
+
+Continue B3 in Classic. A first short fictional call is wired into Contacts with captions, current activity and relationship context, quiet-hours and block/mute handling, hard schedule checks and personal-save ownership. The code has not had smoke or browser acceptance yet; verify call start/end, closing the panel, saves and co-op privacy before broadening phone dialogue. Keep the separate-device network check open. Preserve Classic geography, controls, arrival and existing saves; Stage C remains later.
+
 ## Ratlaw Classic 3.16.45 · Shared garden breaks · December 20, 2026
 
 Continue Classic in B3. Shared garden invitations now require a separate yes from each player and a real booking by the host. A partner can participate without receiving a copy of the proposer’s contact or messages. Keep the complete normal-speed visit and separate-device network checks open. The next UX-02 slice is a short, authored in-game call tied to the same availability, relationship and privacy rules. Continue using existing venue anchors and preserve arrival, controls and personal saves. Stage C geography remains later.
