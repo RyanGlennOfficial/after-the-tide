@@ -1905,7 +1905,7 @@ function observatoryHostGuide(){
   observatoryHostStats={schema:1,shifts:Math.min(1000000,observatoryHostStats.shifts+1),visitors:Math.min(3000000,observatoryHostStats.visitors+observatoryHostShift.targetIds.length)};
   observatoryHostShift.complete=true;
   saveLife();
-  notice('Observatory host session complete. Three visitors saw the training sky.')
+  notice('Observatory host session complete. Three visitor requests were answered.')
  }else saveLife();
  eyepiecePanel()
 }
