@@ -102,6 +102,12 @@ export function createNpcCallService({contacts, messages, maxCalls = MAX_CALLS} 
     return call ? {...call, captions: call.captions.map(line => ({...line}))} : null;
   }
 
+  function remove(actorId) {
+    if (typeof actorId !== 'string' || !ACTOR_ID.test(actorId)) return false;
+    if (activeCall?.actorId === actorId) activeCall = null;
+    return calls.delete(actorId);
+  }
+
   function restore(snapshot) {
     if (!snapshot || snapshot.schema !== 1 || !Array.isArray(snapshot.calls)) return false;
     const restored = new Map();
@@ -136,6 +142,7 @@ export function createNpcCallService({contacts, messages, maxCalls = MAX_CALLS} 
     end,
     active: () => activeCall ? {...activeCall, captions: activeCall.captions.map(line => ({...line}))} : null,
     get,
+    remove,
     restore,
     snapshot: () => ({schema: 1, calls: [...calls.values()].filter(call => call.status === 'ended').map(call => ({...call, captions: call.captions.map(line => ({...line}))}))})
   });
