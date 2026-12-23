@@ -1885,10 +1885,14 @@ const observatoryHostClues=Object.freeze({
  cassiopeia:'A constellation whose bright stars form a W.'
 });
 function observatoryHostStart(){
- let guests=people.filter(o=>o.zone===4&&o.role==='Visitor'&&!o.job&&!o.seated&&!o.npcConversation&&o.g?.visible!==false);
+ let guests=people.filter(o=>o.zone===4&&o.role==='Visitor'&&!o.job&&!o.seated&&!o.npcConversation&&o.g?.visible!==false),quest=Object.values(questStates).find(q=>q.type==='astro'&&q.owner?.zone===4&&!completed[q.id]&&skyTargets.some(t=>t.id===q.targetId));
+ if(quest&&(!quest.owner.g?.visible||quest.owner.npcConversation))quest=null;
+ if(quest)guests=[quest.owner,...guests.filter(o=>o.identityId!==quest.owner.identityId)];
  if(guests.length<3){notice('There are not enough available Observatory visitors to start a host session right now.');return}
- let first=(observatoryHostStats.shifts*3)%guests.length;
- observatoryHostShift={targetIds:Array.from({length:3},(_,i)=>skyTargets[(observatoryHostStats.shifts*3+i*3)%skyTargets.length].id),visitorIds:Array.from({length:3},(_,i)=>guests[(first+i)%guests.length].identityId),index:0,message:''};
+ let first=quest?0:(observatoryHostStats.shifts*3)%guests.length,targetIds=[];
+ if(quest)targetIds.push(quest.targetId);
+ for(let step=observatoryHostStats.shifts*3;targetIds.length<3&&step<observatoryHostStats.shifts*3+skyTargets.length;step++){let id=skyTargets[(step*3)%skyTargets.length].id;if(!targetIds.includes(id))targetIds.push(id)}
+ observatoryHostShift={targetIds,visitorIds:Array.from({length:3},(_,i)=>guests[(first+i)%guests.length].identityId),index:0,message:''};
  eyepiecePanel()
 }
 function observatoryHostVisitor(){if(!observatoryHostShift)return null;let id=observatoryHostShift.visitorIds?.[observatoryHostShift.index];return id?people.find(o=>o.identityId===id&&o.zone===4)||null:null}
@@ -1902,8 +1906,9 @@ function observatoryHostGuide(){
  if(slew||!centered){observatoryHostShift.message='Let the telescope settle and center a training-sky object first.';eyepiecePanel();return}
  if(centered.id!==expected.id){observatoryHostShift.message=(visitor?visitor.name+' is ':'The visitor is ')+'still looking for a different target. Keep aiming, or try another object.';eyepiecePanel();return}
  if(!astronomyRecords[expected.id])astronomyRecords[expected.id]={name:expected.name,time:calendarDateTime(),zoom:scopeAim.zoom};
+ let relatedQuest=visitor&&Object.values(questStates).find(q=>q.type==='astro'&&q.owner?.identityId===visitor.identityId&&q.targetId===expected.id&&!completed[q.id]);
  observatoryHostShift.index++;
- observatoryHostShift.message='You introduced '+expected.name+(visitor?' to '+visitor.name:' to the visitor')+'. '+expected.fact;
+ observatoryHostShift.message='You introduced '+expected.name+(visitor?' to '+visitor.name:' to the visitor')+'. '+expected.fact+(relatedQuest?' '+visitor.name+'’s astronomy request is ready to turn in at the observatory.':'');
  if(observatoryHostShift.index>=observatoryHostShift.targetIds.length){
   observatoryHostStats={schema:1,shifts:Math.min(1000000,observatoryHostStats.shifts+1),visitors:Math.min(3000000,observatoryHostStats.visitors+observatoryHostShift.targetIds.length)};
   observatoryHostShift.complete=true;
