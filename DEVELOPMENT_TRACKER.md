@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.50 · Observatory host-session prototype · December 23, 2026
+
+- B3/MG-142 partial source slice: optional session at the existing physical telescope; three authored training-sky requests; correct centered targets add to the existing astronomy journal; completed session and request totals persist in the personal save. No unrelated map or telescope/feed system was replaced.
+- This is not complete MG-142. Visible guest NPCs, guest schedule/arrival, interruption and save recovery, co-op, actual gameplay and telescope/feed acceptance remain open. No tests were run for this slice.
+
 ## Ratlaw Classic 3.16.49 · Contextual NPC conversations · December 23, 2026
 
 - B3/R135 source slice: existing NPC-to-NPC conversation lines now use the shared contextual frame for personality, daypart, public setting and topic. Original authored lines remain. Gift offers and public-place knowledge exchanges keep existing wording and outcomes.
