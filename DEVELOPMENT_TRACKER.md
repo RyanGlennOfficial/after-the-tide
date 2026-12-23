@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.46 · Captioned NPC calls · December 22, 2026
+
+- B3/UX-02 source slice: added a personal Contacts call action with authored captions shaped by current relationship and activity. Calls require an opted-in, unblocked contact and available NPC; hard schedule conflicts, busy activities, quiet hours and a short cooldown are checked. No external phone service or network is used.
+- The active call ends when the player chooses End call or closes its panel. Completed call records stay in the personal save; contact removal clears the record. Repository smoke tests, browser gameplay, save recovery and single-player/co-op acceptance were not checked for this slice.
+
 ## Ratlaw Classic 3.16.45 · Shared garden breaks · December 20, 2026
 
 - B3/UX-02. Host and guest can propose from a visitor’s Messages thread. The partner reviews the offer in Visit together. Both must agree to the same proposal before the host rechecks the actor, schedule, travel and venue and claims three places. The invitation protocol carries no personal threads, affinity, save IDs or contact records.
