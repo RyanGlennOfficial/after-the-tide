@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.48 · Contextual call captions · December 22, 2026
+
+Continue B3 in Classic. Calls now use the contact’s current public setting and park daypart alongside relationship and activity, with a safe public-setting fallback. Browser dialogue and save/reload acceptance have not been run. Keep call privacy, contact removal and co-op visibility open while continuing the existing dialogue-channel coverage. Preserve Classic geography, controls and arrival; Stage C remains gated.
+
 ## Ratlaw Classic 3.16.47 · Private call history · December 22, 2026
 
 Continue B3 in Classic. The new personal Calls app lists completed captioned calls without exposing transcript content, opens the relevant contact, and allows another call. Contact removal clears the record. Both the call flow and history remain untested in browser and save/reload; verify those before widening the phone channel. Preserve Classic map, controls, arrival and saves; Stage C stays gated, and the separate-device network check stays open.
