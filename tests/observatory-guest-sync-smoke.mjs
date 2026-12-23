@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {createObservatoryGuestSnapshot,readObservatoryGuestSnapshot} from '../observatory-guest-sync.js';
+const actor={actorId:'npc.observatory.isaac',zone:4,state:'arriving',x:9,z:826,yaw:0};
+const snap=createObservatoryGuestSnapshot([{...actor,targetId:'moon',progress:2,journal:['moon'],reward:100}],7);
+assert.deepEqual(Object.keys(snap.visitors[0]).sort(),['actorId','state','x','yaw','z','zone']);
+assert.equal(readObservatoryGuestSnapshot(snap,7,6)?.visitors[0].actorId,actor.actorId);
+assert.equal(readObservatoryGuestSnapshot(snap,7,7),null);
+assert.equal(readObservatoryGuestSnapshot(snap,8,6),null);
+assert.equal(readObservatoryGuestSnapshot({...snap,visitors:[{...actor,x:Infinity}]},7,6),null);
+assert.equal(readObservatoryGuestSnapshot({...snap,visitors:[{...actor,zone:3}]},7,6),null);
+assert.equal(readObservatoryGuestSnapshot({...snap,visitors:[{...actor,z:32}]},7,6),null);
+assert.equal(readObservatoryGuestSnapshot({...snap,visitors:[actor,actor]},7,6),null);
+assert.equal(readObservatoryGuestSnapshot({...snap,visitors:Array(13).fill(actor)},7,6),null);
+assert.deepEqual(readObservatoryGuestSnapshot(createObservatoryGuestSnapshot([],8),8,7)?.visitors,[]);
+console.log('PASS bounded, visual-only Observatory synchronization, invalid/stale rejection and explicit clearing');

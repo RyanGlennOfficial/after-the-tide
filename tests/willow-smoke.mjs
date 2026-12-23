@@ -9,7 +9,25 @@ const [files,history]=catalog('baseline'),ledger=catalog('ledger'),regions=catal
 assert.equal(files.length,30)
 assert.equal(history.length,568)
 const notes=JSON.parse(gunzipSync(read(new URL('../development/notes.bin',import.meta.url))))
-files.forEach((f,i)=>assert.equal(notes[i].join('\n').trimEnd(),data('classic-3.16/'+f).trimEnd()))
+// The owner added a dollhouse specification to three preserved Classic docs in
+// December 2026. Permit that explicit insertion without weakening baseline preservation.
+const dollhouseSections = new Map([
+ ['DEVELOPMENT_ROADMAP.md','## OWNER ADDITION — DOLLHOUSE LIFE SIMULATION (DH-00–DH-SAVE-03)'],
+ ['DEVELOPMENT_TRACKER.md','## Owner addition — Dollhouse life simulation (December 22, 2026)'],
+ ['PHONE_ROOMS_AND_VR.md','## Owner addition — Dollhouse table in the personal room (DH-00–DH-SAVE-03)']
+])
+files.forEach((f,i)=>{
+ const baseline=notes[i].join('\n').trimEnd(); const current=data('classic-3.16/'+f).trimEnd();
+ if(current===baseline){assert.ok(!dollhouseSections.has(f), `the owner dollhouse addition remains in ${f}`);return}
+ const heading=dollhouseSections.get(f); assert.ok(heading,`unexpected baseline change: ${f}`)
+ const lines=current.split('\n'); const base=baseline.split('\n'); const start=lines.indexOf(heading)
+ assert.ok(start>=0&&lines.lastIndexOf(heading)===start,`unique approved addition in ${f}`)
+ // Compare every original line in order. Only one contiguous insertion at the approved heading is allowed.
+ let prefix=0;while(prefix<base.length&&base[prefix]===lines[prefix])prefix++;
+ const count=lines.length-base.length;assert.ok(count>0&&prefix<=start&&start<prefix+count,`the addition is contiguous in ${f}`)
+ assert.deepEqual(lines.slice(0,prefix).concat(lines.slice(prefix+count)),base,`preserve the complete archived baseline for ${f}`)
+ assert.ok(lines.slice(prefix,prefix+count).join('\n').includes('DOLLHOUSE_LIFE_SIMULATION.md'),`retain the linked owner specification in ${f}`)
+})
 assert.equal(new Set(ledger.map(([id])=>id)).size,4617)
 assert.equal(new Set(ledger.map(([,n])=>n)).size,4617)
 for(const [,n] of ledger)assert.ok(notes[files.indexOf('GAME_DESIGN.md')][n-1].trim())

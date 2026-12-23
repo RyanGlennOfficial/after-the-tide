@@ -66,6 +66,7 @@ assert.equal(controlContext.devSimulationClock.getState().queuedSteps,1,'the but
 controls.devRefreshSimulationReadout();assert.equal(elements.devSimulationRate.textContent,'0×');assert.match(elements.devSimulationStatus.textContent,/one step advances 25 ms/);
 
 assert.ok(moduleCode.includes('simulationTime+=step*1000;simulationWorldStep(simulationTime,step)'),'the whole-world controls drive gameplay updates using scaled substeps');
+assert.match(moduleCode,/function aimScope\(az,el\)\{[^\n]*slew=\{t:simulationTime,/,'telescope slew and simulation tick use the same timebase even after slow frames');
 assert.ok(moduleCode.includes('roomScreenTick();networkTick(t)'),'real-time media and networking continue on wall time while simulation is controlled');
 assert.match(moduleCode,/window\.addEventListener\('keydown',devCaptureEvent,true\)/,'the hidden code is captured before gameplay shortcuts');
 assert.match(moduleCode,/if\(!devSequence\)\{if\(key!==\x27D\x27\)return;devSequence=\x27D\x27;[^}]*return\}/,'the activation prefix leaves the initial D available to ordinary movement');
@@ -116,7 +117,7 @@ assert.match(moduleCode,/channel:'player-quest',questState:phase/,'quest dialogu
 assert.match(moduleCode,/activityState=scheduledEvent\?'presenting':o\.npcConversation\?'socializing':r\?\.state\|\|\(o\.route\?\.length\?'travel':'idle'\)/,'NPC dialogue context reflects routine or travel activity');
 assert.match(moduleCode,/say\(job\.ask\)/,'contextual quest framing preserves the authored request text');
 assert.match(moduleCode,/o\.dialogueCandidates=visitorDialogueCandidates/,'the selected existing visitor receives contextual authored candidates');
-assert.ok(moduleCode.includes('for(let [j,o] of guests.entries())if(targets.length>=1){o.routine=')&&moduleCode.includes("o.venueCapabilities=['activity.leisure'];o.activityProfile=createVisitorLeisureProfile(i===0&&j===0?'baseline':personality(o))"),'eligible visitor routines receive stable personality preferences while the original example keeps its baseline');
+assert.ok(moduleCode.includes('for(let [j,o] of guests.entries())if(targets.length>=1){o.routine=')&&moduleCode.includes("o.venueCapabilities=['activity.leisure'];o.activityProfile=createVisitorLeisureProfile(profile.baselineVisitor&&j===0?'baseline':personality(o))"),'eligible visitor routines receive stable personality preferences while the original example keeps its baseline');
 assert.match(moduleCode,/function netWorldSnapshot\(\)[^{]*\{[^}]*createNpcActivitySnapshot\(/,'host shared-world snapshots include NPC activities');
 assert.match(moduleCode,/activityReservations\.reserve\(/,'the selected visitor routine reserves before travel');
 assert.match(moduleCode,/activityReservations\.arrive\(/,'the selected visitor confirms arrival before starting its activity');
