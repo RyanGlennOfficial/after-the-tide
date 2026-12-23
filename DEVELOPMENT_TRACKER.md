@@ -1,3 +1,8 @@
+## Ratlaw Classic 3.16.54 · Observatory session recovery · December 23, 2026
+
+- B3/MG-142 source slice: the personal save now retains active requester IDs, three target IDs, the current step and latest response. Start/progress saves the session; completion, explicit end or panel close clears it.
+- After reload, guests are restaged when the player reopens the telescope. A requester’s active leisure reservation is released on resume, and their routine resumes after returning. This path remains unverified; co-op behavior and full acceptance are open. No tests were run.
+
 ## Ratlaw Classic 3.16.53 · Physical Observatory guest flow · December 23, 2026
 
 - B3/MG-142 source slice: three named Observatory Visitor NPCs now route to clear viewing spots by the physical telescope. Their routine tick pauses during the session, and they return to their prior area when it completes, is cancelled or the panel closes.
@@ -1729,7 +1734,7 @@ Source: `MINIGAMES_AND_DATE_NIGHTS.md`, owner-requested integrated expansion. Al
 | MG-139 | Bicycle courier | Planned — not implemented | Ride a physical delivery route through the actual park and connected districts within a delivery window. |
 | MG-140 | Ranger-led walking tour | Planned — not implemented | Lead guests between actual exhibits and answer context-sensitive questions from visible content. |
 | MG-141 | Museum conservation workshop | Planned — not implemented | Restore a fictional artifact at a physical bench and update its existing museum display. |
-| MG-142 | Observatory host shift | Partial source prototype · 3.16.53 | Named Observatory visitors walk to the physical telescope, use the existing astronomy request where available, and return to prior routes on session end. Persistence, co-op and acceptance remain open. |
+| MG-142 | Observatory host shift | Partial source prototype · 3.16.54 | Named guests walk to the physical telescope; active requester/target/progress saves locally and guests are restaged after reload. Co-op and gameplay acceptance remain open. |
 | MG-143 | Festival operations coordinator | Planned — not implemented | Arrange a physical festival site, resolve schedule conflicts and keep performers and visitors moving. |
 | MG-144 | Night ranger patrol | Planned — not implemented | Explore the actual park after dark and respond to wildlife or lost-property reports without combat. |
 | MG-145 | Hotel-room Minesweeper | Planned — not implemented | Complete classic grid rules, safe first click, flags, difficulties, win/loss, timer and saved records on the room PC. |
