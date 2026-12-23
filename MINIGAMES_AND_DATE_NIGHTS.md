@@ -1,6 +1,6 @@
 # Ratlaw — Distributed Minigames and Date-Night Expansion
 
-Owner direction: much greater minigame variety and roughly tenfold depth across all categories, spread throughout Ratlaw rather than restricted to dedicated areas. Preserve all existing experiences, including Ferris wheel, swan boats, seating, photo booths, date interactions and prior A/P/R/QX/RS concepts. These 120 minigame and 100 date-night entries are proposed catalog seeds, including retained/extended concepts; not net-new counts or implemented gameplay.
+Owner direction: much greater minigame variety and roughly tenfold depth across all categories, spread throughout Ratlaw rather than restricted to dedicated areas. Preserve all existing experiences, including Ferris wheel, swan boats, seating, photo booths, date interactions and prior A/P/R/QX/RS concepts. The original 120 minigame and 100 date-night entries are proposed seeds, including retained/extended concepts. Owner-approved additions MG-121–MG-150 bring the minigame concept catalog to 150. No entry is implemented gameplay unless separately verified.
 
 ## MG-SYS-01–05
 - A shared minigame API defines controls, state, timer, rules, objective, NPC opponent, co-op, solo assistance, accessibility, record, ownership, reward, restart and safe exit. Use specialized simulation modules only if justified. Never implement every game as one identical timing mechanic or random result. No real gambling or cash farming.
@@ -189,6 +189,49 @@ Shared mechanic family: Reusable in-game portal and action mechanics, fictional 
 - MG-118: Cloud island hops
 - MG-119: Light sculpture
 - MG-120: Dream orchestra
+
+
+## Owner-requested integrated game-within-game additions (MG-121–MG-150)
+
+Owner direction: make these feel like parts of the Ratlaw visit. MG-121–MG-144 are physical, in-world work roles or attractions with their own real location, visible equipment, NPCs, schedules or guest activity, and a complete playable loop. They are not entries in a generic arcade menu. MG-145–MG-150 are the small exception: complete, playable retro computer games on an old personal computer in a hotel room. All are optional. A job shift has a clear start, active work, outcome and bounded reward, with a safe way to pause or leave. Reuse existing world, jobs, rides, inventory, NPC, time, save, co-op and reward systems where possible. If an addition extends an existing mechanic, link it to that mechanic instead of counting a duplicate. These are planned designs; no implementation is claimed.
+
+### In-world jobs and attractions
+
+- MG-121: **Pizzeria shift** — Work an actual restaurant line: take a ticket, prepare the requested dough and toppings, manage oven timing, cut and serve the pizza, then read customer feedback. Recipes, tools and regular customers provide bounded progression; this must play as a full multi-station shift, not a one-click cafe order.
+- MG-122: **Hotel front desk shift** — Check real arriving guests into suitable available rooms, prepare keys, track reservations and answer requests while the lobby queue changes. Room availability and guest preferences come from the hotel world state.
+- MG-123: **Room-service delivery shift** — Assemble an order on a tray, follow the actual hotel hall/elevator route and deliver it while hot or cold quality changes with time. The recipient and order affect NPC reactions.
+- MG-124: **Housekeeping room turnover** — Reset a physical hotel room after checkout: identify what needs cleaning, replace supplies and linens, recover lost items, and finish before the next guest arrives.
+- MG-125: **Keeper kitchen prep shift** — Prepare and label the day’s fictional species-specific meal trays from the sanctuary’s authored care plan, then route them to the correct keeper stations before feeding rounds. Present this as game content, not real animal-care instruction.
+- MG-126: **Wildlife clinic triage** — At the in-world clinic, inspect an animal’s authored clues, select the correct fictional diagnostic station and route the case to an appropriate staff member. Use readable, non-graphic, non-instructional puzzle feedback.
+- MG-127: **Rescue response** — Receive a sanctuary call, use environmental clues to locate an animal, clear a safe route, coordinate with a keeper and return it to the correct habitat. Reward observation and coordination rather than chasing or rough handling.
+- MG-128: **Conservatory grower** — Tend a real greenhouse plot through planting, watering, light placement, pollination and harvest timing. Plant growth responds to the park clock and weather, and the harvest appears in the world.
+- MG-129: **Flower shop florist shift** — Fill walk-in and NPC orders by matching flower, color, season and arrangement requests, then wrap and hand over the bouquet. Completed bouquets can be bought, gifted and displayed.
+- MG-130: **Park tram driver** — Drive the actual passenger tram through its existing route, stop at platforms, board guests and manage speed and track switches. NPC passengers and service status update as a result; connect this to, rather than duplicate, the tram timetable game.
+- MG-131: **Swan-boat dock steward** — Operate the physical rental dock: prepare boats, help guests board, issue time-limited rentals, monitor returning boats and guide them back to berths. Preserve the existing rideable boats and their normal guest access.
+- MG-132: **Carnival ride operator** — Run an existing physical ride by managing its queue, checking seats, starting and ending a cycle, and helping the next group board. Ride availability, guest lines and event schedules respond to the shift.
+- MG-133: **Ride maintenance technician** — Diagnose a visible equipment fault in the maintenance workshop, select and use the correct fictional tools, repair the ride through a spatial/mechanical puzzle and return it to service after a staff check.
+- MG-134: **Gift shop clerk and stocker** — Help guests at the actual register, wrap purchases, restock shelves from the storeroom and match items to visitor requests. Merchandise inventory and NPC purchases stay consistent with the existing shop.
+- MG-135: **Photo lab technician** — Receive photo orders, match images to their print requests, run the in-world print workflow and deliver or display finished photos. Connect outputs to the player’s real gallery and photo systems.
+- MG-136: **Retro Row radio DJ** — Host a shift in a physical radio booth: select original or authorized tracks for the time and mood, cue them cleanly, respond to fictional listener requests and make short broadcast choices that NPCs can hear around the district.
+- MG-137: **Lantern Stage technician** — Prepare the actual stage, place equipment and run lighting/sound cues in time with a scheduled performance. Use original or authorized music, preserve the existing musicians and event scheduler, and make technical mistakes recoverable.
+- MG-138: **Post-office sorting and delivery** — Sort letters and parcels by their actual district and recipient, load a satchel and walk a route through the built world. Deliveries can reveal authored notes, update NPC memories or complete existing quests.
+- MG-139: **Bicycle courier** — Accept a physical parcel or food order, choose a safe route through the real park and connected districts, and deliver it within an arrival window. Riding, shortcuts and destination state are part of the play, distinct from a menu-based delivery prompt.
+- MG-140: **Ranger-led walking tour** — Gather a small group at a real exhibit, lead them between nearby locations and answer context-sensitive questions using the visible animals and displays. Guests can join or leave naturally, and the tour can be completed solo or with a partner.
+- MG-141: **Museum conservation workshop** — Restore a fictional artifact at an actual workbench using a sequence of observation, careful cleaning, fitting and label correction. The completed object or interpretation is added to its existing museum display.
+- MG-142: **Observatory host shift** — Help visitors use the actual observatory and telescope: orient the instrument toward an available sky target, align the view and give a short in-world explanation. Preserve the existing telescope and genuine-feed behavior; do not replace it with a disconnected screen puzzle.
+- MG-143: **Festival operations coordinator** — At a physical festival site, place signs and equipment, resolve performer and stage-time conflicts, open guest routes and keep the live schedule moving. NPC performers and guests use the resulting arrangement.
+- MG-144: **Night ranger patrol** — Walk the park after dark, follow reports of unusual animal activity or lost property, inspect actual landmarks and choose when to call the appropriate staff member. Build atmosphere and discovery without combat or forced objectives.
+
+### Hotel-room retro computer games
+
+- MG-145: **Minesweeper** — A complete classic grid-based logic game with first-click safety, numbered clues, flagging, board sizes and difficulties, win/loss state, timer, restart and saved best times. It lives on the old computer in a hotel room.
+- MG-146: **Snake** — A complete grid game with directional controls, food, growing body, wall/self collision, speed settings, restart and saved high scores on the same computer.
+- MG-147: **Solitaire** — A complete Klondike implementation with draw-one and draw-three options, legal moves, undo, optional hints, win detection and save/resume.
+- MG-148: **Sudoku** — A complete number-grid puzzle with validated boards, several difficulties, pencil marks, undo, optional mistake highlighting and puzzle completion records.
+- MG-149: **Nonogram** — A complete picture-logic puzzle with row and column clues, mark/cross controls, several board sizes, undo and a revealed pixel-art image on completion.
+- MG-150: **Retro text adventure** — A branching, saveable Ratlaw-themed computer adventure with room descriptions, object inspection, command-based interactions, fair clues and multiple authored outcomes.
+
+For MG-121–MG-144, the player should encounter the activity through its actual building, equipment, staff or guest flow, then be able to start it in place. Avoid teleporting the player into an abstract minigame when ordinary in-world movement and interaction can support it. Integrate accessible controls, NPC participation, partner play or an equally complete solo path, persistent completion, bounded rewards and clear recovery from interruption. For MG-145–MG-150, keep the old PC physically discoverable and operable from the hotel room; do not turn these six into a requirement to build a large generic arcade district.
 
 ## Date-night catalog (100)
 ### Scenic
