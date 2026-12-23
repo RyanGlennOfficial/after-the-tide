@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.49 · Contextual NPC conversations · December 23, 2026
+
+B3/R135 now routes existing NPC-to-NPC conversation lines through the shared contextual framing layer. Each line keeps its authored content and adds framing based on the speaking NPC’s stable personality, park daypart, current public setting and shared conversation topic. Gift offers and public-place knowledge exchanges retain their existing wording and outcomes.
+
+No tests or browser acceptance were run for this source slice. Verify ordinary conversation start, turn progression, save behavior and co-op before treating the channel as accepted. Continue B3 dialogue coverage and preserve Classic geography and the Stage C gate.
+
 ## Ratlaw Classic 3.16.48 · Contextual call captions · December 22, 2026
 
 B3 dialogue coverage now passes the contact's current public setting and park daypart into the authored call captions alongside relationship and activity state. The resolver uses a safe general setting when live context is unavailable and only names graph-resolved non-secret settings.
