@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.46 · Captioned NPC calls · December 22, 2026
+
+B3/UX-02 now has the first bounded fictional phone call for an existing opt-in contact. The player starts it from Contacts. Availability checks use the current NPC activity and registered hard schedule commitments; the current relationship shapes the authored captioned exchange. Blocking, mute, quiet hours, busy activities, absence and a per-contact cooldown prevent a call from starting. The call remains personal to the save and uses no external service; removing the contact clears its call history.
+
+The source integration was added without changing park geography, arrival, controls or the co-op message boundary. Repository smoke tests and browser gameplay were not run for this slice, so save recovery and in-game acceptance remain open. Next, review call presentation and lifecycle in a browser, then continue B3 dialogue/channel coverage and the separate-device public-network check. Stage C remains behind the A/B minimum gates.
+
 ## Ratlaw Classic 3.16.45 · Shared garden breaks · December 20, 2026
 
 B3/UX-02 now supports a host-managed garden visit for two players and one NPC. Either player can propose through a visitor contact’s thread. Each player reviews the host’s time and venue and must accept independently before the host reserves three places. The plan is specific to the room connection. Each save retains its own contacts, conversation history and relationship credit. Solo invitations keep their own save and recovery rules.
