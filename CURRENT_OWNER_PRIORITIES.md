@@ -1,4 +1,15 @@
-2
+## Ratlaw Classic 3.16.52 · Observatory quest connection · December 23, 2026
+
+Continue B3/MG-142 in Classic. Host requests now use named Observatory visitors and connect an active astronomy request to its real NPC and target, so the existing quest can be turned in after the observation. Guests keep their regular routes; next add visible telescope-side guest flow and session lifecycle handling while preserving the telescope and feed behavior. Acceptance remains open.
+
+## Ratlaw Classic 3.16.51 · Named Observatory visitors · December 23, 2026
+
+Continue B3/MG-142 in Classic. Host sessions at the existing telescope now use three available Visitor NPCs already in the Observatory district, identify the current requester and credit them by name after a successful introduction. Guests keep their regular routes; panel requests are not yet a staged telescope-side queue. Next add visible guest flow and session lifecycle handling while preserving telescope controls, feeds and Classic geography. Co-op and acceptance remain open.
+
+## Ratlaw Classic 3.16.50 · Observatory host-session prototype · December 23, 2026
+
+Continue B3 with MG-142 at the existing telescope: three optional, skill-based visitor requests use the real telescope controls and simulated training sky; successful centered observations are added to the astronomy journal, and completed totals save per player. This is an unverified partial source prototype. Visible guests, schedule/arrival, save/recovery, multiplayer and the telescope/feed boundary remain open. Preserve the observatory and current streams; do not promote this to complete MG-142 or start a geography rebuild.
+
 ## Ratlaw Classic 3.16.49 · Contextual NPC conversations · December 23, 2026
 
 Continue B3/R135 in Classic. Existing NPC-to-NPC conversations now use the shared framing layer for personality, daypart, public setting and topic while retaining their authored lines and preserving gift/place-knowledge outcomes. Tests and browser acceptance remain open; verify timing, saves, visuals and co-op before counting this channel complete. Keep Classic geography and arrival intact; Stage C remains gated.
