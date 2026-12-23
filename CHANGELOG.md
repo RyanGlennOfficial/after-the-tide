@@ -1,3 +1,9 @@
+## Ratlaw Classic 3.16.48 · Contextual call captions · December 22, 2026
+
+Captioned call dialogue now reflects the contact’s current public setting and park daypart, as well as the relationship. If the context is incomplete, the call uses a safe general setting. The source change adds context to the existing call service without exposing secret regions or changing park geography.
+
+Browser gameplay and dialogue acceptance remain unverified; no tests were run for this slice.
+
 ## Ratlaw Classic 3.16.47 · Private call history · December 22, 2026
 
 Added a **Calls** app to the personal phone. It lists completed captioned calls by contact and park time, opens a contact, and lets the player call again. The record contains no transcript preview and remains in that player’s save; removing a contact clears their record.
