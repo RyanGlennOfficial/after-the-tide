@@ -1,3 +1,7 @@
+## Ratlaw Classic 3.16.47 · Private call history · December 22, 2026
+
+Continue B3 in Classic. The new personal Calls app lists completed captioned calls without exposing transcript content, opens the relevant contact, and allows another call. Contact removal clears the record. Both the call flow and history remain untested in browser and save/reload; verify those before widening the phone channel. Preserve Classic map, controls, arrival and saves; Stage C stays gated, and the separate-device network check stays open.
+
 ## Ratlaw Classic 3.16.46 · Captioned NPC calls · December 22, 2026
 
 Continue B3 in Classic. A first short fictional call is wired into Contacts with captions, current activity and relationship context, quiet-hours and block/mute handling, hard schedule checks and personal-save ownership. The code has not had smoke or browser acceptance yet; verify call start/end, closing the panel, saves and co-op privacy before broadening phone dialogue. Keep the separate-device network check open. Preserve Classic geography, controls, arrival and existing saves; Stage C remains later.
