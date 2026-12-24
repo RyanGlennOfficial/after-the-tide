@@ -49,3 +49,10 @@ export function miniatureChairRoute(from){
  const p=miniatureRoute(from,MINI_WILLOW_CHAIR.lotId);if(!p)return null;
  return [...p,MINI_WILLOW_CHAIR.approach];
 }
+
+// The home's wash basin is reached along the open center of Willow Cottage.
+export const MINI_WILLOW_SINK=Object.freeze({id:'dollhouse.lot.home.wash-basin',lotId:'dollhouse.lot.home',approach:Object.freeze({x:-6,z:-5.66}),use:Object.freeze({x:-6,y:.12,z:-5.85}),washSeconds:3});
+export function miniatureSinkRoute(from){
+ const p=miniatureRoute(from,MINI_WILLOW_SINK.lotId);if(!p)return null;
+ return [...p,MINI_WILLOW_SINK.approach];
+}

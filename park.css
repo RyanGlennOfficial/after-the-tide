@@ -106,3 +106,25 @@
 #panel.mapMode.mapExpanded .mapSidebar .mapResults{max-height:220px}
 #panel.mapMode .mapSidebar label[hidden]{display:none!important}
 @media(max-width:720px){#hud #panel.mapMode.mapExpanded{width:min(96vw,455px);top:48px;padding:12px}#panel.mapMode.mapExpanded .mapWorkspace{grid-template-columns:1fr;gap:8px}#panel.mapMode.mapExpanded .mapViewport{max-height:42vh}}
+
+/* Narrow map controls keep 44px touch targets and bring route tools above the map.
+   The outer panel owns result/program scroll; only the map itself scrolls internally. */
+@media(max-width:720px){
+ #hud #panel.mapMode :is(button,select,input){min-height:44px;box-sizing:border-box}
+ #hud #panel.mapMode summary{min-height:44px;box-sizing:border-box;padding:11px 4px;overflow-wrap:anywhere}
+ #hud #panel.mapMode .mapActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #hud #panel.mapMode .mapActions button{white-space:normal;margin:0;font-size:12px;line-height:1.2}
+ #hud #panel.mapMode.mapExpanded .mapSidebar{display:contents}
+ #hud #panel.mapMode.mapExpanded .mapWorkspace{gap:7px;min-width:0}
+ #hud #panel.mapMode.mapExpanded #mapDestination{order:-4;margin:0;font-size:13px;overflow-wrap:anywhere}
+ #hud #panel.mapMode.mapExpanded .mapActions{order:-3}
+ #hud #panel.mapMode.mapExpanded .mapSelectors{order:-2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #hud #panel.mapMode.mapExpanded .mapSelectors label{min-width:0;margin:0;font-size:12px}
+ #hud #panel.mapMode.mapExpanded .mapSelectors select{min-width:0;max-width:100%;font-size:12px;margin-top:2px;padding:4px}
+ #hud #panel.mapMode.mapExpanded .mapSearch{order:-1;min-width:0;font-size:14px}
+ #hud #panel.mapMode.mapExpanded .mapViewport{order:0;max-height:38vh;min-width:0;touch-action:pan-y}
+ #hud #panel.mapMode.mapExpanded .mapResults{order:1;max-height:none;overflow:visible;min-width:0}
+ #hud #panel.mapMode.mapExpanded .mapResults button{font-size:14px;white-space:normal;overflow-wrap:anywhere}
+ #hud #panel.mapMode.mapExpanded .mapDownload{order:2;margin:0}
+ #hud #panel.mapMode.mapExpanded .mapSidebar details{order:3;min-width:0}
+}

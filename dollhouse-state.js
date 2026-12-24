@@ -1,7 +1,7 @@
 /** Personal miniature simulation boundary; no main-park wallet, NPC or reward mutations. */
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=9;
+export const DOLLHOUSE_VERSION=10;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -49,8 +49,9 @@ const PANTRY_CAP=9,GROCERY_PORTIONS=3,GROCERY_COST=4,MEAL_DURATION=30;
 export const DOLLHOUSE_GROCERIES=Object.freeze({capacity:PANTRY_CAP,portions:GROCERY_PORTIONS,cost:GROCERY_COST});
 const pantryId=lotId=>lotId+'.pantry';
 const defaultPantries=()=>DOLLHOUSE_LOTS.map(v=>({id:pantryId(v.id),lotId:v.id,portions:0,meals:0,lastServedMinute:null,task:null}));
-const NEEDS=['energy','hunger','social','fun'];
-const ACTIONS=new Set(['rest','eat','visit','work','socialize']);
+const LEGACY_NEEDS=['energy','hunger','social','fun'];
+const NEEDS=[...LEGACY_NEEDS,'hygiene'];
+const ACTIONS=new Set(['rest','eat','visit','work','socialize','wash']);
 const bounded=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 const short=v=>typeof v==='string'&&v.trim().length>0&&v.length<=80;
 function ownerRef(id){return createOwnershipRef(id,'personal')}
@@ -60,14 +61,14 @@ export function createDollhouse(ownerId){
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,2,3,4,5,6,7,8,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ if(!src||![1,2,3,4,5,6,7,8,9,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
  const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4,legacySchedule=src.version<5;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
  const ids=new Set(),residents=[];
  for(const r of src.residents){
-  if(!r||typeof r.id!=='string'||!/^dollhouse\.resident\.[1-9][0-9]*$/.test(r.id)||Number(r.id.split('.').at(-1))>=src.nextId||ids.has(r.id)||![r.name,r.appearance,r.outfit,r.stage,r.goal].every(short)||!Array.isArray(r.traits)||r.traits.length>3||!r.traits.every(short)||typeof r.autonomy!=='boolean'||(!legacySocial&&typeof r.socialOpen!=='boolean')||(!lotIds.has(r.location)&&r.location!==DOLLHOUSE_IDS.park)||(!legacy&&!lotIds.has(r.homeId))||!NEEDS.every(n=>bounded(r.needs?.[n],0,100)))return null;
-  ids.add(r.id);residents.push({id:r.id,name:r.name,appearance:r.appearance,outfit:r.outfit,stage:r.stage,goal:r.goal,traits:[...r.traits],autonomy:r.autonomy,socialOpen:legacySocial?true:r.socialOpen,homeId:legacy?DOLLHOUSE_IDS.lot:r.homeId,location:r.location,needs:Object.fromEntries(NEEDS.map(n=>[n,r.needs[n]]))});
+  if(!r||typeof r.id!=='string'||!/^dollhouse\.resident\.[1-9][0-9]*$/.test(r.id)||Number(r.id.split('.').at(-1))>=src.nextId||ids.has(r.id)||![r.name,r.appearance,r.outfit,r.stage,r.goal].every(short)||!Array.isArray(r.traits)||r.traits.length>3||!r.traits.every(short)||typeof r.autonomy!=='boolean'||(!legacySocial&&typeof r.socialOpen!=='boolean')||(!lotIds.has(r.location)&&r.location!==DOLLHOUSE_IDS.park)||(!legacy&&!lotIds.has(r.homeId))||!(src.version<10?LEGACY_NEEDS:NEEDS).every(n=>bounded(r.needs?.[n],0,100)))return null;
+  ids.add(r.id);residents.push({id:r.id,name:r.name,appearance:r.appearance,outfit:r.outfit,stage:r.stage,goal:r.goal,traits:[...r.traits],autonomy:r.autonomy,socialOpen:legacySocial?true:r.socialOpen,homeId:legacy?DOLLHOUSE_IDS.lot:r.homeId,location:r.location,needs:Object.fromEntries(NEEDS.map(n=>[n,n==='hygiene'&&src.version<10?80:r.needs[n]]))});
  }
  // Every current relationship belongs to exactly two extant miniature residents.
  const relationships=[],pairIds=new Set(),savedRelations=legacySocial?[]:src.relationships;
@@ -162,7 +163,7 @@ function assertState(state){const valid=readDollhouse(state,state?.owner?.id);if
 export function createResident(state,profile){
  const s=assertState(state);
  if(s.residents.length>=MAX_RESIDENTS||s.nextId>=1000000)return null;
- const r={id:'dollhouse.resident.'+s.nextId++,name:profile?.name,appearance:profile?.appearance,outfit:profile?.outfit,stage:profile?.stage,goal:profile?.goal,traits:profile?.traits||[],autonomy:true,socialOpen:true,homeId:DOLLHOUSE_IDS.lot,location:DOLLHOUSE_IDS.lot,needs:{energy:80,hunger:80,social:80,fun:80}};
+ const r={id:'dollhouse.resident.'+s.nextId++,name:profile?.name,appearance:profile?.appearance,outfit:profile?.outfit,stage:profile?.stage,goal:profile?.goal,traits:profile?.traits||[],autonomy:true,socialOpen:true,homeId:DOLLHOUSE_IDS.lot,location:DOLLHOUSE_IDS.lot,needs:{energy:80,hunger:80,social:80,fun:80,hygiene:80}};
  s.residents.push(r);return readDollhouse(s,s.owner.id);
 }
 export function moveResident(state,id,lotId){
@@ -359,6 +360,7 @@ function action(s,r,kind,automatic=false){
  if(kind!=='socialize'){interruptPottery(s,r.id);interruptFlowerCare(s,r.id);interruptCareer(s,r.id);interruptMeal(s,r.id)}
  if(kind==='rest'){r.location=r.homeId;updateNeeds(r,{energy:25})}
  else if(kind==='eat'){r.location=r.homeId;updateNeeds(r,{hunger:25})}
+ else if(kind==='wash'){r.location=r.homeId;updateNeeds(r,{hygiene:35})}
  else if(kind==='visit'){r.location=DOLLHOUSE_IDS.park;updateNeeds(r,{fun:20,energy:-5})}
  else if(kind==='work'){if(s.careers.some(v=>v.residentId===r.id))return false;r.location=DOLLHOUSE_IDS.park;updateNeeds(r,{energy:-10,hunger:-5});s.credits=Math.min(1000000,s.credits+5)}
  else if(kind==='socialize'){
@@ -391,6 +393,13 @@ export function readAtDollhouseChair(state,residentId,expectedFrom){
  if(!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.fun>=100||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
  r.location=r.homeId;updateNeeds(r,{fun:18,energy:5});return s;
 }
+/** Actual Willow basin completion, guarded by private household ownership,
+ * current source and task reservations. Hygiene is restorative, never a penalty. */
+export function washAtDollhouseSink(state,residentId,expectedFrom){
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
+ if(!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.hygiene>=100||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
+ return directResident(s,residentId,'wash');
+}
 export function directResident(state,id,kind){const s=assertState(state),r=s.residents.find(r=>r.id===id);if(!r||!ACTIONS.has(kind)||!action(s,r,kind))return null;return s}
 /** No offscreen catch-up: caller must explicitly request bounded clock steps. */
 export function stepDollhouse(state,{minutes=60,source='player',open=false}={}){
@@ -402,7 +411,7 @@ export function stepDollhouse(state,{minutes=60,source='player',open=false}={}){
   s.minute+=15;
   for(const v of s.invitations)if(openInvitation(v)&&s.minute>v.expiresMinute){v.status='expired';v.updatedMinute=s.minute}
   for(const r of s.residents){
-   updateNeeds(r,{energy:-2,hunger:-2,social:-1,fun:-1});
+   updateNeeds(r,{energy:-2,hunger:-2,social:-1,fun:-1,hygiene:-1});
    const craft=s.pottery.find(i=>i.residentId===r.id&&i.status==='making');
    if(craft){
     if(r.needs.energy<30||r.needs.hunger<30){interruptPottery(s,r.id);}

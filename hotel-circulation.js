@@ -2,9 +2,9 @@
 // movement bounds and stable anchors share this definition; no public map changes.
 export const HOTEL_CIRCULATION=Object.freeze({
   id:'interior.lantern-inn.circulation',groundLevel:'level.lantern-inn.foyer',upperLevel:'level.lantern-inn.landing',
-  entranceId:'anchor.lantern-inn.foyer-exit',upperDoorId:'anchor.lantern-inn.upper-room-door',upperReturnId:'anchor.lantern-inn.upper-return',
+  entranceId:'anchor.lantern-inn.foyer-exit',upperDoorId:'anchor.lantern-inn.upper-room-door',upperReturnId:'anchor.lantern-inn.upper-return',gardenDoorId:'anchor.lantern-inn.garden-door',gardenReturnId:'anchor.lantern-inn.garden-return',
   halfWidth:4.5,halfDepth:4,walkHalfWidth:4.08,walkHalfDepth:3.6,stairHalfWidth:1.25,stairWalkHalfWidth:1.02,stairStart:1,stairEnd:-2.05,rise:2.35,steps:11,
-  entrance:Object.freeze([0,3.15]),upperDoor:Object.freeze([0,-3.48]),upperReturn:Object.freeze([0,-2.8])
+  entrance:Object.freeze([0,3.15]),upperDoor:Object.freeze([0,-3.48]),upperReturn:Object.freeze([0,-2.8]),gardenDoor:Object.freeze([2.65,-3.48]),gardenReturn:Object.freeze([2.65,-2.8])
 });
 export function hotelCirculationPoint(x,z){
   const c=HOTEL_CIRCULATION;if(!Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x)>=c.walkHalfWidth||Math.abs(z)>=c.walkHalfDepth)return null;
@@ -13,3 +13,6 @@ export function hotelCirculationPoint(x,z){
   if(Math.abs(x)>=c.stairWalkHalfWidth)return null;
   return {level:null,height:c.rise*(c.stairStart-z)/(c.stairStart-c.stairEnd),kind:'stair'};
 }
+
+export const HOTEL_GARDEN_ROOM=Object.freeze({id:'interior.lantern-inn.garden-showroom',exitId:'anchor.lantern-inn.garden-showroom-exit',exit:Object.freeze([0,2.75]),halfWidth:4.5,halfDepth:4,walkHalfWidth:4.08,walkHalfDepth:3.6,obstacles:Object.freeze([Object.freeze({x:-2.5,z:-2,hx:1.25,hz:1.5}),Object.freeze({x:2.8,z:-1.8,hx:.88,hz:1.4})])});
+export function hotelGardenRoomWalkable(x,z){const r=HOTEL_GARDEN_ROOM;return Number.isFinite(x)&&Number.isFinite(z)&&Math.abs(x)<r.walkHalfWidth&&Math.abs(z)<r.walkHalfDepth&&!r.obstacles.some(o=>Math.abs(x-o.x)<o.hx&&Math.abs(z-o.z)<o.hz);}

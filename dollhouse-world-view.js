@@ -1,14 +1,14 @@
 /** Independent real 3D miniature scene, rendered using the existing renderer.
  * Canonical household state is supplied by the caller; this view never writes
  * the save itself and only commits a logical destination after route arrival. */
-import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute,MINI_WILLOW_BED,miniatureBedRoute,MINI_WILLOW_CHAIR,miniatureChairRoute} from './dollhouse-world-layout.js?v=3.16.54-mini-world4';
+import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute,MINI_WILLOW_BED,miniatureBedRoute,MINI_WILLOW_CHAIR,miniatureChairRoute,MINI_WILLOW_SINK,miniatureSinkRoute} from './dollhouse-world-layout.js?v=3.16.54-mini-world5';
 import {createDollhouseActionQueue} from './dollhouse-action-queue.js?v=3.16.54-mini-queue1';
-export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,canRead,onRead,onQueue}){
+export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,canRead,onRead,canWash,onWash,onQueue}){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xacc5b2);
  const camera=new THREE.OrthographicCamera(-12,12,9,-9,.1,100);
  const target=new THREE.Vector3(0,0,0);let zoom=1,selected=null,travel=null,activity=null;
  const actors=new Map(),pickables=[],geometry=[],materials=[],textures=[];
- const queue=createDollhouseActionQueue({validResident:id=>actors.has(id),validAction:(kind,target)=>kind==='walk'&&!!miniatureDestination(target)||kind==='rest'&&target===MINI_WILLOW_BED.id||kind==='read'&&target===MINI_WILLOW_CHAIR.id});
+ const queue=createDollhouseActionQueue({validResident:id=>actors.has(id),validAction:(kind,target)=>kind==='walk'&&!!miniatureDestination(target)||kind==='rest'&&target===MINI_WILLOW_BED.id||kind==='read'&&target===MINI_WILLOW_CHAIR.id||kind==='wash'&&target===MINI_WILLOW_SINK.id});
  function queueChanged(){onQueue?.({...queue.snapshot(),selected,residents:[...actors].map(([id,a])=>({id,name:a.name}))})}
  function finishAction(id){queue.finish(id);queueChanged()}
  const mat=color=>{const m=new THREE.MeshStandardMaterial({color,roughness:.84});materials.push(m);return m};
@@ -45,6 +45,14 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  for(const x of [-4.53,-4.07])for(const z of [-4.93,-4.47])chairMeshes.push(box(scene,wood,x,.20,z,.10,.40,.10));
  const chairLabel=label(scene,'Chair · Read',-4.3,1.22,-4.98);chairLabel.scale.set(.53,.53,.53);chairMeshes.push(chairLabel);
  for(const mesh of chairMeshes){mesh.userData.chair=MINI_WILLOW_CHAIR.id;pickables.push(mesh);}
+ // Real basin, faucet and transient water stream against the cottage back wall.
+ const sinkMeshes=[box(scene,wood,-6,.38,-6.43,1.05,.72,.68),box(scene,cream,-6,.78,-6.43,1.13,.14,.76),cylinder(scene,water,-6,.86,-6.43,.29,.035),cylinder(scene,mat(0xb8c8cc),-6,1.0,-6.66,.045,.32),box(scene,mat(0xb8c8cc),-6,1.14,-6.53,.09,.08,.29)];
+ const sinkLabel=label(scene,'Basin · Wash',-6,1.5,-6.68);sinkLabel.scale.set(.53,.53,.53);sinkMeshes.push(sinkLabel);
+ for(const mesh of sinkMeshes){mesh.userData.sink=MINI_WILLOW_SINK.id;pickables.push(mesh)}
+ const washStream=cylinder(scene,mat(0x8cd4e8),-6,1.01,-6.40,.025,.23);washStream.visible=false;
+ const droplets=[-.07,0,.07].map((x,i)=>{const d=sphere(scene,mat(0xb8eaf2),-6+x,.94,-6.34,.028);d.visible=false;return d});
+ function stopWater(){washStream.visible=false;for(const d of droplets)d.visible=false}
+
 
  // Other existing residences have exterior landing/doorway anchors only in B1.
  for(const x of [0,6]){box(scene,cream,x,.7,-7,3.5,1.4,2.7);box(scene,roof,x,1.6,-7,3.9,.35,3.1);box(scene,wood,x,.55,-5.59,.75,1.1,.12)}
@@ -64,7 +72,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function orient(){camera.position.set(target.x,16,target.z+16);camera.lookAt(target);camera.updateMatrixWorld()}
  function status(text){onStatus?.(text)}
  function sync(state){
-  travel=null;activity=null;queue.clear();sleepGlow.visible=false;for(const [id,a] of actors)if(!state.residents.some(r=>r.id===id)){scene.remove(a.g);actors.delete(id)}
+  travel=null;activity=null;queue.clear();sleepGlow.visible=false;stopWater();for(const [id,a] of actors)if(!state.residents.some(r=>r.id===id)){scene.remove(a.g);actors.delete(id)}
   const counts=new Map();
   for(const r of state.residents){let a=actors.get(r.id);if(!a){
    const g=group(scene,0,0,0),shirt=mat(0x456d98),hair=mat(0x573927);
@@ -82,8 +90,13 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
   if(!actors.has(selected))selected=null;highlight();queueChanged();if(!selected&&actors.size)status('Select a resident, then a numbered location to walk there.');
  }
  function highlight(){const a=actors.get(selected);selection.visible=!!a;if(a)selection.position.set(a.g.position.x,.16,a.g.position.z)}
- function select(id){if(!actors.has(id))return false;selected=id;highlight();queueChanged();status(actors.get(id).name+' selected. Choose a destination, the Willow Cottage bed or reading chair.');return true}
+ function select(id){if(!actors.has(id))return false;selected=id;highlight();queueChanged();status(actors.get(id).name+' selected. Choose a destination or a visible Willow Cottage object.');return true}
  function cycle(){const ids=[...actors.keys()];if(ids.length)select(ids[(ids.indexOf(selected)+1)%ids.length]);else status('Create a resident with Household controls first.')}
+ function objectFor(kind){return kind==='read'?MINI_WILLOW_CHAIR:kind==='wash'?MINI_WILLOW_SINK:MINI_WILLOW_BED}
+ function objectName(kind){return kind==='read'?'reading chair':kind==='wash'?'wash basin':'bed'}
+ function canUse(kind,id,from){return kind==='read'?canRead?.(id,from):kind==='wash'?canWash?.(id,from):canRest?.(id,from)}
+ function useRoute(kind,from){return kind==='read'?miniatureChairRoute(from):kind==='wash'?miniatureSinkRoute(from):miniatureBedRoute(from)}
+ function completeUse(kind,id,from){return kind==='read'?onRead?.(id,from):kind==='wash'?onWash?.(id,from):onRest?.(id,from)}
  function dispatchNext(){
   if(travel||activity)return;
   const item=queue.claim();if(!item)return;
@@ -96,11 +109,11 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
    const route=miniatureRoute(a.location,item.target);if(!route){finishAction(item.id);return}
    travel={id:item.id,resident:item.residentId,from:a.location,to:item.target,waypoints:route.map(v=>({x:v.x,z:v.z})),index:0};status(a.name+' is walking to '+miniatureDestination(item.target).label+'.');return;
   }
-  const reading=item.kind==='read',object=reading?MINI_WILLOW_CHAIR:MINI_WILLOW_BED;
-  if(!(reading?canRead?.(item.residentId,a.location):canRest?.(item.residentId,a.location))){status(a.name+' cannot use this '+(reading?'chair':'bed')+' right now.');finishAction(item.id);return}
-  const route=reading?miniatureChairRoute(a.location):miniatureBedRoute(a.location);if(!route){finishAction(item.id);return}
+  const object=objectFor(item.kind);
+  if(!canUse(item.kind,item.residentId,a.location)){status(a.name+' cannot use this '+objectName(item.kind)+' right now.');finishAction(item.id);return}
+  const route=useRoute(item.kind,a.location);if(!route){finishAction(item.id);return}
   travel={id:item.id,resident:item.residentId,from:a.location,to:object.lotId,action:item.kind,waypoints:route.map(v=>({x:v.x,z:v.z})),index:0};
-  status(a.name+' is walking to their '+(reading?'reading chair':'bed')+'. Tap it again to cancel.');
+  status(a.name+' is walking to their '+objectName(item.kind)+'. Tap it again to cancel.');
  }
  function enqueue(kind,target){
   if(!actors.has(selected)){status('Select a resident first.');return false}
@@ -113,7 +126,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function cancelAction(id,residentId){
   const q=activity||travel;
   if(q?.id===id&&q.resident===residentId){
-   const a=actors.get(q.resident);travel=null;activity=null;sleepGlow.visible=false;restoreActor(a,q.from);finishAction(id);status('Action cancelled. No unfinished effects were saved.');return true;
+   const a=actors.get(q.resident);travel=null;activity=null;sleepGlow.visible=false;stopWater();restoreActor(a,q.from);finishAction(id);status('Action cancelled. No unfinished effects were saved.');return true;
   }
   const removed=queue.cancel(id,residentId);if(!removed)return false;queueChanged();status('Queued action removed.');return true;
  }
@@ -133,27 +146,33 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  }
  function bed(){return objectAction('rest',MINI_WILLOW_BED.id)}
  function chair(){return objectAction('read',MINI_WILLOW_CHAIR.id)}
+ function sink(){return objectAction('wash',MINI_WILLOW_SINK.id)}
  function beginActivity(q,a){
-  const reading=q.action==='read',object=reading?MINI_WILLOW_CHAIR:MINI_WILLOW_BED;
-  if(!(reading?canRead?.(q.resident,q.from):canRest?.(q.resident,q.from))){restoreActor(a,q.from);finishAction(q.id);status('The resident is no longer available for this action.');return}
-  activity={id:q.id,kind:q.action,resident:q.resident,from:q.from,elapsed:0,duration:reading?object.readSeconds:object.restSeconds};
+  const reading=q.action==='read',washing=q.action==='wash',object=objectFor(q.action);
+  if(!canUse(q.action,q.resident,q.from)){restoreActor(a,q.from);finishAction(q.id);status('The resident is no longer available for this action.');return}
+  activity={id:q.id,kind:q.action,resident:q.resident,from:q.from,elapsed:0,duration:reading?object.readSeconds:washing?object.washSeconds:object.restSeconds};
   if(reading){
    const pose=object.seat;a.g.position.set(pose.x,pose.y,pose.z);a.g.rotation.set(0,0,0);a.nameMesh.visible=false;
    for(const [i,leg] of a.legs.entries()){leg.position.set(i?.13:-.13,.06,.18);leg.rotation.x=Math.PI/2}
    for(const [i,arm] of a.arms.entries()){arm.position.set(i?.25:-.25,.57,.16);arm.rotation.x=-.85}
    a.book.visible=true;
+  }else if(washing){
+   const pose=object.use;a.g.position.set(pose.x,pose.y,pose.z);a.g.rotation.set(0,Math.PI,0);a.nameMesh.visible=false;
+   for(const [i,arm] of a.arms.entries()){arm.position.set(i?.21:-.21,.77,.18);arm.rotation.x=-1.2}
+   washStream.visible=true;for(const d of droplets)d.visible=true;
   }else{const pose=object.sleep;a.g.position.set(pose.x,pose.y,pose.z);a.g.rotation.set(-Math.PI/2,0,0);a.nameMesh.visible=false;sleepGlow.visible=true;}
-  status(a.name+(reading?' is seated and reading. Tap the chair again to cancel.':' is resting. Tap the bed again to cancel.'));highlight();
+  status(a.name+(reading?' is seated and reading. Tap the chair again to cancel.':washing?' is washing at the basin. Tap it again to cancel.':' is resting. Tap the bed again to cancel.'));highlight();
  }
  function tick(dt){
   const elapsed=Math.max(0,Math.min(.1,dt));
   if(activity){
-   const q=activity,a=actors.get(q.resident),reading=q.kind==='read',object=reading?MINI_WILLOW_CHAIR:MINI_WILLOW_BED;q.elapsed+=elapsed;
+   const q=activity,a=actors.get(q.resident),reading=q.kind==='read',washing=q.kind==='wash',object=objectFor(q.kind);q.elapsed+=elapsed;
    if(reading){a.book.rotation.z=Math.sin(q.elapsed*2.5)*.035;a.book.rotation.x=-.25+Math.sin(q.elapsed*3)*.04;}
+   else if(washing){for(const [i,d] of droplets.entries())d.position.y=1.04-((q.elapsed*2+i*.27)%1)*.20;for(const [i,arm] of a.arms.entries())arm.rotation.x=-1.15+Math.sin(q.elapsed*9+i*Math.PI)*.20;}
    else{sleepGlow.position.y=1.35+Math.sin(q.elapsed*3)*.1;sleepGlow.scale.setScalar(.7+.25*Math.sin(q.elapsed*4));}
    if(q.elapsed>=q.duration){
-    activity=null;sleepGlow.visible=false;
-    if(reading?onRead?.(q.resident,q.from):onRest?.(q.resident,q.from)){a.location=object.lotId;a.g.position.set(object.approach.x,.12,object.approach.z);resetPose(a);status(a.name+(reading?' finished reading.':' woke up refreshed.'));}
+    activity=null;sleepGlow.visible=false;stopWater();
+    if(completeUse(q.kind,q.resident,q.from)){a.location=object.lotId;a.g.position.set(object.approach.x,.12,object.approach.z);resetPose(a);status(a.name+(reading?' finished reading.':washing?' finished washing.':' woke up refreshed.'));}
     else{restoreActor(a,q.from);status('Activity could not be saved. No need change was added.');}
     finishAction(q.id);highlight();
    }
@@ -164,7 +183,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
    a.g.position.x=p.x;a.g.position.z=p.z;q.index++;
    if(q.index===q.waypoints.length){
     travel=null;
-    if(q.action==='rest'||q.action==='read'){beginActivity(q,a);return}
+    if(q.action==='rest'||q.action==='read'||q.action==='wash'){beginActivity(q,a);return}
     const result=onArrival(q.resident,q.from,q.to);
     if(result){a.location=q.to;status(a.name+' arrived at '+miniatureDestination(q.to).label+'.')}
     else{restoreActor(a,q.from);status('Could not complete travel. Resident returned to the prior location.')}
@@ -178,10 +197,11 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
   const hits=ray.intersectObjects(pickables.filter(o=>o.parent&&o.visible),false),q=activity||travel,kind=q?.kind||q?.action;
   if(q?.resident===selected&&kind==='rest'&&hits.some(h=>h.object.userData.bed))return bed();
   if(q?.resident===selected&&kind==='read'&&hits.some(h=>h.object.userData.chair))return chair();
-  for(const h of hits){if(h.object.userData.bed)return bed();if(h.object.userData.chair)return chair();if(h.object.userData.resident&&actors.has(h.object.userData.resident))return select(h.object.userData.resident);if(h.object.userData.destination)return route(h.object.userData.destination)}return false
+  if(q?.resident===selected&&kind==='wash'&&hits.some(h=>h.object.userData.sink))return sink();
+  for(const h of hits){if(h.object.userData.bed)return bed();if(h.object.userData.chair)return chair();if(h.object.userData.sink)return sink();if(h.object.userData.resident&&actors.has(h.object.userData.resident))return select(h.object.userData.resident);if(h.object.userData.destination)return route(h.object.userData.destination)}return false
  }
  function pan(dx,dz){target.x=Math.max(-8,Math.min(8,target.x+dx));target.z=Math.max(-6,Math.min(6,target.z+dz));orient()}
  function adjustZoom(delta,w,h){zoom=Math.max(.55,Math.min(1.5,zoom+delta));resize(w,h)}
  function dispose(){for(const g of geometry)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();scene.clear()}
- return {scene,camera,resize,sync,cycle,select,route,bed,chair,cancelAction,reorderAction,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,queue:queue.snapshot(),travel:travel?{...travel}:null,rest:activity?.kind==='rest'?{...activity}:null,reading:activity?.kind==='read'?{...activity}:null,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,lying:a.g.rotation.x===-Math.PI/2,seated:a.book.visible}))})};
+ return {scene,camera,resize,sync,cycle,select,route,bed,chair,sink,cancelAction,reorderAction,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,queue:queue.snapshot(),travel:travel?{...travel}:null,rest:activity?.kind==='rest'?{...activity}:null,reading:activity?.kind==='read'?{...activity}:null,washing:activity?.kind==='wash'?{...activity}:null,waterVisible:washStream.visible,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,lying:a.g.rotation.x===-Math.PI/2,seated:a.book.visible}))})};
 }

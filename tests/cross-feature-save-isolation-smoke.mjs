@@ -32,7 +32,7 @@ const priorData={wallet:results.wallet,bag:results.bag,rewardClaims:results.clai
 const envelope=JSON.parse(encodeSaveRecord(priorData,{owner})),restored=decodeSaveRecord(envelope);
 assert.equal(restored.ok,true);assert.deepEqual(restored.owner,owner);
 const mini=readDollhouse(restored.data.dollhouse,owner.id);
-assert.equal(mini.version,9);assert.deepEqual(mini.pottery,[]);assert.deepEqual(mini.flowerCare,[{id:cottage+'.flower-boxes',lotId:cottage,lastWateredMinute:priorMiniature.minute,task:null}]);assert.deepEqual(mini.residents,priorMiniature.residents);assert.deepEqual(mini.lots,priorMiniature.lots);
+assert.equal(mini.version,10);assert.deepEqual(mini.pottery,[]);assert.deepEqual(mini.flowerCare,[{id:cottage+'.flower-boxes',lotId:cottage,lastWateredMinute:priorMiniature.minute,task:null}]);assert.deepEqual(mini.residents,priorMiniature.residents.map(r=>({...r,needs:{...r.needs,hygiene:80}})));assert.deepEqual(mini.lots,priorMiniature.lots);
 assert.equal(mini.credits,priorMiniature.credits);assert.deepEqual(mini.invitations,[]);
 assert.equal(readDollhouse(restored.data.dollhouse,'player.different'),null);
 const plan=inviteResident(mini,a,b,'home-visit'),invitationId=plan.invitations[0].id;

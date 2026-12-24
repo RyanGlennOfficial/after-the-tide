@@ -23,7 +23,7 @@ const work=directResident(direct,id,'work');
 assert.equal(work.credits,55);assert.equal(direct.credits,50);
 assert.equal(work.residents[0].location,DOLLHOUSE_IDS.park);
 assert.equal(directResident(work,id,'socialize'),null);
-const tired={...work,residents:[{...work.residents[0],needs:{energy:1,hunger:1,fun:1,social:1}}]};
+const tired={...work,residents:[{...work.residents[0],needs:{energy:1,hunger:1,fun:1,social:1,hygiene:1}}]};
 const paused=stepDollhouse(tired,{minutes:15});
 assert.equal(paused.residents[0].needs.energy,0);
 const auto=stepDollhouse(setResidentAutonomy(tired,id,true),{minutes:15});

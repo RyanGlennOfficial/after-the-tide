@@ -13,11 +13,11 @@ assert.equal(dollhouseCareerRank(0),'Apprentice');assert.equal(dollhouseCareerRa
 // Jump through valid saved calendar state while preserving prior shift records.
 // Separate realistic hour gate cases, then complete enough actual shifts to promote.
 for(let i=1;i<=3;i++){
- p=readDollhouse({...p,minute:i*1440+480,residents:p.residents.map(r=>({...r,needs:{energy:80,hunger:80,social:80,fun:80}}))},owner);
+ p=readDollhouse({...p,minute:i*1440+480,residents:p.residents.map(r=>({...r,needs:{energy:80,hunger:80,social:80,fun:80,hygiene:80}}))},owner);
  p=startDollhouseCareer(p,a,'gardener');assert.equal(p.careers[0].shift.pay,i===3?6:5);p=stepDollhouse(p,{minutes:60});
 }
 assert.equal(p.careers[0].shifts,4);assert.equal(p.credits,initial+21);assert.equal(dollhouseCareerRank(p.careers[0].shifts),'Experienced');
 const night={...s,minute:1100};assert.equal(canStartDollhouseCareer(night,a,'guide'),false);
 for(const change of [{id:'bad'},{job:'invalid'},{lastCompletedMinute:0},{shifts:-1}])assert.equal(readDollhouse({...p,careers:[{...p.careers[0],...change}]},owner),null);
-const {careers,...legacy}=p;legacy.version=7;assert.deepEqual(readDollhouse(legacy,owner),{...p,careers:[]});assert.equal(readDollhouse(p,'player.foreign'),null);assert.deepEqual(readDollhouse(p,owner),p);
+const {careers,...legacy}=p;legacy.version=7;assert.deepEqual(readDollhouse(legacy,owner),{...p,careers:[],residents:p.residents.map(r=>({...r,needs:{...r.needs,hygiene:80}}))});assert.equal(readDollhouse(p,'player.foreign'),null);assert.deepEqual(readDollhouse(p,owner),p);
 console.log('PASS miniature career shift capacity, time gates, durable clock, interruption, daily pay, advancement and migration');
