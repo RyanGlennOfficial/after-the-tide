@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createNpcContactBook} from '../npc-communications.js';
+import {createNpcMessageBook} from '../npc-messaging.js';
+import {createNpcCallService} from '../npc-phone-calls.js';
+const actorId='npc.wildlands.maya.fern',contacts=createNpcContactBook();contacts.add({actorId,displayName:'Maya',role:'Visitor',homeRegionId:'wildlands',addedAtMinute:600});
+const messages=createNpcMessageBook({contacts}),calls=createNpcCallService({contacts,messages}),context=()=>({present:true,activityState:'idle',regionName:'Wildlands'});
+assert.equal(calls.start(actorId,600,context).ok,true);assert.equal(calls.active().captions.length,4);assert.deepEqual(calls.snapshot().calls,[]);
+assert.equal(calls.end(601).call.status,'ended');assert.equal(calls.active(),null);assert.equal(calls.snapshot().calls.length,1);assert.equal(calls.end(601).reason,'no-active-call');
+const restored=createNpcCallService({contacts,messages});assert.equal(restored.restore(calls.snapshot()),true);assert.deepEqual(restored.snapshot(),calls.snapshot());assert.equal(restored.active(),null);
+contacts.setPreferences(actorId,{blocked:true});assert.equal(restored.start(actorId,720,context).reason,'blocked');assert.equal(restored.active(),null);
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');const begin=html.slice(html.indexOf('function beginModal('),html.indexOf('function beginModal(')+240);assert.match(begin,/modalKind==='phoneCall'&&kind!=='phoneCall'&&phoneCalls\.active\(\).*phoneCalls\.end\(Math\.floor\(routineAbsoluteMinute\(\)\)\);saveLife\(\)/);
+console.log('PASS captioned call local history, active exclusion, ended restore/block and modal replacement end/save guard');

@@ -1,4 +1,4 @@
-const ACTOR_ID = /^npc\\.[a-z0-9][a-z0-9._:-]{0,122}$/;
+const ACTOR_ID = /^npc\.[a-z0-9][a-z0-9._:-]{0,122}$/;
 const MAX_CALLS = 256;
 const CALL_COOLDOWN = 90;
 
@@ -124,7 +124,7 @@ export function createNpcCallService({contacts, messages, maxCalls = MAX_CALLS} 
           !['ended'].includes(row.status) || !validMinute(row.endedAtMinute) ||
           row.endedAtMinute < row.startedAtMinute) continue;
       restored.set(row.actorId, Object.freeze({
-        id: typeof row.id === 'string' && /^call\\.[1-9][0-9]*$/.test(row.id) ? row.id : 'call.' + (++sequence),
+        id: typeof row.id === 'string' && /^call\.[1-9][0-9]*$/.test(row.id) ? row.id : 'call.' + (++sequence),
         actorId: row.actorId,
         displayName: contacts.get(row.actorId).displayName,
         startedAtMinute: row.startedAtMinute,
