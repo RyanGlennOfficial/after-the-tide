@@ -1,0 +1,5 @@
+# Batch15 — Lantern Inn polish and physical reading chair
+Exact gameplay candidate 4705803662e253752bf4e10d29aa6ec10e26061b, all 93 Node smoke scripts PASS.
+- Hotel actual rendered gameplay: nine doorway plaque ray/frustum probes, softer lights, actual continuous stair ascent 2.35 units, door into existing private room, exact reception exit/return, legacy direct room entry. Room 101 plaque is now readable and material detailing improves depth. Secondary foyer sign cropping, ceiling glows and texture noise remain. No new hotel floors or full aesthetics claim.
+- Dollhouse actual stage raycast selected chair, walked authored garden/cottage route, cancelled approach, sat visibly with book and completed reading. Forced save failure rolled back then one-shot retry succeeded; bed queued and removed independently. Cold restoration retained only completed reading; fun 98 and energy 85, no phantom queue, exact nested return, unchanged park wallet and zero page errors.
+- Currently Willow Cottage chair only; shared serial executor, no full Sims-style autonomy/build/buy claim. Full map replacement and comprehensive visual acceptance remain open.

@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {MINI_WILLOW_CHAIR,miniatureChairRoute} from '../dollhouse-world-layout.js';
+import {createDollhouse,createResident,readDollhouse,arriveDollhouseResident,readAtDollhouseChair,startDollhouseCareer,startDollhousePottery,moveResident,DOLLHOUSE_IDS,DOLLHOUSE_LOTS} from '../dollhouse-state.js';
+const o='player.reader',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Curious']};
+const h=createResident(createDollhouse(o),profile),id=h.residents[0].id;
+assert.equal(MINI_WILLOW_CHAIR.lotId,DOLLHOUSE_IDS.lot);assert.ok(MINI_WILLOW_CHAIR.readSeconds>0);assert.equal(miniatureChairRoute('public.park'),null);
+const route=miniatureChairRoute(DOLLHOUSE_IDS.park);assert.ok(route.some(v=>v.id==='dollhouse.route.cottage-door'));assert.deepEqual(route.at(-1),MINI_WILLOW_CHAIR.approach);
+const garden=arriveDollhouseResident(h,id,DOLLHOUSE_IDS.lot,DOLLHOUSE_IDS.park),read=readAtDollhouseChair(garden,id,DOLLHOUSE_IDS.park);
+assert.equal(read.residents[0].location,DOLLHOUSE_IDS.lot);assert.equal(read.residents[0].needs.fun,98);assert.equal(read.residents[0].needs.energy,85);assert.equal(read.residents[0].needs.social,80);assert.equal(read.residents[0].needs.hunger,80);assert.equal(read.credits,h.credits);assert.equal(read.minute,h.minute);assert.equal(garden.residents[0].needs.fun,80);
+const capped=readAtDollhouseChair(read,id,DOLLHOUSE_IDS.lot);assert.equal(capped.residents[0].needs.fun,100);assert.equal(readAtDollhouseChair(capped,id,DOLLHOUSE_IDS.lot),null);
+assert.equal(readAtDollhouseChair(garden,id,DOLLHOUSE_IDS.lot),null);assert.equal(readAtDollhouseChair(h,'dollhouse.resident.99',DOLLHOUSE_IDS.lot),null);assert.equal(readAtDollhouseChair(moveResident(h,id,DOLLHOUSE_LOTS[1].id),id,DOLLHOUSE_LOTS[1].id),null);
+assert.equal(readAtDollhouseChair(startDollhouseCareer(h,id,'gardener'),id,DOLLHOUSE_IDS.park),null);assert.equal(readAtDollhouseChair(startDollhousePottery(h,id,'Moss bowl'),id,DOLLHOUSE_IDS.lot),null);assert.deepEqual(readDollhouse(read,o),read);assert.equal(readDollhouse(read,'player.foreign'),null);
+console.log('PASS Willow reading chair route, bounded fun/energy completion, own household/no active task, exact original schema and no currency/clock changes');

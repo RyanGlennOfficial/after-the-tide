@@ -42,3 +42,10 @@ export function miniatureBedRoute(from){
  const p=miniatureRoute(from,MINI_WILLOW_BED.lotId);if(!p)return null;
  return [...p,MINI_WILLOW_BED.approach];
 }
+
+// The cottage reading chair has its own authored approach and seated pose.
+export const MINI_WILLOW_CHAIR=Object.freeze({id:'dollhouse.lot.home.reading-chair',lotId:'dollhouse.lot.home',approach:Object.freeze({x:-5.15,z:-4.7}),seat:Object.freeze({x:-4.3,y:.49,z:-4.7}),readSeconds:3.5});
+export function miniatureChairRoute(from){
+ const p=miniatureRoute(from,MINI_WILLOW_CHAIR.lotId);if(!p)return null;
+ return [...p,MINI_WILLOW_CHAIR.approach];
+}

@@ -109,10 +109,10 @@ import {createSharedInnMessage,normalizeSharedInnMessage} from './shared-inn-vot
 import {createRoomConnectionState,transitionRoomConnection} from './shared-room-connection.js?v=3.16.32';
 import {createRoomTransportDiagnostics,roomTransportFailureMessage,updateRoomTransportDiagnostics} from './shared-room-diagnostics.js?v=3.16.32';
 import {decodeSaveRecord,encodeSaveRecord} from './save-contract.js?v=3.15.21';
-import {createDollhouseWorldView} from './dollhouse-world-view.js?v=3.16.54-mini-world3';
-import {MINI_DESTINATIONS} from './dollhouse-world-layout.js?v=3.16.54-mini-world3';
+import {createDollhouseWorldView} from './dollhouse-world-view.js?v=3.16.54-mini-world4';
+import {MINI_DESTINATIONS} from './dollhouse-world-layout.js?v=3.16.54-mini-world4';
 import {ROOM_DECOR_ROOM,ROOM_DECOR_ITEM,ROOM_DECOR_CONTROL,ROOM_DECOR_SLOTS,createRoomDecor,readRoomDecor,placeRoomDecor} from './room-decor-state.js?v=3.16.54-room-decor1';
-import {DOLLHOUSE_IDS,DOLLHOUSE_LOTS,DOLLHOUSE_ROOFS,DOLLHOUSE_DECOR,DOLLHOUSE_POTTERY,arriveDollhouseResident,restAtDollhouseBed,DOLLHOUSE_JOBS,DOLLHOUSE_GROCERIES,buyDollhouseGroceries,canStartDollhouseMeal,startDollhouseMeal,cancelDollhouseMeal,dollhouseCareerRank,dollhouseCareerPay,canStartDollhouseCareer,startDollhouseCareer,cancelDollhouseCareer,startDollhouseFlowerCare,cancelDollhouseFlowerCare,describeDollhouseFlowers,startDollhousePottery,cancelDollhousePottery,displayDollhousePottery,createDollhouse,readDollhouse,createResident,moveResident,furnishDollhouseLot,setDollhouseMode,setResidentAutonomy,setResidentSocialOpen,describeDollhouseRelationship,directSocialEncounter,inviteResident,canAcceptInvitation,respondToInvitation,rescheduleInvitation,cancelInvitation,canBeginInvitation,beginInvitation,directResident,stepDollhouse} from './dollhouse-state.js?v=3.16.54-local-bed9';
+import {DOLLHOUSE_IDS,DOLLHOUSE_LOTS,DOLLHOUSE_ROOFS,DOLLHOUSE_DECOR,DOLLHOUSE_POTTERY,arriveDollhouseResident,restAtDollhouseBed,readAtDollhouseChair,DOLLHOUSE_JOBS,DOLLHOUSE_GROCERIES,buyDollhouseGroceries,canStartDollhouseMeal,startDollhouseMeal,cancelDollhouseMeal,dollhouseCareerRank,dollhouseCareerPay,canStartDollhouseCareer,startDollhouseCareer,cancelDollhouseCareer,startDollhouseFlowerCare,cancelDollhouseFlowerCare,describeDollhouseFlowers,startDollhousePottery,cancelDollhousePottery,displayDollhousePottery,createDollhouse,readDollhouse,createResident,moveResident,furnishDollhouseLot,setDollhouseMode,setResidentAutonomy,setResidentSocialOpen,describeDollhouseRelationship,directSocialEncounter,inviteResident,canAcceptInvitation,respondToInvitation,rescheduleInvitation,cancelInvitation,canBeginInvitation,beginInvitation,directResident,stepDollhouse} from './dollhouse-state.js?v=3.16.54-local-chair9';
 import {createIdentityRegistry,createPlayerIdentity,createOwnershipRef,createNpcIdentity,identityLedgerKey} from './identity-contract.js?v=3.15.10';
 import {applyRewardClaim} from './reward-transaction.js?v=3.15.21';
 import {applyPhotoRewardBatch} from './photo-reward-contract.js?v=3.15.21';
@@ -1023,22 +1023,28 @@ collide(i,xx,zz-7.55,2.65,.84)
 let desk={kind:'hotel',zone:i,x:gate[0],z:gate[1],name:'Lantern Inn · front desk',g,interactRoot:counter,counterWidth:2.65,counterFront:.55};amenities.push(desk);parkLandmarks.push({kind:'building',zone:i,x:xx,z:zz,name:'The Lantern Inn'});collide(i,xx,zz-1.1,8.8,6.2);buildLanternGuestRoom(i,xx,zz,g,desk);buildLanternCirculation(i,xx,zz)}
 // Local foyer, staircase and upper landing. The private guest room remains its
 // original separate pocket scene and retains every existing object/save ID.
+// Compact wall/door labels, without the generic sign's ground posts. All trim
+// remains mounted outside existing walkable bounds; no new collision volume.
+function innPlaque(parent,xx,yy,zz,r,title,sub,w,h,id){let g=group(parent,xx,yy,zz,r);g.name=id;box(g,mats.wood,0,0,-.035,w+.09,h+.07,.065);mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:wayfindingTexture(title,sub)}),g,0,0,.002);return g}
+function innWallSconce(parent,side,y,z){const g=group(parent,side*4.36,y,z);box(g,mats.wood,side*.025,0,0,.09,.38,.25);box(g,mats.brass,-side*.05,-.17,0,.13,.08,.22);box(g,mats.cream,-side*.07,.02,0,.14,.27,.21);return g}
 function buildLanternCirculation(i,cx,cz){
- const c=HOTEL_CIRCULATION,y=zones[i].y,g=group(groups[i],cx,y,cz),wood=material(0x795a3d,.84),wall=material(0xd1bf9e,.91),upper=material(0x406964,.92),trim=material(0x303f38,.8),brass=material(0xb69c67,.58);
+ const c=HOTEL_CIRCULATION,y=zones[i].y,g=group(groups[i],cx,y,cz),wood=skin(material(0xffffff,.86),'wood','#8a6d51','#4b3528',2,.025),wall=skin(material(0xffffff,.94),'cloth','#c9bda9','#928675',2,.009),upper=skin(material(0xffffff,.97),'cloth','#54716c','#354f48',3,.014),trim=material(0x3d493e,.88),brass=material(0xac925f,.69);
  g.name='lantern-inn-circulation';
  box(g,wood,0,-.08,2.5,9,.16,3);box(g,upper,0,c.rise-.08,-3.025,9,.16,1.95);
+ const runner=skin(material(0xffffff,.98),'cloth','#76574d','#3e342c',2,.012);rectangle(g,runner,0,.008,2.5,1.62,2.1);rectangle(g,runner,0,c.rise+.008,-3.025,1.62,1.42);
  for(let side of [-1,1]){box(g,wall,side*4.52,2.7,0,.22,5.4,8.2);box(g,trim,side*4.39,.25,2.5,.07,.4,3);box(g,trim,side*4.39,c.rise+.25,-3.02,.07,.4,1.9);box(g,wood,side*2.93,1.55,1.03,3.15,3.1,.2);box(g,wood,side*2.93,c.rise+1.25,-2.05,3.15,2.5,.2);
   // The staircase's invisible movement margin matches the visible posts/rails.
   const run=(c.stairStart-c.stairEnd),step=run/c.steps;for(let j=0;j<=c.steps;j+=2){let z=c.stairStart-j*step,h=c.rise*j/c.steps;box(g,trim,side*c.stairHalfWidth,h+.45,z,.09,.9,.09)}
   beam(g,brass,[side*c.stairHalfWidth,.9,c.stairStart],[side*c.stairHalfWidth,c.rise+.9,c.stairEnd],.055);
   box(g,wall,side*2.93,c.rise/2,-.525,3.15,c.rise,3.05);
+  innWallSconce(g,side,2.08,2.75);innWallSconce(g,side,c.rise+1.75,-3.15);for(let k of [-1,1]){box(g,trim,side*4.39,.78,2.5+k*.72,.07,.06,1.30);box(g,trim,side*4.39,c.rise+.78,-3.02+k*.37,.07,.06,.62);}
  }
  box(g,wall,0,2.7,-4.03,9.2,5.4,.2);box(g,wall,0,2.7,4.03,9.2,5.4,.2);box(g,trim,0,5.44,0,9.2,.18,8.2);
  const run=c.stairStart-c.stairEnd;for(let j=0;j<c.steps;j++){let h=c.rise*(j+1)/c.steps,z=c.stairStart-run*(j+.5)/c.steps;box(g,wood,0,h/2-.005,z,2*c.stairHalfWidth,h,run/c.steps+.015);box(g,brass,0,h-.015,z+run/(2*c.steps)-.025,2*c.stairHalfWidth,.025,.05)}
- function door(z,h,face,name){let d=group(g,0,h,z,face);box(d,wood,0,1.05,0,1.55,2.1,.14);box(d,trim,0,2.13,0,1.78,.18,.21);for(let side of [-1,1])box(d,trim,side*.83,1.05,0,.14,2.15,.21);sphere(d,brass,.53,1.05,.1,.065,.065,.065);sign(d,0,2.52,.08,0,name,'Press E at the door',2.45,.56);return d}
- door(3.91,0,Math.PI,'Park exit');door(-3.91,c.rise,0,'Private guest room');
- const foyerLight=new THREE.PointLight(0xffdeb1,25,9,2);foyerLight.position.set(0,2.6,2.5);g.add(foyerLight);const upperLight=new THREE.PointLight(0xffd8a2,22,8,2);upperLight.position.set(0,c.rise+2.35,-3.1);g.add(upperLight);
- sign(g,-2.4,2.25,1.13,0,'Guest rooms','Upper landing ↑',2.4,.6);sign(g,2.5,c.rise+1.8,-3.87,0,'Upper landing','Guest room · 101',2.4,.55);
+ function door(z,h,face,title,sub,id){let d=group(g,0,h,z,face);box(d,wood,0,1.05,0,1.55,2.1,.14);box(d,trim,0,2.13,0,1.78,.18,.21);for(let side of [-1,1])box(d,trim,side*.83,1.05,0,.14,2.15,.21);sphere(d,brass,.53,1.05,.1,.065,.065,.065);for(let yy of [.55,1.06])box(d,trim,0,yy,.072,1.13,.33,.024);innPlaque(d,0,1.62,.11,0,title,sub,1.18,.32,id);return d}
+ door(3.91,0,Math.PI,'Park exit','Lantern Inn','inn-foyer-exit-plaque');door(-3.91,c.rise,0,'Room 101','Private guest room','inn-upper-door-plaque');
+ const foyerLight=new THREE.PointLight(0xffe8d2,9,8,2);foyerLight.name='inn-foyer-light';foyerLight.position.set(-.8,2.8,2.7);g.add(foyerLight);const upperLight=new THREE.PointLight(0xffe2c5,8,8,2);upperLight.name='inn-upper-light';upperLight.position.set(.8,c.rise+2.65,-2.9);g.add(upperLight);
+ innPlaque(g,-1.94,1.9,1.15,0,'Guest rooms','Up the stairs',1.12,.33,'inn-foyer-direction-plaque');
  const graph=createWorldGraph();graph.registerRegion({id:c.id,name:'Lantern Inn circulation',levelId:c.groundLevel,bounds:{minX:cx-c.halfWidth,maxX:cx+c.halfWidth,minZ:cz-c.halfDepth,maxZ:cz+c.halfDepth}});
  for(const [id,point,h,levelId] of [[c.entranceId,c.entrance,0,c.groundLevel],[c.upperDoorId,c.upperDoor,c.rise,c.upperLevel],[c.upperReturnId,c.upperReturn,c.rise,c.upperLevel]])graph.registerAnchor({id,regionId:c.id,kind:'portal',access:'private',position:{x:cx+point[0],y:y+h,z:cz+point[1]},metadata:{levelId}});
  lanternCirculation={g,cx,cz,y,graph,objects:[{kind:'hotelFoyerExit',name:'Return to park',x:cx,z:cz+c.entrance[1],level:c.groundLevel},{kind:'hotelUpperRoom',name:'Enter private guest room',x:cx,z:cz+c.upperDoor[1],level:c.upperLevel}]};g.visible=false;
@@ -1094,7 +1100,7 @@ function buildLanternGuestRoom(i,cx,cz,exterior,desk){
  const decorFrame=group(g,0,0,0);box(decorFrame,wood,0,0,0,1.02,.60,.07);
  mesh(new THREE.PlaneGeometry(.9,.48),new THREE.MeshBasicMaterial({map:wayfindingTexture('Lantern Inn','Ratlaw Animal Sanctuary')}),decorFrame,0,0,.042);
  decorFrame.visible=false;
- const light=new THREE.PointLight(0xffcc8a,30,12,2);light.position.set(0,2.8,0);g.add(light);g.visible=false;
+ const readingLight=new THREE.PointLight(0xffe7cf,7,8,2);readingLight.name='inn-room-reading-light';readingLight.position.set(-2.1,2.5,1.65);g.add(readingLight);const bedsideLight=new THREE.PointLight(0xffdfba,7,8,2);bedsideLight.name='inn-room-bedside-light';bedsideLight.position.set(2.4,2.45,-1.8);g.add(bedsideLight);innWallSconce(g,-1,2,1.65);innWallSconce(g,1,2,-1.8);g.visible=false;
  // Pocket graph is local to the private room, avoiding overlapping public region lookups.
  const graph=createWorldGraph(),roomId=ROOM_DECOR_ROOM;
  graph.registerRegion({id:roomId,name:'Lantern Inn guest room',levelId:'room.interior',bounds:{minX:cx-4.5,maxX:cx+4.5,minZ:cz-4,maxZ:cz+4}});
@@ -1222,7 +1228,7 @@ function enterDollhouseWorld(){
  const info=document.createElement('div');info.style.cssText='background:#23463ee8;border:1px solid #e2c789;border-radius:8px;padding:10px;max-width:430px;pointer-events:auto';
  const heading=document.createElement('strong');heading.textContent='Miniature Ratlaw · Neighborhood';info.append(heading);
  const status=document.createElement('p');status.setAttribute('role','status');status.textContent=dollhouseState.residents.length?'Select a resident, then a numbered location to walk there.':'No residents yet. Open Household controls to create one.';info.append(status);
- const help=document.createElement('small');help.textContent='Click or tap residents and markers · arrows/WASD pan · N selects · 1–4 queue walk · R queue rest · +/− zoom · Esc return';info.append(help);hud.append(info);
+ const help=document.createElement('small');help.textContent='Click or tap residents and markers · arrows/WASD pan · N selects · 1–4 queue walk · R queue rest · C queue reading · +/− zoom · Esc return';info.append(help);hud.append(info);
  const buttons=document.createElement('div');buttons.style.cssText='display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto;max-width:220px';
  const actionList=document.createElement('section');actionList.setAttribute('aria-label','Selected resident action queue');actionList.style.cssText='position:fixed;right:12px;bottom:12px;max-width:min(320px,calc(100vw - 24px));max-height:190px;overflow:auto;background:#23463ee8;border:1px solid #e2c789;border-radius:8px;padding:8px;pointer-events:auto';
  const renderQueue=q=>{
@@ -1233,7 +1239,7 @@ function enterDollhouseWorld(){
   const text=document.createElement('small');text.style.display='block';text.textContent=selected?(otherCount?otherCount+' action(s) for other residents. ':'')+'Unfinished actions stay in this visit.':'Select a resident to see their queue.';actionList.append(text);
   const row=(item,index,inProgress)=>{
    const line=document.createElement('div');line.style.cssText='display:flex;align-items:center;gap:4px;margin-top:4px';
-   const label=document.createElement('span');label.style.flex='1';const name=item.kind==='rest'?'Rest at bed':'Walk to '+(MINI_DESTINATIONS.find(v=>v.id===item.target)?.label||'destination');label.textContent=(inProgress?'Now: ':'')+name;line.append(label);
+   const label=document.createElement('span');label.style.flex='1';const name=item.kind==='rest'?'Rest at bed':item.kind==='read'?'Read in chair':'Walk to '+(MINI_DESTINATIONS.find(v=>v.id===item.target)?.label||'destination');label.textContent=(inProgress?'Now: ':'')+name;line.append(label);
    const add=(caption,aria,fn,disabled=false)=>{const b=document.createElement('button');b.textContent=caption;b.setAttribute('aria-label',aria);b.disabled=disabled;b.onclick=fn;line.append(b)};
    if(!inProgress){add('↑','Move '+name+' earlier',()=>dollhouseWorld?.reorderAction(item.id,item.residentId,-1),index===0);add('↓','Move '+name+' later',()=>dollhouseWorld?.reorderAction(item.id,item.residentId,1),index===pending.length-1)}
    add('×','Cancel '+name,()=>dollhouseWorld?.cancelAction(item.id,item.residentId));actionList.append(line);
@@ -1246,7 +1252,10 @@ function enterDollhouseWorld(){
  const button=(name,fn)=>{const b=document.createElement('button');b.textContent=name;b.onclick=fn;buttons.append(b)};
  button('Household controls',()=>dollhousePanel());button('Return to guest room',leaveDollhouseWorld);button('Select next resident',()=>dollhouseWorld?.cycle());button('Zoom in',()=>dollhouseWorld?.adjustZoom(-.12,innerWidth,innerHeight));button('Zoom out',()=>dollhouseWorld?.adjustZoom(.12,innerWidth,innerHeight));hud.append(buttons);document.body.append(hud);dollhouseWorldHud=hud;
  try{
-  dollhouseWorld=createDollhouseWorldView(THREE,{onQueue:renderQueue,onStatus:text=>status.textContent=text,canTravel:(id,from,to)=>!!arriveDollhouseResident(dollhouseState,id,from,to),canRest:(id,from)=>!!restAtDollhouseBed(dollhouseState,id,from),onRest:(id,from)=>{
+  dollhouseWorld=createDollhouseWorldView(THREE,{onQueue:renderQueue,onStatus:text=>status.textContent=text,canTravel:(id,from,to)=>!!arriveDollhouseResident(dollhouseState,id,from,to),canRest:(id,from)=>!!restAtDollhouseBed(dollhouseState,id,from),canRead:(id,from)=>!!readAtDollhouseChair(dollhouseState,id,from),onRead:(id,from)=>{
+   const next=readAtDollhouseChair(dollhouseState,id,from);if(!next)return false;
+   const prior=dollhouseState;dollhouseState=next;if(!saveLife()){dollhouseState=prior;return false}refreshDollhouseModel();return true;
+  },onRest:(id,from)=>{
    const next=restAtDollhouseBed(dollhouseState,id,from);if(!next)return false;
    const prior=dollhouseState;dollhouseState=next;if(!saveLife()){dollhouseState=prior;return false}refreshDollhouseModel();return true;
   },onArrival:(id,from,to)=>{
@@ -1272,6 +1281,7 @@ function bindDollhouseWorldInput(){
   if(k==='escape')leaveDollhouseWorld();
   else if(k==='n')dollhouseWorld.cycle();
   else if(k==='r')dollhouseWorld.bed();
+  else if(k==='c')dollhouseWorld.chair();
   else if(/^[1-4]$/.test(k))dollhouseWorld.route(MINI_DESTINATIONS[Number(k)-1].id);
   else if(k==='+'||k==='=')dollhouseWorld.adjustZoom(-.12,innerWidth,innerHeight);
   else if(k==='-')dollhouseWorld.adjustZoom(.12,innerWidth,innerHeight);

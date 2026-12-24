@@ -383,6 +383,14 @@ export function restAtDollhouseBed(state,residentId,expectedFrom){
  if(!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.energy>=100||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
  return directResident(s,residentId,'rest');
 }
+/** Physical reading chair completion. Uses existing bounded energy and fun
+ * needs, private household scope and task reservations; no currency or time
+ * effects and no new schema. The view may commit only after the actual sit/read. */
+export function readAtDollhouseChair(state,residentId,expectedFrom){
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
+ if(!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.fun>=100||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
+ r.location=r.homeId;updateNeeds(r,{fun:18,energy:5});return s;
+}
 export function directResident(state,id,kind){const s=assertState(state),r=s.residents.find(r=>r.id===id);if(!r||!ACTIONS.has(kind)||!action(s,r,kind))return null;return s}
 /** No offscreen catch-up: caller must explicitly request bounded clock steps. */
 export function stepDollhouse(state,{minutes=60,source='player',open=false}={}){
