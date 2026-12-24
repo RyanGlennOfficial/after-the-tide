@@ -61,6 +61,7 @@ import {visibleSavedPortrait,portraitStoreTransaction,persistPaidPortrait} from 
 import {buildVisitorMapRegions,mapExhibitPresentation,mapProjection,pickVisitorMapEntry,brochureMapPlacement,mapFocusScrollTop,createMapLabelPlacer} from './visitor-map-regions.js?v=3.16.54-b13-map1';
 import {resolveRemotePlayerDistrict} from './shared-player-district.js';
 import {readRemoteSeatState} from './remote-player-seat.js';
+import {projectSharedAvatarPacket,readSharedRosterHost} from './shared-avatar-public-state.js';
 import {recordRestFact,restQuestReady} from './rest-fact-identity.js?v=3.16.54';
 import {resolveDestinationZone,planVisitorRoute} from './visitor-route-hud.js';
 import {resolveSharedActivityLocation} from './shared-activity-location.js';
@@ -1026,13 +1027,24 @@ let desk={kind:'hotel',zone:i,x:gate[0],z:gate[1],name:'Lantern Inn · front des
 // original separate pocket scene and retains every existing object/save ID.
 // Compact wall/door labels, without the generic sign's ground posts. All trim
 // remains mounted outside existing walkable bounds; no new collision volume.
-function innPlaque(parent,xx,yy,zz,r,title,sub,w,h,id){let g=group(parent,xx,yy,zz,r);g.name=id;box(g,mats.wood,0,0,-.035,w+.09,h+.07,.065);mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:wayfindingTexture(title,sub)}),g,0,0,.002);return g}
+// Hotel-specific low-contrast finishes: no noisy bump-map amplification. Original
+// painted wood grain and cloth are independent of exterior park materials.
+function innFinish(kind,base,detail,repeat=2){
+ const c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');q.fillStyle=base;q.fillRect(0,0,256,256);q.strokeStyle=detail;q.fillStyle=detail;
+ if(kind==='wood'){
+  for(let j=0;j<48;j++){const x=rng(j+331)*256;q.globalAlpha=.035+rng(j+87)*.08;q.lineWidth=.7+rng(j+13)*.7;q.beginPath();q.moveTo(x,0);for(let z=0;z<=256;z+=8)q.lineTo(x+Math.sin(z*Math.PI/128+j)*1.4,z);q.stroke();}
+  q.globalAlpha=.16;q.lineWidth=.8;for(let x=0;x<256;x+=64){q.beginPath();q.moveTo(x,0);q.lineTo(x,256);q.stroke();}
+ }else{q.globalAlpha=.025;for(let i=0;i<256;i+=4){q.fillRect(i,0,1,256);q.fillRect(0,i,256,1);}}
+ q.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ return material(0xffffff,1,{map:t});
+}
+function innPlaque(parent,xx,yy,zz,r,title,sub,w,h,id){let g=group(parent,xx,yy,zz,r);g.name=id;box(g,material(0x594638,1),0,0,-.035,w+.09,h+.07,.065);mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:wayfindingTexture(title,sub)}),g,0,0,.002);return g}
 function innWallSconce(parent,side,y,z){const g=group(parent,side*4.36,y,z);box(g,mats.wood,side*.025,0,0,.09,.38,.25);box(g,mats.brass,-side*.05,-.17,0,.13,.08,.22);box(g,mats.cream,-side*.07,.02,0,.14,.27,.21);return g}
 function buildLanternCirculation(i,cx,cz){
- const c=HOTEL_CIRCULATION,y=zones[i].y,g=group(groups[i],cx,y,cz),wood=skin(material(0xffffff,.86),'wood','#8a6d51','#4b3528',2,.025),wall=skin(material(0xffffff,.94),'cloth','#c9bda9','#928675',2,.009),upper=skin(material(0xffffff,.97),'cloth','#54716c','#354f48',3,.014),trim=material(0x3d493e,.88),brass=material(0xac925f,.69);
+ const c=HOTEL_CIRCULATION,y=zones[i].y,g=group(groups[i],cx,y,cz),wood=innFinish('wood','#8a6d51','#4b3528',2),wall=innFinish('cloth','#c9bda9','#928675',2),upper=innFinish('cloth','#54716c','#354f48',3),trim=material(0x3d493e,.88),brass=material(0xac925f,.69);
  g.name='lantern-inn-circulation';
  box(g,wood,0,-.08,2.5,9,.16,3);box(g,upper,0,c.rise-.08,-3.025,9,.16,1.95);
- const runner=skin(material(0xffffff,.98),'cloth','#76574d','#3e342c',2,.012);rectangle(g,runner,0,.008,2.5,1.62,2.1);rectangle(g,runner,0,c.rise+.008,-3.025,1.62,1.42);
+ const runner=innFinish('cloth','#76574d','#3e342c',2);rectangle(g,runner,0,.008,2.5,1.62,2.1);rectangle(g,runner,0,c.rise+.008,-3.025,1.62,1.42);
  for(let side of [-1,1]){box(g,wall,side*4.52,2.7,0,.22,5.4,8.2);box(g,trim,side*4.39,.25,2.5,.07,.4,3);box(g,trim,side*4.39,c.rise+.25,-3.02,.07,.4,1.9);box(g,wood,side*2.93,1.55,1.03,3.15,3.1,.2);box(g,wood,side*2.93,c.rise+1.25,-2.05,3.15,2.5,.2);
   // The staircase's invisible movement margin matches the visible posts/rails.
   const run=(c.stairStart-c.stairEnd),step=run/c.steps;for(let j=0;j<=c.steps;j+=2){let z=c.stairStart-j*step,h=c.rise*j/c.steps;box(g,trim,side*c.stairHalfWidth,h+.45,z,.09,.9,.09)}
@@ -1051,7 +1063,7 @@ function buildLanternCirculation(i,cx,cz){
  lanternCirculation={g,cx,cz,y,graph,objects:[{kind:'hotelFoyerExit',name:'Return to park',x:cx,z:cz+c.entrance[1],level:c.groundLevel},{kind:'hotelUpperRoom',name:'Enter private guest room',x:cx,z:cz+c.upperDoor[1],level:c.upperLevel},{kind:'hotelGardenRoom',name:'Visit Garden Room showroom',x:cx+c.gardenDoor[0],z:cz+c.gardenDoor[1],level:c.upperLevel}]};g.visible=false;
 }
 function buildLanternGardenRoom(i,cx,cz){
- const r=HOTEL_GARDEN_ROOM,y=zones[i].y,g=group(groups[i],cx,y,cz),wall=skin(material(0xffffff,.98),'cloth','#b8c8ae','#a5b398',3,.004),wood=skin(material(0xffffff,.92),'wood','#886444','#6f4f35',3,.012),cream=material(0xe8e1c7,.98),leaf=skin(material(0xffffff,.99),'cloth','#627c50','#43543d',3,.006),floral=skin(material(0xffffff,.99),'cloth','#9b6272','#754758',3,.006);
+ const r=HOTEL_GARDEN_ROOM,y=zones[i].y,g=group(groups[i],cx,y,cz),wall=innFinish('cloth','#b8c8ae','#a5b398',3),wood=innFinish('wood','#886444','#6f4f35',3),cream=material(0xe8e1c7,1),leaf=innFinish('cloth','#627c50','#43543d',3),floral=innFinish('cloth','#9b6272','#754758',3);
  g.name='lantern-inn-garden-showroom';box(g,wood,0,-.08,0,9,.16,8);box(g,wall,0,1.5,-4.03,9.2,3,.15);box(g,wall,0,1.5,4.03,9.2,3,.15);for(const side of [-1,1]){box(g,wall,side*4.52,1.5,0,.16,3,8.2);box(g,cream,side*4.4,.2,0,.07,.3,8);}box(g,material(0xb8b3a2,1),0,3.06,0,9,.12,8);
  rectangle(g,leaf,0,.01,-1,2.0,3.6);
  const [bed,chair]=r.obstacles;box(g,wood,bed.x,.27,bed.z,1.9,.45,2.45);box(g,cream,bed.x,.59,bed.z,1.8,.26,2.28);box(g,floral,bed.x,.75,bed.z+.42,1.8,.09,1.36);box(g,cream,bed.x,.79,bed.z-.75,1.44,.19,.45);box(g,wood,bed.x,.9,bed.z-1.12,1.95,1.35,.16);for(const k of [-1,1]){sphere(g,cream,bed.x+k*.38,.80,bed.z-.72,.36,.11,.21);box(g,wood,bed.x+k*.78,.15,bed.z+1.10,.13,.30,.13);box(g,floral,bed.x+k*.77,.80,bed.z+.42,.055,.04,1.36);}
@@ -1077,7 +1089,7 @@ function enterLanternUpperRoom(){
 }
 // A solo nested room inside the existing inn footprint; no new park geography.
 function buildLanternGuestRoom(i,cx,cz,exterior,desk){
- const y=zones[i].y,g=group(groups[i],cx,y,cz),wood=material(0x775236,.8),wall=material(0xe2cfaa,.94),linen=material(0x86a69a,.9),rug=material(0x8a4845,.98),grass=material(0x69905b,.9),water=material(0x61a8b7,.45),gold=material(0xf2bd77,.4,{emissive:0xdba65d,emissiveIntensity:.4});
+ const y=zones[i].y,g=group(groups[i],cx,y,cz),wood=material(0x775236,.8),wall=material(0xe2cfaa,1),linen=material(0x86a69a,1),rug=material(0x8a4845,.98),grass=material(0x69905b,.9),water=material(0x61a8b7,.45),gold=material(0xf2bd77,.4,{emissive:0xdba65d,emissiveIntensity:.4});
  box(g,wood,0,-.08,0,9,.16,8);box(g,wall,-4.52,1.55,0,.22,3.1,8.1);box(g,wall,4.52,1.55,0,.22,3.1,8.1);box(g,wall,0,1.55,-4.02,9.2,3.1,.22);box(g,wall,0,1.55,4.02,9.2,3.1,.22);box(g,material(0xc1b5a0,1),0,3.16,0,9.2,.2,8.2);
  box(g,rug,0,.025,1.1,4.8,.035,3.4);box(g,wood,3,.48,-1.45,2.2,.65,3.1);box(g,mats.cream,3,.88,-1.45,2.12,.18,3);box(g,linen,3,.99,-1.1,2.06,.10,2.2);box(g,mats.cream,3,1.02,-2.55,1.6,.16,.55);box(g,wood,3,1.05,-3.02,2.2,1.6,.17);
  // Real tabletop and miniature structures rather than a flat menu shortcut.
@@ -2896,7 +2908,7 @@ function netRemoteStyle(u){return {skin:Number.isInteger(u.skin)&&u.skin>=0&&u.s
 function netRemoteStyleKey(a){return JSON.stringify(a)}
 function netRefreshRemote(r,u){let style=netRemoteStyle(u);if(r.styleKey===netRemoteStyleKey(style))return;r.style=style;r.styleKey=netRemoteStyleKey(style);clearGroup(r.body);r.body.position.y=style.seated?-.36:0;r.tag.position.y=style.seated?2.09:2.45;let sk=skins[style.skin],sh=clothes[style.equipped.body?6:style.shirt],tr=pants[style.trousers],hm=hair[style.hair];sphere(r.body,sh,0,1.28,0,.25,.36,.15);sphere(r.body,tr,0,.91,0,.22,.16,.14);sphere(r.body,sk,0,1.55,0,.075,.12,.075);sphere(r.body,sk,0,1.74,0,.14,.18,.13);sphere(r.body,hm,0,1.84,-.02,.15,.09,.14);if(style.cut==='swept')for(let j=0;j<4;j++)sphere(r.body,hm,-.075+j*.034,1.88,.045,.063,.055,.09);if(style.cut==='curly')for(let j=0;j<12;j++){let a=j*2.4;sphere(r.body,hm,Math.cos(a)*.09,1.84+(j%3)*.025,Math.sin(a)*.08,.055,.055,.055)}if(style.cut==='bob')for(let side of [-1,1])sphere(r.body,hm,side*.13,1.70,-.02,.045,.14,.095);r.arms=[];r.legs=[];for(let side of [-1,1]){let arm=group(r.body,side*.28,1.42,0);cyl(arm,sh,0,-.20,0,.07,.37);cyl(arm,sk,0,-.43,0,.052,.18);sphere(arm,sk,0,-.54,.01,.06,.075,.06);r.arms.push(arm);let leg=group(r.body,side*.105,.85,0);if(style.seated){let thigh=group(leg,0,0,0);thigh.rotation.x=-Math.PI/2;cyl(thigh,tr,0,-.18,0,.085,.36);cyl(leg,tr,0,-.18,.36,.085,.36);box(leg,mats.dark,0,-.43,.42,.15,.12,.25)}else{cyl(leg,tr,0,-.25,0,.085,.42);box(leg,mats.dark,0,-.52,.06,.15,.12,.25)}r.legs.push(leg)}let gear=style.equipped;if(gear.head){sphere(r.body,mats.copper,0,1.94,-.005,.17,.055,.15);box(r.body,mats.copper,0,1.91,.11,.28,.025,.17)}if(gear.neck==='scarf'){cyl(r.body,clothes[5],0,1.54,0,.12,.12);box(r.body,clothes[5],.035,1.37,.14,.10,.25,.035)}else if(gear.neck){sphere(r.body,mats.tankGlow,0,1.32,.16,.055,.06,.025)}if(gear.chest)sphere(r.body,gear.chest==='fishpin'?mats.tankGlow:mats.brass,-.13,1.40,.15,.04,.045,.018);if(gear.back){box(r.body,mats.wood,0,1.28,-.20,.32,.42,.18);box(r.body,mats.copper,0,1.49,-.21,.30,.10,.19)}}
 function netBuildRemote(u){if(!u?.id||u.id===netSelfId||remotePlayers.has(u.id)||!Number.isFinite(u.x)||!Number.isFinite(u.z))return;let zi=u.zone,root=group(scene,u.x,position(u.z,u.x).y,u.z),body=group(root,0,0,0),card=document.createElement('canvas');card.width=512;card.height=96;let cx=card.getContext('2d');cx.fillStyle='rgba(17,38,34,.88)';cx.beginPath();cx.roundRect(8,8,496,80,22);cx.fill();cx.fillStyle='#f0ddb7';cx.font='bold 42px system-ui';cx.textAlign='center';cx.textBaseline='middle';let name=String(u.name||'Guest').slice(0,24);cx.fillText(name,256,49,460);let tex=new THREE.CanvasTexture(card),tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));tag.position.set(0,2.45,0);tag.scale.set(1.6,.30,1);root.add(tag);let r={id:u.id,name,g:root,body,tag,texture:tex,target:{x:u.x,z:u.z,yaw:u.yaw||0,zone:zi},state:{...u},lastTick:performance.now(),moving:0,arms:[],legs:[]};netRefreshRemote(r,u);remotePlayers.set(u.id,r)}
-function netApplyUser(u){if(!u?.id||u.id===netSelfId)return null;let district=resolveRemotePlayerDistrict(u,zones);if(!district)return null;let zi=district.zone,safe={...u,id:String(u.id).slice(0,128),zone:zi,regionId:district.regionId,name:String(u.name||'Guest').slice(0,24)},r=remotePlayers.get(u.id);safe.seated=u.seated===true&&readRemoteSeatState(safe,benches.map(bench=>{let p=pointOf(bench);return {x:p.x,z:p.z,zone:position(p.z,p.x).i}}));if(!r){netBuildRemote(safe);r=remotePlayers.get(u.id)}if(r){r.target={x:safe.x,z:safe.z,yaw:Number.isFinite(safe.yaw)?safe.yaw:0,zone:zi};r.state=safe;netRefreshRemote(r,safe);return safe}return null}
+function netApplyUser(u){if(typeof u?.id!=='string'||!u.id||u.id===netSelfId)return null;let district=resolveRemotePlayerDistrict(u,zones);if(!district)return null;let seated=u.seated===true&&readRemoteSeatState({x:u.x,z:u.z,zone:district.zone,seated:true},benches.map(bench=>{let p=pointOf(bench);return {x:p.x,z:p.z,zone:position(p.z,p.x).i}})),safe=projectSharedAvatarPacket(u,district,{...netRemoteStyle(u),seated});if(!safe)return null;let r=remotePlayers.get(safe.id);if(!r){netBuildRemote(safe);r=remotePlayers.get(safe.id)}if(r){r.target={x:safe.x,z:safe.z,yaw:safe.yaw,zone:safe.zone};r.state=safe;netRefreshRemote(r,safe);return safe}return null}
 function netDropUser(id){netUsers.delete(id);let r=remotePlayers.get(id);if(!r)return;scene.remove(r.g);r.tag.material.map?.dispose();r.tag.material.dispose();remotePlayers.delete(id)}
 function netNpcSocialSnapshot(revision) {
   let conversations=[...npcSocialConversations.values()].map(c=>({id:c.id,zone:c.zone,topic:c.topic,
@@ -3051,7 +3063,7 @@ function netReceive(conn,msg){
  if(msg.type==='full'&&netRole==='guest'){netExitRoom('This private room already has two visitors. Choose another room.');return}
  if(msg.type==='hello'&&netRole==='host'){
   let u=msg.user
-  if(u?.id===conn.peer){
+  if(u?.id===conn.peer&&resolveRemotePlayerDistrict(u,zones)&&valid(u.x,u.z)){
    let safe=netApplyUser(u)
    if(safe)netUsers.set(u.id,safe)
    netSend(conn,{type:'welcome',user:netOwnState(),users:[...Array.from(netUsers.values()).filter(a=>a.id!==u.id)]})
@@ -3067,7 +3079,7 @@ function netReceive(conn,msg){
   let safe=netApplyUser(u)
   if(safe&&netRole==='host'){netUsers.set(u.id,safe);netBroadcast({type:'state',user:safe},conn.peer)}
  }else if(msg.type==='roster'&&netRole==='guest'){
-  for(let u of msg.users||[])netApplyUser(u)
+  let u=readSharedRosterHost(msg.users,conn.peer);if(u)netApplyUser(u)
  }else if(msg.type==='chat'){
   let m={name:String(msg.name||'Guest').slice(0,24),text:String(msg.text||'').slice(0,160)}
   netLog(m.name,m.text)

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {projectSharedAvatarPacket,readSharedRosterHost} from '../shared-avatar-public-state.js';
+const district={zone:5,regionId:'future-garden'},style={skin:1,hair:2,cut:'curly',shirt:3,trousers:4,pose:1,seated:false,equipped:{head:'hat',private:'keep-out'}};
+const privateFields={roomDecor:{placement:'private'},dollhouse:{credits:99},playerCar:{paint:'secret'},owner:{id:'private-owner'},wallet:700,bag:{private:1},questFacts:{private:1},secrets:['private'],fixtureToken:'private-test'};
+const user={id:'host',name:'Harper',zone:4,regionId:'stale',x:2,z:900,yaw:.5,talkingTo:'npc.garden.mira',...privateFields};
+const safe=projectSharedAvatarPacket(user,district,style);
+assert.deepEqual(safe,{id:'host',name:'Harper',zone:5,regionId:'future-garden',x:2,z:900,yaw:.5,talkingTo:'npc.garden.mira',skin:1,hair:2,cut:'curly',shirt:3,trousers:4,equipped:{head:'hat'},pose:1,seated:false});
+assert.ok(!Object.keys(privateFields).some(k=>Object.hasOwn(safe,k)));assert.notEqual(safe.equipped,style.equipped);
+assert.equal(projectSharedAvatarPacket({...user,talkingTo:'private phone text'},district,style).talkingTo,null);
+assert.equal(projectSharedAvatarPacket({...user,id:[]},district,style),null);
+assert.equal(projectSharedAvatarPacket({...user,id:'x'.repeat(129)},district,style),null);
+assert.equal(projectSharedAvatarPacket({...user,z:NaN},district,style),null);
+assert.equal(projectSharedAvatarPacket(user,district,{...style,seated:true}).pose,0);
+assert.equal(readSharedRosterHost([user,{id:'guest'},{id:'phantom'}],'host'),user);
+assert.equal(readSharedRosterHost([user,{...user,x:99}],'host'),null);
+assert.equal(readSharedRosterHost({rows:[user]},'host'),null);
+assert.equal(readSharedRosterHost([{id:'phantom'}],'host'),null);
+console.log('PASS only explicit public avatar fields retained; private saves and unknown/ambiguous roster peers excluded');

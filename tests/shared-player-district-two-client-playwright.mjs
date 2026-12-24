@@ -29,7 +29,10 @@ const fixture=()=>{
     connect(peer){const c=new TestConnection(this,peer);this.connections.set(peer,c);this.post({type:'join',to:peer});return c}
     destroy(){for(const c of [...this.connections.values()])c.close();this.ws.close()}}
   netEnsureScript=async()=>TestPeer;
-  const originalOwn=netOwnState,originalReceive=netReceive,originalValid=valid,originalWorldPublish=netWorldPublish;
+  const originalOwn=netOwnState,originalReceive=netReceive,originalValid=valid,originalWorldPublish=netWorldPublish,originalApply=netApplyUser,originalDrop=netDropUser;
+  const acceptedFixtureTags=new Map();
+  netApplyUser=u=>{const safe=originalApply(u);if(safe&&u.fixtureToken)acceptedFixtureTags.set(safe.id,u.fixtureToken);return safe};
+  netDropUser=id=>{acceptedFixtureTags.delete(id);return originalDrop(id)};
   let locationPacket=null,lastReceived=null,lastClockFixture=null,holdWorld=false;
   netWorldPublish=()=>{if(!holdWorld)return originalWorldPublish()};
   // A bounded test-only appended district. Not actual map construction: the
@@ -70,8 +73,8 @@ const fixture=()=>{
     state(){
       return {role:netRole,room:netRoomCode,id:netSelfId,revision:netWorldRevision,
         peers:[...netConnections.values()].map(c=>({peer:c.peer,open:c.open,fixture:c.testTransport||null})),
-        remotes:[...remotePlayers.values()].map(r=>({id:r.id,target:{...r.target},regionId:r.state.regionId,position:{x:r.g.position.x,z:r.g.position.z,y:r.g.position.y},tag:r.state.fixtureToken})),
-        roster:[...netUsers.values()].map(u=>({id:u.id,x:u.x,z:u.z,zone:u.zone,regionId:u.regionId,tag:u.fixtureToken})),
+        remotes:[...remotePlayers.values()].map(r=>({id:r.id,target:{...r.target},regionId:r.state.regionId,position:{x:r.g.position.x,z:r.g.position.z,y:r.g.position.y},tag:acceptedFixtureTags.get(r.id)})),
+        roster:[...netUsers.values()].map(u=>({id:u.id,x:u.x,z:u.z,zone:u.zone,regionId:u.regionId,tag:acceptedFixtureTags.get(u.id)})),
         received:lastReceived,clockFixture:lastClockFixture,clock:{day:parkCalendar.day,minute:parkCalendar.minute,journey:journey.minute}, wallet, claims:Object.keys(rewardClaims).sort(),
         privateProgress:{wallet,bag:structuredClone(bag),equipped:structuredClone(equipped),completed:structuredClone(completed),claims:structuredClone(rewardClaims)}};
     }
