@@ -1,0 +1,85 @@
+/** Independent real 3D miniature scene, rendered using the existing renderer.
+ * Canonical household state is supplied by the caller; this view never writes
+ * the save itself and only commits a logical destination after route arrival. */
+import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute} from './dollhouse-world-layout.js';
+export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel}){
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xacc5b2);
+ const camera=new THREE.OrthographicCamera(-12,12,9,-9,.1,100);
+ const target=new THREE.Vector3(0,0,0);let zoom=1,selected=null,travel=null;
+ const actors=new Map(),pickables=[],geometry=[],materials=[],textures=[];
+ const mat=color=>{const m=new THREE.MeshStandardMaterial({color,roughness:.84});materials.push(m);return m};
+ const green=mat(0x769c68),wood=mat(0x946c4d),cream=mat(0xe7d8ad),path=mat(0xd4c29c),leaf=mat(0x497d54),water=mat(0x83b4ce),roof=mat(0xa85f55),dark=mat(0x3d4f45),skin=mat(0xbc8d69);
+ const make=(g,m,parent,x,y,z)=>{geometry.push(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o};
+ const box=(parent,m,x,y,z,w,h,d)=>make(new THREE.BoxGeometry(w,h,d),m,parent,x,y,z);
+ const sphere=(parent,m,x,y,z,r)=>make(new THREE.SphereGeometry(r,12,8),m,parent,x,y,z);
+ const cylinder=(parent,m,x,y,z,r,h)=>make(new THREE.CylinderGeometry(r,r,h,12),m,parent,x,y,z);
+ const group=(parent,x,y,z)=>{const o=new THREE.Group();o.position.set(x,y,z);parent.add(o);return o};
+ const ringMat=new THREE.MeshBasicMaterial({color:0xffe775,side:THREE.DoubleSide});materials.push(ringMat);
+ const markerMat=new THREE.MeshBasicMaterial({color:0xe0c36f,side:THREE.DoubleSide});materials.push(markerMat);
+ const label=(parent,txt,x,y,z)=>{
+  const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#23463e';ctx.fillRect(0,0,512,128);ctx.strokeStyle='#e2c789';ctx.lineWidth=7;ctx.strokeRect(4,4,504,120);ctx.fillStyle='#fff5dc';ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,256,64);
+  const tex=new THREE.CanvasTexture(c);textures.push(tex);const m=new THREE.MeshBasicMaterial({map:tex});materials.push(m);const mesh=make(new THREE.PlaneGeometry(3.7,.92),m,parent,x,y,z);mesh.rotation.x=-Math.PI/4;return mesh;
+ };
+ scene.add(new THREE.HemisphereLight(0xfff4d8,0x6f8c77,2.1));const sunlight=new THREE.DirectionalLight(0xffe6b3,2);sunlight.position.set(5,12,8);scene.add(sunlight);
+ box(scene,green,0,-.18,0,23,.32,19);
+ // Authored pedestrian corridor and visible paths to all canonical locations.
+ box(scene,path,0,.005,1,13,.02,1.4);
+ for(const x of [-6,0,6])box(scene,path,x,.008,-1.7,1.4,.02,5.4);
+ box(scene,path,3,.008,3,1.4,.02,4);
+ // Cutaway Willow Cottage: three walls and a doorway in the south wall.
+ box(scene,cream,-6,.05,-4.4,5.5,.12,5.5);
+ box(scene,cream,-8.7,1,-4.4,.2,2,5.5);box(scene,cream,-3.3,1,-4.4,.2,2,5.5);
+ box(scene,cream,-6,1,-7.05,5.5,2,.2);
+ box(scene,cream,-7.8,.65,-1.65,1.8,1.3,.18);box(scene,cream,-4.2,.65,-1.65,1.8,1.3,.18);
+ box(scene,wood,-7.8,.35,-5.4,1.25,.55,2.2);box(scene,cream,-7.8,.68,-5.4,1.15,.22,2.05);
+ box(scene,water,-7.8,.83,-5.9,1.1,.15,.9);box(scene,wood,-4.3,.68,-5.6,1.1,.1,1.1);
+ for(const x of [-4.7,-3.9])for(const z of [-6,-5.2])box(scene,wood,x,.34,z,.13,.68,.13);
+ // Other existing residences have exterior landing/doorway anchors only in B1.
+ for(const x of [0,6]){box(scene,cream,x,.7,-7,3.5,1.4,2.7);box(scene,roof,x,1.6,-7,3.9,.35,3.1);box(scene,wood,x,.55,-5.59,.75,1.1,.12)}
+ // Garden: modest real-scale beds, bench, tree, pond and work desk.
+ box(scene,wood,5,.25,5,2.1,.5,1.15);for(const x of [4.4,5,5.6])sphere(scene,leaf,x,.65,5,.25);
+ box(scene,wood,.9,.45,5,1.65,.13,.6);box(scene,wood,.9,.75,4.72,1.65,.35,.12);
+ box(scene,water,7,.05,6.5,3,.08,2.3);for(const x of [-3,8.5]){cylinder(scene,wood,x,.7,7,.18,1.4);sphere(scene,leaf,x,1.7,7,.9)}
+ for(const [i,a] of MINI_DESTINATIONS.entries()){
+  const marker=make(new THREE.RingGeometry(.48,.68,32),markerMat,scene,a.x,.13,a.z);marker.rotation.x=-Math.PI/2;marker.userData.destination=a.id;
+  const hit=cylinder(scene,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),a.x,.22,a.z,.75,.23);materials.push(hit.material);hit.userData.destination=a.id;pickables.push(hit);
+  const text=label(scene,(i+1)+' · '+a.label,a.x,1.5,a.z-.6);text.userData.destination=a.id;pickables.push(text);
+ }
+ const selection=make(new THREE.RingGeometry(.43,.55,32),ringMat,scene,0,.16,0);selection.rotation.x=-Math.PI/2;selection.visible=false;
+ const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ function resize(w,h){const aspect=Math.max(.5,w/Math.max(1,h));const span=Math.max(9,12/aspect)*zoom;camera.left=-span*aspect;camera.right=span*aspect;camera.top=span;camera.bottom=-span;camera.updateProjectionMatrix();orient()}
+ function orient(){camera.position.set(target.x,16,target.z+16);camera.lookAt(target);camera.updateMatrixWorld()}
+ function status(text){onStatus?.(text)}
+ function sync(state){
+  travel=null;for(const [id,a] of actors)if(!state.residents.some(r=>r.id===id)){scene.remove(a.g);actors.delete(id)}
+  const counts=new Map();
+  for(const r of state.residents){let a=actors.get(r.id);if(!a){
+   const g=group(scene,0,0,0),shirt=mat(0x456d98),hair=mat(0x573927);
+   const torso=box(g,shirt,0,.72,0,.46,.6,.3),head=sphere(g,skin,0,1.18,0,.27);sphere(g,hair,0,1.34,-.035,.25);
+   for(const side of [-1,1]){box(g,dark,side*.13,.21,0,.18,.42,.22);box(g,skin,side*.32,.72,0,.15,.48,.18)}
+   const name=label(g,r.name,0,1.95,0);name.scale.set(.48,.48,.48);
+   g.userData.resident=r.id;g.traverse(o=>{o.userData.resident=r.id;if(o.isMesh)pickables.push(o)});
+   a={g,shirt,hair,name:r.name,location:r.location};actors.set(r.id,a);
+  }
+  const p=miniatureDestination(r.location),n=counts.get(r.location)||0;counts.set(r.location,n+1);
+  a.location=r.location;a.g.position.set(p.x+(n?((n%3)-1)*.36:0),.12,p.z+(n?Math.ceil(n/3)*.33:0));
+  a.shirt.color.setHex([0x456d98,0x508361,0xa54547,0xe5d7af][Math.max(0,['Blue shirt','Green sweater','Red jacket','Cream cardigan'].indexOf(r.outfit))]);a.hair.color.setHex([0x573927,0x282323,0xe3bf70,0x9a472c][Math.max(0,['Brown hair','Black hair','Blond hair','Red hair'].indexOf(r.appearance))]);
+  }
+  if(!actors.has(selected))selected=null;highlight();if(!selected&&actors.size)status('Select a resident, then a numbered location to walk there.');
+ }
+ function highlight(){const a=actors.get(selected);selection.visible=!!a;if(a)selection.position.set(a.g.position.x,.16,a.g.position.z)}
+ function select(id){if(!actors.has(id))return false;selected=id;highlight();status(actors.get(id).name+' selected. Choose a visible destination marker.');return true}
+ function cycle(){const ids=[...actors.keys()];if(ids.length)select(ids[(ids.indexOf(selected)+1)%ids.length]);else status('Create a resident with Household controls first.')}
+ function route(id){const a=actors.get(selected);if(!a||travel){status(travel?'A resident is already walking.':'Select a resident first.');return false}
+  if(a.location===id){status('Already at this location.');return false}if(canTravel&&!canTravel(selected,a.location,id)){status('This resident is busy or the route is unavailable.');return false}const route=miniatureRoute(a.location,id);if(!route)return false;
+  travel={resident:selected,from:a.location,to:id,waypoints:route.map(v=>({x:v.x,z:v.z})),index:0};status(a.name+' is walking to '+miniatureDestination(id).label+'.');return true}
+ function tick(dt){if(!travel)return;const q=travel,a=actors.get(q.resident),p=q.waypoints[q.index],dx=p.x-a.g.position.x,dz=p.z-a.g.position.z,d=Math.hypot(dx,dz),step=Math.max(0,Math.min(.1,dt))*4.8;
+  if(d<=step){a.g.position.x=p.x;a.g.position.z=p.z;q.index++;if(q.index===q.waypoints.length){travel=null;const result=onArrival(q.resident,q.from,q.to);if(result){a.location=q.to;status(a.name+' arrived at '+miniatureDestination(q.to).label+'.')}else{const prior=miniatureDestination(q.from);a.g.position.x=prior.x;a.g.position.z=prior.z;status('Could not complete travel. Resident returned to the prior location.')}}}
+  else if(d>0){a.g.position.x+=dx/d*step;a.g.position.z+=dz/d*step;a.g.rotation.y=Math.atan2(dx,dz)}highlight()
+ }
+ function click(x,y,rect){pointer.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(pickables.filter(o=>o.parent&&o.visible),false);for(const h of hits){if(h.object.userData.resident&&actors.has(h.object.userData.resident))return select(h.object.userData.resident);if(h.object.userData.destination)return route(h.object.userData.destination)}return false}
+ function pan(dx,dz){target.x=Math.max(-8,Math.min(8,target.x+dx));target.z=Math.max(-6,Math.min(6,target.z+dz));orient()}
+ function adjustZoom(delta,w,h){zoom=Math.max(.55,Math.min(1.5,zoom+delta));resize(w,h)}
+ function dispose(){for(const g of geometry)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();scene.clear()}
+ return {scene,camera,resize,sync,cycle,select,route,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,travel:travel?{...travel}:null,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z}))})};
+}

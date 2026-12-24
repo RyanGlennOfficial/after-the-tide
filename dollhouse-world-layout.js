@@ -1,0 +1,36 @@
+/** Stable miniature-only geometry and authored routes. No public park coordinates. */
+export const MINI_WORLD_ID='sim.dollhouse.ratlaw';
+export const MINI_ANCHORS=Object.freeze([
+ {id:'dollhouse.lot.home',label:'Willow Cottage',x:-6,z:-4},
+ {id:'dollhouse.lot.studio',label:'Artist House',x:0,z:-5},
+ {id:'dollhouse.lot.lake',label:'Lake Cabin',x:6,z:-5},
+ {id:'dollhouse.venue.garden',label:'Garden',x:3,z:5},
+ {id:'dollhouse.route.cottage-door',x:-6,z:-1},
+ {id:'dollhouse.route.west',x:-6,z:1},
+ {id:'dollhouse.route.center',x:0,z:1},
+ {id:'dollhouse.route.east',x:6,z:1},
+ {id:'dollhouse.route.garden-entry',x:3,z:1}
+].map(Object.freeze));
+const nodes=new Map(MINI_ANCHORS.map(a=>[a.id,a]));
+const edgeList=[
+ ['dollhouse.lot.home','dollhouse.route.cottage-door'],
+ ['dollhouse.route.cottage-door','dollhouse.route.west'],
+ ['dollhouse.route.west','dollhouse.route.center'],
+ ['dollhouse.lot.studio','dollhouse.route.center'],
+ ['dollhouse.route.center','dollhouse.route.garden-entry'],
+ ['dollhouse.route.garden-entry','dollhouse.route.east'],
+ ['dollhouse.route.east','dollhouse.lot.lake'],
+ ['dollhouse.route.garden-entry','dollhouse.venue.garden']
+];
+export const MINI_DESTINATIONS=Object.freeze(MINI_ANCHORS.slice(0,4));
+export function miniatureRoute(from,to){
+ if(!MINI_DESTINATIONS.some(a=>a.id===from)||!MINI_DESTINATIONS.some(a=>a.id===to))return null;
+ const queue=[[from]],visited=new Set([from]);
+ while(queue.length){
+  const path=queue.shift(),current=path.at(-1);
+  if(current===to)return path.map(id=>nodes.get(id));
+  for(const edge of edgeList){if(!edge.includes(current))continue;const other=edge.find(v=>v!==current);if(!visited.has(other)){visited.add(other);queue.push([...path,other])}}
+ }
+ return null;
+}
+export function miniatureDestination(id){return MINI_DESTINATIONS.find(v=>v.id===id)||null;}

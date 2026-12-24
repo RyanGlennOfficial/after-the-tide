@@ -31,7 +31,7 @@ const enter=async()=>{console.log('Arrival DOM',await page.evaluate(()=>({url:lo
 const state=()=>page.evaluate(()=>roomTest.state());
 try{
  await page.goto(origin,{waitUntil:'commit',timeout:90000});await wait();await enter();
- await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');
+ await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');
  await page.getByRole('heading',{name:'Dollhouse · Miniature Ratlaw'}).waitFor({timeout:40000});
  await page.getByPlaceholder('Name',{exact:true}).fill('Ari');await click('Create resident');
  await click('Pause autonomy for Ari');
@@ -47,7 +47,7 @@ try{
  await click('Cancel watering at Willow Cottage');s=await state();assert.equal(s.dollhouse.flowerCare[0].task,null);assert.equal(s.miniLots[0].can,false);assert.equal(s.miniLots[0].wilted,true);
  await click('Water flower boxes · Ari');await click('Advance watering 15 minutes at Willow Cottage');const pending=(await state()).save;
  await click('Return to reception');await page.reload({waitUntil:'commit',timeout:90000});await wait();await enter();await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');
- assert.deepEqual((await state()).dollhouse,pending);await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');
+ assert.deepEqual((await state()).dollhouse,pending);await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');
  await click('Advance watering 15 minutes at Willow Cottage');s=await state();
  assert.equal(s.dollhouse.flowerCare[0].task,null);assert.equal(s.dollhouse.flowerCare[0].lastWateredMinute,s.dollhouse.minute);assert.equal(s.miniLots[0].blooms,true);assert.equal(s.miniLots[0].wilted,false);assert.equal(s.miniLots[0].can,false);
  assert.equal(s.dollhouse.credits,initial-5);assert.equal(s.worldWallet,park);assert.deepEqual(s.dollhouse,s.save);await page.evaluate(()=>roomTest.render());assert.equal(errors.length,0);

@@ -49,3 +49,11 @@ export function drawWelcome(canvas,stops,selected){
  }
  return pins
 }
+
+// The crosshair's target-specific E prompt wins when a physical interaction is
+// reachable. Preserve the directional admission hint if another target is aimed at.
+export function welcomeEntryHint(targetKind){
+ if(targetKind==='admission')return '';
+ if(targetKind)return 'Welcome Center   ·   Walk toward Clara’s window';
+ return 'Welcome Center   ·   WASD to walk   ·   E at Clara’s window';
+}

@@ -42,7 +42,7 @@ const enter=async()=>{console.log('Arrival DOM',await page.evaluate(()=>({url:lo
 const state=()=>page.evaluate(()=>roomTest.state());
 try{
  await page.goto(origin,{waitUntil:'commit',timeout:90000});await wait();await enter();
- await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');
+ await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');
  await page.getByRole('heading',{name:'Dollhouse · Miniature Ratlaw'}).waitFor({timeout:40000});
  for(const name of ['Ari','Bea']){await page.getByPlaceholder('Name',{exact:true}).fill(name);await click('Create resident')}
  await click('Move Bea to Artist House');
@@ -57,7 +57,7 @@ try{
  s=await state();assert.equal(s.dollhouse.invitations[1].status,'accepted');assert.deepEqual(s.dollhouse.residents,original.residents);assert.equal(s.dollhouse.relationships.length,0);assert.deepEqual(s.save,s.dollhouse);
  const accepted=s.save;await click('Return to reception');console.log('PASS actual invitation controls require recipient reply; decline has no penalty, acceptance plans no movement, save exact');
  await page.reload({waitUntil:'commit',timeout:90000});await wait();await enter();await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');assert.deepEqual((await state()).dollhouse,accepted);
- await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Relationships · Bea');
+ await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');await click('Relationships · Bea');
  assert.equal(await page.getByText(/Home visit at Willow Cottage · Ari invited Bea · Accepted; not begun/).count(),1);
  await click('Give Bea quiet time');assert.ok(await page.getByRole('button',{name:'Go together with Ari',exact:true}).isDisabled());
  assert.deepEqual((await state()).dollhouse.relationships,[]);

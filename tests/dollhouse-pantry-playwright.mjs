@@ -31,7 +31,7 @@ const enter=async()=>{console.log('Arrival DOM',await page.evaluate(()=>({url:lo
 const state=()=>page.evaluate(()=>roomTest.state());
 try{
  await page.goto(origin,{waitUntil:'commit',timeout:90000});await wait();await enter();
- await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');
+ await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');
  await page.getByRole('heading',{name:'Dollhouse · Miniature Ratlaw'}).waitFor({timeout:40000});
  await page.getByPlaceholder('Name',{exact:true}).fill('Ari');await click('Create resident');await click('Pause autonomy for Ari');
  let s=await state();const park=s.worldWallet,initial=s.dollhouse.credits;
@@ -44,7 +44,7 @@ try{
  await click('Prepare pantry meal · Ari');await click('Enable calendar-step clock');await click('Advance meal 15 minutes at Willow Cottage');
  const pending=(await state()).save;assert.ok(pending.pantries[0].task);
  await click('Return to reception');await page.reload({waitUntil:'commit',timeout:90000});await wait();await enter();await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');
- assert.deepEqual((await state()).dollhouse,pending);await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');
+ assert.deepEqual((await state()).dollhouse,pending);await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');
  await click('Advance meal 15 minutes at Willow Cottage');s=await state();
  assert.equal(s.dollhouse.pantries[0].task,null);assert.equal(s.dollhouse.pantries[0].portions,2);assert.equal(s.dollhouse.pantries[0].meals,1);assert.equal(s.miniLots[0].meal,false);assert.equal(s.dollhouse.residents[0].needs.hunger,100);
  assert.equal(s.worldWallet,park);assert.equal(s.dollhouse.credits,initial-4);assert.deepEqual(s.dollhouse,s.save);

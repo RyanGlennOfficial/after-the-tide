@@ -31,7 +31,7 @@ const enter=async()=>{console.log('Arrival DOM',await page.evaluate(()=>({url:lo
 const state=()=>page.evaluate(()=>roomTest.state());
 try{
  await page.goto(origin,{waitUntil:'commit',timeout:90000});await wait();await enter();
- await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');
+ await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');
  await page.getByRole('heading',{name:'Dollhouse · Miniature Ratlaw'}).waitFor({timeout:40000});
  await page.getByPlaceholder('Name',{exact:true}).fill('Ari');await click('Create resident');
  await click('Pause autonomy for Ari');
@@ -42,7 +42,7 @@ try{
  await click('Start Park guide shift');s=await state();assert.equal(s.miniFigures[0].clipboard,true);assert.equal(s.miniFigures[0].x,.38);
  await click('Enable calendar-step clock');await click('Advance work time 15 minutes');const pending=(await state()).save;
  await click('Return to reception');await page.reload({waitUntil:'commit',timeout:90000});await wait();await enter();await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');
- assert.deepEqual((await state()).dollhouse,pending);await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Work & careers · Ari');
+ assert.deepEqual((await state()).dollhouse,pending);await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');await click('Work & careers · Ari');
  for(let i=0;i<3;i++)await click('Advance work time 15 minutes');s=await state();
  assert.equal(s.dollhouse.careers[1].shifts,1);assert.equal(s.dollhouse.careers[1].shift,null);assert.equal(s.worldWallet,park);assert.equal(s.dollhouse.credits,initial+5);assert.equal(s.miniFigures[0].clipboard,false);
  assert.ok(await page.getByRole('button',{name:'Start Gardener shift',exact:true}).isDisabled());assert.ok(await page.getByRole('button',{name:'Start Park guide shift',exact:true}).isDisabled());

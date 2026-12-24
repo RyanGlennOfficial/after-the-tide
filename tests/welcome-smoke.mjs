@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {restoreWelcome,firstWalk} from '../welcome.js'
+import {restoreWelcome,firstWalk,welcomeEntryHint} from '../welcome.js'
 import {encodeSaveRecord,decodeSaveRecord} from '../save-contract.js'
 import {readFileSync} from 'node:fs'
 const empty=restoreWelcome(null)
@@ -18,3 +18,8 @@ const save=html.match(/function currentVisitSave[\s\S]*?\n\}/)[0]
 for(const field of ['trail','npcSocialRelations','npcPlaceKnowledge','npcItemExchange','npcGroupOutingHistory','admission','welcome'])assert.ok(save.includes(field))
 assert.equal(html.split("localStorage.setItem('after-the-tide-life-v1',currentVisitSave(").length-1,2)
 console.log('Welcome and visit persistence checks passed')
+
+assert.equal(welcomeEntryHint('admission'),'');
+assert.ok(welcomeEntryHint('person').includes('Clara')&&!welcomeEntryHint('person').includes(' E '));
+assert.ok(welcomeEntryHint(null).includes('E at Clara'));
+console.log('Admission proximity guidance yields to the actual crosshair E prompt and retains directions otherwise');

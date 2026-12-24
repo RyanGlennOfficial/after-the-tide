@@ -31,7 +31,7 @@ const enter=async()=>{console.log('Arrival DOM',await page.evaluate(()=>({url:lo
 const state=()=>page.evaluate(()=>roomTest.state());
 try{
  await page.goto(origin,{waitUntil:'commit',timeout:90000});await wait();await enter();
- await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');
+ await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');
  await page.getByRole('heading',{name:'Dollhouse · Miniature Ratlaw'}).waitFor({timeout:40000});
  await page.getByPlaceholder('Name',{exact:true}).fill('Ari');await click('Create resident');
  let s=await state();const park=s.worldWallet,initial=s.dollhouse.credits;
@@ -42,7 +42,7 @@ try{
  await click('Enable calendar-step clock');await click('Advance pottery time 15 minutes');
  const started=(await state()).save;assert.equal(started.pottery[0].status,'making');
  await click('Return to reception');await page.reload({waitUntil:'commit',timeout:90000});await wait();await enter();await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');
- assert.deepEqual((await state()).dollhouse,started);await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Pottery & keepsakes · Ari');
+ assert.deepEqual((await state()).dollhouse,started);await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');await click('Household controls');await click('Pottery & keepsakes · Ari');
  for(let i=0;i<3;i++)await click('Advance pottery time 15 minutes');
  s=await state();assert.equal(s.dollhouse.pottery[0].status,'kept');assert.equal(s.dollhouse.credits,initial-4);
  await click('Display Moss bowl at home');s=await state();assert.equal(s.miniLots[0].pottery,true);assert.equal(s.miniLots[0].making,false);assert.deepEqual(s.dollhouse,s.save);

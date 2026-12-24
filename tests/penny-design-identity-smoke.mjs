@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {classicPennyPress,expansionPennyDesign} from '../penny-design-identity.js';
+import {planPennyPurchase} from '../penny-persistence.js';
+import {createOwnershipRef} from '../identity-contract.js';
+import {encodeSaveRecord,decodeSaveRecord} from '../save-contract.js';
+const regions=['wildlands','great-aviary','world-ocean','hidden-kingdom','celestial-observatory'];
+const classic=regions.flatMap((id,i)=>[0,1].map(slot=>classicPennyPress(id,slot,i)));
+assert.deepEqual(classic.map(p=>p.id),regions.flatMap((id,i)=>['penny-'+i+'-0','penny-'+i+'-1']));
+const designs=classic.flatMap(p=>p.designs);assert.deepEqual(designs.map(d=>d.id),Array.from({length:40},(_,i)=>'P'+String(i+1).padStart(2,'0')));
+assert.deepEqual(designs.map(d=>d.index),Array.from({length:40},(_,i)=>i));assert.equal(designs[0].name,'Elephant');assert.equal(designs[39].name,'Under the stars');assert.equal(classicPennyPress('new-district',0,0),null);
+const reordered=classicPennyPress('wildlands',0,5);assert.equal(reordered.id,'penny-0-0');assert.deepEqual(reordered.designs,classic[0].designs.map(d=>({...d,zone:5})));
+const expansion=['W-065','W-066','W-067','W-068'].map((id,i)=>expansionPennyDesign(id,i,classic[i*2].id));
+assert.deepEqual(expansion.map(d=>[d.id,d.name,d.index]),[['P41','Prairie bison',40],['P42','Red-tailed hawk',41],['P43','Pacific octopus',42],['P44','Honeybee',43]]);
+const moved=expansionPennyDesign('W-065',1,'penny-1-1');assert.deepEqual(moved,{...expansion[0],zone:1,machine:'penny-1-1'});
+const owner=createOwnershipRef('player.penny-portability','personal');let before={wallet:35,bag:{},pennies:{},pennyAwards:{},rewardClaims:{}};let plan=planPennyPurchase(before,expansion[0],{machine:expansion[0].machine},owner);assert.equal(plan.next.wallet,33);let old=decodeSaveRecord(encodeSaveRecord(plan.next,{owner}));assert.equal(old.ok,true);assert.equal(planPennyPurchase(old.data,moved,{machine:moved.machine},owner),null);assert.equal(old.data.wallet,33);assert.equal(old.data.pennies.P41.machine,'penny-0-0');
+console.log('PASS ten Classic press aliases, forty exact collectible IDs/art indices, four expansion IDs keyed by wildlife, reordered press and relocated owned design cannot double-charge.');
