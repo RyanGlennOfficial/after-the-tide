@@ -16,6 +16,14 @@
 #intro button:hover{background:var(--paper)}
 #intro small:last-child{font-size:10px;color:#e1e8e6a6;letter-spacing:.15em}
 #title,#panel:not(.journalMode),#tools,#near,#toast,#nearbyGuide,#questHUD,#destinationHUD,#weatherHUD,#eventHUD:not(:empty),#trailHint:not(:empty){background:var(--glass);border:var(--rim);border-radius:16px;box-shadow:0 6px 22px #03171430;backdrop-filter:blur(12px)}
+/* Variable-length quest, event and weather text must not occupy fixed overlapping
+   vertical coordinates. Keep the existing notices in one bounded natural flow. */
+#hud #top{flex-direction:column;max-height:calc(45vh - 18px);gap:6px}
+#hud #statusStack{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:min(310px,42vw);max-width:100%;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#ad9979 #102524;pointer-events:auto;touch-action:pan-y}
+#hud #statusStack:not(:has(>:not(:empty))),#hud:has(#panel:not([hidden])) #statusStack{display:none}
+#hud #statusStack:focus-visible{outline:2px solid var(--honey);outline-offset:1px;border-radius:8px}
+#hud #statusStack>:is(#questHUD,#eventHUD,#weatherHUD){position:static;max-width:none;flex:none;white-space:pre-line;overflow-wrap:anywhere;margin:0}
+@media(max-width:480px){#hud #top{max-height:calc(45vh - 8px)}#hud #statusStack{width:100%}#hud #statusStack>:is(#questHUD,#eventHUD,#weatherHUD){font-size:12px;line-height:1.35;padding:6px 8px;border-radius:8px}}
 #title{padding:13px 20px;min-width:216px}
 #zone{font:25px Georgia;color:var(--paper);margin:4px 0}
 #time{color:#c9d8ce;font-size:11px}

@@ -99,3 +99,12 @@ export function miniatureMealRoute(from){
  const p=miniatureRoute(from,MINI_WILLOW_MEAL.lotId);if(!p)return null;
  return [...p,MINI_WILLOW_MEAL.approach];
 }
+
+// Carry a prepared plate from the prep shelf into the clear cottage center,
+// then use the currently authored chair approach rather than a fixed seat.
+// No new saved destination; the original meal transaction remains atomic.
+export const MINI_MEAL_DINING_SECONDS=2.5;
+export function miniatureMealDiningRoute(placement){
+ const chair=miniatureChairObject(placement);if(!chair)return null;
+ return [MINI_WILLOW_MEAL.approach,{x:-6,z:-4},chair.approach];
+}

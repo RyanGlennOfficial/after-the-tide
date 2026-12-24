@@ -45,7 +45,8 @@ export const CAR_HOOD_PARTS=Object.freeze([
 export const CAR_DASHBOARD_SLOT=Object.freeze({id:'slot.vehicle.classic.dashboard-keepsake',x:0,y:1.01,z:.50,maxWidth:.24,maxDepth:.22,maxHeight:.22});
 export const CAR_DASHBOARD_PARTS=Object.freeze([
  Object.freeze({id:'part.vehicle.dashboard.acorn',label:'Wooden acorn',width:.17,depth:.17,height:.19}),
- Object.freeze({id:'part.vehicle.dashboard.folded-map',label:'Folded park map',width:.09,depth:.20,height:.17})
+ Object.freeze({id:'part.vehicle.dashboard.folded-map',label:'Folded park map',width:.09,depth:.20,height:.17}),
+ Object.freeze({id:'part.vehicle.dashboard.ceramic-bird',label:'Ceramic bird',width:.21,depth:.18,height:.19})
 ]);
 function slotSpec(slotId){if(slotId===CAR_HOOD_SLOT.id)return {slot:CAR_HOOD_SLOT,parts:CAR_HOOD_PARTS,field:'hoodOrnament'};if(slotId===CAR_DASHBOARD_SLOT.id)return {slot:CAR_DASHBOARD_SLOT,parts:CAR_DASHBOARD_PARTS,field:'dashboardKeepsake'};return null}
 function compatibleCarPart(spec,id){const part=spec?.parts.find(p=>p.id===id),slot=spec?.slot;return part&&part.width<=slot.maxWidth&&part.depth<=slot.maxDepth&&part.height<=slot.maxHeight?part:null}
