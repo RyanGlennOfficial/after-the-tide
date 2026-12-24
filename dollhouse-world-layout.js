@@ -69,3 +69,11 @@ export function miniatureToiletRoute(from){
  const p=miniatureRoute(from,MINI_WILLOW_TOILET.lotId);if(!p)return null;
  return [...p,MINI_WILLOW_TOILET.approach];
 }
+
+// Compact fridge on the east side of the cottage entrance. The approach is
+// outside both movable chair sockets and the table, with the doorway clear.
+export const MINI_WILLOW_FRIDGE=Object.freeze({id:'dollhouse.lot.home.fridge',lotId:'dollhouse.lot.home',approach:Object.freeze({x:-5.05,z:-2.2}),use:Object.freeze({x:-4.75,y:.12,z:-2.2}),eatSeconds:3.5});
+export function miniatureFridgeRoute(from){
+ const p=miniatureRoute(from,MINI_WILLOW_FRIDGE.lotId);if(!p)return null;
+ return [...p,{x:-5.4,z:-3.5},MINI_WILLOW_FRIDGE.approach];
+}

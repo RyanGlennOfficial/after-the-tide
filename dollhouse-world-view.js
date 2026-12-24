@@ -1,15 +1,15 @@
 /** Independent real 3D miniature scene, rendered using the existing renderer.
  * Canonical household state is supplied by the caller; this view never writes
  * the save itself and only commits a logical destination after route arrival. */
-import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute,MINI_WILLOW_BED,miniatureBedRoute,MINI_WILLOW_CHAIR,miniatureChairRoute,miniatureChairObject,MINI_WILLOW_SINK,miniatureSinkRoute,MINI_WILLOW_TOILET,miniatureToiletRoute} from './dollhouse-world-layout.js?v=3.16.54-mini-world8';
+import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute,MINI_WILLOW_BED,miniatureBedRoute,MINI_WILLOW_CHAIR,miniatureChairRoute,miniatureChairObject,MINI_WILLOW_SINK,miniatureSinkRoute,MINI_WILLOW_TOILET,miniatureToiletRoute,MINI_WILLOW_FRIDGE,miniatureFridgeRoute} from './dollhouse-world-layout.js?v=3.16.54-mini-world9';
 import {MINI_CHAIR_CELLS,MINI_LAMP_CELLS,MINI_LAMP_COST,defaultDollhouseBuild,readDollhouseBuild,validateChairPlacement,chairPlacementTransform,validateLampPlacement,lampPlacementTransform} from './dollhouse-build-state.js?v=3.16.54-mini-build2';
 import {createDollhouseActionQueue} from './dollhouse-action-queue.js?v=3.16.54-mini-queue1';
-export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,canRead,onRead,canWash,onWash,canToilet,onToilet,onQueue,onBuild,onPlaceChair,onUndoChair,onPlaceLamp,onUndoLamp,onToggleLamp}){
+export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,canRead,onRead,canWash,onWash,canToilet,onToilet,canEat,onEat,onQueue,onBuild,onPlaceChair,onUndoChair,onPlaceLamp,onUndoLamp,onToggleLamp}){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xacc5b2);
  const camera=new THREE.OrthographicCamera(-12,12,9,-9,.1,100);
  const target=new THREE.Vector3(0,0,0);let zoom=1,selected=null,travel=null,activity=null,builder=null,buildRecord=defaultDollhouseBuild();
  const actors=new Map(),pickables=[],geometry=[],materials=[],textures=[];
- const queue=createDollhouseActionQueue({validResident:id=>actors.has(id),validAction:(kind,target)=>kind==='walk'&&!!miniatureDestination(target)||kind==='rest'&&target===MINI_WILLOW_BED.id||kind==='read'&&target===MINI_WILLOW_CHAIR.id||kind==='wash'&&target===MINI_WILLOW_SINK.id||kind==='toilet'&&target===MINI_WILLOW_TOILET.id});
+ const queue=createDollhouseActionQueue({validResident:id=>actors.has(id),validAction:(kind,target)=>kind==='walk'&&!!miniatureDestination(target)||kind==='rest'&&target===MINI_WILLOW_BED.id||kind==='read'&&target===MINI_WILLOW_CHAIR.id||kind==='wash'&&target===MINI_WILLOW_SINK.id||kind==='toilet'&&target===MINI_WILLOW_TOILET.id||kind==='eat'&&target===MINI_WILLOW_FRIDGE.id});
  function queueChanged(){onQueue?.({...queue.snapshot(),selected,residents:[...actors].map(([id,a])=>({id,name:a.name}))})}
  function finishAction(id){queue.finish(id);queueChanged()}
  const mat=color=>{const m=new THREE.MeshStandardMaterial({color,roughness:.84});materials.push(m);return m};
@@ -133,6 +133,16 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
 
 
 
+ // Free basic food from an actual compact fridge. Door hinges and snack pose
+ // are temporary visual state; pantry stock and progress remain canonical.
+ const fridgeBody=mat(0xd9e3de),fridgeTrim=mat(0x6d8886),fridgeInterior=mat(0xc1d6bf),snackColor=mat(0xdfb978);
+ const fridgeMeshes=[box(scene,fridgeBody,-3.86,.74,-2.2,.58,1.36,.78),box(scene,fridgeInterior,-4.16,.90,-2.2,.045,.84,.65)];
+ const fridgeDoor=group(scene,-4.21,.1,-2.56);
+ fridgeMeshes.push(box(fridgeDoor,fridgeBody,0,.68,.36,.12,1.35,.72),box(fridgeDoor,fridgeTrim,-.09,.83,.64,.09,.24,.075));
+ const fridgeLabel=label(scene,'Fridge · Eat',-3.86,1.62,-2.2);fridgeLabel.scale.set(.52,.52,.52);fridgeMeshes.push(fridgeLabel);
+ for(const mesh of fridgeMeshes){mesh.userData.fridge=MINI_WILLOW_FRIDGE.id;pickables.push(mesh)}
+ function stopFridge(){fridgeDoor.rotation.y=0}
+
  // Other existing residences have exterior landing/doorway anchors only in B1.
  for(const x of [0,6]){box(scene,cream,x,.7,-7,3.5,1.4,2.7);box(scene,roof,x,1.6,-7,3.9,.35,3.1);box(scene,wood,x,.55,-5.59,.75,1.1,.12)}
  // Garden: modest real-scale beds, bench, tree, pond and work desk.
@@ -151,16 +161,17 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function orient(){camera.position.set(target.x,16,target.z+16);camera.lookAt(target);camera.updateMatrixWorld()}
  function status(text){onStatus?.(text)}
  function sync(state){
-  travel=null;activity=null;queue.clear();builder=null;buildRecord=readDollhouseBuild(state.build)||defaultDollhouseBuild();buildChanged();sleepGlow.visible=false;stopWater();stopPrivacy();for(const [id,a] of actors)if(!state.residents.some(r=>r.id===id)){scene.remove(a.g);actors.delete(id)}
+  travel=null;activity=null;queue.clear();builder=null;buildRecord=readDollhouseBuild(state.build)||defaultDollhouseBuild();buildChanged();sleepGlow.visible=false;stopWater();stopPrivacy();stopFridge();for(const [id,a] of actors)if(!state.residents.some(r=>r.id===id)){scene.remove(a.g);actors.delete(id)}
   const counts=new Map();
   for(const r of state.residents){let a=actors.get(r.id);if(!a){
    const g=group(scene,0,0,0),shirt=mat(0x456d98),hair=mat(0x573927);
    const torso=box(g,shirt,0,.72,0,.46,.6,.3),head=sphere(g,skin,0,1.18,0,.27);sphere(g,hair,0,1.34,-.035,.25);
    const legs=[],arms=[];for(const side of [-1,1]){legs.push(box(g,dark,side*.13,.21,0,.18,.42,.22));arms.push(box(g,skin,side*.32,.72,0,.15,.48,.18))}
    const book=group(g,0,.59,.29);box(book,cream,-.09,0,0,.18,.035,.23);box(book,cream,.09,0,0,.18,.035,.23);box(book,wood,0,0,0,.025,.045,.24);book.rotation.x=-.25;book.visible=false;
+   const snack=group(g,.20,.99,.24);box(snack,snackColor,0,0,0,.16,.10,.12);snack.visible=false;
    const name=label(g,r.name,0,1.95,0);name.scale.set(.48,.48,.48);
    g.userData.resident=r.id;g.traverse(o=>{o.userData.resident=r.id;if(o.isMesh)pickables.push(o)});
-   a={g,shirt,hair,name:r.name,nameMesh:name,legs,arms,book,location:r.location};actors.set(r.id,a);
+   a={g,shirt,hair,name:r.name,nameMesh:name,legs,arms,book,snack,location:r.location};actors.set(r.id,a);
   }
   const p=miniatureDestination(r.location),n=counts.get(r.location)||0;counts.set(r.location,n+1);
   a.location=r.location;resetPose(a);a.g.position.set(p.x+(n?((n%3)-1)*.36:0),.12,p.z+(n?Math.ceil(n/3)*.33:0));
@@ -171,11 +182,11 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function highlight(){const a=actors.get(selected);selection.visible=!!a&&a.g.visible;if(a)selection.position.set(a.g.position.x,.16,a.g.position.z)}
  function select(id){if(!actors.has(id))return false;selected=id;highlight();queueChanged();status(actors.get(id).name+' selected. Choose a destination or a visible Willow Cottage object.');return true}
  function cycle(){const ids=[...actors.keys()];if(ids.length)select(ids[(ids.indexOf(selected)+1)%ids.length]);else status('Create a resident with Household controls first.')}
- function objectFor(kind){return kind==='read'?miniatureChairObject(buildRecord.placement):kind==='wash'?MINI_WILLOW_SINK:kind==='toilet'?MINI_WILLOW_TOILET:MINI_WILLOW_BED}
- function objectName(kind){return kind==='read'?'reading chair':kind==='wash'?'wash basin':kind==='toilet'?'toilet':'bed'}
- function canUse(kind,id,from){return kind==='read'?canRead?.(id,from):kind==='wash'?canWash?.(id,from):kind==='toilet'?canToilet?.(id,from):canRest?.(id,from)}
- function useRoute(kind,from){return kind==='read'?miniatureChairRoute(from,buildRecord.placement):kind==='wash'?miniatureSinkRoute(from):kind==='toilet'?miniatureToiletRoute(from):miniatureBedRoute(from)}
- function completeUse(kind,id,from){return kind==='read'?onRead?.(id,from):kind==='wash'?onWash?.(id,from):kind==='toilet'?onToilet?.(id,from):onRest?.(id,from)}
+ function objectFor(kind){return kind==='read'?miniatureChairObject(buildRecord.placement):kind==='wash'?MINI_WILLOW_SINK:kind==='toilet'?MINI_WILLOW_TOILET:kind==='eat'?MINI_WILLOW_FRIDGE:MINI_WILLOW_BED}
+ function objectName(kind){return kind==='read'?'reading chair':kind==='wash'?'wash basin':kind==='toilet'?'toilet':kind==='eat'?'fridge':'bed'}
+ function canUse(kind,id,from){return kind==='read'?canRead?.(id,from):kind==='wash'?canWash?.(id,from):kind==='toilet'?canToilet?.(id,from):kind==='eat'?canEat?.(id,from):canRest?.(id,from)}
+ function useRoute(kind,from){return kind==='read'?miniatureChairRoute(from,buildRecord.placement):kind==='wash'?miniatureSinkRoute(from):kind==='toilet'?miniatureToiletRoute(from):kind==='eat'?miniatureFridgeRoute(from):miniatureBedRoute(from)}
+ function completeUse(kind,id,from){return kind==='read'?onRead?.(id,from):kind==='wash'?onWash?.(id,from):kind==='toilet'?onToilet?.(id,from):kind==='eat'?onEat?.(id,from):onRest?.(id,from)}
  function dispatchNext(){
   if(travel||activity)return;
   const item=queue.claim();if(!item)return;
@@ -206,13 +217,13 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function cancelAction(id,residentId){
   const q=activity||travel;
   if(q?.id===id&&q.resident===residentId){
-   const a=actors.get(q.resident);travel=null;activity=null;sleepGlow.visible=false;stopWater();stopPrivacy();restoreActor(a,q.from);finishAction(id);status('Action cancelled. No unfinished effects were saved.');return true;
+   const a=actors.get(q.resident);travel=null;activity=null;sleepGlow.visible=false;stopWater();stopPrivacy();stopFridge();restoreActor(a,q.from);finishAction(id);status('Action cancelled. No unfinished effects were saved.');return true;
   }
   const removed=queue.cancel(id,residentId);if(!removed)return false;queueChanged();status('Queued action removed.');return true;
  }
  function reorderAction(id,residentId,direction){const moved=queue.reorder(id,residentId,direction);if(moved)queueChanged();return moved}
  function resetPose(a){
-  a.g.rotation.set(0,0,0);a.g.visible=true;a.nameMesh.visible=true;a.book.visible=false;
+  a.g.rotation.set(0,0,0);a.g.visible=true;a.nameMesh.visible=true;a.book.visible=false;a.snack.visible=false;
   for(const [i,leg] of a.legs.entries()){leg.position.set(i? .13:-.13,.21,0);leg.rotation.set(0,0,0)}
   for(const [i,arm] of a.arms.entries()){arm.position.set(i?.32:-.32,.72,0);arm.rotation.set(0,0,0)}
  }
@@ -228,10 +239,11 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function chair(){return objectAction('read',MINI_WILLOW_CHAIR.id)}
  function sink(){return objectAction('wash',MINI_WILLOW_SINK.id)}
  function toilet(){return objectAction('toilet',MINI_WILLOW_TOILET.id)}
+ function fridge(){return objectAction('eat',MINI_WILLOW_FRIDGE.id)}
  function beginActivity(q,a){
-  const reading=q.action==='read',washing=q.action==='wash',toileting=q.action==='toilet',object=objectFor(q.action);
+  const reading=q.action==='read',washing=q.action==='wash',toileting=q.action==='toilet',eating=q.action==='eat',object=objectFor(q.action);
   if(!canUse(q.action,q.resident,q.from)){restoreActor(a,q.from);finishAction(q.id);status('The resident is no longer available for this action.');return}
-  activity={id:q.id,kind:q.action,resident:q.resident,from:q.from,elapsed:0,duration:reading?object.readSeconds:washing?object.washSeconds:toileting?object.useSeconds:object.restSeconds};
+  activity={id:q.id,kind:q.action,resident:q.resident,from:q.from,elapsed:0,duration:reading?object.readSeconds:washing?object.washSeconds:toileting?object.useSeconds:eating?object.eatSeconds:object.restSeconds};
   if(reading){
    const pose=object.seat;a.g.position.set(pose.x,pose.y,pose.z);a.g.rotation.set(0,pose.yaw||0,0);a.nameMesh.visible=false;
    for(const [i,leg] of a.legs.entries()){leg.position.set(i?.13:-.13,.06,.18);leg.rotation.x=Math.PI/2}
@@ -243,20 +255,23 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
    washStream.visible=true;for(const d of droplets)d.visible=true;
   }else if(toileting){
    const pose=object.use;a.g.position.set(pose.x,pose.y,pose.z);a.g.visible=false;privacyScreen.visible=true;occupiedLamp.scale.setScalar(1);
+  }else if(eating){
+   const pose=object.use;a.g.position.set(pose.x,pose.y,pose.z);a.g.rotation.set(0,Math.PI/2,0);a.nameMesh.visible=false;fridgeDoor.rotation.y=-Math.PI/2;
   }else{const pose=object.sleep;a.g.position.set(pose.x,pose.y,pose.z);a.g.rotation.set(-Math.PI/2,0,0);a.nameMesh.visible=false;sleepGlow.visible=true;}
-  status(a.name+(reading?' is seated and reading. Tap the chair again to cancel.':washing?' is washing at the basin. Tap it again to cancel.':toileting?' is using the private toilet. Tap the screen or cancel the action.':' is resting. Tap the bed again to cancel.'));highlight();
+  status(a.name+(reading?' is seated and reading. Tap the chair again to cancel.':washing?' is washing at the basin. Tap it again to cancel.':toileting?' is using the private toilet. Tap the screen or cancel the action.':eating?' is getting a snack. Tap the fridge again to cancel.':' is resting. Tap the bed again to cancel.'));highlight();
  }
  function tick(dt){
   const elapsed=Math.max(0,Math.min(.1,dt));
   if(activity){
-   const q=activity,a=actors.get(q.resident),reading=q.kind==='read',washing=q.kind==='wash',toileting=q.kind==='toilet',object=objectFor(q.kind);q.elapsed+=elapsed;
+   const q=activity,a=actors.get(q.resident),reading=q.kind==='read',washing=q.kind==='wash',toileting=q.kind==='toilet',eating=q.kind==='eat',object=objectFor(q.kind);q.elapsed+=elapsed;
    if(reading){a.book.rotation.z=Math.sin(q.elapsed*2.5)*.035;a.book.rotation.x=-.25+Math.sin(q.elapsed*3)*.04;}
    else if(washing){for(const [i,d] of droplets.entries())d.position.y=1.04-((q.elapsed*2+i*.27)%1)*.20;for(const [i,arm] of a.arms.entries())arm.rotation.x=-1.15+Math.sin(q.elapsed*9+i*Math.PI)*.20;}
    else if(toileting){occupiedLamp.scale.setScalar(.8+.2*Math.sin(q.elapsed*3));}
+   else if(eating){fridgeDoor.rotation.y=-Math.PI/2*Math.max(0,1-Math.max(0,q.elapsed-.6)*2);a.snack.visible=q.elapsed>.55;a.arms[1].rotation.x=-.65-Math.sin(q.elapsed*5)*.35;a.snack.position.y=.95+Math.sin(q.elapsed*5)*.08;}
    else{sleepGlow.position.y=1.35+Math.sin(q.elapsed*3)*.1;sleepGlow.scale.setScalar(.7+.25*Math.sin(q.elapsed*4));}
    if(q.elapsed>=q.duration){
-    activity=null;sleepGlow.visible=false;stopWater();stopPrivacy();
-    if(completeUse(q.kind,q.resident,q.from)){a.location=object.lotId;a.g.position.set(object.approach.x,.12,object.approach.z);resetPose(a);status(a.name+(reading?' finished reading.':washing?' finished washing.':toileting?' finished using the private toilet.':' woke up refreshed.'));}
+    activity=null;sleepGlow.visible=false;stopWater();stopPrivacy();stopFridge();
+    if(completeUse(q.kind,q.resident,q.from)){a.location=object.lotId;a.g.position.set(object.approach.x,.12,object.approach.z);resetPose(a);status(a.name+(reading?' finished reading.':washing?' finished washing.':toileting?' finished using the private toilet.':eating?' finished a snack.':' woke up refreshed.'));}
     else{restoreActor(a,q.from);status('Activity could not be saved. No need change was added.');}
     finishAction(q.id);highlight();
    }
@@ -267,7 +282,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
    a.g.position.x=p.x;a.g.position.z=p.z;q.index++;
    if(q.index===q.waypoints.length){
     travel=null;
-    if(q.action==='rest'||q.action==='read'||q.action==='wash'||q.action==='toilet'){beginActivity(q,a);return}
+    if(q.action==='rest'||q.action==='read'||q.action==='wash'||q.action==='toilet'||q.action==='eat'){beginActivity(q,a);return}
     const result=onArrival(q.resident,q.from,q.to);
     if(result){a.location=q.to;status(a.name+' arrived at '+miniatureDestination(q.to).label+'.')}
     else{restoreActor(a,q.from);status('Could not complete travel. Resident returned to the prior location.')}
@@ -289,10 +304,11 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
   if(q?.resident===selected&&kind==='read'&&hits.some(h=>h.object.userData.chair))return chair();
   if(q?.resident===selected&&kind==='wash'&&hits.some(h=>h.object.userData.sink))return sink();
   if(q?.resident===selected&&kind==='toilet'&&hits.some(h=>h.object.userData.toilet))return toilet();
-  for(const h of hits){if(h.object.userData.bed)return bed();if(h.object.userData.chair)return chair();if(h.object.userData.sink)return sink();if(h.object.userData.toilet)return toilet();if(h.object.userData.lamp)return toggleLamp();if(h.object.userData.resident&&actors.has(h.object.userData.resident))return select(h.object.userData.resident);if(h.object.userData.destination)return route(h.object.userData.destination)}return false
+  if(q?.resident===selected&&kind==='eat'&&hits.some(h=>h.object.userData.fridge))return fridge();
+  for(const h of hits){if(h.object.userData.fridge)return fridge();if(h.object.userData.bed)return bed();if(h.object.userData.chair)return chair();if(h.object.userData.sink)return sink();if(h.object.userData.toilet)return toilet();if(h.object.userData.lamp)return toggleLamp();if(h.object.userData.resident&&actors.has(h.object.userData.resident))return select(h.object.userData.resident);if(h.object.userData.destination)return route(h.object.userData.destination)}return false
  }
  function pan(dx,dz){target.x=Math.max(-8,Math.min(8,target.x+dx));target.z=Math.max(-6,Math.min(6,target.z+dz));orient()}
  function adjustZoom(delta,w,h){zoom=Math.max(.55,Math.min(1.5,zoom+delta));resize(w,h)}
  function dispose(){for(const g of geometry)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();scene.clear()}
- return {scene,camera,resize,sync,cycle,select,route,bed,chair,sink,toilet,toggleBuild,selectBuildLamp,toggleLamp,rotatePreview,placePreview,undoBuild,cancelBuild,isBuilding:()=>!!builder,cancelAction,reorderAction,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,queue:queue.snapshot(),build:{active:!!builder,selected:!!builder?.selected,item:builder?.selected,preview:builder?.preview?{...builder.preview}:null,record:readDollhouseBuild(buildRecord),ghostVisible:ghostChair.visible||ghostLamp.visible,ghostLamp:{visible:ghostLamp.visible,x:ghostLamp.position.x,y:ghostLamp.position.y,z:ghostLamp.position.z,yaw:ghostLamp.rotation.y},lamp:{visible:lampGroup.visible,x:lampGroup.position.x,y:lampGroup.position.y,z:lampGroup.position.z,yaw:lampGroup.rotation.y,lit:buildRecord.lamp.lit,intensity:lampLight.intensity},ghost:{x:ghostChair.position.x,z:ghostChair.position.z,yaw:ghostChair.rotation.y},chair:{x:chairGroup.position.x,z:chairGroup.position.z,yaw:chairGroup.rotation.y}},travel:travel?{...travel}:null,rest:activity?.kind==='rest'?{...activity}:null,reading:activity?.kind==='read'?{...activity}:null,washing:activity?.kind==='wash'?{...activity}:null,waterVisible:washStream.visible,toileting:activity?.kind==='toilet'?{...activity}:null,privacyVisible:privacyScreen.visible,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,yaw:a.g.rotation.y,lying:a.g.rotation.x===-Math.PI/2,seated:a.book.visible,visible:a.g.visible}))})};
+ return {scene,camera,resize,sync,cycle,select,route,bed,chair,sink,toilet,fridge,toggleBuild,selectBuildLamp,toggleLamp,rotatePreview,placePreview,undoBuild,cancelBuild,isBuilding:()=>!!builder,cancelAction,reorderAction,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,queue:queue.snapshot(),build:{active:!!builder,selected:!!builder?.selected,item:builder?.selected,preview:builder?.preview?{...builder.preview}:null,record:readDollhouseBuild(buildRecord),ghostVisible:ghostChair.visible||ghostLamp.visible,ghostLamp:{visible:ghostLamp.visible,x:ghostLamp.position.x,y:ghostLamp.position.y,z:ghostLamp.position.z,yaw:ghostLamp.rotation.y},lamp:{visible:lampGroup.visible,x:lampGroup.position.x,y:lampGroup.position.y,z:lampGroup.position.z,yaw:lampGroup.rotation.y,lit:buildRecord.lamp.lit,intensity:lampLight.intensity},ghost:{x:ghostChair.position.x,z:ghostChair.position.z,yaw:ghostChair.rotation.y},chair:{x:chairGroup.position.x,z:chairGroup.position.z,yaw:chairGroup.rotation.y}},travel:travel?{...travel}:null,rest:activity?.kind==='rest'?{...activity}:null,reading:activity?.kind==='read'?{...activity}:null,washing:activity?.kind==='wash'?{...activity}:null,waterVisible:washStream.visible,toileting:activity?.kind==='toilet'?{...activity}:null,privacyVisible:privacyScreen.visible,eating:activity?.kind==='eat'?{...activity}:null,fridgeDoorYaw:fridgeDoor.rotation.y,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,yaw:a.g.rotation.y,lying:a.g.rotation.x===-Math.PI/2,seated:a.book.visible,snackVisible:a.snack.visible,visible:a.g.visible}))})};
 }

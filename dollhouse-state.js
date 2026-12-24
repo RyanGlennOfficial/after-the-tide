@@ -411,6 +411,13 @@ export function useDollhouseToilet(state,residentId,expectedFrom){
  if(!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.bladder>=100||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
  return directResident(s,residentId,'toilet');
 }
+/** Physical fridge basic snack: reuse the free basic food action, separate
+ * from purchased pantry portions and timed meal preparation. */
+export function eatAtDollhouseFridge(state,residentId,expectedFrom){
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
+ if(!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.hunger>=100||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
+ return directResident(s,residentId,'eat');
+}
 /** Commit only a validated authored placement; the scene controller prevents
  * build edits while an object action is queued or being performed. */
 export function setDollhouseChairPlacement(state,placement){

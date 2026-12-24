@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {MINI_WILLOW_FRIDGE,miniatureFridgeRoute} from '../dollhouse-world-layout.js';
+import {createDollhouse,createResident,readDollhouse,arriveDollhouseResident,eatAtDollhouseFridge,buyDollhouseGroceries,startDollhouseMeal,startDollhouseCareer,startDollhousePottery,moveResident,setDollhouseLampPlacement,DOLLHOUSE_IDS,DOLLHOUSE_LOTS} from '../dollhouse-state.js';
+import {MINI_LAMP_CELLS} from '../dollhouse-build-state.js';
+const owner='player.fridge',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Curious']};
+const h=createResident(createDollhouse(owner),profile),id=h.residents[0].id;
+const route=miniatureFridgeRoute(DOLLHOUSE_IDS.park);assert.ok(route.some(v=>v.id==='dollhouse.route.cottage-door'));assert.deepEqual(route.at(-1),MINI_WILLOW_FRIDGE.approach);assert.equal(miniatureFridgeRoute('bogus'),null);
+const lamp=setDollhouseLampPlacement(h,{cellId:MINI_LAMP_CELLS[0].id,rotation:1});
+const stocked=buyDollhouseGroceries(lamp,DOLLHOUSE_IDS.lot);
+const garden=arriveDollhouseResident(stocked,id,DOLLHOUSE_IDS.lot,DOLLHOUSE_IDS.park),fed=eatAtDollhouseFridge(garden,id,DOLLHOUSE_IDS.park);
+assert.equal(fed.residents[0].location,DOLLHOUSE_IDS.lot);assert.deepEqual(fed.residents[0].needs,{...garden.residents[0].needs,hunger:100});assert.equal(garden.residents[0].needs.hunger,80);assert.equal(fed.credits,garden.credits);assert.equal(fed.minute,garden.minute);assert.deepEqual(fed.pantries,garden.pantries);assert.deepEqual(fed.build,garden.build);
+assert.equal(eatAtDollhouseFridge(fed,id,DOLLHOUSE_IDS.lot),null);assert.equal(eatAtDollhouseFridge(garden,id,DOLLHOUSE_IDS.lot),null);assert.equal(eatAtDollhouseFridge(moveResident(h,id,DOLLHOUSE_LOTS[1].id),id,DOLLHOUSE_LOTS[1].id),null);
+assert.equal(eatAtDollhouseFridge(startDollhouseCareer(h,id,'gardener'),id,DOLLHOUSE_IDS.park),null);assert.equal(eatAtDollhouseFridge(startDollhousePottery(h,id,'Moss bowl'),id,DOLLHOUSE_IDS.lot),null);assert.equal(eatAtDollhouseFridge(startDollhouseMeal(stocked,id,DOLLHOUSE_IDS.lot),id,DOLLHOUSE_IDS.lot),null);
+const free=eatAtDollhouseFridge({...garden,credits:0},id,DOLLHOUSE_IDS.park);assert.equal(free.credits,0);assert.deepEqual(readDollhouse(fed,owner),fed);assert.equal(readDollhouse(fed,'player.foreign'),null);
+console.log('PASS physical fridge needs guard, canonical free capped hunger, pantry/build/clock/credits isolation, household and current task protections');
