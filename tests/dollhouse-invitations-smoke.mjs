@@ -3,7 +3,7 @@ import {createDollhouse,readDollhouse,createResident,moveResident,directResident
 const owner='player.invites',profile={appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Creative']};
 let s=createDollhouse(owner);for(const name of ['Ari','Bea','Chris'])s=createResident(s,{...profile,name});
 const [a,b,c]=s.residents.map(r=>r.id);s=moveResident(s,b,DOLLHOUSE_LOTS[1].id);
-assert.equal(DOLLHOUSE_VERSION,15);
+assert.equal(DOLLHOUSE_VERSION,16);
 const {invitations,nextInvitationId,...v3}=directSocialEncounter(s,a,c,'chat');
 assert.deepEqual(readDollhouse({...v3,version:3},owner),{...v3,invitations:[],nextInvitationId:1});
 const locs=x=>x.residents.map(r=>[r.homeId,r.location]);

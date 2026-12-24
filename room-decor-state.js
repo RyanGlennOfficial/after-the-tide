@@ -8,6 +8,7 @@ export const ROOM_DECOR_SLOTS=Object.freeze([
  Object.freeze({id:'room.lantern-inn.wall-west',label:'on the west wall',x:-2.15,y:1.85,z:-3.82}),
  Object.freeze({id:'room.lantern-inn.wall-east',label:'on the east wall',x:2.65,y:1.85,z:-3.82})
 ]);
+export const ROOM_DECOR_WEST_MOUNT=Object.freeze({id:'room.lantern-inn.wall-west-interaction',slotId:ROOM_DECOR_SLOTS[0].id,x:ROOM_DECOR_SLOTS[0].x,z:ROOM_DECOR_SLOTS[0].z,approachX:ROOM_DECOR_SLOTS[0].x,approachZ:-2.65,reach:1.35});
 const validOwner=id=>isStableIdentityId(id)&&id.startsWith('player.');
 const validPlacement=id=>id===null||ROOM_DECOR_SLOTS.some(v=>v.id===id);
 export function createRoomDecor(ownerId){

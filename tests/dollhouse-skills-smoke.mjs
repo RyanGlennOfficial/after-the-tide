@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {projectSharedAvatarPacket} from '../shared-avatar-public-state.js';
+import {DOLLHOUSE_VERSION,DOLLHOUSE_PAINTING_SKILL,createDollhouse,createResident,readDollhouse,describeDollhousePaintingSkill,setDollhouseEaselPlacement,paintAtDollhouseEasel,moveResident,startDollhousePottery,DOLLHOUSE_IDS,DOLLHOUSE_LOTS} from '../dollhouse-state.js';
+const owner='player.skills',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Creative']};
+let h=createResident(createDollhouse(owner),profile);h=createResident(h,{...profile,name:'Bea'});
+const [a,b]=h.residents.map(r=>r.id),home=DOLLHOUSE_IDS.lot;
+assert.equal(DOLLHOUSE_VERSION,16);assert.deepEqual(h.skills,[{residentId:a,painting:0},{residentId:b,painting:0}]);
+const {skills,...v15}=h;assert.deepEqual(readDollhouse({...v15,version:15},owner),h);assert.equal(readDollhouse(v15,owner),null);
+for(const bad of [[{residentId:a,painting:0}], [{residentId:a,painting:0},{residentId:a,painting:0}],[{residentId:a,painting:101},{residentId:b,painting:0}],[{residentId:a,painting:-1},{residentId:b,painting:0}],[{residentId:a,painting:1.5},{residentId:b,painting:0}],[{residentId:'bogus',painting:0},{residentId:b,painting:0}]])assert.equal(readDollhouse({...h,skills:bad},owner),null);
+assert.equal(paintAtDollhouseEasel(h,a,home),null);
+h=setDollhouseEaselPlacement(h,{cellId:'dollhouse.lot.home.easel-yard',rotation:1});
+const trained=paintAtDollhouseEasel(h,a,home);assert.deepEqual(describeDollhousePaintingSkill(trained,a),{xp:10,level:1,maxXP:100});assert.equal(describeDollhousePaintingSkill(trained,b).xp,0);assert.equal(describeDollhousePaintingSkill(h,a).xp,0);assert.deepEqual(trained.residents[1],h.residents[1]);assert.equal(trained.credits,h.credits);assert.equal(trained.minute,h.minute);assert.deepEqual(trained.build,h.build);assert.deepEqual(trained.pantries,h.pantries);
+assert.equal(trained.residents[0].needs.fun,100);let mastery=trained;
+for(let i=1;i<10;i++){mastery=paintAtDollhouseEasel(mastery,a,home);assert.equal(describeDollhousePaintingSkill(mastery,a).xp,(i+1)*DOLLHOUSE_PAINTING_SKILL.gain)}
+assert.equal(describeDollhousePaintingSkill(mastery,a).level,10);assert.equal(paintAtDollhouseEasel(mastery,a,home),null);
+const lowFun={...mastery,residents:mastery.residents.map(r=>r.id===a?{...r,needs:{...r.needs,fun:50}}:r)};assert.equal(describeDollhousePaintingSkill(paintAtDollhouseEasel(lowFun,a,home),a).xp,100);
+assert.equal(paintAtDollhouseEasel(moveResident(h,a,DOLLHOUSE_LOTS[1].id),a,DOLLHOUSE_LOTS[1].id),null);assert.equal(paintAtDollhouseEasel(startDollhousePottery(h,a,'Moss bowl'),a,home),null);
+assert.deepEqual(readDollhouse(mastery,owner),mastery);assert.equal(readDollhouse(mastery,'player.other'),null);assert.equal(describeDollhousePaintingSkill(h,'unknown'),null);
+const publicBase={id:'shared-peer',name:'Visitor',x:0,z:100,yaw:0};const district={zone:0,regionId:'wildlands'},style={skin:1,hair:2,cut:'short',shirt:3,trousers:4,pose:0,seated:false,equipped:{}};
+assert.deepEqual(projectSharedAvatarPacket({...publicBase,dollhouse:mastery,skills:mastery.skills},district,style),projectSharedAvatarPacket(publicBase,district,style));
+console.log('PASS bounded owner-private Painting XP, schema15 migration, per-resident isolation, repeated practice at full fun, mastery cap, existing resource/task guards');

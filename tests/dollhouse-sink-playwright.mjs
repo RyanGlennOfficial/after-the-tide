@@ -66,7 +66,7 @@ try{
  await page.keyboard.press('c');assert.ok((await world()).visual.queue.pending.some(v=>v.kind==='read'));
  await page.getByRole('region',{name:'Selected resident action queue'}).getByRole('button',{name:'Cancel Read in chair',exact:true}).click({force:true});
  await page.waitForFunction(()=>{const w=roomTest.world();return !w.visual.washing&&!w.visual.travel&&!w.visual.queue.active&&w.state.residents[0].needs.hygiene===100},{},{timeout:120000});w=await world();
- assert.equal(w.state.version,15);assert.equal(w.state.residents[0].location,'dollhouse.lot.home');assert.equal(w.visual.waterVisible,false);assert.deepEqual(w.state.residents[0].needs,{...beforeWash.residents[0].needs,hygiene:100});assert.equal(w.wallet,wallet);assert.deepEqual(w.save,w.state);
+ assert.equal(w.state.version,16);assert.equal(w.state.residents[0].location,'dollhouse.lot.home');assert.equal(w.visual.waterVisible,false);assert.deepEqual(w.state.residents[0].needs,{...beforeWash.residents[0].needs,hygiene:100});assert.equal(w.wallet,wallet);assert.deepEqual(w.save,w.state);
  console.log('PASS actual basin raycast, doorway approach, cancel, visible water, forced save rollback then successful hygiene completion, chair queued and removed independently');
  await page.keyboard.press('Escape');w=await world();assert.equal(w.active,false);assert.equal(w.room,true);assert.deepEqual(w.position,beforeMini);
  await page.evaluate(()=>roomTest.atDoor());await page.keyboard.press('e');assert.equal((await world()).room,false);assert.deepEqual((await state()).position,before);

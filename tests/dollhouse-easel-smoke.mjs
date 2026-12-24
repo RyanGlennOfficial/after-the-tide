@@ -6,7 +6,7 @@ const owner='player.easel',profile={name:'Ari',appearance:'Brown hair',outfit:'B
 let h=createResident(createDollhouse(owner),profile),id=h.residents[0].id;
 h=setDollhouseChairPlacement(h,{cellId:'dollhouse.lot.home.chair-window',rotation:2});
 h=setDollhouseLampPlacement(h,{cellId:'dollhouse.lot.home.lamp-east',rotation:1});
-assert.equal(DOLLHOUSE_VERSION,15);assert.deepEqual(h.build.easel,defaultEasel());
+assert.equal(DOLLHOUSE_VERSION,16);assert.deepEqual(h.build.easel,defaultEasel());
 const {easel,...v13}=h.build;assert.deepEqual(readDollhouse({...h,version:13,build:v13},owner),h);
 assert.equal(paintAtDollhouseEasel(h,id,DOLLHOUSE_IDS.lot),null);
 const east={cellId:MINI_EASEL_CELLS[0].id,rotation:0},west={cellId:MINI_EASEL_CELLS[1].id,rotation:3};
@@ -21,6 +21,6 @@ assert.equal(validateEaselPlacement({cellId:'dollhouse.lot.home.chair-desk',rota
 const purchased=setDollhouseEaselPlacement(h,east);assert.equal(purchased.credits,h.credits-MINI_EASEL_COST);assert.deepEqual(purchased.build.lamp,h.build.lamp);assert.deepEqual(purchased.build.placement,h.build.placement);assert.equal(undoDollhouseEaselPlacement(purchased),null);
 const moved=setDollhouseEaselPlacement(purchased,west);assert.equal(moved.credits,purchased.credits);assert.deepEqual(undoDollhouseEaselPlacement(moved),purchased);
 const garden=arriveDollhouseResident(moved,id,DOLLHOUSE_IDS.lot,DOLLHOUSE_IDS.park),painted=paintAtDollhouseEasel(garden,id,DOLLHOUSE_IDS.park);assert.equal(painted.residents[0].location,DOLLHOUSE_IDS.lot);assert.deepEqual(painted.residents[0].needs,{...garden.residents[0].needs,energy:76,fun:100});assert.equal(painted.credits,garden.credits);assert.equal(painted.minute,garden.minute);assert.deepEqual(painted.build,garden.build);assert.deepEqual(painted.pantries,garden.pantries);
-assert.equal(paintAtDollhouseEasel(painted,id,DOLLHOUSE_IDS.lot),null);assert.equal(paintAtDollhouseEasel(garden,id,DOLLHOUSE_IDS.lot),null);assert.equal(paintAtDollhouseEasel(moveResident(moved,id,DOLLHOUSE_LOTS[1].id),id,DOLLHOUSE_LOTS[1].id),null);assert.equal(paintAtDollhouseEasel(startDollhousePottery(moved,id,'Moss bowl'),id,DOLLHOUSE_IDS.lot),null);
+assert.ok(paintAtDollhouseEasel(painted,id,DOLLHOUSE_IDS.lot),'full fun does not block skill practice before mastery');assert.equal(paintAtDollhouseEasel(garden,id,DOLLHOUSE_IDS.lot),null);assert.equal(paintAtDollhouseEasel(moveResident(moved,id,DOLLHOUSE_LOTS[1].id),id,DOLLHOUSE_LOTS[1].id),null);assert.equal(paintAtDollhouseEasel(startDollhousePottery(moved,id,'Moss bowl'),id,DOLLHOUSE_IDS.lot),null);
 assert.deepEqual(readDollhouse(painted,owner),painted);assert.equal(readDollhouse(painted,'player.other'),null);
 console.log('PASS schema14 migration, all eight authored easel poses and approach routes, unique purchase, move/undo, bounded painting and isolated private save');

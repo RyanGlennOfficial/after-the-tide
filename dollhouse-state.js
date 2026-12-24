@@ -2,7 +2,7 @@
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
 import {defaultDollhouseBuild,defaultLamp,defaultEasel,readDollhouseBuild,placeDollhouseChair,undoDollhouseChair,placeDollhouseLamp,undoDollhouseLamp,toggleDollhouseLamp,MINI_LAMP_COST,MINI_EASEL_COST,placeDollhouseEasel,undoDollhouseEasel} from './dollhouse-build-state.js?v=3.16.54-mini-build3';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=15;
+export const DOLLHOUSE_VERSION=16;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -53,17 +53,23 @@ const defaultPantries=()=>DOLLHOUSE_LOTS.map(v=>({id:pantryId(v.id),lotId:v.id,p
 const LEGACY_NEEDS=['energy','hunger','social','fun'];
 const HYGIENE_NEEDS=[...LEGACY_NEEDS,'hygiene'];
 const NEEDS=[...HYGIENE_NEEDS,'bladder'];
+export const DOLLHOUSE_PAINTING_SKILL=Object.freeze({maxXP:100,gain:10,xpPerLevel:10});
+const zeroSkills=id=>({residentId:id,painting:0});
+export function describeDollhousePaintingSkill(state,residentId){
+ const r=state?.skills?.find(v=>v.residentId===residentId);if(!r||!bounded(r.painting,0,DOLLHOUSE_PAINTING_SKILL.maxXP))return null;
+ return {xp:r.painting,level:Math.floor(r.painting/DOLLHOUSE_PAINTING_SKILL.xpPerLevel),maxXP:DOLLHOUSE_PAINTING_SKILL.maxXP};
+}
 const ACTIONS=new Set(['rest','eat','visit','work','socialize','wash','toilet']);
 const bounded=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 const short=v=>typeof v==='string'&&v.trim().length>0&&v.length<=80;
 function ownerRef(id){return createOwnershipRef(id,'personal')}
 export function createDollhouse(ownerId){
  const owner=ownerRef(ownerId);
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',worldAutonomy:false,nextId:1,nextInvitationId:1,credits:50,lots:defaultLots(),residents:[],relationships:[],invitations:[],pottery:[],flowerCare:[],careers:[],pantries:defaultPantries(),build:defaultDollhouseBuild()};
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',worldAutonomy:false,nextId:1,nextInvitationId:1,credits:50,lots:defaultLots(),residents:[],skills:[],relationships:[],invitations:[],pottery:[],flowerCare:[],careers:[],pantries:defaultPantries(),build:defaultDollhouseBuild()};
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ if(!src||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
  const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4,legacySchedule=src.version<5;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
@@ -72,6 +78,12 @@ export function readDollhouse(raw,ownerId){
   if(!r||typeof r.id!=='string'||!/^dollhouse\.resident\.[1-9][0-9]*$/.test(r.id)||Number(r.id.split('.').at(-1))>=src.nextId||ids.has(r.id)||![r.name,r.appearance,r.outfit,r.stage,r.goal].every(short)||!Array.isArray(r.traits)||r.traits.length>3||!r.traits.every(short)||typeof r.autonomy!=='boolean'||(!legacySocial&&typeof r.socialOpen!=='boolean')||(!lotIds.has(r.location)&&r.location!==DOLLHOUSE_IDS.park)||(!legacy&&!lotIds.has(r.homeId))||!(src.version<10?LEGACY_NEEDS:src.version<11?HYGIENE_NEEDS:NEEDS).every(n=>bounded(r.needs?.[n],0,100)))return null;
   ids.add(r.id);residents.push({id:r.id,name:r.name,appearance:r.appearance,outfit:r.outfit,stage:r.stage,goal:r.goal,traits:[...r.traits],autonomy:r.autonomy,socialOpen:legacySocial?true:r.socialOpen,homeId:legacy?DOLLHOUSE_IDS.lot:r.homeId,location:r.location,needs:Object.fromEntries(NEEDS.map(n=>[n,(n==='hygiene'&&src.version<10||n==='bladder'&&src.version<11)?80:r.needs[n]]))});
  }
+ // Stable owner-private skill records, one per extant resident. Previous
+ // saves gain zero practice XP without changing their existing needs or history.
+ const rawSkills=src.version<16?residents.map(r=>zeroSkills(r.id)):src.skills,skillIds=new Set(),skills=[];
+ if(!Array.isArray(rawSkills)||rawSkills.length!==residents.length)return null;
+ for(const r of rawSkills){if(!r||!ids.has(r.residentId)||skillIds.has(r.residentId)||!bounded(r.painting,0,DOLLHOUSE_PAINTING_SKILL.maxXP))return null;skillIds.add(r.residentId);skills.push({residentId:r.residentId,painting:r.painting})}
+ skills.sort((a,b)=>residents.findIndex(r=>r.id===a.residentId)-residents.findIndex(r=>r.id===b.residentId));
  // Every current relationship belongs to exactly two extant miniature residents.
  const relationships=[],pairIds=new Set(),savedRelations=legacySocial?[]:src.relationships;
  if(!Array.isArray(savedRelations)||savedRelations.length>MAX_RELATIONSHIPS)return null;
@@ -161,14 +173,14 @@ export function readDollhouse(raw,ownerId){
  }
  const worldAutonomy=src.version<15?false:src.worldAutonomy;if(typeof worldAutonomy!=='boolean')return null;
  const build=src.version<12?defaultDollhouseBuild():readDollhouseBuild(src.version===12?{...src.build,lamp:defaultLamp(),easel:defaultEasel()}:src.version===13?{...src.build,easel:defaultEasel()}:src.build);if(!build)return null;
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,worldAutonomy,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships,invitations,pottery,flowerCare,careers,pantries,build};
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,worldAutonomy,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,skills,relationships,invitations,pottery,flowerCare,careers,pantries,build};
 }
 function assertState(state){const valid=readDollhouse(state,state?.owner?.id);if(!valid)throw new TypeError('Invalid or unsupported dollhouse state');return valid}
 export function createResident(state,profile){
  const s=assertState(state);
  if(s.residents.length>=MAX_RESIDENTS||s.nextId>=1000000)return null;
  const r={id:'dollhouse.resident.'+s.nextId++,name:profile?.name,appearance:profile?.appearance,outfit:profile?.outfit,stage:profile?.stage,goal:profile?.goal,traits:profile?.traits||[],autonomy:true,socialOpen:true,homeId:DOLLHOUSE_IDS.lot,location:DOLLHOUSE_IDS.lot,needs:{energy:80,hunger:80,social:80,fun:80,hygiene:80,bladder:80}};
- s.residents.push(r);return readDollhouse(s,s.owner.id);
+ s.residents.push(r);s.skills.push(zeroSkills(r.id));return readDollhouse(s,s.owner.id);
 }
 export function moveResident(state,id,lotId){
  const s=assertState(state),r=s.residents.find(r=>r.id===id);
@@ -468,9 +480,9 @@ export function undoDollhouseEaselPlacement(state){
  const s=assertState(state),build=undoDollhouseEasel(s.build);if(!build)return null;s.build=build;return s;
 }
 export function paintAtDollhouseEasel(state,residentId,expectedFrom){
- const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
- if(!s.build.easel.placement||!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.fun>=100||r.needs.energy<20||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
- r.location=r.homeId;updateNeeds(r,{fun:22,energy:-4});return s;
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId),skill=s.skills.find(v=>v.residentId===residentId);
+ if(!s.build.easel.placement||!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||!skill||r.needs.fun>=100&&skill.painting>=DOLLHOUSE_PAINTING_SKILL.maxXP||r.needs.energy<20||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
+ r.location=r.homeId;updateNeeds(r,{fun:22,energy:-4});skill.painting=Math.min(DOLLHOUSE_PAINTING_SKILL.maxXP,skill.painting+DOLLHOUSE_PAINTING_SKILL.gain);return s;
 }
 export function directResident(state,id,kind){const s=assertState(state),r=s.residents.find(r=>r.id===id);if(!r||!ACTIONS.has(kind)||!action(s,r,kind))return null;return s}
 /** No offscreen catch-up: caller must explicitly request bounded clock steps. */
