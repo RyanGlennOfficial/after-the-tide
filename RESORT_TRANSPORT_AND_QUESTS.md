@@ -261,3 +261,8 @@ All planned concepts, not implemented. Cross-link overlapping previous quests an
 ## Integrated district production and dynamic activity routes
 
 [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) active A–F order controls. [WORLD_SCALE_EXPANSION.md](WORLD_SCALE_EXPANSION.md), [CATALOG_DEPTH_EXPANSION.md](CATALOG_DEPTH_EXPANSION.md), [MINIGAMES_AND_DATE_NIGHTS.md](MINIGAMES_AND_DATE_NIGHTS.md) extend geography, all catalog families, minigames and dates. Shared transport graph and capability registries permit earlier NPCs, quests and activities to use new compatible venues; preserve authored restrictions, routes, old IDs and actual tests. One integrated district at a time, reusable new mechanics, not world-wide retrofits.
+
+
+## Owner extension — persistent drivable own car and fishing
+
+See [FISHING_VEHICLES_AND_CUSTOMIZATION.md](FISHING_VEHICLES_AND_CUSTOMIZATION.md) (FISH-01–07, CAR-01–10, CUSTOM-01–05). Retain RX-01 intentional own-car exit and existing arrival/parking; add physical owned car, entry/drive/park/exit, garage and extensive visible exterior/interior customization including hood ornaments and dashboard objects, accessible safe roads and protected ownership/recovery. GX-07 fishing is actual permitted shoreline casting/reeling/catch-and-release using world gear, water/time/species and journal, not a menu-only experience. Keep existing camera/arcade fishing distinct. These are planned gameplay requirements with actual browser/co-op and portability acceptance, not implementation claims.
