@@ -52,3 +52,16 @@ export function mapProjection(regions,objects=[]){
   const sx=Math.min(5.25,850/(maxX-minX)),sz=Math.min(1.87,(4096-182)/(maxZ-minZ)),w=1000,ox=w/2-(minX+maxX)/2*sx,oy=94+maxZ*sz,h=Math.max(1930,Math.ceil(oy-minZ*sz+88));
   return {w,h,sx,sz,ox,oy,minX,maxX,minZ,maxZ};
 }
+
+// Keep Classic click-to-nearest behavior. In a displayed-only district do not
+// silently select a distant actionable destination from some *other* district.
+// Its own public attractions may still be selected; the non-actionable region
+// marker itself is returned to the caller to provide the normal refusal notice.
+export function pickVisitorMapEntry(entries,regions,x,z,projection){
+  if(!finite(x)||!finite(z)||!finite(projection?.sx)||!finite(projection?.sz)||projection.sx<=0||projection.sz<=0)return null;
+  const mapOnly=regions.find(r=>r.marker?.markable===false&&pointIn(r.bounds,{x,z}));
+  const eligible=entries.filter(e=>finite(e.x)&&finite(e.z)&&(mapOnly?e.regionId===mapOnly.id:e.markable!==false));
+  let closest=null,distance=Infinity;
+  for(const e of eligible){const d=Math.hypot((e.x-x)*projection.sx,(e.z-z)*projection.sz);if(d<distance){closest=e;distance=d;}}
+  return closest||mapOnly?.marker||null;
+}

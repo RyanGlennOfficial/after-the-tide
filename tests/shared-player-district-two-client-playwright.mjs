@@ -45,6 +45,7 @@ const fixture=()=>{
       if(!admission)admission={name:'Shared test visitor',issued:new Date().toISOString(),legacy:false,complimentary:true};
     },
     room(){multiplayerPanel()},
+    mapPoint(xx,zz){return {walkable:valid(xx,zz),returnTrail:returnTrail(xx,zz)}},
     packet(p){locationPacket=p;networkTick(Math.max(performance.now(),netClock+121))},
     own(){
       return netOwnState();
@@ -54,7 +55,8 @@ const fixture=()=>{
         peers:[...netConnections.values()].map(c=>({peer:c.peer,open:c.open,fixture:c.testTransport||null})),
         remotes:[...remotePlayers.values()].map(r=>({id:r.id,target:{...r.target},regionId:r.state.regionId,position:{x:r.g.position.x,z:r.g.position.z,y:r.g.position.y},tag:r.state.fixtureToken})),
         roster:[...netUsers.values()].map(u=>({id:u.id,x:u.x,z:u.z,zone:u.zone,regionId:u.regionId,tag:u.fixtureToken})),
-        received:lastReceived, wallet, claims:Object.keys(rewardClaims).sort()};
+        received:lastReceived, wallet, claims:Object.keys(rewardClaims).sort(),
+        privateProgress:{wallet,bag:structuredClone(bag),equipped:structuredClone(equipped),completed:structuredClone(completed),claims:structuredClone(rewardClaims)}};
     }
   };
   // Invoke the real outgoing packet builder with temporary test coordinates,
@@ -112,6 +114,8 @@ const waitFor=(page,fn,arg=null,timeout=45000)=>page.waitForFunction(fn,arg,{tim
 const packet=(page,p)=>page.evaluate(p=>sharedAvatarTest.packet(p),p);
 const received=(page,tag)=>waitFor(page,t=>sharedAvatarTest.state().received===t,tag);
 const select=(s,id)=>s.remotes.find(r=>r.id===id);
+const projection=(s,id)=>{const r=select(s,id);return {id:r.id,target:r.target,regionId:r.regionId,tag:r.tag}};
+const pairState=(h,g,hId,gId)=>({host:projection(h,gId),guest:projection(g,hId),roster:h.roster,hostPrivate:h.privateProgress,guestPrivate:g.privateProgress});
 try{
   const host=(await client('host')).page,guest=(await client('guest')).page;
   const hPrivate=await state(host),gPrivate=await state(guest);
@@ -144,6 +148,38 @@ try{
   await received(guest,'wrong-host');
   g=await state(guest);assert.equal(select(g,hId).tag,'host-sixth');assert.equal(select(g,hId).regionId,'test-shared-garden');
   console.log('PASS unknown/mismatched region packets rejected; host roster and both avatar targets untouched');
+  // These coordinates are geometrically inside a different known district,
+  // but close enough to the claimed one to pass the old tolerance-only gate.
+  // Both directions send genuine app state packets over the local socket.
+  // Confirm the guest attack's location is actually walkable on the receiver,
+  // so a collision rejection cannot accidentally make this assertion pass.
+  const sixthPoint=await host.evaluate(()=>sharedAvatarTest.mapPoint(0,880));
+  assert.equal(sixthPoint.walkable,true);
+  let before=pairState(await state(host),await state(guest),hId,gId);
+  await packet(guest,{x:0,z:880,zone:4,token:'contradictory-sixth-guest'});
+  await received(host,'contradictory-sixth-guest');
+  assert.deepEqual(pairState(await state(host),await state(guest),hId,gId),before,'contradictory stable region must not change either avatar target, host roster or either private state');
+  await packet(host,{x:0,z:225,zone:0,legacy:true,token:'contradictory-aviary-host'});
+  await received(guest,'contradictory-aviary-host');
+  assert.deepEqual(pairState(await state(host),await state(guest),hId,gId),before,'contradictory legacy numeric region must not change either avatar target, host roster or either private state');
+  console.log('PASS walkable contradictory region claims rejected in both directions; both targets, roster and personal progress unchanged');
+  // Contrast with genuine connector/return-trail coordinates outside the
+  // authored footprints. These remain legitimate, even in legacy packets.
+  const trailPoint=await host.evaluate(()=>sharedAvatarTest.mapPoint(-68,205));
+  assert.deepEqual(trailPoint,{walkable:true,returnTrail:true});
+  await packet(guest,{x:-68,z:205,zone:0,token:'valid-return-trail-guest'});
+  await received(host,'valid-return-trail-guest');
+  h=await state(host);r=select(h,gId);
+  assert.deepEqual([r.target.x,r.target.z,r.target.zone],[-68,205,0]);assert.equal(r.regionId,'wildlands');
+  assert.equal(h.roster.find(u=>u.id===gId).tag,'valid-return-trail-guest');
+  const connectorPoint=await guest.evaluate(()=>sharedAvatarTest.mapPoint(0,208));
+  assert.equal(connectorPoint.walkable,true);
+  await packet(host,{x:0,z:208,zone:1,legacy:true,token:'valid-connector-host'});
+  await received(guest,'valid-connector-host');
+  g=await state(guest);r=select(g,hId);
+  assert.deepEqual([r.target.x,r.target.z,r.target.zone],[0,208,1]);assert.equal(r.regionId,'great-aviary');
+  assert.deepEqual(h.privateProgress,before.hostPrivate);assert.deepEqual(g.privateProgress,before.guestPrivate);
+  console.log('PASS real return-trail and legacy connector packets accepted, private progress unchanged');
   await packet(guest,{x:0,z:-18,zone:0,legacy:true,token:'classic-legacy'});
   await received(host,'classic-legacy');
   h=await state(host);assert.equal(select(h,gId).regionId,'wildlands');assert.equal(select(h,gId).target.zone,0);

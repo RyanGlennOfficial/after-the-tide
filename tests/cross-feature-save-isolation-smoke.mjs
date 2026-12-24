@@ -32,7 +32,7 @@ const priorData={wallet:results.wallet,bag:results.bag,rewardClaims:results.clai
 const envelope=JSON.parse(encodeSaveRecord(priorData,{owner})),restored=decodeSaveRecord(envelope);
 assert.equal(restored.ok,true);assert.deepEqual(restored.owner,owner);
 const mini=readDollhouse(restored.data.dollhouse,owner.id);
-assert.equal(mini.version,5);assert.deepEqual(mini.residents,priorMiniature.residents);assert.deepEqual(mini.lots,priorMiniature.lots);
+assert.equal(mini.version,6);assert.deepEqual(mini.pottery,[]);assert.deepEqual(mini.residents,priorMiniature.residents);assert.deepEqual(mini.lots,priorMiniature.lots);
 assert.equal(mini.credits,priorMiniature.credits);assert.deepEqual(mini.invitations,[]);
 assert.equal(readDollhouse(restored.data.dollhouse,'player.different'),null);
 const plan=inviteResident(mini,a,b,'home-visit'),invitationId=plan.invitations[0].id;
@@ -54,4 +54,4 @@ assert.equal(stampQuestTarget({id:'wildlands'},0,placement),movedStamp);
 assert.equal(stampProgress(placement,updated.data.completed).byZone.get(5),1);
 const replay=applyRewardClaim({wallet:updated.data.wallet,bag:updated.data.bag,claims:updated.data.rewardClaims,owner,claimId:'stamp.'+movedStamp.id+'.reward',currency:2});
 assert.equal(replay.reason,'already-claimed');assert.equal(replay.applied,false);assert.equal(updated.data.wallet,40);assert.equal(updated.data.bag.pin,1);
-console.log('PASS combined prior park+v3 miniature save, private v5 invitation and reload, untouched park data, relocated Classic stamp claim replay suppression');
+console.log('PASS combined prior park+v3 miniature save, private v6 invitation and reload, untouched park data, relocated Classic stamp claim replay suppression');

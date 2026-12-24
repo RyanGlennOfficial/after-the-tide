@@ -1,0 +1,52 @@
+// Actual Classic cold boot followed by a test-only sixth district with an authored
+// rest court profile. Normal buildGeography must create its geometry and landmark.
+// No production map changes, external feeds, public transport or user save access.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+import {resolve,dirname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const require=createRequire(import.meta.url),{chromium}=require('playwright');
+const three=dirname(dirname(require.resolve('three')))+sep,root=fileURLToPath(new URL('../',import.meta.url));
+const origin='http://ratlaw.test/',cdn='https://cdn.jsdelivr.net/npm/three@0.170.0/';
+const fixture=()=>{
+ const futureId='fixture-rest-court',expanded=new URLSearchParams(location.search).has('expanded');
+ if(expanded){
+  const i=zones.length,v={id:futureId,a:874,b:950,w:36,y:15,theme:'garden',name:'Fixture Rest District',budget:1,geography:{restCourt:{kind:'court',name:'Fixture sapphire court',style:'aquatic'}}};
+  const p=new THREE.Group();scene.add(p);groups.push(p);zones.push(v);courtPlans[i]=[{center:914,step:22,name:'Fixture court',sites:[]}];
+  rectangle(p,mats.grass,0,v.y,(v.a+v.b)/2,2*v.w,v.b-v.a);rectangle(p,mats.path,0,v.y+.025,(v.a+v.b)/2,10,v.b-v.a);
+  worldGraph.registerRegion({id:v.id,name:v.name,eraId:'ratlaw.present',levelId:'park.surface',legacyZoneIndex:i,bounds:{minX:-v.w,maxX:v.w,minZ:v.a,maxZ:v.b},metadata:{theme:v.theme,elevation:v.y}});
+  // buildGeography calls buildDistrictLinks; do not duplicate its registration.
+ }
+ window.restCourtTest={
+  snapshot(){
+   const gardens=parkLandmarks.filter(l=>l.kind==='garden').map(l=>({id:zones[l.zone].id,name:l.name,x:l.x,z:l.z}));
+   const a=amenities.find(a=>a.kind==='landmark'&&a.name==='Fixture sapphire court'),l=parkLandmarks.find(l=>l.kind==='garden'&&zones[l.zone].id===futureId);
+   const paths=parkLandmarks.filter(l=>l.kind==='path'&&zones[l.zone].id===futureId);
+   let decoration=null;
+   if(a&&l){const deck=groups[l.zone].children.find(g=>g.isGroup&&g.position.x===l.x&&g.position.z===l.z&&g.position.y===zones[l.zone].y);if(deck){let meshes=0,aqua=0,amber=0;deck.traverse(m=>{if(m.isMesh){meshes++;if(m.material===mats.tankGlow)aqua++;if(m.material===mats.amber)amber++;}});decoration={meshes,aqua,amber};}}
+   return {gardens,amenity:a?{zone:a.zone,name:a.name,x:a.x,z:a.z}:null,paths,decoration,world:worldGraph.validate().valid,region:zones.find(v=>v.id===futureId)?.id};
+  },
+  walkable(){
+   const a=amenities.find(a=>a.kind==='landmark'&&a.name==='Fixture sapphire court'),l=parkLandmarks.find(l=>l.kind==='garden'&&zones[l.zone].id===futureId);
+   if(!admission)admission={name:'Rest portability rehearsal',issued:new Date().toISOString(),legacy:false,complimentary:true};started=true;arrivalSequence=null;closePanel();
+   const start=[0,914],end=[a.x,a.z],route=routeTo(a.zone,start,end);let previous=start;const segmentChecks=[];
+   for(const p of route){const n=Math.max(1,Math.ceil(Math.hypot(p[0]-previous[0],p[1]-previous[1])/.5));for(let k=1;k<=n;k++)segmentChecks.push(valid(previous[0]+(p[0]-previous[0])*k/n,previous[1]+(p[1]-previous[1])*k/n));previous=p;}
+   return {route,end,walkable:valid(...end),courtCenterBlocked:!valid(l.x,l.z),allRoutePointsValid:segmentChecks.every(Boolean),elevation:position(a.z,a.x).y};
+  }
+ };
+};
+const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding']});
+const page=await browser.newPage({viewport:{width:1024,height:720},deviceScaleFactor:.5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+await page.route('**/*',async route=>{const url=route.request().url(),base=url.startsWith(cdn)?cdn:origin;if(!url.startsWith(base))return route.abort();const dir=base===cdn?three:root,path=resolve(dir,url.slice(base.length).split('?')[0]||'index.html');if(!path.startsWith(dir))return route.abort();if(path===root+'index.html'){
+ const source=readFileSync(path,'utf8'),needle='initPhysical();buildGeography();';assert.equal(source.split(needle).length,2);
+ return route.fulfill({contentType:'text/html',body:source.replace(needle,()=>`initPhysical();\n(${fixture.toString()})();\nbuildGeography();`)});
+ }return route.fulfill({path,headers:{'Access-Control-Allow-Origin':'*'}})});
+async function boot(url){await page.goto(url,{waitUntil:'commit',timeout:90000});await page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.restCourtTest,{},{timeout:150000,polling:200});return page.evaluate(()=>restCourtTest.snapshot());}
+try{
+ const before=await boot(origin);console.log('Classic actual garden placements',before.gardens);assert.equal(before.world,true);assert.ok(before.gardens.some(g=>g.name==='Hilltop arrival terrace'&&g.id==='celestial-observatory'));assert.equal(before.region,undefined);
+ const after=await boot(origin+'?expanded=1');console.log('Expanded actual garden placements',after.gardens,after.decoration);assert.equal(after.world,true);assert.equal(after.region,'fixture-rest-court');assert.deepEqual(after.gardens.filter(g=>g.id!==after.region),before.gardens);
+ const added=after.gardens.filter(g=>g.id===after.region);assert.equal(added.length,1);assert.equal(added[0].name,'Fixture sapphire court');assert.equal(after.amenity?.name,added[0].name);assert.equal(after.amenity.zone,5);assert.equal(after.paths.length,2);assert.ok(after.decoration?.meshes>5);assert.equal(after.decoration.aqua,1);assert.equal(after.decoration.amber,0);
+ const walk=await page.evaluate(()=>restCourtTest.walkable());console.log('Actual route/court collision',walk);assert.ok(walk.route.length>0);assert.deepEqual(walk.route.at(-1),walk.end);assert.equal(walk.walkable,true);assert.equal(walk.courtCenterBlocked,true);assert.equal(walk.allRoutePointsValid,true);assert.equal(walk.elevation,15);
+ assert.equal(errors.length,0);console.log('PASS Classic rest court placements preserved; authored sixth district court uses actual aquatic decor, landmark, side paths and walkable approach with real collision');
+}finally{await browser.close()}

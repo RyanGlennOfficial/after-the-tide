@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {districtRestGeography,districtRestCourts} from '../district-rest-geography.js';
+const classicIds=['wildlands','great-aviary','world-ocean','hidden-kingdom','celestial-observatory'];
+const classicProfiles=classicIds.map(id=>districtRestGeography({id}));
+assert.deepEqual(classicProfiles,[{kind:'court',name:'Willow Garden',style:'planted',seed:12},{kind:'court',name:'Canopy Rest Terrace',style:'planted',seed:13},{kind:'court',name:'Ocean Rest Court',style:'aquatic'},{kind:'court',name:'Lantern Alcove',style:'lantern'},{kind:'terrace',name:'Hilltop arrival terrace',offset:8}]);
+const blank={id:'future-test',a:900,b:1000};
+assert.equal(districtRestGeography(blank),null);
+const authored={...blank,geography:{restCourt:{kind:'court',name:'Fixture planted retreat',style:'planted',seed:42}}};
+assert.deepEqual(districtRestGeography(authored),authored.geography.restCourt);
+assert.deepEqual([authored,...classicIds.reverse().map(id=>({id,a:100,b:300}))].slice(1).map(districtRestGeography),classicProfiles.reverse());
+assert.deepEqual(districtRestCourts(blank,[{center:920,step:12},{center:820,step:10},{center:940},{center:950,step:-1},{center:960,step:14}]),[{center:920,step:12},{center:960,step:14}]);
+assert.deepEqual(districtRestCourts(blank,undefined),[]);
+assert.throws(()=>districtRestGeography({...blank,geography:{restCourt:{kind:'terrace',name:'Invalid',offset:200}}}),/offset/);
+assert.throws(()=>districtRestGeography({...blank,geography:{restCourt:{kind:'court',name:'Invalid',style:'planted'}}}),/profile/);
+console.log('Classic rest court profile, name, materials and placement seed survive district order; explicit future profile validated; blank districts have no fabricated court');

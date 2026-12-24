@@ -1,7 +1,7 @@
 /** Personal miniature simulation boundary; no main-park wallet, NPC or reward mutations. */
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=5;
+export const DOLLHOUSE_VERSION=6;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -24,6 +24,9 @@ const invitedResponder=v=>v.proposedBy===v.from?v.to:v.from;
 const relationshipId=(a,b)=>'dollhouse.relationship.'+[a,b].sort().map(v=>v.split('.').at(-1)).join('.');
 const knownPlace=id=>lotIds.has(id)||id===DOLLHOUSE_IDS.park;
 const MODES=new Set(['paused','calendar-step','independent-live','park-linked','story']);
+export const DOLLHOUSE_POTTERY=Object.freeze(['Moss bowl','Rose vase','Lake cup']);
+const POTTERY_COST=4,POTTERY_DURATION=60;
+const potteryId=(id,style)=>id+'.pottery.'+DOLLHOUSE_POTTERY.indexOf(style);
 const NEEDS=['energy','hunger','social','fun'];
 const ACTIONS=new Set(['rest','eat','visit','work','socialize']);
 const bounded=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
@@ -31,11 +34,11 @@ const short=v=>typeof v==='string'&&v.trim().length>0&&v.length<=80;
 function ownerRef(id){return createOwnershipRef(id,'personal')}
 export function createDollhouse(ownerId){
  const owner=ownerRef(ownerId);
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',nextId:1,nextInvitationId:1,credits:50,lots:defaultLots(),residents:[],relationships:[],invitations:[]};
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',nextId:1,nextInvitationId:1,credits:50,lots:defaultLots(),residents:[],relationships:[],invitations:[],pottery:[]};
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,2,3,4,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ if(!src||![1,2,3,4,5,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
  const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4,legacySchedule=src.version<5;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
@@ -72,7 +75,21 @@ export function readDollhouse(raw,ownerId){
   if(openInvitation(invitation)){if(openPairs.has(pair))return null;openPairs.add(pair)}
   invIds.add(invitation.id);invitations.push({id:invitation.id,from:invitation.from,to:invitation.to,kind:invitation.kind,destination:invitation.destination,status:invitation.status,createdMinute:invitation.createdMinute,updatedMinute:invitation.updatedMinute,scheduledMinute,expiresMinute,proposedBy,revision});
  }
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships,invitations};
+ // Crafted keepsakes have resident ownership, fixed designs and disjoint private scope.
+ const pottery=[],potteryIds=new Set(),activeResidents=new Set(),displayLots=new Set();
+ const ceramics=src.version<6?[]:src.pottery;
+ if(!Array.isArray(ceramics)||ceramics.length>MAX_RESIDENTS*DOLLHOUSE_POTTERY.length)return null;
+ for(const item of ceramics){
+  const resident=residents.find(r=>r.id===item?.residentId);
+  if(!resident||!DOLLHOUSE_POTTERY.includes(item.style)||item.id!==potteryId(item.residentId,item.style)||potteryIds.has(item.id)||!lotIds.has(item.lotId)||!bounded(item.startedMinute,0,src.minute)||item.readyMinute!==item.startedMinute+POTTERY_DURATION||item.readyMinute>MAX_MINUTES||!['making','kept'].includes(item.status)||typeof item.displayed!=='boolean')return null;
+  if(item.status==='making'){
+   if(item.displayed||activeResidents.has(item.residentId)||resident.homeId!==item.lotId||resident.location!==item.lotId||src.minute>=item.readyMinute)return null;
+   activeResidents.add(item.residentId);
+  }else if(src.minute<item.readyMinute)return null;
+  if(item.displayed){if(resident.homeId!==item.lotId||displayLots.has(item.lotId))return null;displayLots.add(item.lotId)}
+  potteryIds.add(item.id);pottery.push({id:item.id,residentId:item.residentId,style:item.style,lotId:item.lotId,startedMinute:item.startedMinute,readyMinute:item.readyMinute,status:item.status,displayed:item.displayed});
+ }
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships,invitations,pottery};
 }
 function assertState(state){const valid=readDollhouse(state,state?.owner?.id);if(!valid)throw new TypeError('Invalid or unsupported dollhouse state');return valid}
 export function createResident(state,profile){
@@ -84,6 +101,7 @@ export function createResident(state,profile){
 export function moveResident(state,id,lotId){
  const s=assertState(state),r=s.residents.find(r=>r.id===id);
  if(!r||!lotIds.has(lotId))return null;
+ interruptPottery(s,r.id);for(const item of s.pottery)if(item.residentId===r.id)item.displayed=false;
  r.homeId=lotId;r.location=lotId;return s;
 }
 export function furnishDollhouseLot(state,lotId,{roof,decor}={}){
@@ -176,12 +194,38 @@ export function beginInvitation(state,id,residentId,expectedRevision=0){
  const s=assertState(state),v=s.invitations.find(x=>x.id===id);
  if(!v||v.revision!==expectedRevision||![v.from,v.to].includes(residentId)||!invitationMayBegin(s,v))return null;
  const from=s.residents.find(r=>r.id===v.from),to=s.residents.find(r=>r.id===v.to);
+ if(from.location!==v.destination)interruptPottery(s,from.id);if(to.location!==v.destination)interruptPottery(s,to.id);
  from.location=v.destination;to.location=v.destination;
  if(!recordSocialEncounter(s,from,to,v.kind,{invited:true}))return null;
  v.status='completed';v.updatedMinute=s.minute;return s;
 }
+/** A bounded resident-owned craft. The material cost is miniature-only; no sale,
+ * reward claim, transfer, on-load advancement or park wallet bridge exists. */
+export function startDollhousePottery(state,residentId,style){
+ const s=assertState(state),r=s.residents.find(x=>x.id===residentId);
+ if(!r||!DOLLHOUSE_POTTERY.includes(style)||s.credits<POTTERY_COST||r.needs.energy<35||r.needs.hunger<35||s.minute+POTTERY_DURATION>MAX_MINUTES||s.pottery.some(i=>i.residentId===residentId&&(i.status==='making'||i.style===style)))return null;
+ s.credits-=POTTERY_COST;r.location=r.homeId;
+ s.pottery.push({id:potteryId(residentId,style),residentId,style,lotId:r.homeId,startedMinute:s.minute,readyMinute:s.minute+POTTERY_DURATION,status:'making',displayed:false});return s;
+}
+function interruptPottery(s,id){
+ const index=s.pottery.findIndex(i=>i.residentId===id&&i.status==='making');
+ if(index<0)return false;
+ s.pottery.splice(index,1);s.credits=Math.min(1000000,s.credits+POTTERY_COST);return true;
+}
+export function cancelDollhousePottery(state,residentId,itemId){
+ const s=assertState(state);
+ if(!s.pottery.some(i=>i.id===itemId&&i.residentId===residentId&&i.status==='making'))return null;
+ interruptPottery(s,residentId);return s;
+}
+export function displayDollhousePottery(state,residentId,itemId,displayed){
+ const s=assertState(state),r=s.residents.find(x=>x.id===residentId),item=s.pottery.find(i=>i.id===itemId&&i.residentId===residentId&&i.status==='kept');
+ if(!r||!item||typeof displayed!=='boolean')return null;
+ if(displayed){for(const i of s.pottery)if(i.displayed&&i.lotId===r.homeId)i.displayed=false;item.lotId=r.homeId;}
+ item.displayed=displayed;return s;
+}
 function updateNeeds(r,changes){for(const n of NEEDS)r.needs[n]=Math.max(0,Math.min(100,r.needs[n]+(changes[n]||0)))}
 function action(s,r,kind,automatic=false){
+ if(kind!=='socialize')interruptPottery(s,r.id);
  if(kind==='rest'){r.location=r.homeId;updateNeeds(r,{energy:25})}
  else if(kind==='eat'){r.location=r.homeId;updateNeeds(r,{hunger:25})}
  else if(kind==='visit'){r.location=DOLLHOUSE_IDS.park;updateNeeds(r,{fun:20,energy:-5})}
@@ -205,6 +249,12 @@ export function stepDollhouse(state,{minutes=60,source='player',open=false}={}){
   for(const v of s.invitations)if(openInvitation(v)&&s.minute>v.expiresMinute){v.status='expired';v.updatedMinute=s.minute}
   for(const r of s.residents){
    updateNeeds(r,{energy:-2,hunger:-2,social:-1,fun:-1});
+   const craft=s.pottery.find(i=>i.residentId===r.id&&i.status==='making');
+   if(craft){
+    if(r.needs.energy<30||r.needs.hunger<30){interruptPottery(s,r.id);}
+    else if(s.minute>=craft.readyMinute){craft.status='kept';updateNeeds(r,{fun:20});}
+    else {continue;}
+   }
    if(!r.autonomy)continue;
    if(r.needs.energy<30)action(s,r,'rest');
    else if(r.needs.hunger<30)action(s,r,'eat');

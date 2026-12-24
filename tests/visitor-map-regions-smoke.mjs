@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {buildVisitorMapRegions,mapExhibitPresentation,mapProjection} from '../visitor-map-regions.js';
+import {buildVisitorMapRegions,mapExhibitPresentation,mapProjection,pickVisitorMapEntry} from '../visitor-map-regions.js';
 const classic=[
 {id:'wildlands',name:'The Wildlands',a:0,b:196,w:52,y:0},
 {id:'great-aviary',name:'The Great Aviary',a:220,b:344,w:49,y:0},
@@ -32,3 +32,14 @@ const f=mapProjection(added);assert.ok(f.h<=4096);assert.ok(f.oy-f.maxZ*f.sz>=0)
 const bad=buildVisitorMapRegions([...classic,{id:'broken',name:'Bad geometry',a:0,b:1,w:Infinity},future,future,{...far,id:'bad-destination',mapPresentation:{destination:{x:9999,z:2450}}}]);
 assert.equal(bad.length,7);assert.equal(bad.at(-1).marker.markable,false);
 console.log('PASS exact Classic visitor-map colors/markers/extent and stable-ID insertion; future map-only region, explicit point, bounded projection and invalid input');
+
+const entries=added.map(r=>r.marker);
+assert.equal(pickVisitorMapEntry(entries,added,0,228,f).id,'region:great-aviary','Classic click unchanged');
+assert.equal(pickVisitorMapEntry(entries,added,15,902,f).id,'region:future-garden','map-only click must not silently mark a distant Classic district');
+assert.equal(pickVisitorMapEntry(entries,added,15,902,f).markable,false);
+const futureAmenity={id:'future-stamp',name:'Future Stamp',regionId:'future-garden',x:15,z:903};
+assert.equal(pickVisitorMapEntry([...entries,futureAmenity],added,15,902,f).id,'future-stamp','own authored attractions remain selectable');
+assert.equal(pickVisitorMapEntry(entries,added,12,2450,f).id,'region:future-river','explicit future destination selectable');
+assert.equal(pickVisitorMapEntry([],added,15,902,f).id,'region:future-garden','fail-closed if no entries yet');
+assert.equal(pickVisitorMapEntry(entries,added,NaN,902,f),null);
+console.log('PASS map-only click refuses unrelated distant destination and preserves nearby own attraction and Classic selection');

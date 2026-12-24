@@ -13,7 +13,18 @@ const fixture=()=>{
   window.mapTest={
     admit(){if(!admission)admission={name:'Map Test',issued:new Date().toISOString(),legacy:false,complimentary:true};arrivalSequence=null;jump(0)},
     state(){return {regionIds:visitorMapRegions().map(r=>r.id),legacyAliases:visitorMapRegions().map(r=>r.marker.legacyId),destination:destination&&{id:destination.id,name:destination.name,zone:destination.zone,pt:destination.pt,valid:valid(...destination.pt)},modal:modalKind,canvasHidden:mapCanvas?.hidden,projection:mapCanvas?.mapProjection,rigVisible:mapRig?.visible}},
-    future(){const c=document.createElement('canvas');zones.push({id:'test-future-garden',name:'Future Garden',a:900,b:960,w:25,y:0});try{const test=visitorMapRegions().at(-1);drawParkMap(c,true,[0,8]);return {region:test,projection:c.mapProjection}}finally{zones.pop()}}
+    future(){const c=document.createElement('canvas');zones.push({id:'test-future-garden',name:'Future Garden',a:900,b:960,w:25,y:0});try{const test=visitorMapRegions().at(-1);drawParkMap(c,true,[0,8]);return {region:test,projection:c.mapProjection}}finally{zones.pop()}},
+    futureClick(){
+      // Test-only region with no geometry, routes or actionable entries. Use the
+      // actual open map, detailed-map button and canvas DOM click event handler.
+      // Keep this fixture synchronous and remove it before the simulation resumes.
+      const id='test-map-only-edge',old=zones.length;zones.push({id,name:'Map-only Garden',a:860,b:890,w:25,y:0});
+      function clickWorld(xx,zz){const f=mapCanvas.mapProjection,b=mapCanvas.getBoundingClientRect();if(!(b.width>0&&b.height>0))throw Error('Detailed map canvas is not displayed');mapCanvas.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:b.left+(f.ox+xx*f.sx)/f.w*b.width,clientY:b.top+(f.oy-zz*f.sz)/f.h*b.height}));return destination&&{id:destination.id,regionId:destination.regionId,pt:destination.pt}}
+      try{closePanel();map();const buttons=[...$('panel').querySelectorAll('button')];buttons.find(b=>b.textContent==='Open / fold detailed map').click();buttons.find(b=>b.textContent==='Clear marker').click();
+        const own=mapEntries.filter(e=>e.regionId===id).map(e=>({id:e.id,markable:e.markable})),blank=clickWorld(0,862),label=$('mapDestination').textContent,chosen=clickWorld(0,228),retained=clickWorld(0,875);
+        return {own,blank,label,chosen,retained};
+      }finally{closePanel();zones.length=old;map()}
+    }
   };
 };
 const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding']});
@@ -30,5 +41,6 @@ try{
  await page.getByRole('searchbox',{name:'Search park'}).fill('Great Aviary');await page.getByRole('button',{name:'The Great Aviary · The Great Aviary',exact:true}).click();s=await state();assert.equal(s.destination.id,'region:great-aviary');assert.equal(s.destination.zone,1);assert.equal(s.destination.valid,true);assert.ok((await page.locator('#mapDestination').textContent()).includes('Great Aviary'));
  await page.getByRole('button',{name:'Clear marker',exact:true}).click();assert.equal((await state()).destination,null);assert.equal(await page.locator('#mapDestination').textContent(),'No destination marked');
  const f=await page.evaluate(()=>mapTest.future());assert.equal(f.region.id,'test-future-garden');assert.equal(f.region.marker.markable,false);assert.ok(f.projection.maxZ>=960);assert.ok(f.projection.h<=4096);assert.deepEqual((await state()).regionIds,s.regionIds);
+ const clicks=await page.evaluate(()=>mapTest.futureClick());assert.deepEqual(clicks.own,[{id:'region:test-map-only-edge',markable:false}]);assert.equal(clicks.blank,null,JSON.stringify(clicks));assert.equal(clicks.label,'No destination marked');assert.equal(clicks.chosen.id,'region:great-aviary',JSON.stringify(clicks));assert.deepEqual(clicks.retained,clicks.chosen);console.log('PASS actual detailed-map canvas DOM clicks reject map-only region, select real Classic region, retain previous marker on refused click',JSON.stringify(clicks));
  await page.getByRole('button',{name:'Fold map · M',exact:true}).click();assert.notEqual((await state()).modal,'map');assert.equal(errors.length,0);console.log('PASS actual Classic map open, detailed canvas, search, stable-ID destination, clear and fold; future map-only region drawn in a temporary fixture');
 }finally{await browser.close()}

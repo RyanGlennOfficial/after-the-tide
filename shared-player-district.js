@@ -13,5 +13,14 @@ export function resolveRemotePlayerDistrict(user, districts) {
   // Keep the legacy visual tolerance for paths, slopes and forecourts.
   // Movement/collision validation still belongs to the host.
   if (Math.abs(user.x) > district.w + 25 || user.z < district.a - 30 || user.z > district.b + 30) return null;
+  // Tolerance is only for geometry without an authored district containing
+  // this point (connector, forecourt or side trail). A claim must not use it
+  // to masquerade as an avatar inside a different real district. In a shared
+  // boundary or overlapping authored footprint, a claim that lies within
+  // its own footprint remains valid rather than relying on array ordering.
+  const contains = candidate => candidate && Number.isFinite(candidate.w) &&
+    Number.isFinite(candidate.a) && Number.isFinite(candidate.b) &&
+    Math.abs(user.x) <= candidate.w && user.z >= candidate.a && user.z <= candidate.b;
+  if (!contains(district) && districts.some((candidate, index) => index !== zone && contains(candidate))) return null;
   return Object.freeze({zone, regionId: district.id});
 }
