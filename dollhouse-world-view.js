@@ -1,12 +1,13 @@
 /** Independent real 3D miniature scene, rendered using the existing renderer.
  * Canonical household state is supplied by the caller; this view never writes
  * the save itself and only commits a logical destination after route arrival. */
-import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute,MINI_WILLOW_BED,miniatureBedRoute,MINI_WILLOW_CHAIR,miniatureChairRoute,MINI_WILLOW_SINK,miniatureSinkRoute,MINI_WILLOW_TOILET,miniatureToiletRoute} from './dollhouse-world-layout.js?v=3.16.54-mini-world6';
+import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute,MINI_WILLOW_BED,miniatureBedRoute,MINI_WILLOW_CHAIR,miniatureChairRoute,miniatureChairObject,MINI_WILLOW_SINK,miniatureSinkRoute,MINI_WILLOW_TOILET,miniatureToiletRoute} from './dollhouse-world-layout.js?v=3.16.54-mini-world7';
+import {MINI_CHAIR_CELLS,defaultDollhouseBuild,readDollhouseBuild,validateChairPlacement,chairPlacementTransform} from './dollhouse-build-state.js?v=3.16.54-mini-build1';
 import {createDollhouseActionQueue} from './dollhouse-action-queue.js?v=3.16.54-mini-queue1';
-export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,canRead,onRead,canWash,onWash,canToilet,onToilet,onQueue}){
+export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,canRead,onRead,canWash,onWash,canToilet,onToilet,onQueue,onBuild,onPlaceChair,onUndoChair}){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xacc5b2);
  const camera=new THREE.OrthographicCamera(-12,12,9,-9,.1,100);
- const target=new THREE.Vector3(0,0,0);let zoom=1,selected=null,travel=null,activity=null;
+ const target=new THREE.Vector3(0,0,0);let zoom=1,selected=null,travel=null,activity=null,builder=null,buildRecord=defaultDollhouseBuild();
  const actors=new Map(),pickables=[],geometry=[],materials=[],textures=[];
  const queue=createDollhouseActionQueue({validResident:id=>actors.has(id),validAction:(kind,target)=>kind==='walk'&&!!miniatureDestination(target)||kind==='rest'&&target===MINI_WILLOW_BED.id||kind==='read'&&target===MINI_WILLOW_CHAIR.id||kind==='wash'&&target===MINI_WILLOW_SINK.id||kind==='toilet'&&target===MINI_WILLOW_TOILET.id});
  function queueChanged(){onQueue?.({...queue.snapshot(),selected,residents:[...actors].map(([id,a])=>({id,name:a.name}))})}
@@ -41,10 +42,46 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  const sleepGlow=sphere(scene,mat(0xffdf91),MINI_WILLOW_BED.sleep.x,1.35,MINI_WILLOW_BED.sleep.z,.10);sleepGlow.visible=false;
  box(scene,wood,-4.3,.68,-5.6,1.1,.1,1.1);
  for(const x of [-4.7,-3.9])for(const z of [-6,-5.2])box(scene,wood,x,.34,z,.13,.68,.13);
- const chairMeshes=[box(scene,wood,-4.3,.43,-4.7,.64,.12,.64),box(scene,cream,-4.3,.49,-4.7,.60,.08,.60),box(scene,wood,-4.3,.83,-4.98,.64,.69,.12)];
- for(const x of [-4.53,-4.07])for(const z of [-4.93,-4.47])chairMeshes.push(box(scene,wood,x,.20,z,.10,.40,.10));
- const chairLabel=label(scene,'Chair · Read',-4.3,1.22,-4.98);chairLabel.scale.set(.53,.53,.53);chairMeshes.push(chairLabel);
+ // A real movable chair and a separate ghost preview; neither the preview nor
+ // unvalidated coordinates can affect the canonical furniture record.
+ const chairGroup=group(scene,0,0,0),ghostChair=group(scene,0,0,0);
+ function makeChair(parent,frame,cushion){
+  const pieces=[box(parent,frame,0,.43,0,.64,.12,.64),box(parent,cushion,0,.49,0,.60,.08,.60),box(parent,frame,0,.83,-.28,.64,.69,.12)];
+  for(const x of [-.23,.23])for(const z of [-.23,.23])pieces.push(box(parent,frame,x,.20,z,.10,.40,.10));return pieces;
+ }
+ const chairMeshes=makeChair(chairGroup,wood,cream);
+ const chairLabel=label(scene,'Chair · Read',0,1.22,0);chairLabel.scale.set(.53,.53,.53);chairMeshes.push(chairLabel);
  for(const mesh of chairMeshes){mesh.userData.chair=MINI_WILLOW_CHAIR.id;pickables.push(mesh);}
+ const ghostMat=new THREE.MeshStandardMaterial({color:0x7ee6cc,transparent:true,opacity:.46,depthWrite:false});materials.push(ghostMat);makeChair(ghostChair,ghostMat,ghostMat);ghostChair.visible=false;
+ const buildCellMat=new THREE.MeshBasicMaterial({color:0x69d6ab,transparent:true,opacity:.45,side:THREE.DoubleSide});materials.push(buildCellMat);
+ const buildCells=MINI_CHAIR_CELLS.map(cell=>{const cellMesh=make(new THREE.CircleGeometry(.48,24),buildCellMat,scene,cell.x,.14,cell.z);cellMesh.rotation.x=-Math.PI/2;cellMesh.visible=false;cellMesh.userData.buildCell=cell.id;pickables.push(cellMesh);return cellMesh});
+ function setChairModel(g,placement){const t=chairPlacementTransform(placement);if(!t)return;g.position.set(t.x,0,t.z);g.rotation.y=t.yaw;}
+ function refreshBuildModel(){
+  setChairModel(chairGroup,buildRecord.placement);
+  const t=chairPlacementTransform(buildRecord.placement);chairLabel.position.set(t.x,1.22,t.z-.28);
+  const visible=!!builder?.selected&&!!builder.preview;ghostChair.visible=visible;
+  for(const cell of buildCells)cell.visible=!!builder?.selected;
+  if(visible)setChairModel(ghostChair,builder.preview);
+ }
+ function buildChanged(){refreshBuildModel();onBuild?.({active:!!builder,selected:!!builder?.selected,preview:builder?.preview?{...builder.preview}:null,placement:{...buildRecord.placement},canUndo:!!buildRecord.previous})}
+ function toggleBuild(){
+  if(builder){cancelBuild();return false}
+  const q=queue.snapshot();if(q.active||q.pending.length){status('Finish or cancel resident actions before moving furniture.');return false}
+  builder={selected:false,preview:null};buildChanged();status('Build mode: click the actual reading chair to select it.');return true;
+ }
+ function selectBuildChair(){if(!builder)return false;builder.selected=true;builder.preview={...buildRecord.placement};buildChanged();status('Choose a green floor cell, rotate the preview, then place.');return true}
+ function previewCell(id){if(!builder?.selected)return false;const p=validateChairPlacement({cellId:id,rotation:builder.preview.rotation});if(!p)return false;builder.preview=p;buildChanged();return true}
+ function rotatePreview(){if(!builder?.preview)return false;builder.preview={...builder.preview,rotation:(builder.preview.rotation+1)%4};buildChanged();return true}
+ function placePreview(){
+  if(!builder?.preview)return false;
+  const next=onPlaceChair?.(builder.preview);if(!next){status('Placement unchanged or could not be saved. Existing chair is safe.');return false}
+  buildRecord=readDollhouseBuild(next);builder.preview={...buildRecord.placement};buildChanged();status('Chair placed. Undo or choose another valid cell.');return true;
+ }
+ function undoBuild(){
+  if(!builder)return false;const next=onUndoChair?.();if(!next){status('Nothing to undo or the change could not be saved.');return false}
+  buildRecord=readDollhouseBuild(next);if(builder.selected)builder.preview={...buildRecord.placement};buildChanged();status('Previous chair placement restored.');return true;
+ }
+ function cancelBuild(){if(!builder)return false;builder=null;buildChanged();status('Build preview closed. Unsaved placement discarded.');return true}
  // Real basin, faucet and transient water stream against the cottage back wall.
  const sinkMeshes=[box(scene,wood,-6,.38,-6.43,1.05,.72,.68),box(scene,cream,-6,.78,-6.43,1.13,.14,.76),cylinder(scene,water,-6,.86,-6.43,.29,.035),cylinder(scene,mat(0xb8c8cc),-6,1.0,-6.66,.045,.32),box(scene,mat(0xb8c8cc),-6,1.14,-6.53,.09,.08,.29)];
  const sinkLabel=label(scene,'Basin · Wash',-6,1.5,-6.68);sinkLabel.scale.set(.53,.53,.53);sinkMeshes.push(sinkLabel);
@@ -84,7 +121,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function orient(){camera.position.set(target.x,16,target.z+16);camera.lookAt(target);camera.updateMatrixWorld()}
  function status(text){onStatus?.(text)}
  function sync(state){
-  travel=null;activity=null;queue.clear();sleepGlow.visible=false;stopWater();stopPrivacy();for(const [id,a] of actors)if(!state.residents.some(r=>r.id===id)){scene.remove(a.g);actors.delete(id)}
+  travel=null;activity=null;queue.clear();builder=null;buildRecord=readDollhouseBuild(state.build)||defaultDollhouseBuild();buildChanged();sleepGlow.visible=false;stopWater();stopPrivacy();for(const [id,a] of actors)if(!state.residents.some(r=>r.id===id)){scene.remove(a.g);actors.delete(id)}
   const counts=new Map();
   for(const r of state.residents){let a=actors.get(r.id);if(!a){
    const g=group(scene,0,0,0),shirt=mat(0x456d98),hair=mat(0x573927);
@@ -104,10 +141,10 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function highlight(){const a=actors.get(selected);selection.visible=!!a&&a.g.visible;if(a)selection.position.set(a.g.position.x,.16,a.g.position.z)}
  function select(id){if(!actors.has(id))return false;selected=id;highlight();queueChanged();status(actors.get(id).name+' selected. Choose a destination or a visible Willow Cottage object.');return true}
  function cycle(){const ids=[...actors.keys()];if(ids.length)select(ids[(ids.indexOf(selected)+1)%ids.length]);else status('Create a resident with Household controls first.')}
- function objectFor(kind){return kind==='read'?MINI_WILLOW_CHAIR:kind==='wash'?MINI_WILLOW_SINK:kind==='toilet'?MINI_WILLOW_TOILET:MINI_WILLOW_BED}
+ function objectFor(kind){return kind==='read'?miniatureChairObject(buildRecord.placement):kind==='wash'?MINI_WILLOW_SINK:kind==='toilet'?MINI_WILLOW_TOILET:MINI_WILLOW_BED}
  function objectName(kind){return kind==='read'?'reading chair':kind==='wash'?'wash basin':kind==='toilet'?'toilet':'bed'}
  function canUse(kind,id,from){return kind==='read'?canRead?.(id,from):kind==='wash'?canWash?.(id,from):kind==='toilet'?canToilet?.(id,from):canRest?.(id,from)}
- function useRoute(kind,from){return kind==='read'?miniatureChairRoute(from):kind==='wash'?miniatureSinkRoute(from):kind==='toilet'?miniatureToiletRoute(from):miniatureBedRoute(from)}
+ function useRoute(kind,from){return kind==='read'?miniatureChairRoute(from,buildRecord.placement):kind==='wash'?miniatureSinkRoute(from):kind==='toilet'?miniatureToiletRoute(from):miniatureBedRoute(from)}
  function completeUse(kind,id,from){return kind==='read'?onRead?.(id,from):kind==='wash'?onWash?.(id,from):kind==='toilet'?onToilet?.(id,from):onRest?.(id,from)}
  function dispatchNext(){
   if(travel||activity)return;
@@ -128,6 +165,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
   status(a.name+' is walking to their '+objectName(item.kind)+'. Tap it again to cancel.');
  }
  function enqueue(kind,target){
+  if(builder){status('Finish build mode before starting resident actions.');return false}
   if(!actors.has(selected)){status('Select a resident first.');return false}
   const item=queue.enqueue(selected,kind,target);
   if(!item){status('That action is already queued, unavailable, or the queue is full.');return false}
@@ -165,7 +203,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
   if(!canUse(q.action,q.resident,q.from)){restoreActor(a,q.from);finishAction(q.id);status('The resident is no longer available for this action.');return}
   activity={id:q.id,kind:q.action,resident:q.resident,from:q.from,elapsed:0,duration:reading?object.readSeconds:washing?object.washSeconds:toileting?object.useSeconds:object.restSeconds};
   if(reading){
-   const pose=object.seat;a.g.position.set(pose.x,pose.y,pose.z);a.g.rotation.set(0,0,0);a.nameMesh.visible=false;
+   const pose=object.seat;a.g.position.set(pose.x,pose.y,pose.z);a.g.rotation.set(0,pose.yaw||0,0);a.nameMesh.visible=false;
    for(const [i,leg] of a.legs.entries()){leg.position.set(i?.13:-.13,.06,.18);leg.rotation.x=Math.PI/2}
    for(const [i,arm] of a.arms.entries()){arm.position.set(i?.25:-.25,.57,.16);arm.rotation.x=-.85}
    a.book.visible=true;
@@ -211,6 +249,11 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function click(x,y,rect){
   scene.updateMatrixWorld(true);camera.updateMatrixWorld();pointer.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);
   const hits=ray.intersectObjects(pickables.filter(o=>{if(!o.parent)return false;for(let p=o;p;p=p.parent)if(!p.visible)return false;return true}),false),q=activity||travel,kind=q?.kind||q?.action;
+  if(builder){
+   if(builder.selected){const cell=hits.find(h=>h.object.userData.buildCell);if(cell)return previewCell(cell.object.userData.buildCell)}
+   if(hits.some(h=>h.object.userData.chair))return selectBuildChair();
+   status('Choose the reading chair or a green floor cell.');return false;
+  }
   if(q?.resident===selected&&kind==='rest'&&hits.some(h=>h.object.userData.bed))return bed();
   if(q?.resident===selected&&kind==='read'&&hits.some(h=>h.object.userData.chair))return chair();
   if(q?.resident===selected&&kind==='wash'&&hits.some(h=>h.object.userData.sink))return sink();
@@ -220,5 +263,5 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function pan(dx,dz){target.x=Math.max(-8,Math.min(8,target.x+dx));target.z=Math.max(-6,Math.min(6,target.z+dz));orient()}
  function adjustZoom(delta,w,h){zoom=Math.max(.55,Math.min(1.5,zoom+delta));resize(w,h)}
  function dispose(){for(const g of geometry)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();scene.clear()}
- return {scene,camera,resize,sync,cycle,select,route,bed,chair,sink,toilet,cancelAction,reorderAction,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,queue:queue.snapshot(),travel:travel?{...travel}:null,rest:activity?.kind==='rest'?{...activity}:null,reading:activity?.kind==='read'?{...activity}:null,washing:activity?.kind==='wash'?{...activity}:null,waterVisible:washStream.visible,toileting:activity?.kind==='toilet'?{...activity}:null,privacyVisible:privacyScreen.visible,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,lying:a.g.rotation.x===-Math.PI/2,seated:a.book.visible,visible:a.g.visible}))})};
+ return {scene,camera,resize,sync,cycle,select,route,bed,chair,sink,toilet,toggleBuild,rotatePreview,placePreview,undoBuild,cancelBuild,isBuilding:()=>!!builder,cancelAction,reorderAction,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,queue:queue.snapshot(),build:{active:!!builder,selected:!!builder?.selected,preview:builder?.preview?{...builder.preview}:null,record:readDollhouseBuild(buildRecord),ghostVisible:ghostChair.visible,ghost:{x:ghostChair.position.x,z:ghostChair.position.z,yaw:ghostChair.rotation.y},chair:{x:chairGroup.position.x,z:chairGroup.position.z,yaw:chairGroup.rotation.y}},travel:travel?{...travel}:null,rest:activity?.kind==='rest'?{...activity}:null,reading:activity?.kind==='read'?{...activity}:null,washing:activity?.kind==='wash'?{...activity}:null,waterVisible:washStream.visible,toileting:activity?.kind==='toilet'?{...activity}:null,privacyVisible:privacyScreen.visible,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,yaw:a.g.rotation.y,lying:a.g.rotation.x===-Math.PI/2,seated:a.book.visible,visible:a.g.visible}))})};
 }

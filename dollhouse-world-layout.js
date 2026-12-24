@@ -1,3 +1,4 @@
+import {chairPlacementTransform,defaultDollhouseBuild} from './dollhouse-build-state.js?v=3.16.54-mini-build1';
 /** Stable miniature-only geometry and authored routes. No public park coordinates. */
 export const MINI_WORLD_ID='sim.dollhouse.ratlaw';
 export const MINI_ANCHORS=Object.freeze([
@@ -45,9 +46,13 @@ export function miniatureBedRoute(from){
 
 // The cottage reading chair has its own authored approach and seated pose.
 export const MINI_WILLOW_CHAIR=Object.freeze({id:'dollhouse.lot.home.reading-chair',lotId:'dollhouse.lot.home',approach:Object.freeze({x:-5.15,z:-4.7}),seat:Object.freeze({x:-4.3,y:.49,z:-4.7}),readSeconds:3.5});
-export function miniatureChairRoute(from){
- const p=miniatureRoute(from,MINI_WILLOW_CHAIR.lotId);if(!p)return null;
- return [...p,MINI_WILLOW_CHAIR.approach];
+export function miniatureChairObject(placement=defaultDollhouseBuild().placement){
+ const t=chairPlacementTransform(placement);if(!t)return null;
+ return {...MINI_WILLOW_CHAIR,approach:t.approach,seat:{x:t.x,y:.49,z:t.z,yaw:t.yaw}};
+}
+export function miniatureChairRoute(from,placement){
+ const p=miniatureRoute(from,MINI_WILLOW_CHAIR.lotId),chair=miniatureChairObject(placement);if(!p||!chair)return null;
+ return [...p,chair.approach];
 }
 
 // The home's wash basin is reached along the open center of Willow Cottage.

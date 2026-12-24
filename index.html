@@ -110,10 +110,10 @@ import {createSharedInnMessage,normalizeSharedInnMessage} from './shared-inn-vot
 import {createRoomConnectionState,transitionRoomConnection} from './shared-room-connection.js?v=3.16.32';
 import {createRoomTransportDiagnostics,roomTransportFailureMessage,updateRoomTransportDiagnostics} from './shared-room-diagnostics.js?v=3.16.32';
 import {decodeSaveRecord,encodeSaveRecord} from './save-contract.js?v=3.15.21';
-import {createDollhouseWorldView} from './dollhouse-world-view.js?v=3.16.54-mini-world6';
-import {MINI_DESTINATIONS} from './dollhouse-world-layout.js?v=3.16.54-mini-world6';
+import {createDollhouseWorldView} from './dollhouse-world-view.js?v=3.16.54-mini-world7';
+import {MINI_DESTINATIONS} from './dollhouse-world-layout.js?v=3.16.54-mini-world7';
 import {ROOM_DECOR_ROOM,ROOM_DECOR_ITEM,ROOM_DECOR_CONTROL,ROOM_DECOR_SLOTS,createRoomDecor,readRoomDecor,placeRoomDecor} from './room-decor-state.js?v=3.16.54-room-decor1';
-import {DOLLHOUSE_IDS,DOLLHOUSE_LOTS,DOLLHOUSE_ROOFS,DOLLHOUSE_DECOR,DOLLHOUSE_POTTERY,arriveDollhouseResident,restAtDollhouseBed,readAtDollhouseChair,washAtDollhouseSink,useDollhouseToilet,DOLLHOUSE_JOBS,DOLLHOUSE_GROCERIES,buyDollhouseGroceries,canStartDollhouseMeal,startDollhouseMeal,cancelDollhouseMeal,dollhouseCareerRank,dollhouseCareerPay,canStartDollhouseCareer,startDollhouseCareer,cancelDollhouseCareer,startDollhouseFlowerCare,cancelDollhouseFlowerCare,describeDollhouseFlowers,startDollhousePottery,cancelDollhousePottery,displayDollhousePottery,createDollhouse,readDollhouse,createResident,moveResident,furnishDollhouseLot,setDollhouseMode,setResidentAutonomy,setResidentSocialOpen,describeDollhouseRelationship,directSocialEncounter,inviteResident,canAcceptInvitation,respondToInvitation,rescheduleInvitation,cancelInvitation,canBeginInvitation,beginInvitation,directResident,stepDollhouse} from './dollhouse-state.js?v=3.16.54-local-toilet11';
+import {DOLLHOUSE_IDS,DOLLHOUSE_LOTS,DOLLHOUSE_ROOFS,DOLLHOUSE_DECOR,DOLLHOUSE_POTTERY,arriveDollhouseResident,restAtDollhouseBed,readAtDollhouseChair,washAtDollhouseSink,useDollhouseToilet,setDollhouseChairPlacement,undoDollhouseChairPlacement,DOLLHOUSE_JOBS,DOLLHOUSE_GROCERIES,buyDollhouseGroceries,canStartDollhouseMeal,startDollhouseMeal,cancelDollhouseMeal,dollhouseCareerRank,dollhouseCareerPay,canStartDollhouseCareer,startDollhouseCareer,cancelDollhouseCareer,startDollhouseFlowerCare,cancelDollhouseFlowerCare,describeDollhouseFlowers,startDollhousePottery,cancelDollhousePottery,displayDollhousePottery,createDollhouse,readDollhouse,createResident,moveResident,furnishDollhouseLot,setDollhouseMode,setResidentAutonomy,setResidentSocialOpen,describeDollhouseRelationship,directSocialEncounter,inviteResident,canAcceptInvitation,respondToInvitation,rescheduleInvitation,cancelInvitation,canBeginInvitation,beginInvitation,directResident,stepDollhouse} from './dollhouse-state.js?v=3.16.54-local-build12';
 import {createIdentityRegistry,createPlayerIdentity,createOwnershipRef,createNpcIdentity,identityLedgerKey} from './identity-contract.js?v=3.15.10';
 import {readPlayerCar,CLASSIC_CAR_PAINT,CLASSIC_PARKING_ANCHOR,resolvePlayerCarParking} from './player-car-state.js?v=3.16.54';
 import {applyRewardClaim} from './reward-transaction.js?v=3.15.21';
@@ -1255,7 +1255,7 @@ function enterDollhouseWorld(){
  const info=document.createElement('div');info.style.cssText='position:fixed;left:12px;bottom:12px;background:#23463ee8;border:1px solid #e2c789;border-radius:8px;padding:10px;max-width:min(430px,calc(100vw - 24px));pointer-events:none';
  const heading=document.createElement('strong');heading.textContent='Miniature Ratlaw · Neighborhood';info.append(heading);
  const status=document.createElement('p');status.setAttribute('role','status');status.textContent=dollhouseState.residents.length?'Select a resident, then a numbered location to walk there.':'No residents yet. Open Household controls to create one.';info.append(status);
- const help=document.createElement('small');help.textContent='Click or tap residents and markers · arrows/WASD pan · N selects · 1–4 queue walk · R queue rest · C queue reading · H wash · T toilet · +/− zoom · Esc return';info.append(help);hud.append(info);
+ const help=document.createElement('small');help.textContent='Click or tap residents and markers · arrows/WASD pan · N selects · 1–4 queue walk · R queue rest · C queue reading · H wash · T toilet · B build · +/− zoom · Esc return';info.append(help);hud.append(info);
  const buttons=document.createElement('div');buttons.style.cssText='display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto;max-width:220px;margin-left:auto';
  const actionList=document.createElement('section');actionList.setAttribute('aria-label','Selected resident action queue');actionList.style.cssText='position:fixed;right:12px;bottom:12px;max-width:min(320px,calc(100vw - 24px));max-height:190px;overflow:auto;background:#23463ee8;border:1px solid #e2c789;border-radius:8px;padding:8px;pointer-events:auto';
  const renderQueue=q=>{
@@ -1278,10 +1278,22 @@ function enterDollhouseWorld(){
  };
  hud.append(actionList);
 
- const button=(name,fn)=>{const b=document.createElement('button');b.textContent=name;b.onclick=fn;buttons.append(b)};
- button('Household controls',()=>dollhousePanel());button('Return to guest room',leaveDollhouseWorld);button('Select next resident',()=>dollhouseWorld?.cycle());button('Zoom in',()=>dollhouseWorld?.adjustZoom(-.12,innerWidth,innerHeight));button('Zoom out',()=>dollhouseWorld?.adjustZoom(.12,innerWidth,innerHeight));hud.append(buttons);document.body.append(hud);dollhouseWorldHud=hud;
+ const button=(name,fn)=>{const b=document.createElement('button');b.textContent=name;b.onclick=fn;buttons.append(b);return b};
+ const householdButton=button('Household controls',()=>dollhousePanel());button('Return to guest room',leaveDollhouseWorld);const selectButton=button('Select next resident',()=>dollhouseWorld?.cycle());button('Zoom in',()=>dollhouseWorld?.adjustZoom(-.12,innerWidth,innerHeight));button('Zoom out',()=>dollhouseWorld?.adjustZoom(.12,innerWidth,innerHeight));
+ const buildToggle=button('Build mode',()=>dollhouseWorld?.toggleBuild()),rotateButton=button('Rotate chair preview',()=>dollhouseWorld?.rotatePreview()),placeButton=button('Place chair',()=>dollhouseWorld?.placePreview()),undoButton=button('Undo chair placement',()=>dollhouseWorld?.undoBuild()),cancelButton=button('Cancel build preview',()=>dollhouseWorld?.cancelBuild());
+ const renderBuild=b=>{buildToggle.textContent=b.active?'Exit build mode':'Build mode';householdButton.disabled=b.active;selectButton.disabled=b.active;
+  for(const x of [rotateButton,placeButton,undoButton,cancelButton])x.hidden=!b.active;
+  rotateButton.disabled=!b.selected;placeButton.disabled=!b.preview||(b.preview.cellId===b.placement.cellId&&b.preview.rotation===b.placement.rotation);undoButton.disabled=!b.canUndo;
+ };
+ renderBuild({active:false,selected:false,preview:null,placement:null,canUndo:false});hud.append(buttons);document.body.append(hud);dollhouseWorldHud=hud;
  try{
-  dollhouseWorld=createDollhouseWorldView(THREE,{onQueue:renderQueue,onStatus:text=>status.textContent=text,canTravel:(id,from,to)=>!!arriveDollhouseResident(dollhouseState,id,from,to),canRest:(id,from)=>!!restAtDollhouseBed(dollhouseState,id,from),canRead:(id,from)=>!!readAtDollhouseChair(dollhouseState,id,from),canWash:(id,from)=>!!washAtDollhouseSink(dollhouseState,id,from),canToilet:(id,from)=>!!useDollhouseToilet(dollhouseState,id,from),onToilet:(id,from)=>{
+  dollhouseWorld=createDollhouseWorldView(THREE,{onBuild:renderBuild,onPlaceChair:placement=>{
+   const next=setDollhouseChairPlacement(dollhouseState,placement);if(!next)return null;
+   const prior=dollhouseState;dollhouseState=next;if(!saveLife()){dollhouseState=prior;return null}refreshDollhouseModel();return next.build;
+  },onUndoChair:()=>{
+   const next=undoDollhouseChairPlacement(dollhouseState);if(!next)return null;
+   const prior=dollhouseState;dollhouseState=next;if(!saveLife()){dollhouseState=prior;return null}refreshDollhouseModel();return next.build;
+  },onQueue:renderQueue,onStatus:text=>status.textContent=text,canTravel:(id,from,to)=>!!arriveDollhouseResident(dollhouseState,id,from,to),canRest:(id,from)=>!!restAtDollhouseBed(dollhouseState,id,from),canRead:(id,from)=>!!readAtDollhouseChair(dollhouseState,id,from),canWash:(id,from)=>!!washAtDollhouseSink(dollhouseState,id,from),canToilet:(id,from)=>!!useDollhouseToilet(dollhouseState,id,from),onToilet:(id,from)=>{
    const next=useDollhouseToilet(dollhouseState,id,from);if(!next)return false;
    const prior=dollhouseState;dollhouseState=next;if(!saveLife()){dollhouseState=prior;return false}refreshDollhouseModel();return true;
   },onWash:(id,from)=>{
@@ -1313,7 +1325,21 @@ function bindDollhouseWorldInput(){
   const k=e.key.toLowerCase();if(k==='tab'||(['enter',' '].includes(k)&&e.target?.closest?.('#miniature-world-hud button'))){e.stopImmediatePropagation();return;}
   // Prevent public park hotkeys while this nested scene owns interaction.
   e.preventDefault();e.stopImmediatePropagation();
+  if(dollhouseWorld.isBuilding()){
+   if(k==='escape'||k==='b')dollhouseWorld.cancelBuild();
+   else if(k==='r')dollhouseWorld.rotatePreview();
+   else if(k==='enter')dollhouseWorld.placePreview();
+   else if(k==='u')dollhouseWorld.undoBuild();
+   else if(k==='w'||k==='arrowup')dollhouseWorld.pan(0,-.7);
+   else if(k==='s'||k==='arrowdown')dollhouseWorld.pan(0,.7);
+   else if(k==='a'||k==='arrowleft')dollhouseWorld.pan(-.7,0);
+   else if(k==='d'||k==='arrowright')dollhouseWorld.pan(.7,0);
+   else if(k==='+'||k==='=')dollhouseWorld.adjustZoom(-.12,innerWidth,innerHeight);
+   else if(k==='-')dollhouseWorld.adjustZoom(.12,innerWidth,innerHeight);
+   return;
+  }
   if(k==='escape')leaveDollhouseWorld();
+  else if(k==='b')dollhouseWorld.toggleBuild();
   else if(k==='n')dollhouseWorld.cycle();
   else if(k==='r')dollhouseWorld.bed();
   else if(k==='c')dollhouseWorld.chair();
