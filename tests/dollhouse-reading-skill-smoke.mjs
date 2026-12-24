@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {DOLLHOUSE_VERSION,DOLLHOUSE_READING_SKILL,createDollhouse,createResident,readDollhouse,describeDollhouseSkill,describeDollhouseReadingSkill,describeDollhousePaintingSkill,setResidentAutonomy,setDollhouseWorldAutonomy,setDollhouseEaselPlacement,paintAtDollhouseEasel,readAtDollhouseChair,moveResident,startDollhousePottery,DOLLHOUSE_IDS,DOLLHOUSE_LOTS} from '../dollhouse-state.js';
+import {chooseMiniatureAutonomy} from '../dollhouse-world-autonomy.js';
+import {projectSharedAvatarPacket} from '../shared-avatar-public-state.js';
+const owner='player.reading',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Curious']};
+let h=createResident(createDollhouse(owner),profile);h=createResident(h,{...profile,name:'Bea'});const [a,b]=h.residents.map(r=>r.id),home=DOLLHOUSE_IDS.lot;
+h=setDollhouseEaselPlacement(h,{cellId:'dollhouse.lot.home.easel-yard',rotation:1});h=paintAtDollhouseEasel(h,a,home);
+assert.equal(DOLLHOUSE_VERSION,17);assert.equal(describeDollhousePaintingSkill(h,a).xp,10);assert.equal(describeDollhouseReadingSkill(h,a).xp,0);
+const legacy={...h,version:16,skills:h.skills.map(({reading,...r})=>r)};assert.deepEqual(readDollhouse(legacy,owner),h);assert.equal(readDollhouse({...legacy,version:17},owner),null);
+for(const reading of [-1,101,1.2,'10',null])assert.equal(readDollhouse({...h,skills:h.skills.map(r=>r.residentId===a?{...r,reading}:r)},owner),null);
+let result=readAtDollhouseChair(h,a,home);assert.equal(describeDollhouseReadingSkill(result,a).xp,10);assert.equal(describeDollhousePaintingSkill(result,a).xp,10);assert.equal(result.residents[0].needs.fun,100);assert.equal(result.residents[0].needs.energy,81);assert.deepEqual(result.residents[1],h.residents[1]);assert.equal(result.skills[1].reading,0);assert.equal(result.credits,h.credits);assert.equal(result.minute,h.minute);assert.deepEqual(result.pantries,h.pantries);assert.deepEqual(result.build,h.build);
+for(let i=1;i<10;i++){result=readAtDollhouseChair(result,a,home);assert.equal(describeDollhouseReadingSkill(result,a).xp,(i+1)*DOLLHOUSE_READING_SKILL.gain)}
+assert.equal(describeDollhouseReadingSkill(result,a).level,10);assert.equal(readAtDollhouseChair(result,a,home),null);assert.equal(describeDollhousePaintingSkill(result,a).xp,10);assert.equal(describeDollhouseSkill(result,a,'unknown'),null);
+assert.equal(readAtDollhouseChair(moveResident(h,a,DOLLHOUSE_LOTS[1].id),a,DOLLHOUSE_LOTS[1].id),null);assert.equal(readAtDollhouseChair(startDollhousePottery(h,a,'Moss bowl'),a,home),null);
+const low={...h,residents:h.residents.map(r=>r.id===a?{...r,needs:{...r.needs,fun:22}}:r)};assert.equal(chooseMiniatureAutonomy(low,{eligible:()=>true}),null);
+const opt=setDollhouseWorldAutonomy(low,true);assert.deepEqual(chooseMiniatureAutonomy(opt,{eligible:()=>true}),{residentId:a,kind:'read',target:'dollhouse.lot.home.reading-chair'});
+const urgent={...opt,residents:opt.residents.map(r=>r.id===b?{...r,needs:{...r.needs,hunger:35}}:r)};assert.equal(chooseMiniatureAutonomy(urgent,{eligible:()=>true}).kind,'eat');
+assert.equal(chooseMiniatureAutonomy(setResidentAutonomy(opt,a,false),{eligible:()=>true}),null);assert.equal(chooseMiniatureAutonomy(opt,{eligible:()=>true,suppressed:id=>id===a}),null);assert.equal(chooseMiniatureAutonomy(opt,{eligible:()=>false}),null);
+assert.deepEqual(readDollhouse(result,owner),result);assert.equal(readDollhouse(result,'player.other'),null);
+const base={id:'shared-peer',name:'Visitor',x:0,z:100,yaw:0},district={zone:0,regionId:'wildlands'},style={skin:1,hair:2,cut:'short',shirt:3,trousers:4,pose:0,seated:false,equipped:{}};assert.deepEqual(projectSharedAvatarPacket({...base,dollhouse:result,skills:result.skills},district,style),projectSharedAvatarPacket(base,district,style));
+console.log('PASS schema17 v16 painting preserved, isolated bounded Reading XP and per-resident readout, manual/recreational-autonomy priority, owner and public projection guards');

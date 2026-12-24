@@ -38,7 +38,8 @@ export function resolvePlayerCarParking(state,ownerId,worldGraph){
 export const CAR_HOOD_SLOT=Object.freeze({id:'slot.vehicle.classic.hood-ornament',x:0,y:.94,z:1.55,maxWidth:.30,maxDepth:.24,maxHeight:.29});
 export const CAR_HOOD_PARTS=Object.freeze([
  Object.freeze({id:'part.vehicle.hood.brass-leaf',label:'Brass leaf',width:.26,depth:.12,height:.25}),
- Object.freeze({id:'part.vehicle.hood.copper-star',label:'Copper star',width:.27,depth:.12,height:.28})
+ Object.freeze({id:'part.vehicle.hood.copper-star',label:'Copper star',width:.27,depth:.12,height:.28}),
+ Object.freeze({id:'part.vehicle.hood.enamel-sailboat',label:'Enamel sailboat',width:.25,depth:.17,height:.27})
 ]);
 // Original glass and roof enclose this small authored shelf position. The player
 // can inspect from outside; there is no cabin entry or drivable interaction.

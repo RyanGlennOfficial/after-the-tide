@@ -2,7 +2,7 @@
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
 import {defaultDollhouseBuild,defaultLamp,defaultEasel,readDollhouseBuild,placeDollhouseChair,undoDollhouseChair,placeDollhouseLamp,undoDollhouseLamp,toggleDollhouseLamp,MINI_LAMP_COST,MINI_EASEL_COST,placeDollhouseEasel,undoDollhouseEasel} from './dollhouse-build-state.js?v=3.16.54-mini-build3';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=16;
+export const DOLLHOUSE_VERSION=17;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -54,11 +54,16 @@ const LEGACY_NEEDS=['energy','hunger','social','fun'];
 const HYGIENE_NEEDS=[...LEGACY_NEEDS,'hygiene'];
 const NEEDS=[...HYGIENE_NEEDS,'bladder'];
 export const DOLLHOUSE_PAINTING_SKILL=Object.freeze({maxXP:100,gain:10,xpPerLevel:10});
-const zeroSkills=id=>({residentId:id,painting:0});
-export function describeDollhousePaintingSkill(state,residentId){
- const r=state?.skills?.find(v=>v.residentId===residentId);if(!r||!bounded(r.painting,0,DOLLHOUSE_PAINTING_SKILL.maxXP))return null;
- return {xp:r.painting,level:Math.floor(r.painting/DOLLHOUSE_PAINTING_SKILL.xpPerLevel),maxXP:DOLLHOUSE_PAINTING_SKILL.maxXP};
+export const DOLLHOUSE_READING_SKILL=Object.freeze({maxXP:100,gain:10,xpPerLevel:10});
+const skillSpecs=Object.freeze({painting:DOLLHOUSE_PAINTING_SKILL,reading:DOLLHOUSE_READING_SKILL});
+const zeroSkills=id=>({residentId:id,painting:0,reading:0});
+export function describeDollhouseSkill(state,residentId,kind){
+ const spec=Object.hasOwn(skillSpecs,kind)?skillSpecs[kind]:null,r=state?.skills?.find(v=>v.residentId===residentId);
+ if(!spec||!r||!bounded(r[kind],0,spec.maxXP))return null;
+ return {xp:r[kind],level:Math.floor(r[kind]/spec.xpPerLevel),maxXP:spec.maxXP};
 }
+export const describeDollhousePaintingSkill=(state,id)=>describeDollhouseSkill(state,id,'painting');
+export const describeDollhouseReadingSkill=(state,id)=>describeDollhouseSkill(state,id,'reading');
 const ACTIONS=new Set(['rest','eat','visit','work','socialize','wash','toilet']);
 const bounded=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 const short=v=>typeof v==='string'&&v.trim().length>0&&v.length<=80;
@@ -69,7 +74,7 @@ export function createDollhouse(ownerId){
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ if(!src||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
  const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4,legacySchedule=src.version<5;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
@@ -82,7 +87,7 @@ export function readDollhouse(raw,ownerId){
  // saves gain zero practice XP without changing their existing needs or history.
  const rawSkills=src.version<16?residents.map(r=>zeroSkills(r.id)):src.skills,skillIds=new Set(),skills=[];
  if(!Array.isArray(rawSkills)||rawSkills.length!==residents.length)return null;
- for(const r of rawSkills){if(!r||!ids.has(r.residentId)||skillIds.has(r.residentId)||!bounded(r.painting,0,DOLLHOUSE_PAINTING_SKILL.maxXP))return null;skillIds.add(r.residentId);skills.push({residentId:r.residentId,painting:r.painting})}
+ for(const r of rawSkills){if(!r||!ids.has(r.residentId)||skillIds.has(r.residentId)||!bounded(r.painting,0,DOLLHOUSE_PAINTING_SKILL.maxXP)||src.version>=17&&!bounded(r.reading,0,DOLLHOUSE_READING_SKILL.maxXP))return null;skillIds.add(r.residentId);skills.push({residentId:r.residentId,painting:r.painting,reading:src.version<17?0:r.reading})}
  skills.sort((a,b)=>residents.findIndex(r=>r.id===a.residentId)-residents.findIndex(r=>r.id===b.residentId));
  // Every current relationship belongs to exactly two extant miniature residents.
  const relationships=[],pairIds=new Set(),savedRelations=legacySocial?[]:src.relationships;
@@ -421,11 +426,11 @@ export function restAtDollhouseBed(state,residentId,expectedFrom){
 }
 /** Physical reading chair completion. Uses existing bounded energy and fun
  * needs, private household scope and task reservations; no currency or time
- * effects and no new schema. The view may commit only after the actual sit/read. */
+ * effects. Reading practice gains bounded XP only after the actual sit/read. */
 export function readAtDollhouseChair(state,residentId,expectedFrom){
- const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
- if(!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.fun>=100||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
- r.location=r.homeId;updateNeeds(r,{fun:18,energy:5});return s;
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId),skill=s.skills.find(v=>v.residentId===residentId);
+ if(!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||!skill||r.needs.fun>=100&&skill.reading>=DOLLHOUSE_READING_SKILL.maxXP||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
+ r.location=r.homeId;updateNeeds(r,{fun:18,energy:5});skill.reading=Math.min(DOLLHOUSE_READING_SKILL.maxXP,skill.reading+DOLLHOUSE_READING_SKILL.gain);return s;
 }
 /** Actual Willow basin completion, guarded by private household ownership,
  * current source and task reservations. Hygiene is restorative, never a penalty. */
