@@ -128,3 +128,20 @@
  #hud #panel.mapMode.mapExpanded .mapDownload{order:2;margin:0}
  #hud #panel.mapMode.mapExpanded .mapSidebar details{order:3;min-width:0}
 }
+
+/* The miniature is a real nested world, not a full-screen menu. On narrow touch
+   layouts keep a compact contextual toolbar and one non-overlapping bottom dock. */
+#miniature-world-hud .miniMobileHelp{display:none}
+@media(max-width:600px){
+ #miniature-world-hud .miniTools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important;width:100%;max-width:none!important;margin-left:0!important;align-items:stretch}
+ #miniature-world-hud .miniTools button,#miniature-world-hud .miniQueue button{min-width:44px;min-height:44px;box-sizing:border-box;font-size:12px;line-height:1.16;padding:4px 6px;white-space:normal;overflow-wrap:anywhere}
+ #miniature-world-hud[data-build-active="true"] .miniTools :is(.miniHousehold,.miniSelect,.miniBuildToggle){display:none}
+ #miniature-world-hud .miniDock{display:flex!important;flex-direction:column;gap:6px;position:fixed;left:12px;right:12px;bottom:12px;max-height:30vh;pointer-events:none}
+ #miniature-world-hud .miniInfo,#miniature-world-hud .miniQueue{position:static!important;max-width:none!important;min-width:0;font-size:12px;padding:7px!important;overflow-wrap:anywhere}
+ #miniature-world-hud .miniInfo p{margin:4px 0;line-height:1.25}
+ #miniature-world-hud .miniKeyboardHelp{display:none}
+ #miniature-world-hud .miniMobileHelp{display:block;line-height:1.25}
+ #miniature-world-hud .miniQueue{max-height:15vh!important;overflow:auto;pointer-events:auto}
+ #miniature-world-hud .miniQueue[data-selected="false"]{display:none}
+ #miniature-world-hud .miniQueue div{flex-wrap:wrap}
+}
