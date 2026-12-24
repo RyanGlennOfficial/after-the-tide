@@ -10,3 +10,5 @@ console.log('PASS local Inn foyer/stair/upper landing bounds, continuous elevati
 
 assert.equal(point(...c.gardenDoor).level,c.upperLevel);assert.equal(point(...c.gardenReturn).level,c.upperLevel);assert.notEqual(c.gardenDoorId,c.upperDoorId);assert.notEqual(c.gardenReturnId,c.upperReturnId);assert.equal(walkable(...room.exit),true);assert.ok(room.obstacles.every(o=>!walkable(o.x,o.z)));assert.equal(walkable(4.1,0),false);assert.equal(walkable(0,-3.61),false);for(let z=-3.5;z<3.6;z+=.1)assert.equal(walkable(0,z),true);assert.equal(walkable(NaN,0),false);
 console.log('PASS Garden Room stable independent doorway/return and walkable central aisle with furniture collision');
+
+assert.equal(walkable(...room.lampApproach),true);assert.equal(walkable(...room.lampSwitch),false);assert.ok(Math.hypot(room.lampApproach[0]-room.lampSwitch[0],room.lampApproach[1]-room.lampSwitch[1])<1.2);for(let x=0;x<=room.lampApproach[0];x+=.1)assert.equal(walkable(x,room.lampApproach[1]),true);assert.notEqual(room.lampAnchorId,room.exitId);console.log('PASS reading light authored reachable side approach and safe return aisle');

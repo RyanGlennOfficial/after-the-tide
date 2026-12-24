@@ -6,7 +6,7 @@ const owner='player.easel',profile={name:'Ari',appearance:'Brown hair',outfit:'B
 let h=createResident(createDollhouse(owner),profile),id=h.residents[0].id;
 h=setDollhouseChairPlacement(h,{cellId:'dollhouse.lot.home.chair-window',rotation:2});
 h=setDollhouseLampPlacement(h,{cellId:'dollhouse.lot.home.lamp-east',rotation:1});
-assert.equal(DOLLHOUSE_VERSION,14);assert.deepEqual(h.build.easel,defaultEasel());
+assert.equal(DOLLHOUSE_VERSION,15);assert.deepEqual(h.build.easel,defaultEasel());
 const {easel,...v13}=h.build;assert.deepEqual(readDollhouse({...h,version:13,build:v13},owner),h);
 assert.equal(paintAtDollhouseEasel(h,id,DOLLHOUSE_IDS.lot),null);
 const east={cellId:MINI_EASEL_CELLS[0].id,rotation:0},west={cellId:MINI_EASEL_CELLS[1].id,rotation:3};
