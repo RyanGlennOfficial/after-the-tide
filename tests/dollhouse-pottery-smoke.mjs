@@ -16,7 +16,7 @@ finished=displayDollhousePottery(finished,a,id,true);assert.ok(finished.pottery[
 let moved=moveResident(finished,a,DOLLHOUSE_LOTS[1].id);assert.ok(!moved.pottery[0].displayed);assert.equal(moved.pottery[0].residentId,a);assert.equal(displayDollhousePottery(moved,a,id,true).pottery[0].lotId,DOLLHOUSE_LOTS[1].id);
 let other=startDollhousePottery(finished,b,'Rose vase');other=stepDollhouse(other,{minutes:60});other=displayDollhousePottery(other,b,other.pottery[1].id,true);assert.equal(other.pottery[0].displayed,false);assert.equal(other.pottery[1].displayed,true);assert.equal(other.pottery.length,2);
 assert.deepEqual(readDollhouse(JSON.stringify(other),owner),other);
-const {pottery,...legacy}=other;legacy.version=5;assert.deepEqual(readDollhouse(legacy,owner),{...other,pottery:[],residents:other.residents.map(r=>({...r,needs:{...r.needs,hygiene:80}}))});assert.equal(readDollhouse(other,'player.foreign'),null);
+const {pottery,...legacy}=other;legacy.version=5;assert.deepEqual(readDollhouse(legacy,owner),{...other,pottery:[],residents:other.residents.map(r=>({...r,needs:{...r.needs,hygiene:80,bladder:80}}))});assert.equal(readDollhouse(other,'player.foreign'),null);
 for(const change of [{residentId:'dollhouse.resident.999'},{id:'bad'},{readyMinute:2},{status:'making'},{style:'Not a design'}])assert.equal(readDollhouse({...other,pottery:[{...other.pottery[0],...change}]},owner),null);
 assert.equal(readDollhouse({...other,pottery:[other.pottery[0],other.pottery[0]]},owner),null);
 assert.equal(readDollhouse({...other,pottery:other.pottery.map(i=>({...i,displayed:true}))},owner),null);

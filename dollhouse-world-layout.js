@@ -56,3 +56,11 @@ export function miniatureSinkRoute(from){
  const p=miniatureRoute(from,MINI_WILLOW_SINK.lotId);if(!p)return null;
  return [...p,MINI_WILLOW_SINK.approach];
 }
+
+// Privacy-screened toilet in Willow Cottage's south-west corner. Approach
+// follows the existing open central corridor without crossing the bed.
+export const MINI_WILLOW_TOILET=Object.freeze({id:'dollhouse.lot.home.toilet',lotId:'dollhouse.lot.home',approach:Object.freeze({x:-6.65,z:-2.75}),use:Object.freeze({x:-7.9,y:.12,z:-2.75}),useSeconds:3});
+export function miniatureToiletRoute(from){
+ const p=miniatureRoute(from,MINI_WILLOW_TOILET.lotId);if(!p)return null;
+ return [...p,MINI_WILLOW_TOILET.approach];
+}

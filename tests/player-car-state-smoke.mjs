@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createPlayerCar,readPlayerCar,resolvePlayerCarParking,CLASSIC_PARKING_ANCHOR,CLASSIC_CAR_ASSET,CLASSIC_CAR_APPEARANCE,CLASSIC_CAR_PAINT} from '../player-car-state.js';
+import {createIdentityRegistry,createOwnershipRef} from '../identity-contract.js';
+import {createWorldGraph} from '../world-graph.js';
+import {encodeSaveRecord,decodeSaveRecord} from '../save-contract.js';
+const owner=createOwnershipRef('player.car-test','personal');const other=createOwnershipRef('player.other-car','personal');
+const legacy=decodeSaveRecord(JSON.stringify({wallet:35,bag:{cap:1}}));assert.equal(legacy.ok,true);
+const state=readPlayerCar(legacy.data.playerCar,owner.id);assert.deepEqual(state,createPlayerCar(owner.id));assert.equal(state.owner.id,owner.id);assert.equal(state.owner.scope,'personal');assert.notEqual(state.id,createPlayerCar(other.id).id);assert.equal(state.assetId,CLASSIC_CAR_ASSET);assert.equal(state.appearanceId,CLASSIC_CAR_APPEARANCE);assert.equal(CLASSIC_CAR_PAINT,0x6b8291);
+const registry=createIdentityRegistry();registry.register({id:state.id,kind:'entity',ownership:state.owner});assert.throws(()=>registry.register({id:state.id,kind:'entity',ownership:state.owner}),/already registered/);assert.equal(registry.list().length,1);
+const worldGraph=createWorldGraph();worldGraph.registerRegion({id:'wildlands',name:'The Wildlands',eraId:'ratlaw.present',levelId:'park.surface',bounds:{minX:-52,maxX:52,minZ:-48,maxZ:208}});worldGraph.registerAnchor(CLASSIC_PARKING_ANCHOR);
+const actual=resolvePlayerCarParking(state,owner.id,worldGraph);assert.deepEqual(actual.position,CLASSIC_PARKING_ANCHOR.position);
+const invalid={...state,parkingAnchorId:'anchor.invalid-future-garage',cabinFutureData:{itemId:'existing-future-record'}};const before=JSON.stringify(invalid);const recovered=readPlayerCar(invalid,owner.id);assert.equal(recovered.id,state.id);assert.equal(recovered.parkingAnchorId,CLASSIC_PARKING_ANCHOR.id);assert.deepEqual(recovered.cabinFutureData,invalid.cabinFutureData);assert.equal(JSON.stringify(invalid),before,'A cancelled/uncommitted placement reconciliation leaves input untouched');assert.equal(resolvePlayerCarParking(invalid,owner.id,worldGraph).id,CLASSIC_PARKING_ANCHOR.id);
+assert.equal(resolvePlayerCarParking(state,owner.id,{getAnchor:()=>({...CLASSIC_PARKING_ANCHOR,position:{x:999,y:0,z:999,yaw:0}})}),null,'Invalid actual placement cannot move the Classic geometry');assert.equal(resolvePlayerCarParking(state,owner.id,{getAnchor:()=>null}),null);
+assert.equal(readPlayerCar(state,other.id),null);assert.equal(readPlayerCar({...state,appearanceId:'appearance.unknown'},owner.id),null);assert.equal(readPlayerCar({...state,version:2},owner.id),null);
+let restored=decodeSaveRecord(encodeSaveRecord({...legacy.data,playerCar:recovered},{owner}));assert.equal(restored.ok,true);assert.equal(restored.data.wallet,35);assert.deepEqual(restored.data.bag,{cap:1});assert.deepEqual(readPlayerCar(restored.data.playerCar,owner.id),recovered);
+console.log('PASS Classic personal car migration, stable owner ID, original appearance and parking anchor, invalid placement recovery and no mutation/duplicate vehicle or wallet charge.');

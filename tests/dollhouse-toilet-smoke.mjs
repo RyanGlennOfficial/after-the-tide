@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {MINI_WILLOW_TOILET,miniatureToiletRoute} from '../dollhouse-world-layout.js';
+import {DOLLHOUSE_VERSION,createDollhouse,createResident,readDollhouse,arriveDollhouseResident,useDollhouseToilet,startDollhouseCareer,startDollhousePottery,moveResident,directResident,setDollhouseMode,stepDollhouse,setResidentAutonomy,DOLLHOUSE_IDS,DOLLHOUSE_LOTS} from '../dollhouse-state.js';
+const owner='player.privacy',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Curious']};
+const h=createResident(createDollhouse(owner),profile),id=h.residents[0].id;assert.equal(DOLLHOUSE_VERSION,11);assert.equal(h.residents[0].needs.bladder,80);
+const route=miniatureToiletRoute(DOLLHOUSE_IDS.park);assert.ok(route.some(v=>v.id==='dollhouse.route.cottage-door'));assert.deepEqual(route.at(-1),MINI_WILLOW_TOILET.approach);
+const garden=arriveDollhouseResident(h,id,DOLLHOUSE_IDS.lot,DOLLHOUSE_IDS.park),relief=useDollhouseToilet(garden,id,DOLLHOUSE_IDS.park);
+assert.equal(relief.residents[0].location,DOLLHOUSE_IDS.lot);assert.deepEqual(relief.residents[0].needs,{...garden.residents[0].needs,bladder:100});assert.equal(relief.credits,h.credits);assert.equal(relief.minute,h.minute);assert.equal(garden.residents[0].needs.bladder,80);
+assert.equal(useDollhouseToilet(relief,id,DOLLHOUSE_IDS.lot),null);assert.equal(useDollhouseToilet(garden,id,DOLLHOUSE_IDS.lot),null);assert.equal(useDollhouseToilet(moveResident(h,id,DOLLHOUSE_LOTS[1].id),id,DOLLHOUSE_LOTS[1].id),null);
+assert.equal(useDollhouseToilet(startDollhouseCareer(h,id,'gardener'),id,DOLLHOUSE_IDS.park),null);assert.equal(useDollhouseToilet(startDollhousePottery(h,id,'Moss bowl'),id,DOLLHOUSE_IDS.lot),null);
+assert.deepEqual(stepDollhouse(h,{minutes:60}),h);const stepped=stepDollhouse(setResidentAutonomy(setDollhouseMode(relief,'calendar-step'),id,false),{minutes:60});assert.equal(stepped.residents[0].needs.bladder,92);assert.equal(stepped.residents[0].needs.hygiene,76);
+const other=moveResident({...stepped,credits:0},id,DOLLHOUSE_LOTS[1].id);const fallback=directResident(other,id,'toilet');assert.equal(fallback.residents[0].needs.bladder,100);assert.equal(fallback.credits,0);
+const legacy={...stepped,version:10,residents:stepped.residents.map(r=>({...r,needs:Object.fromEntries(Object.entries(r.needs).filter(([k])=>k!=='bladder'))}))};
+const migrated=readDollhouse(legacy,owner);assert.equal(migrated.version,11);assert.equal(migrated.residents[0].needs.hygiene,76);assert.deepEqual(migrated.residents[0].needs,{...legacy.residents[0].needs,bladder:80});assert.equal(migrated.minute,legacy.minute);assert.equal(migrated.credits,legacy.credits);assert.deepEqual(migrated.pantries,legacy.pantries);
+for(const value of [undefined,-1,101,NaN,'80'])assert.equal(readDollhouse({...h,residents:[{...h.residents[0],needs:{...h.residents[0].needs,bladder:value}}]},owner),null);
+assert.deepEqual(readDollhouse(relief,owner),relief);assert.equal(readDollhouse(relief,'player.foreign'),null);
+console.log('PASS schema11 bladder migration preserves hygiene, bounded clock-only decay, private toilet relief and free recovery, no reward or penalty');

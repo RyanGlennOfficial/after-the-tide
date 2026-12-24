@@ -66,11 +66,11 @@ try{
  await page.keyboard.press('c');assert.ok((await world()).visual.queue.pending.some(v=>v.kind==='read'));
  await page.getByRole('region',{name:'Selected resident action queue'}).getByRole('button',{name:'Cancel Read in chair',exact:true}).click({force:true});
  await page.waitForFunction(()=>{const w=roomTest.world();return !w.visual.washing&&!w.visual.travel&&!w.visual.queue.active&&w.state.residents[0].needs.hygiene===100},{},{timeout:120000});w=await world();
- assert.equal(w.state.version,10);assert.equal(w.state.residents[0].location,'dollhouse.lot.home');assert.equal(w.visual.waterVisible,false);assert.deepEqual(w.state.residents[0].needs,{...beforeWash.residents[0].needs,hygiene:100});assert.equal(w.wallet,wallet);assert.deepEqual(w.save,w.state);
+ assert.equal(w.state.version,11);assert.equal(w.state.residents[0].location,'dollhouse.lot.home');assert.equal(w.visual.waterVisible,false);assert.deepEqual(w.state.residents[0].needs,{...beforeWash.residents[0].needs,hygiene:100});assert.equal(w.wallet,wallet);assert.deepEqual(w.save,w.state);
  console.log('PASS actual basin raycast, doorway approach, cancel, visible water, forced save rollback then successful hygiene completion, chair queued and removed independently');
  await page.keyboard.press('Escape');w=await world();assert.equal(w.active,false);assert.equal(w.room,true);assert.deepEqual(w.position,beforeMini);
  await page.evaluate(()=>roomTest.atDoor());await page.keyboard.press('e');assert.equal((await world()).room,false);assert.deepEqual((await state()).position,before);
  await page.reload({waitUntil:'commit',timeout:90000});await wait();await enter();await page.evaluate(()=>roomTest.openDesk());await click('Visit your private guest room');await page.evaluate(()=>roomTest.atTable());await page.keyboard.press('e');
  w=await world();assert.equal(w.state.residents[0].needs.hygiene,100);assert.equal(w.visual.actors[0].location,'dollhouse.lot.home');assert.equal(w.visual.queue.pending.length,0);assert.equal(w.wallet,wallet);assert.equal(errors.length,0);
- console.log('PASS schema10 cold restore retains completed hygiene only, no phantom queue, safe nested return and unchanged park wallet');
+ console.log('PASS current-schema cold restore retains completed hygiene only, no phantom queue, safe nested return and unchanged park wallet');
 }finally{await browser.close()}
