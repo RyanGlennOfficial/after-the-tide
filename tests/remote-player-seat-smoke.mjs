@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readRemoteSeatState} from '../remote-player-seat.js';
+const seats=[{zone:4,x:1,z:820},{zone:5,x:3,z:884}];
+const row={seated:true,zone:5,x:3,z:884};
+assert.equal(readRemoteSeatState(row,seats),true);
+assert.equal(readRemoteSeatState({...row,x:3.1,z:884.1},seats),true,'rounded network coordinates remain valid');
+for(const invalid of [{...row,seated:'true'},{...row,seated:false},{...row,seated:undefined},{...row,zone:4},{...row,x:4},{...row,z:Infinity}])assert.equal(readRemoteSeatState(invalid,seats),false);
+assert.equal(readRemoteSeatState(row,[]),false,'unknown or moved local bench does not render false seated posture');
+assert.equal(readRemoteSeatState({...row,zone:6},[{zone:6,x:3,z:884}]),true,'resolved future region ordering works without a Classic cap');
+console.log('PASS remote seat visual state is bounded by real district bench, rounding, legacy fallback and moved anchor rejection');

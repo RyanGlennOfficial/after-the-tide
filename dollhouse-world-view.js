@@ -2,11 +2,15 @@
  * Canonical household state is supplied by the caller; this view never writes
  * the save itself and only commits a logical destination after route arrival. */
 import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute,MINI_WILLOW_BED,miniatureBedRoute} from './dollhouse-world-layout.js?v=3.16.54-mini-world2';
-export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest}){
+import {createDollhouseActionQueue} from './dollhouse-action-queue.js?v=3.16.54-mini-queue1';
+export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,onQueue}){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xacc5b2);
  const camera=new THREE.OrthographicCamera(-12,12,9,-9,.1,100);
  const target=new THREE.Vector3(0,0,0);let zoom=1,selected=null,travel=null,rest=null;
  const actors=new Map(),pickables=[],geometry=[],materials=[],textures=[];
+ const queue=createDollhouseActionQueue({validResident:id=>actors.has(id),validAction:(kind,target)=>kind==='walk'&&!!miniatureDestination(target)||kind==='rest'&&target===MINI_WILLOW_BED.id});
+ function queueChanged(){onQueue?.({...queue.snapshot(),selected,residents:[...actors].map(([id,a])=>({id,name:a.name}))})}
+ function finishAction(id){queue.finish(id);queueChanged()}
  const mat=color=>{const m=new THREE.MeshStandardMaterial({color,roughness:.84});materials.push(m);return m};
  const green=mat(0x769c68),wood=mat(0x946c4d),cream=mat(0xe7d8ad),path=mat(0xd4c29c),leaf=mat(0x497d54),water=mat(0x83b4ce),roof=mat(0xa85f55),dark=mat(0x3d4f45),skin=mat(0xbc8d69);
  const make=(g,m,parent,x,y,z)=>{geometry.push(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o};
@@ -55,7 +59,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function orient(){camera.position.set(target.x,16,target.z+16);camera.lookAt(target);camera.updateMatrixWorld()}
  function status(text){onStatus?.(text)}
  function sync(state){
-  travel=null;rest=null;sleepGlow.visible=false;for(const [id,a] of actors)if(!state.residents.some(r=>r.id===id)){scene.remove(a.g);actors.delete(id)}
+  travel=null;rest=null;queue.clear();sleepGlow.visible=false;for(const [id,a] of actors)if(!state.residents.some(r=>r.id===id)){scene.remove(a.g);actors.delete(id)}
   const counts=new Map();
   for(const r of state.residents){let a=actors.get(r.id);if(!a){
    const g=group(scene,0,0,0),shirt=mat(0x456d98),hair=mat(0x573927);
@@ -69,31 +73,55 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
   a.location=r.location;a.g.rotation.x=0;a.g.rotation.z=0;a.nameMesh.visible=true;a.g.position.set(p.x+(n?((n%3)-1)*.36:0),.12,p.z+(n?Math.ceil(n/3)*.33:0));
   a.shirt.color.setHex([0x456d98,0x508361,0xa54547,0xe5d7af][Math.max(0,['Blue shirt','Green sweater','Red jacket','Cream cardigan'].indexOf(r.outfit))]);a.hair.color.setHex([0x573927,0x282323,0xe3bf70,0x9a472c][Math.max(0,['Brown hair','Black hair','Blond hair','Red hair'].indexOf(r.appearance))]);
   }
-  if(!actors.has(selected))selected=null;highlight();if(!selected&&actors.size)status('Select a resident, then a numbered location to walk there.');
+  if(!actors.has(selected))selected=null;highlight();queueChanged();if(!selected&&actors.size)status('Select a resident, then a numbered location to walk there.');
  }
  function highlight(){const a=actors.get(selected);selection.visible=!!a;if(a)selection.position.set(a.g.position.x,.16,a.g.position.z)}
- function select(id){if(!actors.has(id))return false;selected=id;highlight();status(actors.get(id).name+' selected. Choose a visible destination marker or the Willow Cottage bed.');return true}
+ function select(id){if(!actors.has(id))return false;selected=id;highlight();queueChanged();status(actors.get(id).name+' selected. Choose a visible destination marker or the Willow Cottage bed.');return true}
  function cycle(){const ids=[...actors.keys()];if(ids.length)select(ids[(ids.indexOf(selected)+1)%ids.length]);else status('Create a resident with Household controls first.')}
- function route(id){const a=actors.get(selected);if(!a||travel||rest){status(travel||rest?'A resident is already busy.':'Select a resident first.');return false}
-  if(a.location===id){status('Already at this location.');return false}if(canTravel&&!canTravel(selected,a.location,id)){status('This resident is busy or the route is unavailable.');return false}const route=miniatureRoute(a.location,id);if(!route)return false;
-  travel={resident:selected,from:a.location,to:id,waypoints:route.map(v=>({x:v.x,z:v.z})),index:0};status(a.name+' is walking to '+miniatureDestination(id).label+'.');return true}
+ function dispatchNext(){
+  if(travel||rest)return;
+  const item=queue.claim();if(!item)return;
+  const a=actors.get(item.residentId);queueChanged();
+  if(!a){finishAction(item.id);return}
+  if(item.kind==='walk'){
+   if(a.location===item.target||canTravel&&!canTravel(item.residentId,a.location,item.target)){
+    status(a.name+(a.location===item.target?' is already there.':' is busy or the route is unavailable.'));finishAction(item.id);return;
+   }
+   const route=miniatureRoute(a.location,item.target);if(!route){finishAction(item.id);return}
+   travel={id:item.id,resident:item.residentId,from:a.location,to:item.target,waypoints:route.map(v=>({x:v.x,z:v.z})),index:0};status(a.name+' is walking to '+miniatureDestination(item.target).label+'.');return;
+  }
+  if(!canRest?.(item.residentId,a.location)){status(a.name+' cannot use the bed right now.');finishAction(item.id);return}
+  const route=miniatureBedRoute(a.location);if(!route){finishAction(item.id);return}
+  travel={id:item.id,resident:item.residentId,from:a.location,to:MINI_WILLOW_BED.lotId,action:'rest',waypoints:route.map(v=>({x:v.x,z:v.z})),index:0};
+  status(a.name+' is walking to their bed. Tap the bed again to cancel.');
+ }
+ function enqueue(kind,target){
+  if(!actors.has(selected)){status('Select a resident first.');return false}
+  const item=queue.enqueue(selected,kind,target);
+  if(!item){status('That action is already queued, unavailable, or the queue is full.');return false}
+  queueChanged();if(!travel&&!rest)dispatchNext();else status('Queued for '+actors.get(selected).name+'.');
+  return true;
+ }
+ function route(id){return enqueue('walk',id)}
+ function cancelAction(id,residentId){
+  const q=rest||travel;
+  if(q?.id===id&&q.resident===residentId){
+   const a=actors.get(q.resident);travel=null;rest=null;sleepGlow.visible=false;restoreActor(a,q.from);finishAction(id);status('Action cancelled. No unfinished effects were saved.');return true;
+  }
+  const removed=queue.cancel(id,residentId);if(!removed)return false;queueChanged();status('Queued action removed.');return true;
+ }
+ function reorderAction(id,residentId,direction){const moved=queue.reorder(id,residentId,direction);if(moved)queueChanged();return moved}
  function restoreActor(a,location){
   const prior=miniatureDestination(location);a.g.position.set(prior.x,.12,prior.z);a.g.rotation.x=0;a.g.rotation.y=0;a.g.rotation.z=0;a.nameMesh.visible=true;highlight();
  }
  function bed(){
-  const a=actors.get(selected);
-  if(rest||travel?.action==='rest'){
-   const q=rest||travel,b=actors.get(q.resident);travel=null;rest=null;sleepGlow.visible=false;restoreActor(b,q.from);status('Rest cancelled. No energy was added.');return true;
-  }
-  if(!a||travel||rest){status(a?'A resident is already busy.':'Select a resident first.');return false}
-  if(!canRest?.(selected,a.location)){status('This bed is for Willow Cottage residents who need rest and are not busy.');return false}
-  const route=miniatureBedRoute(a.location);if(!route)return false;
-  travel={resident:selected,from:a.location,to:MINI_WILLOW_BED.lotId,action:'rest',waypoints:route.map(v=>({x:v.x,z:v.z})),index:0};
-  status(a.name+' is walking to their bed. Tap the bed again to cancel.');return true;
+  const q=rest||(travel?.action==='rest'?travel:null);
+  if(q?.resident===selected)return cancelAction(q.id,q.resident);
+  return enqueue('rest',MINI_WILLOW_BED.id);
  }
  function beginRest(q,a){
-  if(!canRest?.(q.resident,q.from)){restoreActor(a,q.from);status('The resident is no longer available to rest.');return}
-  rest={resident:q.resident,from:q.from,elapsed:0,duration:MINI_WILLOW_BED.restSeconds};
+  if(!canRest?.(q.resident,q.from)){restoreActor(a,q.from);finishAction(q.id);status('The resident is no longer available to rest.');return}
+  rest={id:q.id,resident:q.resident,from:q.from,elapsed:0,duration:MINI_WILLOW_BED.restSeconds};
   const pose=MINI_WILLOW_BED.sleep;a.g.position.set(pose.x,pose.y,pose.z);a.g.rotation.set(-Math.PI/2,0,0);a.nameMesh.visible=false;sleepGlow.visible=true;
   status(a.name+' is resting. Tap the bed again to cancel.');highlight();
  }
@@ -106,11 +134,11 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
     rest=null;sleepGlow.visible=false;
     if(onRest?.(q.resident,q.from)){a.location=MINI_WILLOW_BED.lotId;a.g.position.set(MINI_WILLOW_BED.approach.x,.12,MINI_WILLOW_BED.approach.z);a.g.rotation.set(0,0,0);a.nameMesh.visible=true;status(a.name+' woke up refreshed.');}
     else{restoreActor(a,q.from);status('Rest could not be saved. No energy was added.');}
-    highlight();
+    finishAction(q.id);highlight();
    }
    return;
   }
-  if(!travel)return;const q=travel,a=actors.get(q.resident),p=q.waypoints[q.index],dx=p.x-a.g.position.x,dz=p.z-a.g.position.z,d=Math.hypot(dx,dz),step=elapsed*4.8;
+  if(!travel){dispatchNext();return}const q=travel,a=actors.get(q.resident),p=q.waypoints[q.index],dx=p.x-a.g.position.x,dz=p.z-a.g.position.z,d=Math.hypot(dx,dz),step=elapsed*4.8;
   if(d<=step){
    a.g.position.x=p.x;a.g.position.z=p.z;q.index++;
    if(q.index===q.waypoints.length){
@@ -119,13 +147,14 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
     const result=onArrival(q.resident,q.from,q.to);
     if(result){a.location=q.to;status(a.name+' arrived at '+miniatureDestination(q.to).label+'.')}
     else{restoreActor(a,q.from);status('Could not complete travel. Resident returned to the prior location.')}
+    finishAction(q.id);
    }
   }else if(d>0){a.g.position.x+=dx/d*step;a.g.position.z+=dz/d*step;a.g.rotation.y=Math.atan2(dx,dz)}
   highlight();
  }
- function click(x,y,rect){pointer.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(pickables.filter(o=>o.parent&&o.visible),false);if((rest||travel?.action==='rest')&&hits.some(h=>h.object.userData.bed))return bed();for(const h of hits){if(h.object.userData.bed)return bed();if(h.object.userData.resident&&actors.has(h.object.userData.resident))return select(h.object.userData.resident);if(h.object.userData.destination)return route(h.object.userData.destination)}return false}
+ function click(x,y,rect){scene.updateMatrixWorld(true);camera.updateMatrixWorld();pointer.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(pickables.filter(o=>o.parent&&o.visible),false);if((rest?.resident===selected||travel?.action==='rest'&&travel.resident===selected)&&hits.some(h=>h.object.userData.bed))return bed();for(const h of hits){if(h.object.userData.bed)return bed();if(h.object.userData.resident&&actors.has(h.object.userData.resident))return select(h.object.userData.resident);if(h.object.userData.destination)return route(h.object.userData.destination)}return false}
  function pan(dx,dz){target.x=Math.max(-8,Math.min(8,target.x+dx));target.z=Math.max(-6,Math.min(6,target.z+dz));orient()}
  function adjustZoom(delta,w,h){zoom=Math.max(.55,Math.min(1.5,zoom+delta));resize(w,h)}
  function dispose(){for(const g of geometry)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();scene.clear()}
- return {scene,camera,resize,sync,cycle,select,route,bed,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,travel:travel?{...travel}:null,rest:rest?{...rest}:null,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,lying:a.g.rotation.x===-Math.PI/2}))})};
+ return {scene,camera,resize,sync,cycle,select,route,bed,cancelAction,reorderAction,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,queue:queue.snapshot(),travel:travel?{...travel}:null,rest:rest?{...rest}:null,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,lying:a.g.rotation.x===-Math.PI/2}))})};
 }

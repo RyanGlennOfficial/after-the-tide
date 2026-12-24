@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {createDollhouseActionQueue,MINI_QUEUE_LIMITS} from '../dollhouse-action-queue.js';
+const residents=new Set(['A','B']),places=new Set(['home','garden','studio','lake']);
+const q=createDollhouseActionQueue({validResident:id=>residents.has(id),validAction:(k,t)=>k==='walk'&&places.has(t)||k==='rest'&&t==='bed'});
+assert.equal(q.enqueue('foreign','walk','home'),null);assert.equal(q.enqueue('A','walk','foreign'),null);
+const a=q.enqueue('A','walk','garden');assert.deepEqual(q.claim(),a);assert.equal(q.claim(),null);
+const b=q.enqueue('A','rest','bed'),c=q.enqueue('B','walk','garden'),d=q.enqueue('A','walk','lake'),e=q.enqueue('A','walk','studio');
+assert.equal(q.enqueue('A','walk','home'),null);assert.equal(MINI_QUEUE_LIMITS.perResident,4);assert.equal(q.enqueue('B','walk','garden'),null);
+assert.equal(q.reorder(d.id,'B',-1),false);assert.equal(q.reorder(d.id,'A',-1),true);assert.deepEqual(q.snapshot().pending.map(v=>v.id),[d.id,c.id,b.id,e.id]);
+assert.equal(q.reorder(d.id,'A',-1),false);assert.equal(q.cancel(c.id,'A'),null);assert.deepEqual(q.cancel(e.id,'A'),e);
+assert.equal(q.finish(c.id),null);assert.deepEqual(q.finish(a.id),a);assert.equal(q.finish(a.id),null);assert.deepEqual(q.claim(),d);
+assert.deepEqual(q.snapshot().pending.map(v=>v.id),[c.id,b.id]);const exported=q.snapshot();exported.active.target='bad';exported.pending[0].target='bad';assert.equal(q.snapshot().active.target,'lake');assert.equal(q.snapshot().pending[0].target,'garden');
+q.clear();assert.deepEqual(q.snapshot(),{active:null,pending:[]});assert.equal(q.finish(d.id),null);assert.ok(q.enqueue('B','walk','home').id>e.id);
+const many=createDollhouseActionQueue({validResident:()=>true,validAction:()=>true});for(let i=0;i<MINI_QUEUE_LIMITS.total;i++)assert.ok(many.enqueue('resident'+i,'walk','home'));assert.equal(many.enqueue('overflow','walk','home'),null);
+console.log('PASS bounded resident action queue, ownership-safe reorder/cancel, exact active token, duplicate suppression and no persistent side effects');

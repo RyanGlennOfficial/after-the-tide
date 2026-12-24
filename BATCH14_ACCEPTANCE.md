@@ -1,0 +1,6 @@
+# Batch 14 — physical action queues and shared seating
+Runtime tested at 32b4fe669748cae4259e96d58ccad34e8f9b335b. Actual browser evidence:
+- Dollhouse: real stage pointer selection failed initially because scene matrices were stale; fixed before raycast. The same physical pointer then selected the intended resident. Each resident can have a bounded visible action queue, reorder/cancel, and execute physical walk and bed actions sequentially. Verified ordered completion, resident switch, cancellation preserving prior location, persistence and nested return; unchanged park wallet. Unfinished queued intents currently discard on exit/reload; not a full Sims-style simulation.
+- Two clients: test fixture starts at authored connector seam, actual W crosses both ways; actual E seat and stand with camera aim explicitly set by fixture, owner-only rest fact, correct remote pose and label, walking back, disconnect to solo, independent saved wallet/bag/claims. Local WebSocket application sync, not public RTC or PeerJS validation.
+- All 92 Node smoke scripts passed after runtime picking correction; camera fixture change is test-only. No page errors in either successful run.
+- Stage C full new map and comprehensive visual acceptance remain open. Independent QA continues micro hitbox and narrow map checks.
