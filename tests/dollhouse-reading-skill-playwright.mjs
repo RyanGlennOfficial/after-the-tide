@@ -46,7 +46,7 @@ try{
  for(const name of ['Rest · Ari','Rest · Ari','Eat · Ari','Eat · Ari','Freshen up · Ari','Use bathroom · Ari'])await click(name);
  await click('Enable autonomy for Ari');await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Dollhouse · Miniature Ratlaw'}).waitFor({state:'hidden',timeout:45000});
  await page.keyboard.press('n');let w=await world();const initial=w.state,wallet=w.wallet,[a,b]=initial.residents.map(r=>r.id);
- assert.equal(initial.version,17);assert.equal(w.visual.selected,a);assert.equal(initial.residents[0].needs.fun,36);assert.equal(initial.residents[0].needs.energy,50);assert.equal(initial.residents[0].needs.hunger,50);assert.equal(initial.residents[0].needs.bladder,45);assert.equal(initial.residents[0].needs.hygiene,71);assert.equal(initial.residents[1].autonomy,false);
+ assert.equal(initial.version,18);assert.equal(w.visual.selected,a);assert.equal(initial.residents[0].needs.fun,36);assert.equal(initial.residents[0].needs.energy,50);assert.equal(initial.residents[0].needs.hunger,50);assert.equal(initial.residents[0].needs.bladder,45);assert.equal(initial.residents[0].needs.hygiene,71);assert.equal(initial.residents[1].autonomy,false);
  assert.deepEqual(initial.skills,[{residentId:a,painting:0,reading:0},{residentId:b,painting:0,reading:0}]);
  const enable=page.getByRole('button',{name:'Enable free will',exact:true}),pause=page.getByRole('button',{name:'Pause free will',exact:true});
  await enable.click({force:true});await page.waitForFunction(()=>roomTest.world().visual.reading!==null&&roomTest.world().visual.practiceProgress.ratio>.15,{},{timeout:90000});w=await world();

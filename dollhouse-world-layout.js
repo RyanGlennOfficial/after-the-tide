@@ -119,3 +119,8 @@ export function miniatureGardenJobRoute(from){
 export function miniatureGardenJobReturn(){
  return [MINI_GARDEN_JOB.approach,{x:3,z:4},MINI_GARDEN_JOB.finish];
 }
+
+// Dirty dishes are stacked on the left side of the existing basin; share
+// its standing approach and water fixture, never add a floor obstruction.
+export const MINI_WILLOW_DISHES=Object.freeze({id:'dollhouse.lot.home.dish-rack',lotId:MINI_WILLOW_SINK.lotId,approach:MINI_WILLOW_SINK.approach,use:MINI_WILLOW_SINK.use,washSeconds:4});
+export const miniatureDishesRoute=miniatureSinkRoute;

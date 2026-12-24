@@ -5,7 +5,7 @@ let s=createDollhouse(owner);for(const name of ['Ari','Bea','Chris','Dee'])s=cre
 const [a,b,c,d]=s.residents.map(r=>r.id);s=moveResident(s,b,DOLLHOUSE_LOTS[1].id);
 s=setDollhouseMode(s,'calendar-step');const minute=s.minute;
 const locs=x=>x.residents.map(r=>[r.homeId,r.location]);
-assert.equal(DOLLHOUSE_VERSION,17);
+assert.equal(DOLLHOUSE_VERSION,18);
 const invalid=[minute-1,minute+10081,NaN,Infinity,minute+.5];
 for(const m of invalid)assert.equal(inviteResident(s,a,b,'garden',m),null);
 // Scheduled ahead; acceptance changes no whereabouts and does not execute automatically.
