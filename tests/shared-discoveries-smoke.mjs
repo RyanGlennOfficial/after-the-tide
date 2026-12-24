@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {isSharedDiscoveryId,readSharedDiscoveries,SHARED_DISCOVERY_LIMIT} from '../shared-discoveries.js';
+const amenities=[{id:'secret.public',kind:'secret'},{id:'letter.public',kind:'letter'},{id:'room.public',kind:'secretRoom'},{id:'room.lantern-inn.personal',kind:'hotelUpperRoom'},{id:'dollhouse.lot.home.easel-yard',kind:'dollhouse'},{id:'fishing.site.private',kind:'fishing'},{id:'entity.vehicle.player.car',kind:'vehicle'}];
+const privateIds=['room.lantern-inn.personal','dollhouse.lot.home.easel-yard','fishing.site.private','entity.vehicle.player.car','wallet','miniature.action.paint','resident.private','player.private'];
+for(const id of privateIds)assert.equal(isSharedDiscoveryId(id,amenities),false);
+assert.deepEqual(readSharedDiscoveries(['secret.public',...privateIds,'secret.public','letter.public',{id:'room.public'},null],amenities),['secret.public','letter.public']);
+assert.deepEqual(readSharedDiscoveries([],amenities),[]);
+for(const rows of [undefined,null,{},'secret.public',Array(SHARED_DISCOVERY_LIMIT+1).fill('secret.public')])assert.equal(readSharedDiscoveries(rows,amenities),null,'malformed world packet must not clear or replace previous valid shared view');
+assert.equal(isSharedDiscoveryId('room.public',amenities),true);
+assert.deepEqual(readSharedDiscoveries(['secret.public','room.public'],amenities),['secret.public','room.public']);
+console.log('PASS shared discovery packets allow only local public authored park IDs, bound and deduplicate arrays, reject malformed payloads without replacement');

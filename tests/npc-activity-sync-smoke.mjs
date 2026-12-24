@@ -26,4 +26,10 @@ assert.equal(readNpcActivitySnapshot({ schema: 1, revision: 5, actors: Array(65)
 
 const idle = createNpcActivitySnapshot([{ actorId: moving.actorId, zone: 0, x: 1, z: 1, yaw: 0, state: 'waiting' }], 5);
 assert.equal(idle.actors[0].activityId, null, 'safe idle state carries no phantom activity');
+for(const actorId of ['player.private-owner','resident.miniature.one','dollhouse.resident.one','entity.vehicle.private','fishing.session.one','npc.'+'x'.repeat(160)]){
+  assert.throws(()=>createNpcActivitySnapshot([{...moving,actorId}],6),/identity or district/);
+  assert.equal(readNpcActivitySnapshot({schema:1,revision:6,actors:[{...moving,actorId}]},{afterRevision:5}).applied,false);
+}
+const clean=createNpcActivitySnapshot([{...moving,dollhouse:{version:14},easel:{placement:'private'},wallet:99,playerCar:{id:'private'},fishing:{session:'private'}}],6).actors[0];
+for(const field of ['dollhouse','easel','wallet','playerCar','fishing'])assert.equal(Object.hasOwn(clean,field),false);
 console.log('npc-activity-sync-smoke: host snapshot validation, monotonic revisions and idle state passed');

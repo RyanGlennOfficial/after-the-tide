@@ -4,7 +4,12 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),css=rea
 const mobile=css.slice(css.lastIndexOf('@media(max-width:720px)'));
 assert.match(mobile,/\.mapMode :is\(button,select,input\)\{min-height:44px/);
 assert.match(mobile,/\.mapMode summary\{min-height:44px/);
+assert.match(mobile,/\.mapMode:not\(\.mapExpanded\) \.mapResults\{max-height:none;overflow:visible/);
+assert.match(mobile,/summary,\.mapViewport\):focus-visible/);
+assert.match(css,/#hud #tools button,#hud #bottom button\{min-height:44px;min-width:44px/);
+assert.match(css,/#hud #tools\.expanded\{max-width:none;max-height:40vh;overflow:auto/);
 assert.match(mobile,/\.mapActions\{order:-3/);assert.match(mobile,/\.mapSelectors\{order:-2/);assert.match(mobile,/\.mapSearch\{order:-1/);assert.match(mobile,/\.mapViewport\{order:0/);
 assert.match(mobile,/\.mapResults\{order:1;max-height:none;overflow:visible/);assert.match(mobile,/touch-action:pan-y/);
+assert.ok(html.includes("window.matchMedia?.('(pointer: coarse)').matches===true"));assert.ok(html.includes("if(coarseTouchLook()){if(document.pointerLockElement===stage)document.exitPointerLock?.();return}"));
 assert.ok(html.includes("input.setAttribute('aria-controls','mapResults')"));assert.ok(html.includes("results.id='mapResults'"));assert.ok(html.includes("pickVisitorMapEntry(mapEntries,visitorMapRegions(),xx,zz,f)"));
 console.log('PASS mobile map touch target and layout CSS contract, accessible search relationship, stable selection adapter retained');

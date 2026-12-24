@@ -10,7 +10,7 @@ function optionalId(value) { return value == null || validId(value); }
 
 function normalizeActor(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('An NPC activity record is required');
-  if (!validId(value.actorId) || !Number.isInteger(value.zone) || value.zone < 0 || value.zone > 31) throw new TypeError('NPC activity identity or district is invalid');
+  if (!validId(value.actorId) || !value.actorId.startsWith('npc.') || value.actorId.length>160 || !Number.isInteger(value.zone) || value.zone < 0 || value.zone > 31) throw new TypeError('NPC activity identity or district is invalid');
   if (![value.x, value.z, value.yaw].every(finite) || Math.abs(value.x) > 10000 || Math.abs(value.z) > 10000 || Math.abs(value.yaw) > 100) throw new TypeError('NPC activity position is invalid');
   if (!ACTIVITY_STATES.has(value.state)) throw new TypeError('NPC activity state is invalid');
   if (!optionalId(value.regionId) || !optionalId(value.activityId) || !optionalId(value.venueId) || !optionalId(value.reservationId) || !optionalId(value.planningWindowId)) throw new TypeError('NPC activity references an invalid stable ID');

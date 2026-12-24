@@ -107,10 +107,28 @@
 #panel.mapMode .mapSidebar label[hidden]{display:none!important}
 @media(max-width:720px){#hud #panel.mapMode.mapExpanded{width:min(96vw,455px);top:48px;padding:12px}#panel.mapMode.mapExpanded .mapWorkspace{grid-template-columns:1fr;gap:8px}#panel.mapMode.mapExpanded .mapViewport{max-height:42vh}}
 
+/* Keep the physical-world controls thumb-sized without letting the expanded
+   tool menu cover the walking/interaction crosshair on small portrait screens. */
+@media(max-width:480px){
+ #hud #top{top:8px;left:8px;max-width:calc(45vw - 12px)}
+ #hud #title{min-width:0;max-width:100%;padding:8px;overflow-wrap:anywhere}
+ #hud #title small{font-size:9px;letter-spacing:.08em}
+ #hud #zone{font-size:16px;line-height:1.15}
+ #hud #tools{top:8px;right:8px;width:calc(55vw - 8px);max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;gap:3px}
+ #hud #tools.expanded{max-width:none;max-height:40vh;overflow:auto;overscroll-behavior:contain;align-content:start}
+ #hud #tools button,#hud #bottom button{min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.15;padding:5px;font-size:12px}
+ #hud #tools button:focus-visible,#hud #bottom button:focus-visible{outline:2px solid var(--honey);outline-offset:-2px}
+ #hud #bottom{bottom:8px;left:8px;max-width:calc(100vw - 16px)}
+ #hud #nearbyGuide{bottom:64px;left:8px;max-width:min(275px,calc(100vw - 16px))}
+ #hud #near{white-space:normal;width:max-content;max-width:calc(100vw - 32px)}
+}
+
 /* Narrow map controls keep 44px touch targets and bring route tools above the map.
    The outer panel owns result/program scroll; only the map itself scrolls internally. */
 @media(max-width:720px){
- #hud #panel.mapMode :is(button,select,input){min-height:44px;box-sizing:border-box}
+ #hud #panel.mapMode :is(button,select,input){min-height:44px;min-width:44px;box-sizing:border-box}
+ #hud #panel.mapMode :is(button,select,input,summary,.mapViewport):focus-visible{outline:2px solid var(--honey);outline-offset:-2px}
+ #hud #panel.mapMode:not(.mapExpanded) .mapResults{max-height:none;overflow:visible;min-width:0}
  #hud #panel.mapMode summary{min-height:44px;box-sizing:border-box;padding:11px 4px;overflow-wrap:anywhere}
  #hud #panel.mapMode .mapActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  #hud #panel.mapMode .mapActions button{white-space:normal;margin:0;font-size:12px;line-height:1.2}
