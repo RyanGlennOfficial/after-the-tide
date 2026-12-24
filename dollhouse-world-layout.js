@@ -108,3 +108,14 @@ export function miniatureMealDiningRoute(placement){
  const chair=miniatureChairObject(placement);if(!chair)return null;
  return [MINI_WILLOW_MEAL.approach,{x:-6,z:-4},chair.approach];
 }
+
+// Real garden-bed work station on the private miniature graph. The resident
+// approaches from the west path, tends the bed, then walks back to the marker.
+export const MINI_GARDEN_JOB=Object.freeze({id:'dollhouse.venue.garden.gardener-station',lotId:'dollhouse.venue.garden',approach:Object.freeze({x:4.25,z:4.0}),use:Object.freeze({x:4.25,y:.12,z:4.08}),finish:Object.freeze({x:3,z:5}),workSeconds:4.5});
+export function miniatureGardenJobRoute(from){
+ const p=miniatureRoute(from,MINI_GARDEN_JOB.lotId);if(!p)return null;
+ return [...p,{x:3,z:4},MINI_GARDEN_JOB.approach];
+}
+export function miniatureGardenJobReturn(){
+ return [MINI_GARDEN_JOB.approach,{x:3,z:4},MINI_GARDEN_JOB.finish];
+}

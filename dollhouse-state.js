@@ -345,6 +345,24 @@ export function startDollhouseCareer(state,residentId,job){
  if(!record){record={id:careerId(residentId,job),residentId,job,shifts:0,lastCompletedMinute:null,shift:null};s.careers.push(record)}
  r.location=DOLLHOUSE_IDS.park;record.shift={startedMinute:s.minute,readyMinute:s.minute+SHIFT_DURATION,pay:dollhouseCareerPay(record.shifts)};return s;
 }
+/** A physically completed Gardener shift uses the existing once-per-day,
+ * capacity, needs, work-hours and promotion contract. The full private hour
+ * and wages commit together only after the actual action is complete. */
+export function canWorkDollhouseGarden(state,residentId,expectedFrom){
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
+ return !!(r&&r.location===expectedFrom&&eligibleCareer(s,r,'gardener'));
+}
+export function workDollhouseGarden(state,residentId,expectedFrom){
+ const s=assertState(state);if(!canWorkDollhouseGarden(s,residentId,expectedFrom))return null;
+ const id=careerId(residentId,'gardener'),prior=s.careers.find(v=>v.id===id)?.shifts||0,started=startDollhouseCareer(s,residentId,'gardener');
+ const finished=stepDollhouse({...started,mode:'calendar-step',worldAutonomy:true},{minutes:SHIFT_DURATION,source:'player'});
+ const record=finished?.careers.find(v=>v.id===id);if(!record||record.shift||record.shifts!==prior+1||record.lastCompletedMinute!==s.minute+SHIFT_DURATION)return null;
+ finished.mode=s.mode;finished.worldAutonomy=s.worldAutonomy;return finished;
+}
+export function describeDollhouseGardener(state,residentId){
+ const record=state?.careers?.find(r=>r.residentId===residentId&&r.job==='gardener');if(!record)return null;
+ return {shifts:record.shifts,rank:dollhouseCareerRank(record.shifts),credits:state.credits};
+}
 function interruptCareer(s,id){
  const record=s.careers.find(v=>v.residentId===id&&v.shift);
  if(!record)return false;record.shift=null;return true;

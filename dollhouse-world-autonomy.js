@@ -1,6 +1,6 @@
 /** A bounded physical free-will policy. No save mutation, no offscreen clock,
  * and no fallback to stat increases. Only the existing object actions qualify. */
-import {MINI_WILLOW_BED,MINI_WILLOW_FRIDGE,MINI_WILLOW_SINK,MINI_WILLOW_TOILET,MINI_WILLOW_CHAIR} from './dollhouse-world-layout.js?v=3.16.54-mini-world15';
+import {MINI_WILLOW_BED,MINI_WILLOW_FRIDGE,MINI_WILLOW_SINK,MINI_WILLOW_TOILET,MINI_WILLOW_CHAIR} from './dollhouse-world-layout.js?v=3.16.54-mini-world16';
 export const MINI_AUTONOMY_IDLE_SECONDS=2;
 export const MINI_AUTONOMY_CANCEL_SECONDS=30;
 export const MINI_AUTONOMY_RETRY_SECONDS=12;

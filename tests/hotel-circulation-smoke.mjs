@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {HOTEL_CIRCULATION as c,hotelCirculationPoint as point,HOTEL_GARDEN_ROOM as room,hotelGardenRoomWalkable as walkable} from '../hotel-circulation.js';
+import {HOTEL_CIRCULATION as c,hotelCirculationPoint as point,HOTEL_GARDEN_ROOM as room,hotelGardenRoomWalkable as walkable,HOTEL_CELESTIAL_ROOM as celestial,hotelCelestialRoomWalkable as skyWalk} from '../hotel-circulation.js';
 assert.equal(point(...c.entrance).level,c.groundLevel);
 assert.equal(point(...c.upperDoor).level,c.upperLevel);
 assert.equal(point(...c.upperReturn).height,c.rise);
@@ -14,3 +14,5 @@ console.log('PASS Garden Room stable independent doorway/return and walkable cen
 assert.equal(walkable(...room.lampApproach),true);assert.equal(walkable(...room.lampSwitch),false);assert.ok(Math.hypot(room.lampApproach[0]-room.lampSwitch[0],room.lampApproach[1]-room.lampSwitch[1])<1.2);for(let x=0;x<=room.lampApproach[0];x+=.1)assert.equal(walkable(x,room.lampApproach[1]),true);assert.notEqual(room.lampAnchorId,room.exitId);console.log('PASS reading light authored reachable side approach and safe return aisle');
 
 assert.equal(walkable(...room.deskApproach),true);assert.equal(walkable(...room.deskTarget),false);assert.ok(Math.hypot(room.deskApproach[0]-room.deskTarget[0],room.deskApproach[1]-room.deskTarget[1])<1.2);for(let x=0;x>=room.deskApproach[0];x-=.1)assert.equal(walkable(x,room.deskApproach[1]),true);assert.notEqual(room.deskAnchorId,room.lampAnchorId);console.log('PASS reading desk containing collision and independent reachable guide anchor');
+
+assert.equal(point(...c.celestialDoor).level,c.upperLevel);assert.equal(point(...c.celestialReturn).height,c.rise);assert.notEqual(c.celestialDoorId,c.gardenDoorId);assert.notEqual(c.celestialReturnId,c.upperReturnId);assert.equal(skyWalk(...celestial.exit),true);assert.equal(skyWalk(...celestial.chartApproach),true);assert.equal(skyWalk(...celestial.chartTarget),false);assert.ok(celestial.obstacles.every(o=>!skyWalk(o.x,o.z)));for(let z=-3.5;z<3.6;z+=.1)assert.equal(skyWalk(0,z),true);assert.equal(skyWalk(4.1,0),false);assert.equal(skyWalk(NaN,0),false);console.log('PASS Celestial Room dedicated upper doorway, separate stable chart anchor, clear central walk route and furniture/wall bounds');
