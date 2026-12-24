@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createFishingCheckpoint} from './support/fishing-checkpoint.js';
+import {createFishingSession} from '../fishing-session.js';
+const ownerId='owner.fixture',rodId='rod.fixture',siteId='site.fixture',supplierId='anchor.supplier',speciesId='species.fixture',regionId='fixture.recreation';
+let ctx={ownerId,active:true,regionId,position:[-3,0]},raw=null,fail=false;
+const site={id:siteId,regionId,venueId:'venue.fixture',standAnchorId:'anchor.stand',stand:[0,0],castAllowed:()=>true};
+const options={ownerId,rodId,siteId,supplierId,speciesId,load:()=>raw,save:d=>{if(fail)return false;raw=JSON.parse(JSON.stringify(d));return true},readContext:()=>ctx,resolveSite:()=>site,resolveSupplier:()=>({id:supplierId,regionId,position:[-3,0],permission:'fishing-gear-free-grant',rodIds:[rodId]}),allowedSpecies:()=>[speciesId]};
+let cp=createFishingCheckpoint(options);ctx={...ctx,ownerId:"other.owner"};assert.equal(cp.acquire(),false);ctx={...ctx,ownerId};
+fail=true;assert.equal(cp.acquire(),false);assert.equal(raw,null);assert.deepEqual(cp.snapshot().rods,[]);
+fail=false;assert.equal(cp.acquire(),true);assert.equal(cp.acquire(),false);assert.equal(cp.equip(),true);assert.equal(cp.begin(),null);
+ctx={...ctx,position:[0,0]};fail=true;assert.equal(cp.begin(),null);fail=false;let sessionId=cp.begin();assert.ok(sessionId);
+let session=createFishingSession({sessionId,ownerId,rodId,siteId,readContext:cp.context,resolveSite:options.resolveSite});session.cast([0,3]);for(let i=0;i<8;i++)session.tick(250);session.hook();for(let i=0;i<7;i++)session.tick(250,true);assert.equal(session.snapshot().phase,'caught');assert.equal(cp.settle(session.snapshot()),false);assert.equal(cp.snapshot().journal.length,0);
+const released=session.release();fail=true;assert.equal(cp.settle(released),false);assert.equal(cp.snapshot().journal.length,0);assert.ok(cp.snapshot().pending);fail=false;assert.ok(cp.settle(released));assert.equal(cp.settle(released),false);assert.equal(cp.snapshot().journal.length,1);
+let next=cp.begin();assert.notEqual(next,sessionId);assert.equal(createFishingCheckpoint({...options,ownerId:'other.owner'}),null);
+fail=true;assert.equal(createFishingCheckpoint(options),null);fail=false;cp=createFishingCheckpoint(options);assert.equal(cp.snapshot().pending,null);assert.equal(cp.snapshot().journal.length,1);assert.notEqual(cp.begin(),next);assert.ok(cp.cancel());assert.equal(cp.snapshot().journal.length,1);assert.equal(cp.settle(released),false);
+console.log('PASS durable owner-only fixture checkpoint, transactional gear and allocation, release-only catch, write retry, interrupted cold restoration and no duplicates');

@@ -22,9 +22,9 @@ export function createFishingWorld({THREE,parent,siteId,ownerId,rodId,readContex
   float.visible=!!(active&&s.floatVisible&&point);line.visible=float.visible;if(float.visible){float.position.set(point[0],waterY+.17+(s.phase==='bite'?.04:0),point[1]);const tip=new THREE.Vector3(0,1.8,0).applyQuaternion(rod.quaternion).add(rod.position),delta=float.position.clone().sub(tip);line.position.copy(tip).addScaledVector(delta,.5);line.scale.y=Math.max(.01,delta.length());line.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());}
   return s??null;
  };
- function interact(target){
+ function interact(target,allocatedSessionId){
   const s=session?.snapshot();if(!s||['released','cancelled','missed'].includes(s.phase)){
-   session=createFishingSession({sessionId:siteId+'.cast.'+(++next),ownerId,rodId,siteId,readContext,resolveSite});reeling=false;
+   session=createFishingSession({sessionId:allocatedSessionId??siteId+'.cast.'+(++next),ownerId,rodId,siteId,readContext,resolveSite});reeling=false;
   }else if(s.phase==='ready')session.cast(target);else if(s.phase==='bite')session.hook();else if(s.phase==='caught')session.release();
   return sync();
  }
