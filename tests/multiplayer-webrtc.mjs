@@ -1,6 +1,8 @@
 // Opt-in integration test. See MULTIPLAYER_TESTING.md for dependencies and scope.
 import assert from 'node:assert/strict'
 import {createSocket} from 'node:dgram'
+import http from 'node:http'
+import {randomUUID} from 'node:crypto'
 import {createRequire} from 'node:module'
 import {readFileSync} from 'node:fs'
 import {dirname, resolve, sep} from 'node:path'
@@ -15,21 +17,50 @@ const cdn = 'https://cdn.jsdelivr.net/npm/three@0.170.0/'
 const errors = []
 const browsers = []
 const pages = []
-const signaling = await new Promise(resolveServer => {
-  PeerServer({host:'127.0.0.1', port:0, path:'/'}, resolveServer)
-})
-const port = signaling.address().port
-const origin = 'http://127.0.0.1:' + port + '/'
-const stun = require('stun')
-const socket = createSocket('udp4')
-const discovery = stun.createServer({type:'udp4',socket})
-discovery.on(stun.constants.STUN_EVENT_BINDING_REQUEST, (request, sender) => {
-  const response = stun.createMessage(stun.constants.STUN_BINDING_RESPONSE, request.transactionId)
-  response.addXorAddress(sender.address, sender.port)
-  discovery.send(response, sender.port, sender.address)
-})
-await new Promise(resolve => socket.bind(0,'127.0.0.1',resolve))
-const ice = JSON.stringify({iceServers:[{urls:'stun:127.0.0.1:'+socket.address().port}]})
+const loopbackGarden = process.argv.includes('--garden-loopback')
+let signaling,socket,ice,wsServer,gardenApp
+if(loopbackGarden){
+  // Explicitly local, test-only application transport. No RTC signaling,
+  // native ICE, external media, or internet connectivity is implied.
+  const express=require('express');gardenApp=express();signaling=http.createServer(gardenApp)
+  await new Promise((ok,fail)=>{signaling.once('error',fail);signaling.listen(0,'127.0.0.1',ok)})
+  const {WebSocketServer}=require('ws'),rooms=new Map()
+  wsServer=new WebSocketServer({host:'127.0.0.1',port:0})
+  await new Promise((ok,fail)=>{wsServer.once('error',fail);wsServer.once('listening',ok)})
+  const send=(ws,msg)=>{if(ws?.readyState===1)ws.send(JSON.stringify(msg))}
+  wsServer.on('connection',ws=>{
+    console.log('PASS local fixture WebSocket connected to server')
+    const id=randomUUID(),partners=new Set();rooms.set(id,{ws,partners});send(ws,{type:'id',id})
+    ws.on('message',bytes=>{
+      let m;try{m=JSON.parse(bytes.toString())}catch{return}
+      const other=rooms.get(m.to);if(!other||m.to===id)return
+      if(m.type==='join'&&!partners.size&&!other.partners.size){partners.add(m.to);other.partners.add(id);send(other.ws,{type:'incoming',from:id});send(other.ws,{type:'open',from:id});send(ws,{type:'open',from:m.to})}
+      if(m.type==='data'&&partners.has(m.to))send(other.ws,{type:'data',from:id,data:m.data})
+      if(m.type==='leave'&&partners.delete(m.to)){other.partners.delete(id);send(other.ws,{type:'closed',from:id})}
+    })
+    ws.on('close',()=>{for(const peer of partners){const other=rooms.get(peer);other?.partners.delete(id);send(other?.ws,{type:'closed',from:id})}rooms.delete(id)})
+  })
+}else{
+  signaling=await new Promise(resolveServer=>PeerServer({host:'127.0.0.1',port:0,path:'/'},resolveServer))
+  const stun=require('stun');socket=createSocket('udp4')
+  const discovery=stun.createServer({type:'udp4',socket})
+  discovery.on(stun.constants.STUN_EVENT_BINDING_REQUEST,(request,sender)=>{const response=stun.createMessage(stun.constants.STUN_BINDING_RESPONSE,request.transactionId);response.addXorAddress(sender.address,sender.port);discovery.send(response,sender.port,sender.address)})
+  await new Promise(resolve=>socket.bind(0,'127.0.0.1',resolve))
+  ice=JSON.stringify({iceServers:[{urls:'stun:127.0.0.1:'+socket.address().port}]})
+}
+const port=signaling.address().port,origin='http://127.0.0.1:'+port+'/'
+const installGardenLoopbackPeer=()=>{
+  class Emitter{constructor(){this.listeners=new Map()}on(e,f){const a=this.listeners.get(e)||[];a.push(f);this.listeners.set(e,a)}emit(e,v){for(const f of [...(this.listeners.get(e)||[])])f(v)}}
+  class Connection extends Emitter{constructor(owner,peer){super();this.owner=owner;this.peer=peer;this.open=false;this.testTransport='loopback-websocket'}
+    send(data){if(this.open)this.owner.post({type:'data',to:this.peer,data})}
+    close(){if(this.owner.connections.get(this.peer)!==this)return;this.owner.connections.delete(this.peer);this.owner.post({type:'leave',to:this.peer});this.open=false;this.emit('close')}}
+  window.Peer=class extends Emitter{constructor(){super();this.connections=new Map();this.ws=new WebSocket('ws://'+location.hostname+':'+window.RatlawGardenTestPort+'/test-room');
+      this.ws.onmessage=({data})=>{const m=JSON.parse(data);if(m.type==='id'){this.emit('open',m.id);return}if(m.type==='incoming'){const c=new Connection(this,m.from);this.connections.set(m.from,c);this.emit('connection',c);return}const c=this.connections.get(m.from);if(!c)return;if(m.type==='open'){c.open=true;c.emit('open')}else if(m.type==='data'){c.emit('data',m.data)}else if(m.type==='closed'){this.connections.delete(m.from);c.open=false;c.emit('close')}};
+      this.ws.onerror=()=>this.emit('error',{type:'fixture-websocket'});this.ws.onclose=()=>{for(const c of this.connections.values()){c.open=false;c.emit('close')}this.connections.clear()}}
+    post(m){if(this.ws.readyState===WebSocket.OPEN)this.ws.send(JSON.stringify(m))}
+    connect(peer){const c=new Connection(this,peer);this.connections.set(peer,c);this.post({type:'join',to:peer});return c}
+    destroy(){for(const c of [...this.connections.values()])c.close();this.ws.close()}}
+}
 
 // Injected by the test route only. Production never exposes these bindings.
 const fixtures = () => {
@@ -47,6 +78,9 @@ const fixtures = () => {
   const worldTrace=[]
   const meetupTrace=[]
   const gardenTrace=[]
+  let earlyGardenProbe=false
+  const originalReceive=netReceive
+  netReceive=(conn,msg)=>{if(msg?.type==='garden'&&msg.fixtureEarlyStart)earlyGardenProbe=true;return originalReceive(conn,msg)}
   const originalGardenChanged=gardenChanged
   gardenChanged=(row,previous,outcome)=>{
     gardenTrace.push({at:Math.round(performance.now()),minute:calendarTotal(),phase:row?.phase||outcome,peerAge:performance.now()-gardenRoom?.seenAt})
@@ -329,12 +363,13 @@ const fixtures = () => {
       }
       requestAnimationFrame(stop)
     },
+    earlyGardenStart(){const row=gardenRoom?.visit.current();if(!row||netRole!=='host'||row.phase!=='booked'||Math.floor(routineAbsoluteMinute())>=row.startMinute)throw Error('Expected booked future garden window');netSend(gardenRoom.conn,{type:'garden',action:'started',id:row.id,fixtureEarlyStart:true})},
     gardenState(actorId) {
       const row=gardenRoom?.visit.current(),actor=people.find(o=>o.identityId===(actorId||row?.actorId))
       const manager=netRole==='host'?activityReservations:activityReservationReplica
       const seats=manager.snapshot({activeOnly:true}).reservations.filter(r=>r.planningWindowId.startsWith('phone.meet.garden.'))
       const other=netRole==='host'?gardenPartner():null
-      return {row,seats,gardenTrace,task:actor?.routine?.task,actorState:actor?.routine?.state,
+      return {row,seats,gardenTrace,earlyGardenProbe,task:actor?.routine?.task,actorState:actor?.routine?.state,
         target:phoneMeetRuntime?.npcPoint,waypoints:actor?.route?.length,index:actor?.routeIndex,
         actorPos:actor&&[actor.g.position.x,actor.g.position.z],
         credit:actor?relationships[actor.identityId]?.affinity||0:0,
@@ -374,7 +409,7 @@ const fixtures = () => {
       const connection = netConnections.values().next().value
       return {
         role:netRole, status:netStatus, code:netRoomCode, state:netConnectionState.state,
-        transport:connection?.peerConnection?.connectionState, channel:connection?.dataChannel?.readyState,
+        transport:connection?.peerConnection?.connectionState, channel:connection?.dataChannel?.readyState,fixtureTransport:connection?.testTransport||null,connectionOpen:!!connection?.open,
         visitors:remotePlayers.size, revision:netWorldRevision, ready:!!restPartner(), seats:netConnections.size, pending:netPending.size,
         arrival:!!arrivalSequence, started, minute:calendarTotal(), cash:wallet,
         vote:restVote && {id:restVote.id, total:restVote.total}, modal:modalKind,
@@ -385,10 +420,19 @@ const fixtures = () => {
   }
 }
 
+// Use the identical real loopback HTTP/static + separate socket pattern as
+// the previously accepted shared-player-district browser fixture. No route
+// fulfillment of local HTML/modules, no fake RTC fields, no public traffic.
+if(loopbackGarden){
+  gardenApp.get('/',(_req,res)=>res.type('html').send(readFileSync(root+'index.html','utf8').replace('</script></body>',()=>
+    '\nwindow.RatlawGardenTestPort='+wsServer.address().port+';('+installGardenLoopbackPeer.toString()+')();netEnsureScript=async()=>window.Peer;('+fixtures.toString()+')()\n</script></body>')))
+  gardenApp.use(require('express').static(root))
+}
+
 async function client(name) {
   const browser = await chromium.launch({
     executablePath:process.env.RATLAW_CHROMIUM || undefined,
-    args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding','--allow-loopback-in-peer-connection']
+    args:loopbackGarden?['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding','--disable-background-timer-throttling','--disable-backgrounding-occluded-windows']:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding','--allow-loopback-in-peer-connection']
   })
   browsers.push(browser)
   const page = await browser.newPage({viewport:{width:1024,height:720}, deviceScaleFactor:0.5})
@@ -398,6 +442,7 @@ async function client(name) {
   page.on('crash',()=>console.error(name+' browser crashed'))
   await page.route('**/*', async route => {
     const url = route.request().url()
+    if(loopbackGarden&&url.startsWith(origin))return route.continue()
     if (url.startsWith(origin+'peerjs/')) return route.continue()
     const base = url.startsWith(cdn) ? cdn : origin
     if (!url.startsWith(base)) return route.abort()
@@ -420,7 +465,12 @@ async function client(name) {
 }
 const wait = (page, condition, arg) => page.waitForFunction(condition,arg,{polling:100})
 const read = page => page.evaluate(() => visit.read())
-const click = (page, name) => page.getByRole('button',{name,exact:typeof name==='string'}).click()
+const activate = async (button,options={}) => {
+  if(!loopbackGarden)return button.click(options)
+  await button.waitFor({state:'visible',timeout:90000})
+  await button.evaluate(el=>{if(el.disabled||el.offsetParent===null)throw Error('Test control unavailable');el.click()})
+}
+const click = (page,name)=>activate(page.getByRole('button',{name,exact:typeof name==='string'}))
 async function close(page) {
   await page.keyboard.press('Escape')
   await page.locator('#panel').waitFor({state:'hidden'})
@@ -465,7 +515,7 @@ async function phone(page) {
   await page.goto(origin,{waitUntil:'commit'})
   await page.locator('#enter').waitFor({state:'visible',timeout:180000})
   await page.waitForFunction(()=>!document.querySelector('#enter').disabled,null,{timeout:180000,polling:100})
-  await page.click('#enter',{timeout:10000})
+  await activate(page.locator('#enter'),{timeout:10000})
   await wait(page,()=>visit.read().arrival)
   await page.keyboard.press('Escape')
   await wait(page,()=>visit.read().started && !visit.read().arrival)
@@ -540,7 +590,7 @@ async function phone(page) {
     if(label==='Schedule'){
       await page.locator('.programDays button').nth(5).click()
       const show=page.locator('.programRow').filter({hasText:'Saturday jazz'})
-      await show.getByRole('button',{name:'Remind me',exact:true}).click()
+      await activate(show.getByRole('button',{name:'Remind me',exact:true}))
       assert.ok((await read(page)).save.data.showReminder,'the phone uses the real personal reminder')
     }
     await page.getByRole('button',{name:'Phone home',exact:true}).click()
@@ -593,20 +643,20 @@ async function enter(page,name,cash) {
   await page.goto(origin,{waitUntil:'commit'})
   await page.locator('#enter').waitFor({state:'visible',timeout:180000})
   await page.waitForFunction(()=>!document.querySelector('#enter').disabled,null,{timeout:180000,polling:100})
-  await page.click('#enter',{timeout:10000})
+  await activate(page.locator('#enter'),{timeout:10000})
   await wait(page, () => visit.read().arrival)
   await page.keyboard.press('Escape')
   await wait(page, () => visit.read().started && !visit.read().arrival)
   assert.deepEqual(await page.evaluate(cash => visit.atDesk('admission',cash),cash),{walkable:true,target:'admission'})
   await page.keyboard.press('e')
-  await page.locator('.welcomeChoices button').first().click()
+  await activate(page.locator('.welcomeChoices button').first())
   await page.fill('.visitorName',name)
   await click(page,/Purchase day pass/)
   await click(page,'Continue without a marker')
   await menu(page,'#program')
-  await page.locator('.programDays button').nth(name==='Harper'?5:6).click()
+  await activate(page.locator('.programDays button').nth(name==='Harper'?5:6))
   const show = page.locator('.programRow').filter({hasText:name==='Harper'?'Saturday jazz':'Sunday gospel-style brunch'})
-  await show.getByRole('button',{name:'Remind me',exact:true}).click()
+  await activate(show.getByRole('button',{name:'Remind me',exact:true}))
   await close(page)
   await room(page)
 }
@@ -614,10 +664,10 @@ async function join(host,guest,code) {
   await guest.fill('#netJoinCode',code)
   await click(guest,'Join')
   for (const p of [host,guest]) {
-    await wait(p, () => {
+    await wait(p, local => {
       const s = visit.read()
-      return s.ready && s.visitors===1 && s.revision>0 && s.transport==='connected' && s.channel==='open'
-    })
+      return s.ready && s.visitors===1 && s.revision>0 && (local?s.fixtureTransport==='loopback-websocket'&&s.connectionOpen:s.transport==='connected'&&s.channel==='open')
+    },loopbackGarden)
   }
   assert.match(await host.innerText('#netStatus'),/2\/2 visitors/)
   assert.match(await guest.innerText('#netStatus'),/Connected to host/)
@@ -641,18 +691,20 @@ async function checkFull(guest,code) {
   assert.equal(result,'full')
 }
 async function garden(host,guest) {
-  await Promise.all([enter(host,'Harper',37),enter(guest,'Kai',21)])
+  if(loopbackGarden){await enter(host,'Harper',37);console.log('PASS host real entry and day pass');await enter(guest,'Kai',21);console.log('PASS guest real entry and day pass')}
+  else await Promise.all([enter(host,'Harper',37),enter(guest,'Kai',21)])
   await Promise.all([host,guest].map(p=>p.evaluate(()=>visit.offlineGarden())))
   await click(host,'Host a room')
   await wait(host,()=>visit.read().code)
   const code=(await read(host)).code
   await join(host,guest,code)
+  if(loopbackGarden)console.log('PASS separate local WebSocket fixture room and real application guests connected; not native WebRTC')
   async function addVisitor(p) {
     const actor=await p.evaluate(()=>visit.meetContact())
     await click(p,/Add .* to contacts/)
     await close(p)
     await p.keyboard.press('x')
-    await p.locator('.phoneApps').getByRole('button',{name:'Messages',exact:true}).click()
+    await activate(p.locator('.phoneApps').getByRole('button',{name:'Messages',exact:true}))
     await click(p,actor.name+' · '+actor.role)
     return actor
   }
@@ -695,6 +747,13 @@ async function garden(host,guest) {
   assert.equal(copy.route,booked.row.id)
   assert.equal(booked.route,booked.row.id)
   assert.equal(copy.task,'rest')
+  if(loopbackGarden){
+    await host.evaluate(()=>visit.earlyGardenStart())
+    await wait(guest,()=>visit.gardenState().earlyGardenProbe)
+    const rejected=await state(guest);assert.equal(rejected.row.phase,'booked');assert.deepEqual(rejected.seats,booked.seats)
+    assert.equal(rejected.credit,before);assert.equal((await state(host)).row.phase,'booked')
+    console.log('PASS premature application-layer started message cannot activate booked visit or award private credit')
+  }
   await Promise.all([close(host),close(guest)])
   // Walk both players to the bench with ordinary movement before the NPC
   // arrives. Neither the NPC route nor its position is edited after booking.
@@ -1144,7 +1203,7 @@ async function game(host,guest) {
 let failed = false
 try {
   if (process.argv.includes('--phone')) await phone(await client('phone'))
-  else if (process.argv.includes('--garden')) await garden(...await Promise.all([client('host'),client('guest')]))
+  else if (process.argv.includes('--garden')||loopbackGarden) await garden(...await Promise.all([client('host'),client('guest')]))
   else {
     const [host, guest] = await Promise.all([client('host'),client('guest')])
     if (!process.argv.includes('--game')) await harness(host,guest)
@@ -1162,7 +1221,8 @@ try {
 } finally {
   await Promise.allSettled(browsers.map(b=>b.close()))
   signaling.close()
-  socket.close()
+  socket?.close()
+  if(wsServer){for(const ws of wsServer.clients)ws.terminate();wsServer.close()}
   // PeerServer keeps its internal expiry intervals alive.
   process.exit(failed ? 1 : 0)
 }

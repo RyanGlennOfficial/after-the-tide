@@ -54,8 +54,12 @@ function pair(){
   assert.equal(guest.start(),false);
   assert.equal(guest.finish('completed'),false);
   assert.equal(host.start(),false);
+  guest.receive({type:'garden',action:'started',id});
+  assert.equal(guest.current().phase,'booked','an early host start cannot activate a reservation');
   data.now=625;
-  assert.ok(host.start());flush();
+  assert.ok(host.start());
+  data.now=626;flush();
+  assert.equal(guest.current().phase,'active','delayed start still accepted within the agreed visit window');
   data.now=631;
   assert.ok(host.finish('completed'));flush();
   guest.receive({type:'garden',action:'completed',id});
@@ -107,5 +111,15 @@ for(const reason of ['declined','expired','blocked','schedule','capacity','cance
   flush();
   assert.equal(host.current(),null);
   assert.equal(data.bookings,0);
+}
+{
+  const {host,guest,data,flush}=pair();host.propose(actorId);flush();
+  const key=host.current().id;host.accept(key);guest.accept(key);flush();
+  data.now=631;guest.receive({type:'garden',action:'started',id:key});
+  assert.equal(guest.current().phase,'booked','a start at or after end cannot create active attendance');
+  guest.receive({type:'garden',action:'completed',id:key});
+  assert.equal(guest.current().phase,'booked','late malformed start cannot earn a completion');
+  data.now=633;guest.tick();flush();assert.equal(guest.current(),null);assert.equal(host.current(),null);
+  assert.ok(!data.guestEvents.includes('completed'));
 }
 console.log('Shared invitations require independent votes, release on interruption and expose only room fields.');

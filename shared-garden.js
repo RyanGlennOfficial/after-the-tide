@@ -130,6 +130,10 @@ export function createSharedGardenVisit({role, now, eligible, plan, claim, send,
       if (!available(state)) return end('cancelled');
       update({...state, phase:'booked'});
     } else if (action === 'started' && state.phase === 'booked') {
+      // Host publishes the matching clock before the phase notification.
+      // Do not activate a booked visit on a premature or expired message.
+      if (now() < state.startMinute || now() >= state.endMinute) return;
+      if (!available(state)) return end('cancelled');
       update({...state, phase:'active'});
     } else if (action === 'completed' && state.phase === 'active' && now() >= state.endMinute) {
       end(available(state) ? 'completed' : 'cancelled', false);
