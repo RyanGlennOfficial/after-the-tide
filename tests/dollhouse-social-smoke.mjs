@@ -4,8 +4,8 @@ const owner='player.social-test',profile={appearance:'Brown hair',outfit:'Blue s
 let s=createDollhouse(owner);
 for(const name of ['Ari','Bea','Chris'])s=createResident(s,{...profile,name});
 const [a,b,c]=s.residents.map(r=>r.id);
-assert.equal(DOLLHOUSE_VERSION,3);
-const {relationships,...v2}=s;
+assert.equal(DOLLHOUSE_VERSION,4);
+const {relationships,invitations,nextInvitationId,...v2}=s;
 const legacy={...v2,version:2,residents:v2.residents.map(({socialOpen,...r})=>r)};
 assert.deepEqual(readDollhouse(legacy,owner),s);
 assert.deepEqual(s.relationships,[]);
@@ -66,4 +66,4 @@ for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)full=directSocialEncounter(full,full
 assert.equal(full.relationships.length,66);
 assert.equal(new Set(full.relationships.map(r=>r.id)).size,66);
 assert.deepEqual(readDollhouse(full,owner),full);
-console.log('PASS v2-to-v3 migration, scoped symmetric relationship growth and bounded memories, co-location and quiet-time boundaries, autonomous interaction, 66 distinct pairs and private ownership');
+console.log('PASS v2-to-current migration, scoped symmetric relationship growth and bounded memories, co-location and quiet-time boundaries, autonomous interaction, 66 distinct pairs and private ownership');

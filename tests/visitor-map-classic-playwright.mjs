@@ -1,0 +1,34 @@
+// Actual Classic map open/search/mark/clear and map-only future region draw.
+// Test-only complimentary admission and render throttling, no production map geometry changes.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+import {resolve,dirname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const require=createRequire(import.meta.url),{chromium}=require('playwright');
+const three=dirname(dirname(require.resolve('three')))+sep,root=fileURLToPath(new URL('../',import.meta.url));
+const origin='http://ratlaw.test/',cdn='https://cdn.jsdelivr.net/npm/three@0.170.0/';
+const fixture=()=>{
+  renderVisit=()=>camera.updateMatrixWorld();
+  window.mapTest={
+    admit(){if(!admission)admission={name:'Map Test',issued:new Date().toISOString(),legacy:false,complimentary:true};arrivalSequence=null;jump(0)},
+    state(){return {regionIds:visitorMapRegions().map(r=>r.id),legacyAliases:visitorMapRegions().map(r=>r.marker.legacyId),destination:destination&&{id:destination.id,name:destination.name,zone:destination.zone,pt:destination.pt,valid:valid(...destination.pt)},modal:modalKind,canvasHidden:mapCanvas?.hidden,projection:mapCanvas?.mapProjection,rigVisible:mapRig?.visible}},
+    future(){const c=document.createElement('canvas');zones.push({id:'test-future-garden',name:'Future Garden',a:900,b:960,w:25,y:0});try{const test=visitorMapRegions().at(-1);drawParkMap(c,true,[0,8]);return {region:test,projection:c.mapProjection}}finally{zones.pop()}}
+  };
+};
+const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding']});
+const page=await browser.newPage({viewport:{width:1024,height:720},deviceScaleFactor:.5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+await page.route('**/*',async route=>{const url=route.request().url(),base=url.startsWith(cdn)?cdn:origin;if(!url.startsWith(base))return route.abort();const dir=base===cdn?three:root,path=resolve(dir,url.slice(base.length).split('?')[0]||'index.html');if(!path.startsWith(dir))return route.abort();if(path===root+'index.html')return route.fulfill({contentType:'text/html',body:readFileSync(path,'utf8').replace('</script></body>',()=> '\n('+fixture.toString()+')()\n</script></body>')});return route.fulfill({path,headers:{'Access-Control-Allow-Origin':'*'}})});
+const state=()=>page.evaluate(()=>mapTest.state());
+try{
+ await page.goto(origin,{waitUntil:'commit',timeout:90000});
+ await page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.mapTest,{},{timeout:150000,polling:200});
+ await page.evaluate(()=>document.getElementById('enter').click());await page.keyboard.press('Escape');await page.locator('#intro').waitFor({state:'hidden',timeout:40000});await page.evaluate(()=>mapTest.admit());
+ await page.keyboard.press('m');await page.getByRole('heading',{name:'Sanctuary visitor map'}).waitFor({timeout:40000});
+ let s=await state();assert.deepEqual(s.regionIds,['wildlands','great-aviary','world-ocean','hidden-kingdom','celestial-observatory']);assert.deepEqual(s.legacyAliases,['zone-0','zone-1','zone-2','zone-3','zone-4']);assert.equal(s.modal,'map');assert.equal(s.rigVisible,true);
+ await page.getByRole('button',{name:'Open / fold detailed map',exact:true}).click();s=await state();assert.equal(s.canvasHidden,false);assert.equal(s.rigVisible,false);assert.equal(s.projection.w,1000);
+ await page.getByRole('searchbox',{name:'Search park'}).fill('Great Aviary');await page.getByRole('button',{name:'The Great Aviary · The Great Aviary',exact:true}).click();s=await state();assert.equal(s.destination.id,'region:great-aviary');assert.equal(s.destination.zone,1);assert.equal(s.destination.valid,true);assert.ok((await page.locator('#mapDestination').textContent()).includes('Great Aviary'));
+ await page.getByRole('button',{name:'Clear marker',exact:true}).click();assert.equal((await state()).destination,null);assert.equal(await page.locator('#mapDestination').textContent(),'No destination marked');
+ const f=await page.evaluate(()=>mapTest.future());assert.equal(f.region.id,'test-future-garden');assert.equal(f.region.marker.markable,false);assert.ok(f.projection.maxZ>=960);assert.ok(f.projection.h<=4096);assert.deepEqual((await state()).regionIds,s.regionIds);
+ await page.getByRole('button',{name:'Fold map · M',exact:true}).click();assert.notEqual((await state()).modal,'map');assert.equal(errors.length,0);console.log('PASS actual Classic map open, detailed canvas, search, stable-ID destination, clear and fold; future map-only region drawn in a temporary fixture');
+}finally{await browser.close()}

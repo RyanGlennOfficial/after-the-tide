@@ -1,7 +1,7 @@
 /** Personal miniature simulation boundary; no main-park wallet, NPC or reward mutations. */
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=3;
+export const DOLLHOUSE_VERSION=4;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -14,6 +14,11 @@ const defaultLots=()=>DOLLHOUSE_LOTS.map((v,i)=>({id:v.id,roof:DOLLHOUSE_ROOFS[i
 const MAX_RESIDENTS=12,MAX_MINUTES=60*24*365*100,MAX_RELATIONSHIPS=MAX_RESIDENTS*(MAX_RESIDENTS-1)/2,MAX_MEMORIES=4;
 export const DOLLHOUSE_SOCIAL_ACTIONS=Object.freeze(['chat','encourage','garden']);
 const socialActions=new Set(DOLLHOUSE_SOCIAL_ACTIONS);
+const memoryKinds=new Set([...socialActions,'home-visit']);
+const invitationKinds=new Set(['garden','home-visit']);
+const invitationStatuses=new Set(['pending','accepted','declined','cancelled','completed']);
+const openInvitation=v=>v.status==='pending'||v.status==='accepted';
+const MAX_INVITATIONS=66;
 const relationshipId=(a,b)=>'dollhouse.relationship.'+[a,b].sort().map(v=>v.split('.').at(-1)).join('.');
 const knownPlace=id=>lotIds.has(id)||id===DOLLHOUSE_IDS.park;
 const MODES=new Set(['paused','calendar-step','independent-live','park-linked','story']);
@@ -24,12 +29,12 @@ const short=v=>typeof v==='string'&&v.trim().length>0&&v.length<=80;
 function ownerRef(id){return createOwnershipRef(id,'personal')}
 export function createDollhouse(ownerId){
  const owner=ownerRef(ownerId);
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',nextId:1,credits:50,lots:defaultLots(),residents:[],relationships:[]};
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',nextId:1,nextInvitationId:1,credits:50,lots:defaultLots(),residents:[],relationships:[],invitations:[]};
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,2,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
- const legacy=src.version===1,legacySocial=src.version<3;
+ if(!src||![1,2,3,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
  const ids=new Set(),residents=[];
@@ -44,13 +49,22 @@ export function readDollhouse(raw,ownerId){
   if(!rel||!ids.has(rel.first)||!ids.has(rel.second)||rel.first>=rel.second||rel.id!==relationshipId(rel.first,rel.second)||pairIds.has(rel.id)||!['familiarity','affinity','trust'].every(k=>bounded(rel[k],0,100))||!bounded(rel.encounters,1,1000000)||!bounded(rel.lastMinute,0,src.minute)||!Array.isArray(rel.memories)||rel.memories.length!==Math.min(MAX_MEMORIES,rel.encounters))return null;
   let previous=-1;const memories=[];
   for(const memory of rel.memories){
-   if(!memory||!socialActions.has(memory.kind)||![rel.first,rel.second].includes(memory.initiator)||!knownPlace(memory.location)||memory.kind==='garden'&&memory.location!==DOLLHOUSE_IDS.park||!bounded(memory.minute,0,rel.lastMinute)||memory.minute<previous)return null;
+   if(!memory||!memoryKinds.has(memory.kind)||![rel.first,rel.second].includes(memory.initiator)||!knownPlace(memory.location)||memory.kind==='garden'&&memory.location!==DOLLHOUSE_IDS.park||memory.kind==='home-visit'&&!lotIds.has(memory.location)||!bounded(memory.minute,0,rel.lastMinute)||memory.minute<previous)return null;
    previous=memory.minute;memories.push({kind:memory.kind,initiator:memory.initiator,location:memory.location,minute:memory.minute});
   }
   if(memories.at(-1).minute!==rel.lastMinute)return null;
   pairIds.add(rel.id);relationships.push({id:rel.id,first:rel.first,second:rel.second,familiarity:rel.familiarity,affinity:rel.affinity,trust:rel.trust,encounters:rel.encounters,lastMinute:rel.lastMinute,memories});
  }
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships};
+ const nextInvitationId=legacyInvitations?1:src.nextInvitationId,rawInvitations=legacyInvitations?[]:src.invitations;
+ const invitations=[],invIds=new Set(),openPairs=new Set();
+ if(!bounded(nextInvitationId,1,1000000)||!Array.isArray(rawInvitations)||rawInvitations.length>MAX_INVITATIONS)return null;
+ for(const invitation of rawInvitations){
+  if(!invitation||typeof invitation.id!=='string'||!/^dollhouse\.invitation\.[1-9][0-9]*$/.test(invitation.id)||Number(invitation.id.split('.').at(-1))>=nextInvitationId||invIds.has(invitation.id)||!ids.has(invitation.from)||!ids.has(invitation.to)||invitation.from===invitation.to||!invitationKinds.has(invitation.kind)||!invitationStatuses.has(invitation.status)||!knownPlace(invitation.destination)||invitation.kind==='garden'&&invitation.destination!==DOLLHOUSE_IDS.park||invitation.kind==='home-visit'&&!lotIds.has(invitation.destination)||!bounded(invitation.createdMinute,0,src.minute)||!bounded(invitation.updatedMinute,invitation.createdMinute,src.minute)||invitation.status==='pending'&&invitation.createdMinute!==invitation.updatedMinute)return null;
+  const pair=relationshipId(invitation.from,invitation.to);
+  if(openInvitation(invitation)){if(openPairs.has(pair))return null;openPairs.add(pair)}
+  invIds.add(invitation.id);invitations.push({id:invitation.id,from:invitation.from,to:invitation.to,kind:invitation.kind,destination:invitation.destination,status:invitation.status,createdMinute:invitation.createdMinute,updatedMinute:invitation.updatedMinute});
+ }
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships,invitations};
 }
 function assertState(state){const valid=readDollhouse(state,state?.owner?.id);if(!valid)throw new TypeError('Invalid or unsupported dollhouse state');return valid}
 export function createResident(state,profile){
@@ -83,12 +97,12 @@ export function describeDollhouseRelationship(rel){
  if(rel.affinity>=30&&rel.trust>=15)return 'Friends';
  return 'Acquaintances';
 }
-function recordSocialEncounter(s,r,other,kind,{automatic=false}={}){
- if(!r||!other||r===other||!r.socialOpen||!other.socialOpen||r.location!==other.location||!socialActions.has(kind)||kind==='garden'&&r.location!==DOLLHOUSE_IDS.park)return false;
+function recordSocialEncounter(s,r,other,kind,{automatic=false,invited=false}={}){
+ if(!r||!other||r===other||!r.socialOpen||!other.socialOpen||r.location!==other.location||!(socialActions.has(kind)||invited&&kind==='home-visit')||kind==='garden'&&r.location!==DOLLHOUSE_IDS.park||kind==='home-visit'&&!lotIds.has(r.location))return false;
  const id=relationshipId(r.id,other.id),existing=s.relationships.find(v=>v.id===id);
  if(automatic&&existing?.lastMinute===s.minute)return false;
  const [first,second]=[r.id,other.id].sort(),rel=existing||{id,first,second,familiarity:0,affinity:0,trust:0,encounters:0,lastMinute:s.minute,memories:[]};
- const gain=kind==='chat'?{affinity:7,trust:4}:kind==='encourage'?{affinity:6,trust:7}:{affinity:10,trust:5};
+ const gain=kind==='chat'?{affinity:7,trust:4}:kind==='encourage'?{affinity:6,trust:7}:kind==='home-visit'?{affinity:10,trust:8}:{affinity:10,trust:5};
  const bound=value=>Math.min(100,value);
  rel.familiarity=bound(rel.familiarity+10);rel.affinity=bound(rel.affinity+gain.affinity);rel.trust=bound(rel.trust+gain.trust);
  rel.encounters=Math.min(1000000,rel.encounters+1);rel.lastMinute=s.minute;rel.memories.push({kind,initiator:r.id,location:r.location,minute:s.minute});rel.memories=rel.memories.slice(-MAX_MEMORIES);
@@ -101,6 +115,44 @@ export function directSocialEncounter(state,id,otherId,kind){
  const s=assertState(state),r=s.residents.find(v=>v.id===id),other=s.residents.find(v=>v.id===otherId);
  if(!recordSocialEncounter(s,r,other,kind))return null;
  return s;
+}
+/** Plan a private social event without moving either resident or earning anything. */
+export function inviteResident(state,fromId,toId,kind){
+ const s=assertState(state),from=s.residents.find(r=>r.id===fromId),to=s.residents.find(r=>r.id===toId);
+ if(!from||!to||from===to||!from.socialOpen||!to.socialOpen||!invitationKinds.has(kind)||s.nextInvitationId>=1000000||s.invitations.some(v=>openInvitation(v)&&relationshipId(v.from,v.to)===relationshipId(fromId,toId)))return null;
+ if(s.invitations.length>=MAX_INVITATIONS){
+  // Preserve every outstanding plan. Discard only the oldest resolved history if necessary.
+  const index=s.invitations.findIndex(v=>!openInvitation(v));if(index<0)return null;s.invitations.splice(index,1);
+ }
+ s.invitations.push({id:'dollhouse.invitation.'+s.nextInvitationId++,from:fromId,to:toId,kind,destination:kind==='garden'?DOLLHOUSE_IDS.park:from.homeId,status:'pending',createdMinute:s.minute,updatedMinute:s.minute});return s;
+}
+function invitationReady(s,v){
+ const from=s.residents.find(r=>r.id===v.from),to=s.residents.find(r=>r.id===v.to);
+ return !!(from?.socialOpen&&to?.socialOpen&&(v.kind==='garden'||from.homeId===v.destination));
+}
+export function respondToInvitation(state,id,responderId,decision){
+ const s=assertState(state),v=s.invitations.find(x=>x.id===id);
+ if(!v||v.status!=='pending'||v.to!==responderId||!['accept','decline'].includes(decision)||decision==='accept'&&!invitationReady(s,v))return null;
+ v.status=decision==='accept'?'accepted':'declined';v.updatedMinute=s.minute;return s;
+}
+export function cancelInvitation(state,id,residentId){
+ const s=assertState(state),v=s.invitations.find(x=>x.id===id);
+ if(!v||!openInvitation(v)||![v.from,v.to].includes(residentId))return null;
+ v.status='cancelled';v.updatedMinute=s.minute;return s;
+}
+export function canBeginInvitation(state,id){
+ const s=assertState(state),v=s.invitations.find(x=>x.id===id);
+ return !!(v&&v.status==='accepted'&&invitationReady(s,v));
+}
+/** Both residents knowingly agreed to the exact place; transition together once.
+ * The tabletop updates their visible location. No autonomous acceptance or forced travel. */
+export function beginInvitation(state,id,residentId){
+ const s=assertState(state),v=s.invitations.find(x=>x.id===id);
+ if(!v||v.status!=='accepted'||![v.from,v.to].includes(residentId)||!invitationReady(s,v))return null;
+ const from=s.residents.find(r=>r.id===v.from),to=s.residents.find(r=>r.id===v.to);
+ from.location=v.destination;to.location=v.destination;
+ if(!recordSocialEncounter(s,from,to,v.kind,{invited:true}))return null;
+ v.status='completed';v.updatedMinute=s.minute;return s;
 }
 function updateNeeds(r,changes){for(const n of NEEDS)r.needs[n]=Math.max(0,Math.min(100,r.needs[n]+(changes[n]||0)))}
 function action(s,r,kind,automatic=false){

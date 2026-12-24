@@ -1,0 +1,54 @@
+// Visitor-map presentation only: no movement, geometry generation, routes or saves.
+// Classic map-specific artwork is explicitly keyed by region identity so insertion/reordering
+// cannot turn a new region into a Classic district or imply that it has facilities.
+const CLASSIC_MAP_REGIONS = Object.freeze({
+  wildlands: Object.freeze({legacyId:'zone-0',fill:'#c8d3a8',sidePaths:true,connectorTo:'great-aviary',bridge:true}),
+  'great-aviary':Object.freeze({legacyId:'zone-1',fill:'#b9ceb4',sidePaths:true,connectorTo:'world-ocean'}),
+  'world-ocean':Object.freeze({legacyId:'zone-2',fill:'#b9d4d4',sidePaths:true,connectorTo:'hidden-kingdom',exhibitFill:'#528994'}),
+  'hidden-kingdom':Object.freeze({legacyId:'zone-3',fill:'#cabfae',sidePaths:true,connectorTo:'celestial-observatory',exhibitFill:'#867361'}),
+  'celestial-observatory':Object.freeze({legacyId:'zone-4',fill:'#bac4d4',exhibitFill:'#67778d',skyDisplay:true})
+});
+const LEGACY_EXTENT=Object.freeze({minX:-78,maxX:78,minZ:-48,maxZ:870});
+function finite(v){return Number.isFinite(v)}
+function pointIn(bounds,p){return p&&finite(p.x)&&finite(p.z)&&p.x>=bounds.minX&&p.x<=bounds.maxX&&p.z>=bounds.minZ&&p.z<=bounds.maxZ}
+function regionBounds(region){
+  if(!region||typeof region.id!=='string'||!region.id||typeof region.name!=='string'||!region.name.trim())return null;
+  const b=region.bounds||{minX:-region.w,maxX:region.w,minZ:region.a,maxZ:region.b};
+  return [b.minX,b.maxX,b.minZ,b.maxZ].every(finite)&&b.maxX>b.minX&&b.maxZ>b.minZ?
+    {minX:b.minX,maxX:b.maxX,minZ:b.minZ,maxZ:b.maxZ}:null;
+}
+function levelLabel(y){return y>=15?'HILLTOP LEVEL':y<=-12?'LOWER CAVERNS':y<0?'LOWER GALLERY':'GROUND LEVEL'}
+export function buildVisitorMapRegions(regions,courtsByIndex=[]){
+  const result=[],ids=new Set();
+  for(const [zone,region] of regions.entries()){
+    const bounds=regionBounds(region);
+    if(!bounds||ids.has(region.id))continue;
+    ids.add(region.id);
+    const classic=CLASSIC_MAP_REGIONS[region.id];
+    const mapSpec=region.mapPresentation||{};
+    const centerX=(bounds.minX+bounds.maxX)/2,centerZ=(bounds.minZ+bounds.maxZ)/2;
+    // Known Classic entry markers keep their exact positions. Future destinations are
+    // displayed but not actionable until a point is authored and inside that region.
+    const preferred=classic?{x:0,z:bounds.minZ+8}:mapSpec.destination;
+    const markable=!!pointIn(bounds,preferred);
+    const height=finite(region.y)?region.y:0;
+    const courts=(Array.isArray(courtsByIndex[zone])?courtsByIndex[zone]:[]).filter(c=>c&&typeof c.name==='string'&&finite(c.center)&&c.center>=bounds.minZ&&c.center<=bounds.maxZ);
+    result.push({id:region.id,name:region.name,zone,bounds,centerX,centerZ,fill:classic?.fill||'#dfd8c5',
+      levelLabel:typeof mapSpec.levelLabel==='string'&&mapSpec.levelLabel.trim()?mapSpec.levelLabel:classic?levelLabel(height):'',
+      mainPath:!!classic,sidePaths:!!classic?.sidePaths,connectorTo:classic?.connectorTo&&classic.connectorTo===regions[zone+1]?.id?classic.connectorTo:null,bridge:!!classic?.bridge,courts,
+      quickTravel:!!classic,marker:{id:'region:'+region.id,legacyId:classic?.legacyId||null,regionId:region.id,name:region.name,zone,kind:'region',markable,x:markable?preferred.x:centerX,z:markable?preferred.z:centerZ}});
+  }
+  return result;
+}
+export function mapExhibitPresentation(regionId){
+  const style=CLASSIC_MAP_REGIONS[regionId];
+  return {fill:style?.exhibitFill||'#799465',skyDisplay:!!style?.skyDisplay};
+}
+export function mapProjection(regions,objects=[]){
+  let {minX,maxX,minZ,maxZ}=LEGACY_EXTENT;
+  for(const {bounds:b} of regions){minX=Math.min(minX,b.minX);maxX=Math.max(maxX,b.maxX);minZ=Math.min(minZ,b.minZ);maxZ=Math.max(maxZ,b.maxZ)}
+  for(const o of objects)if(finite(o?.x)&&finite(o?.z)){minX=Math.min(minX,o.x-12);maxX=Math.max(maxX,o.x+12);minZ=Math.min(minZ,o.z-12);maxZ=Math.max(maxZ,o.z+12)}
+  // Keep the exact Classic scale; bound the texture height even for longer authored maps.
+  const sx=Math.min(5.25,850/(maxX-minX)),sz=Math.min(1.87,(4096-182)/(maxZ-minZ)),w=1000,ox=w/2-(minX+maxX)/2*sx,oy=94+maxZ*sz,h=Math.max(1930,Math.ceil(oy-minZ*sz+88));
+  return {w,h,sx,sz,ox,oy,minX,maxX,minZ,maxZ};
+}

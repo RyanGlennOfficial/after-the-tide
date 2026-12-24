@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {buildVisitorMapRegions,mapExhibitPresentation,mapProjection} from '../visitor-map-regions.js';
+const classic=[
+{id:'wildlands',name:'The Wildlands',a:0,b:196,w:52,y:0},
+{id:'great-aviary',name:'The Great Aviary',a:220,b:344,w:49,y:0},
+{id:'world-ocean',name:'The World Ocean',a:374,b:552,w:56,y:-8},
+{id:'hidden-kingdom',name:'The Hidden Kingdom',a:584,b:712,w:46,y:-16},
+{id:'celestial-observatory',name:'The Celestial Observatory',a:792,b:851.7,w:27,y:25}
+];
+const c=buildVisitorMapRegions(classic,[[{name:'Savanna Court',center:72}]]);
+assert.deepEqual(c.map(x=>x.fill),['#c8d3a8','#b9ceb4','#b9d4d4','#cabfae','#bac4d4']);
+assert.deepEqual(c.map(x=>x.marker.z),[8,228,382,592,800]);
+assert.deepEqual(c.map(x=>x.marker.legacyId),['zone-0','zone-1','zone-2','zone-3','zone-4']);
+assert.deepEqual(c.map(x=>x.levelLabel),['GROUND LEVEL','GROUND LEVEL','LOWER GALLERY','LOWER CAVERNS','HILLTOP LEVEL']);
+assert.deepEqual(c.map(x=>x.connectorTo),['great-aviary','world-ocean','hidden-kingdom','celestial-observatory',null]);
+assert.deepEqual(mapProjection(c),{w:1000,h:1930,sx:5.25,sz:1.87,ox:500,oy:94+870*1.87,minX:-78,maxX:78,minZ:-48,maxZ:870});
+assert.deepEqual(mapExhibitPresentation('celestial-observatory'),{fill:'#67778d',skyDisplay:true});
+assert.deepEqual(mapExhibitPresentation('future-garden'),{fill:'#799465',skyDisplay:false});
+const future={id:'future-garden',name:'Future Garden',bounds:{minX:5,maxX:35,minZ:900,maxZ:1000},y:20};
+const far={id:'future-river',name:'Future River',bounds:{minX:-13,maxX:25,minZ:2400,maxZ:2800},mapPresentation:{levelLabel:'RIVER LEVEL',destination:{x:12,z:2450}}};
+const added=buildVisitorMapRegions([classic[0],future,...classic.slice(1),far]);
+assert.equal(added.length,7);
+const garden=added.find(r=>r.id===future.id),river=added.find(r=>r.id===far.id),sky=added.find(r=>r.id==='celestial-observatory');
+assert.equal(garden.marker.id,'region:future-garden');
+assert.equal(garden.marker.markable,false);assert.equal(garden.quickTravel,false);
+assert.deepEqual(garden.courts,[]);assert.equal(garden.mainPath,false);assert.equal(garden.sidePaths,false);assert.equal(garden.connectorTo,null);assert.equal(garden.levelLabel,'');
+assert.equal(river.marker.markable,true);assert.equal(river.quickTravel,false);assert.equal(river.levelLabel,'RIVER LEVEL');
+assert.deepEqual([river.marker.x,river.marker.z],[12,2450]);
+assert.equal(sky.marker.id,c[4].marker.id);assert.equal(sky.marker.legacyId,'zone-4');assert.equal(sky.zone,5);
+assert.equal(added[0].connectorTo,null);
+const f=mapProjection(added);assert.ok(f.h<=4096);assert.ok(f.oy-f.maxZ*f.sz>=0);assert.ok(f.oy-f.minZ*f.sz<=f.h);
+const bad=buildVisitorMapRegions([...classic,{id:'broken',name:'Bad geometry',a:0,b:1,w:Infinity},future,future,{...far,id:'bad-destination',mapPresentation:{destination:{x:9999,z:2450}}}]);
+assert.equal(bad.length,7);assert.equal(bad.at(-1).marker.markable,false);
+console.log('PASS exact Classic visitor-map colors/markers/extent and stable-ID insertion; future map-only region, explicit point, bounded projection and invalid input');

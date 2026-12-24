@@ -1,5 +1,6 @@
 const ACTIVITY_BY_TASK = Object.freeze({
   drink: 'taking a drink break',
+  rest: 'taking a quiet rest',
   camera: 'taking photos',
   inspect: 'watching a habitat',
   sweep: 'checking the paths and displays'
