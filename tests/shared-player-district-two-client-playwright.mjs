@@ -29,8 +29,9 @@ const fixture=()=>{
     connect(peer){const c=new TestConnection(this,peer);this.connections.set(peer,c);this.post({type:'join',to:peer});return c}
     destroy(){for(const c of [...this.connections.values()])c.close();this.ws.close()}}
   netEnsureScript=async()=>TestPeer;
-  const originalOwn=netOwnState,originalReceive=netReceive,originalValid=valid;
-  let locationPacket=null,lastReceived=null;
+  const originalOwn=netOwnState,originalReceive=netReceive,originalValid=valid,originalWorldPublish=netWorldPublish;
+  let locationPacket=null,lastReceived=null,lastClockFixture=null,holdWorld=false;
+  netWorldPublish=()=>{if(!holdWorld)return originalWorldPublish()};
   // A bounded test-only appended district. Not actual map construction: the
   // map lane supplies real navigation; here we test avatar network projection
   // against a known authored sixth region and its local bounds.
@@ -59,6 +60,8 @@ const fixture=()=>{
     },
     localRegion(){return {id:zones[zone]?.id,zone,point:{x,z}}},
     soloPacket(){locationPacket=null;return netOwnState()},
+    clockFixture(tag,overflow=false){holdWorld=true;const snapshot=netWorldSnapshot();if(overflow)snapshot.day=Number.MAX_SAFE_INTEGER;snapshot.fixtureClockTag=tag;netBroadcast(snapshot);return {revision:snapshot.revision,day:snapshot.day,minute:snapshot.minute}},
+    resumeWorld(){holdWorld=false},
     mapPoint(xx,zz){return {walkable:valid(xx,zz),returnTrail:returnTrail(xx,zz)}},
     packet(p){locationPacket=p;networkTick(Math.max(performance.now(),netClock+121))},
     own(){
@@ -69,7 +72,7 @@ const fixture=()=>{
         peers:[...netConnections.values()].map(c=>({peer:c.peer,open:c.open,fixture:c.testTransport||null})),
         remotes:[...remotePlayers.values()].map(r=>({id:r.id,target:{...r.target},regionId:r.state.regionId,position:{x:r.g.position.x,z:r.g.position.z,y:r.g.position.y},tag:r.state.fixtureToken})),
         roster:[...netUsers.values()].map(u=>({id:u.id,x:u.x,z:u.z,zone:u.zone,regionId:u.regionId,tag:u.fixtureToken})),
-        received:lastReceived, wallet, claims:Object.keys(rewardClaims).sort(),
+        received:lastReceived,clockFixture:lastClockFixture,clock:{day:parkCalendar.day,minute:parkCalendar.minute,journey:journey.minute}, wallet, claims:Object.keys(rewardClaims).sort(),
         privateProgress:{wallet,bag:structuredClone(bag),equipped:structuredClone(equipped),completed:structuredClone(completed),claims:structuredClone(rewardClaims)}};
     }
   };
@@ -85,7 +88,7 @@ const fixture=()=>{
     state.fixtureToken=locationPacket.token;
     return state;
   };
-  netReceive=(conn,msg)=>{if(msg?.type==='state'&&msg.user?.fixtureToken)lastReceived=msg.user.fixtureToken;return originalReceive(conn,msg)};
+  netReceive=(conn,msg)=>{if(msg?.type==='state'&&msg.user?.fixtureToken)lastReceived=msg.user.fixtureToken;if(msg?.type==='world'&&msg.fixtureClockTag)lastClockFixture=msg.fixtureClockTag;return originalReceive(conn,msg)};
 };
 const app=express(),server=http.createServer(app);
 const wsServer=new WebSocketServer({host:'127.0.0.1',port:0}),rooms=new Map();
@@ -160,6 +163,26 @@ try{
   await received(guest,'host-sixth');let g=await state(guest);
   r=select(g,hId);assert.equal(r.regionId,'test-shared-garden');assert.equal(r.target.zone,5);assert.deepEqual([r.target.x,r.target.z],[3,910]);
   console.log('PASS actual bidirectional sixth-region avatar packets with stable region ID; neither endpoint clamps to Classic zone 4');
+  // Establish an accepted host snapshot, then inject only the overflow day
+  // via the same application world message. No production clock is modified.
+  const baseline=await host.evaluate(()=>sharedAvatarTest.clockFixture('clock-baseline'));
+  await waitFor(guest,t=>sharedAvatarTest.state().clockFixture===t,'clock-baseline');
+  let clockBefore=await state(guest),hostBefore=await state(host);
+  assert.equal(clockBefore.revision,baseline.revision);assert.equal(clockBefore.clock.day,baseline.day);assert.equal(clockBefore.clock.minute,baseline.minute);
+  const poisoned=await host.evaluate(()=>sharedAvatarTest.clockFixture('clock-overflow',true));
+  assert.equal(poisoned.day,Number.MAX_SAFE_INTEGER);
+  await waitFor(guest,t=>sharedAvatarTest.state().clockFixture===t,'clock-overflow');
+  let afterPoison=await state(guest);
+  assert.equal(afterPoison.revision,clockBefore.revision);assert.deepEqual(afterPoison.clock,clockBefore.clock);
+  assert.deepEqual(projection(afterPoison,hId),projection(clockBefore,hId));assert.deepEqual(afterPoison.privateProgress,clockBefore.privateProgress);
+  assert.deepEqual((await state(host)).privateProgress,hostBefore.privateProgress);
+  const recovery=await host.evaluate(()=>sharedAvatarTest.clockFixture('clock-valid-recovery'));
+  await waitFor(guest,t=>sharedAvatarTest.state().clockFixture===t,'clock-valid-recovery');
+  const recovered=await state(guest);assert.equal(recovered.revision,recovery.revision);assert.ok(recovered.revision>poisoned.revision);
+  assert.equal(recovered.clock.day,recovery.day);assert.equal(recovered.clock.minute,recovery.minute);
+  assert.deepEqual(recovered.privateProgress,clockBefore.privateProgress);
+  await host.evaluate(()=>sharedAvatarTest.resumeWorld());
+  console.log('PASS actual shared clock overflow rejection preserves guest revision and region replica, then valid host clock convergence resumes');
   await packet(guest,{x:2,z:900,zone:5,overrideRegionId:'unknown-region',token:'unknown-guest'});
   await received(host,'unknown-guest');
   h=await state(host);assert.equal(select(h,gId).tag,'guest-sixth');assert.equal(h.roster.find(u=>u.id===gId).tag,'guest-sixth');

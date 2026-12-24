@@ -10,4 +10,11 @@ assert.equal(acceptSharedWorldClock({ revision: 3, day: 1, minute: 1439 }, { aft
 assert.equal(acceptSharedWorldClock({ revision: 3, day: 2, minute: 1440 }, { afterRevision: 2 }), null, 'minutes cannot cross the day boundary');
 assert.equal(acceptSharedWorldClock({ revision: 3, day: -1, minute: 10 }, { afterRevision: 2 }), null, 'negative days are rejected');
 assert.equal(acceptSharedWorldClock({ revision: 3, day: 0, minute: 10 }, { afterRevision: 0, afterAbsoluteMinute: -Infinity })?.absoluteMinute, 10, 'a new room can establish its own host clock');
-console.log('shared-world-clock-smoke: 7 checks passed');
+const poisoned = acceptSharedWorldClock({revision:3,day:Number.MAX_SAFE_INTEGER,minute:0},{afterRevision:2,afterAbsoluteMinute:3360});
+assert.equal(poisoned,null,'safe day with unsafe absolute-minute product cannot poison subsequent updates');
+const boundaryDay=Math.floor(Number.MAX_SAFE_INTEGER/1440);
+assert.ok(acceptSharedWorldClock({revision:3,day:boundaryDay,minute:0}));
+assert.equal(acceptSharedWorldClock({revision:3,day:boundaryDay+1,minute:0}),null);
+assert.equal(acceptSharedWorldClock({revision:3,day:boundaryDay,minute:1439}),null,'within a safe day the final minutes can still overflow');
+assert.equal(acceptSharedWorldClock({revision:4,day:2,minute:481},{afterRevision:2,afterAbsoluteMinute:3360})?.absoluteMinute,3361,'valid next snapshot remains acceptable after rejecting overflow');
+console.log('shared-world-clock-smoke: 12 checks passed');
