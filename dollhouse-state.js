@@ -352,6 +352,22 @@ export function startDollhouseMeal(state,residentId,lotId){
  const r=s.residents.find(v=>v.id===residentId),p=s.pantries.find(v=>v.lotId===lotId);
  r.location=lotId;p.task={residentId,startedMinute:s.minute,readyMinute:s.minute+MEAL_DURATION};return s;
 }
+/** World-first pantry meal. Commit the existing reservation + full 30-minute
+ * preparation only once the physical action completes. Keep the selected clock
+ * mode and free-will preference; no unrelated instant autonomous need jumps.
+ * Normal private time decay and existing household tasks still progress. */
+export function canPrepareDollhouseMealAtTable(state,residentId,expectedFrom){
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
+ return !!(r&&r.location===expectedFrom&&canStartDollhouseMeal(s,residentId,DOLLHOUSE_IDS.lot));
+}
+export function prepareDollhouseMealAtTable(state,residentId,expectedFrom){
+ const s=assertState(state);if(!canPrepareDollhouseMealAtTable(s,residentId,expectedFrom))return null;
+ const prior=s.pantries.find(v=>v.lotId===DOLLHOUSE_IDS.lot),started=startDollhouseMeal(s,residentId,DOLLHOUSE_IDS.lot);
+ const finished=stepDollhouse({...started,mode:'calendar-step',worldAutonomy:true},{minutes:MEAL_DURATION,source:'player'});
+ const p=finished?.pantries.find(v=>v.lotId===DOLLHOUSE_IDS.lot);
+ if(!p||p.task||p.portions!==prior.portions-1||p.meals!==prior.meals+1)return null;
+ finished.mode=s.mode;finished.worldAutonomy=s.worldAutonomy;return finished;
+}
 function interruptMeal(s,id){
  const p=s.pantries.find(v=>v.task?.residentId===id);
  if(!p)return false;p.task=null;return true;

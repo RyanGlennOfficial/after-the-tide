@@ -91,3 +91,11 @@ export function miniatureEaselRoute(from,placement){
  if(e.rotation===3)return [...base,{x:-7.1,z:1},{x:-7.1,z:e.z+1.35},{x:a.x,z:e.z+1.35},a];
  return [...base,{x:-7.1,z:1},{x:-7.1,z:a.z},a];
 }
+
+// Existing Willow table's left drop-leaf food prep surface; lamp sockets remain at
+// its back edge. No new floor obstruction or movable-chair dependency.
+export const MINI_WILLOW_MEAL=Object.freeze({id:'dollhouse.lot.home.meal-prep',lotId:'dollhouse.lot.home',approach:Object.freeze({x:-5.62,z:-5.47}),use:Object.freeze({x:-5.59,y:.12,z:-5.67}),cookSeconds:4.5});
+export function miniatureMealRoute(from){
+ const p=miniatureRoute(from,MINI_WILLOW_MEAL.lotId);if(!p)return null;
+ return [...p,MINI_WILLOW_MEAL.approach];
+}

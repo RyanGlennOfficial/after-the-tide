@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {MINI_WILLOW_MEAL,miniatureMealRoute} from '../dollhouse-world-layout.js';
+import {createDollhouse,createResident,readDollhouse,arriveDollhouseResident,moveResident,buyDollhouseGroceries,startDollhouseMeal,startDollhousePottery,canPrepareDollhouseMealAtTable,prepareDollhouseMealAtTable,setDollhouseWorldAutonomy,setDollhouseMode,DOLLHOUSE_IDS,DOLLHOUSE_LOTS} from '../dollhouse-state.js';
+const owner='player.meal-world',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Curious']};
+let h=createResident(createDollhouse(owner),profile);h=createResident(h,{...profile,name:'Bea'});const [a,b]=h.residents.map(r=>r.id),home=DOLLHOUSE_IDS.lot;
+assert.equal(canPrepareDollhouseMealAtTable(h,a,home),false);assert.equal(prepareDollhouseMealAtTable(h,a,home),null);
+const route=miniatureMealRoute(DOLLHOUSE_IDS.park);assert.ok(route.some(v=>v.id==='dollhouse.route.cottage-door'));assert.deepEqual(route.at(-1),MINI_WILLOW_MEAL.approach);
+h=buyDollhouseGroceries(h,home);assert.equal(h.credits,46);const garden=arriveDollhouseResident(h,a,home,DOLLHOUSE_IDS.park);
+assert.equal(canPrepareDollhouseMealAtTable(garden,a,DOLLHOUSE_IDS.park),true);assert.equal(prepareDollhouseMealAtTable(garden,a,home),null);
+assert.equal(prepareDollhouseMealAtTable(startDollhouseMeal(garden,b,home),a,DOLLHOUSE_IDS.park),null);
+assert.equal(prepareDollhouseMealAtTable(startDollhousePottery(h,a,'Moss bowl'),a,home),null);assert.equal(prepareDollhouseMealAtTable(moveResident(h,a,DOLLHOUSE_LOTS[1].id),a,DOLLHOUSE_LOTS[1].id),null);
+const meal=prepareDollhouseMealAtTable(garden,a,DOLLHOUSE_IDS.park);assert.equal(meal.pantries[0].portions,2);assert.equal(meal.pantries[0].meals,1);assert.equal(meal.pantries[0].lastServedMinute,garden.minute+30);assert.equal(meal.pantries[0].task,null);assert.equal(meal.minute,garden.minute+30);assert.equal(meal.credits,garden.credits);assert.equal(meal.mode,garden.mode);assert.equal(meal.worldAutonomy,garden.worldAutonomy);assert.equal(meal.residents[0].location,home);assert.deepEqual(meal.residents[0].needs,{energy:76,hunger:100,social:78,fun:86,hygiene:78,bladder:76});assert.deepEqual(meal.residents[1].needs,{energy:76,hunger:76,social:78,fun:78,hygiene:78,bladder:76});assert.deepEqual(meal.build,garden.build);assert.equal(garden.pantries[0].portions,3);assert.equal(garden.minute,480);assert.equal(prepareDollhouseMealAtTable(meal,a,home),null);
+const opt=setDollhouseWorldAutonomy(setDollhouseMode(garden,'calendar-step'),true),optMeal=prepareDollhouseMealAtTable(opt,a,DOLLHOUSE_IDS.park);assert.equal(optMeal.mode,'calendar-step');assert.equal(optMeal.worldAutonomy,true);
+assert.deepEqual(readDollhouse(meal,owner),meal);assert.equal(readDollhouse(meal,'player.other'),null);
+console.log('PASS physical pantry meal contract, one portion consumed, exact 30-minute private clock, no instant autonomy or extra spend, owner and task guards, full rollback purity');
