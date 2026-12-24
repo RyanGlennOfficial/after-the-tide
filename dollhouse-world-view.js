@@ -1,10 +1,10 @@
 /** Independent real 3D miniature scene, rendered using the existing renderer.
  * Canonical household state is supplied by the caller; this view never writes
  * the save itself and only commits a logical destination after route arrival. */
-import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute,MINI_WILLOW_BED,miniatureBedRoute,MINI_WILLOW_CHAIR,miniatureChairRoute,miniatureChairObject,MINI_WILLOW_SINK,miniatureSinkRoute,MINI_WILLOW_TOILET,miniatureToiletRoute} from './dollhouse-world-layout.js?v=3.16.54-mini-world7';
-import {MINI_CHAIR_CELLS,defaultDollhouseBuild,readDollhouseBuild,validateChairPlacement,chairPlacementTransform} from './dollhouse-build-state.js?v=3.16.54-mini-build1';
+import {MINI_DESTINATIONS,miniatureDestination,miniatureRoute,MINI_WILLOW_BED,miniatureBedRoute,MINI_WILLOW_CHAIR,miniatureChairRoute,miniatureChairObject,MINI_WILLOW_SINK,miniatureSinkRoute,MINI_WILLOW_TOILET,miniatureToiletRoute} from './dollhouse-world-layout.js?v=3.16.54-mini-world8';
+import {MINI_CHAIR_CELLS,MINI_LAMP_CELLS,MINI_LAMP_COST,defaultDollhouseBuild,readDollhouseBuild,validateChairPlacement,chairPlacementTransform,validateLampPlacement,lampPlacementTransform} from './dollhouse-build-state.js?v=3.16.54-mini-build2';
 import {createDollhouseActionQueue} from './dollhouse-action-queue.js?v=3.16.54-mini-queue1';
-export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,canRead,onRead,canWash,onWash,canToilet,onToilet,onQueue,onBuild,onPlaceChair,onUndoChair}){
+export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,canRead,onRead,canWash,onWash,canToilet,onToilet,onQueue,onBuild,onPlaceChair,onUndoChair,onPlaceLamp,onUndoLamp,onToggleLamp}){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xacc5b2);
  const camera=new THREE.OrthographicCamera(-12,12,9,-9,.1,100);
  const target=new THREE.Vector3(0,0,0);let zoom=1,selected=null,travel=null,activity=null,builder=null,buildRecord=defaultDollhouseBuild();
@@ -55,33 +55,63 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  const ghostMat=new THREE.MeshStandardMaterial({color:0x7ee6cc,transparent:true,opacity:.46,depthWrite:false});materials.push(ghostMat);makeChair(ghostChair,ghostMat,ghostMat);ghostChair.visible=false;
  const buildCellMat=new THREE.MeshBasicMaterial({color:0x69d6ab,transparent:true,opacity:.45,side:THREE.DoubleSide});materials.push(buildCellMat);
  const buildCells=MINI_CHAIR_CELLS.map(cell=>{const cellMesh=make(new THREE.CircleGeometry(.48,24),buildCellMat,scene,cell.x,.14,cell.z);cellMesh.rotation.x=-Math.PI/2;cellMesh.visible=false;cellMesh.userData.buildCell=cell.id;pickables.push(cellMesh);return cellMesh});
+ // Optional room-owned table lamp. Ghost and actual model are disjoint;
+ // both approved sockets lie on the existing tabletop, away from all routes.
+ const lampGroup=group(scene,0,0,0),ghostLamp=group(scene,0,0,0),lampFrame=mat(0x926e48),lampShade=mat(0xe9d1a0);
+ function makeLamp(parent,frame,shade){
+  return [cylinder(parent,frame,0,.035,0,.11,.07),box(parent,frame,0,.19,0,.045,.31,.045),box(parent,frame,.065,.33,0,.16,.045,.045),cylinder(parent,shade,.13,.33,0,.115,.14)];
+ }
+ const lampMeshes=makeLamp(lampGroup,lampFrame,lampShade);for(const mesh of lampMeshes){mesh.userData.lamp=true;pickables.push(mesh)}
+ makeLamp(ghostLamp,ghostMat,ghostMat);ghostLamp.visible=false;lampGroup.visible=false;
+ const lampLight=new THREE.PointLight(0xffd4a1,0,2.5);lampLight.position.set(.13,.25,0);lampGroup.add(lampLight);
+ const lampCells=MINI_LAMP_CELLS.map(cell=>{const m=make(new THREE.CircleGeometry(.15,24),buildCellMat,scene,cell.x,cell.y+.022,cell.z);m.rotation.x=-Math.PI/2;m.visible=false;m.userData.buildCell=cell.id;pickables.push(m);return m});
  function setChairModel(g,placement){const t=chairPlacementTransform(placement);if(!t)return;g.position.set(t.x,0,t.z);g.rotation.y=t.yaw;}
+ function setLampModel(g,placement){const t=lampPlacementTransform(placement);if(!t)return;g.position.set(t.x,t.y,t.z);g.rotation.y=t.yaw;}
  function refreshBuildModel(){
   setChairModel(chairGroup,buildRecord.placement);
   const t=chairPlacementTransform(buildRecord.placement);chairLabel.position.set(t.x,1.22,t.z-.28);
-  const visible=!!builder?.selected&&!!builder.preview;ghostChair.visible=visible;
-  for(const cell of buildCells)cell.visible=!!builder?.selected;
-  if(visible)setChairModel(ghostChair,builder.preview);
+  lampGroup.visible=!!buildRecord.lamp.placement;if(lampGroup.visible)setLampModel(lampGroup,buildRecord.lamp.placement);
+  lampLight.intensity=buildRecord.lamp.lit?2.5:0;lampShade.emissive.setHex(buildRecord.lamp.lit?0xffba6d:0x000000);lampShade.emissiveIntensity=buildRecord.lamp.lit?.7:0;
+  const visible=!!builder?.selected&&!!builder.preview,choosingLamp=builder?.selected==='lamp';
+  ghostChair.visible=visible&&!choosingLamp;ghostLamp.visible=visible&&choosingLamp;
+  for(const cell of buildCells)cell.visible=!!builder?.selected&&!choosingLamp;
+  for(const cell of lampCells)cell.visible=!!builder?.selected&&choosingLamp;
+  if(ghostChair.visible)setChairModel(ghostChair,builder.preview);
+  if(ghostLamp.visible)setLampModel(ghostLamp,builder.preview);
  }
- function buildChanged(){refreshBuildModel();onBuild?.({active:!!builder,selected:!!builder?.selected,preview:builder?.preview?{...builder.preview}:null,placement:{...buildRecord.placement},canUndo:!!buildRecord.previous})}
+ function buildChanged(){
+  refreshBuildModel();const choosingLamp=builder?.selected==='lamp',p=choosingLamp?buildRecord.lamp.placement:buildRecord.placement,previous=choosingLamp?buildRecord.lamp.previous:buildRecord.previous;
+  onBuild?.({active:!!builder,selected:!!builder?.selected,item:choosingLamp?'lamp':'chair',preview:builder?.preview?{...builder.preview}:null,placement:p?{...p}:null,canUndo:!!previous,lampOwned:!!buildRecord.lamp.placement,lampCost:MINI_LAMP_COST});
+ }
  function toggleBuild(){
   if(builder){cancelBuild();return false}
   const q=queue.snapshot();if(q.active||q.pending.length){status('Finish or cancel resident actions before moving furniture.');return false}
-  builder={selected:false,preview:null};buildChanged();status('Build mode: click the actual reading chair to select it.');return true;
+  builder={selected:null,preview:null};buildChanged();status('Build mode: click the reading chair or choose a table lamp.');return true;
  }
- function selectBuildChair(){if(!builder)return false;builder.selected=true;builder.preview={...buildRecord.placement};buildChanged();status('Choose a green floor cell, rotate the preview, then place.');return true}
- function previewCell(id){if(!builder?.selected)return false;const p=validateChairPlacement({cellId:id,rotation:builder.preview.rotation});if(!p)return false;builder.preview=p;buildChanged();return true}
+ function selectBuildChair(){if(!builder)return false;builder.selected='chair';builder.preview={...buildRecord.placement};buildChanged();status('Choose a green floor cell, rotate the preview, then place.');return true}
+ function selectBuildLamp(){
+  if(!builder)return false;builder.selected='lamp';builder.preview={...(buildRecord.lamp.placement||{cellId:MINI_LAMP_CELLS[0].id,rotation:0})};buildChanged();status('Choose a green tabletop socket, rotate the preview, then confirm '+(buildRecord.lamp.placement?'placement.':'purchase for '+MINI_LAMP_COST+' miniature credits.'));return true;
+ }
+ function previewCell(id){
+  if(!builder?.selected)return false;const input={cellId:id,rotation:builder.preview.rotation},p=builder.selected==='lamp'?validateLampPlacement(input):validateChairPlacement(input);
+  if(!p)return false;builder.preview=p;buildChanged();return true
+ }
  function rotatePreview(){if(!builder?.preview)return false;builder.preview={...builder.preview,rotation:(builder.preview.rotation+1)%4};buildChanged();return true}
  function placePreview(){
-  if(!builder?.preview)return false;
-  const next=onPlaceChair?.(builder.preview);if(!next){status('Placement unchanged or could not be saved. Existing chair is safe.');return false}
-  buildRecord=readDollhouseBuild(next);builder.preview={...buildRecord.placement};buildChanged();status('Chair placed. Undo or choose another valid cell.');return true;
+  if(!builder?.preview)return false;const lamp=builder.selected==='lamp',next=lamp?onPlaceLamp?.(builder.preview):onPlaceChair?.(builder.preview);
+  if(!next){status('Placement unchanged, unavailable or could not be saved. Existing furniture and funds are safe.');return false}
+  buildRecord=readDollhouseBuild(next);builder.preview={...(lamp?buildRecord.lamp.placement:buildRecord.placement)};buildChanged();status(lamp?'Lamp placed. Exit build mode and click it to switch the light.':'Chair placed. Undo or choose another valid cell.');return true;
  }
  function undoBuild(){
-  if(!builder)return false;const next=onUndoChair?.();if(!next){status('Nothing to undo or the change could not be saved.');return false}
-  buildRecord=readDollhouseBuild(next);if(builder.selected)builder.preview={...buildRecord.placement};buildChanged();status('Previous chair placement restored.');return true;
+  if(!builder)return false;const lamp=builder.selected==='lamp',next=lamp?onUndoLamp?.():onUndoChair?.();if(!next){status('Nothing to undo or the change could not be saved.');return false}
+  buildRecord=readDollhouseBuild(next);if(builder.selected)builder.preview={...(lamp?buildRecord.lamp.placement:buildRecord.placement)};buildChanged();status('Previous placement restored.');return true;
  }
  function cancelBuild(){if(!builder)return false;builder=null;buildChanged();status('Build preview closed. Unsaved placement discarded.');return true}
+ function toggleLamp(){
+  if(builder||!buildRecord.lamp.placement)return false;
+  const next=onToggleLamp?.();if(!next){status('Lamp change could not be saved.');return false}
+  buildRecord=readDollhouseBuild(next);buildChanged();status(buildRecord.lamp.lit?'Table lamp switched on.':'Table lamp switched off.');return true;
+ }
  // Real basin, faucet and transient water stream against the cottage back wall.
  const sinkMeshes=[box(scene,wood,-6,.38,-6.43,1.05,.72,.68),box(scene,cream,-6,.78,-6.43,1.13,.14,.76),cylinder(scene,water,-6,.86,-6.43,.29,.035),cylinder(scene,mat(0xb8c8cc),-6,1.0,-6.66,.045,.32),box(scene,mat(0xb8c8cc),-6,1.14,-6.53,.09,.08,.29)];
  const sinkLabel=label(scene,'Basin · Wash',-6,1.5,-6.68);sinkLabel.scale.set(.53,.53,.53);sinkMeshes.push(sinkLabel);
@@ -252,16 +282,17 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
   if(builder){
    if(builder.selected){const cell=hits.find(h=>h.object.userData.buildCell);if(cell)return previewCell(cell.object.userData.buildCell)}
    if(hits.some(h=>h.object.userData.chair))return selectBuildChair();
-   status('Choose the reading chair or a green floor cell.');return false;
+   if(hits.some(h=>h.object.userData.lamp))return selectBuildLamp();
+   status('Choose the reading chair, table lamp or a green placement cell.');return false;
   }
   if(q?.resident===selected&&kind==='rest'&&hits.some(h=>h.object.userData.bed))return bed();
   if(q?.resident===selected&&kind==='read'&&hits.some(h=>h.object.userData.chair))return chair();
   if(q?.resident===selected&&kind==='wash'&&hits.some(h=>h.object.userData.sink))return sink();
   if(q?.resident===selected&&kind==='toilet'&&hits.some(h=>h.object.userData.toilet))return toilet();
-  for(const h of hits){if(h.object.userData.bed)return bed();if(h.object.userData.chair)return chair();if(h.object.userData.sink)return sink();if(h.object.userData.toilet)return toilet();if(h.object.userData.resident&&actors.has(h.object.userData.resident))return select(h.object.userData.resident);if(h.object.userData.destination)return route(h.object.userData.destination)}return false
+  for(const h of hits){if(h.object.userData.bed)return bed();if(h.object.userData.chair)return chair();if(h.object.userData.sink)return sink();if(h.object.userData.toilet)return toilet();if(h.object.userData.lamp)return toggleLamp();if(h.object.userData.resident&&actors.has(h.object.userData.resident))return select(h.object.userData.resident);if(h.object.userData.destination)return route(h.object.userData.destination)}return false
  }
  function pan(dx,dz){target.x=Math.max(-8,Math.min(8,target.x+dx));target.z=Math.max(-6,Math.min(6,target.z+dz));orient()}
  function adjustZoom(delta,w,h){zoom=Math.max(.55,Math.min(1.5,zoom+delta));resize(w,h)}
  function dispose(){for(const g of geometry)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();scene.clear()}
- return {scene,camera,resize,sync,cycle,select,route,bed,chair,sink,toilet,toggleBuild,rotatePreview,placePreview,undoBuild,cancelBuild,isBuilding:()=>!!builder,cancelAction,reorderAction,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,queue:queue.snapshot(),build:{active:!!builder,selected:!!builder?.selected,preview:builder?.preview?{...builder.preview}:null,record:readDollhouseBuild(buildRecord),ghostVisible:ghostChair.visible,ghost:{x:ghostChair.position.x,z:ghostChair.position.z,yaw:ghostChair.rotation.y},chair:{x:chairGroup.position.x,z:chairGroup.position.z,yaw:chairGroup.rotation.y}},travel:travel?{...travel}:null,rest:activity?.kind==='rest'?{...activity}:null,reading:activity?.kind==='read'?{...activity}:null,washing:activity?.kind==='wash'?{...activity}:null,waterVisible:washStream.visible,toileting:activity?.kind==='toilet'?{...activity}:null,privacyVisible:privacyScreen.visible,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,yaw:a.g.rotation.y,lying:a.g.rotation.x===-Math.PI/2,seated:a.book.visible,visible:a.g.visible}))})};
+ return {scene,camera,resize,sync,cycle,select,route,bed,chair,sink,toilet,toggleBuild,selectBuildLamp,toggleLamp,rotatePreview,placePreview,undoBuild,cancelBuild,isBuilding:()=>!!builder,cancelAction,reorderAction,click,tick,pan,adjustZoom,dispose,snapshot:()=>({selected,queue:queue.snapshot(),build:{active:!!builder,selected:!!builder?.selected,item:builder?.selected,preview:builder?.preview?{...builder.preview}:null,record:readDollhouseBuild(buildRecord),ghostVisible:ghostChair.visible||ghostLamp.visible,ghostLamp:{visible:ghostLamp.visible,x:ghostLamp.position.x,y:ghostLamp.position.y,z:ghostLamp.position.z,yaw:ghostLamp.rotation.y},lamp:{visible:lampGroup.visible,x:lampGroup.position.x,y:lampGroup.position.y,z:lampGroup.position.z,yaw:lampGroup.rotation.y,lit:buildRecord.lamp.lit,intensity:lampLight.intensity},ghost:{x:ghostChair.position.x,z:ghostChair.position.z,yaw:ghostChair.rotation.y},chair:{x:chairGroup.position.x,z:chairGroup.position.z,yaw:chairGroup.rotation.y}},travel:travel?{...travel}:null,rest:activity?.kind==='rest'?{...activity}:null,reading:activity?.kind==='read'?{...activity}:null,washing:activity?.kind==='wash'?{...activity}:null,waterVisible:washStream.visible,toileting:activity?.kind==='toilet'?{...activity}:null,privacyVisible:privacyScreen.visible,actors:[...actors.entries()].map(([id,a])=>({id,location:a.location,x:a.g.position.x,z:a.g.position.z,yaw:a.g.rotation.y,lying:a.g.rotation.x===-Math.PI/2,seated:a.book.visible,visible:a.g.visible}))})};
 }
