@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {createWorldGraph} from '../world-graph.js';
+import {createVenueRegistry} from '../venue-registry.js';
+import {createActivityTargetRegistry} from '../activity-targets.js';
+import {createActivityReservationManager} from '../activity-reservations.js';
+import {createNpcActivitySnapshot,readNpcActivitySnapshot} from '../npc-activity-sync.js';
+import {resolveSharedActivityLocation} from '../shared-activity-location.js';
+const venueId='venue.routine.garden.quiet',actorId='npc.visitor.garden.one',activityId='leisure.garden-rest';
+function build({index,point}) {
+  const worldGraph=createWorldGraph();
+  worldGraph.registerRegion({id:'future-region',name:'Future',legacyZoneIndex:index===5?6:5,bounds:{minX:-50,maxX:50,minZ:100,maxZ:190}});
+  worldGraph.registerRegion({id:'garden-region',name:'Garden',legacyZoneIndex:index,bounds:{minX:-50,maxX:50,minZ:200,maxZ:300}});
+  worldGraph.registerAnchor({id:'anchor.garden.rest',regionId:'garden-region',position:{x:point[0],z:point[1]}});
+  const venueRegistry=createVenueRegistry({worldGraph});
+  venueRegistry.declareCapability({id:activityId,name:'Garden rest'});
+  venueRegistry.registerVenue({id:venueId,name:'Garden seat',regionId:'garden-region',anchorId:'anchor.garden.rest',capabilities:[activityId],activityCapability:activityId,capacity:4,metadata:{routineTargetId:venueId}});
+  const activityTargets=createActivityTargetRegistry({worldGraph,venueRegistry});
+  activityTargets.registerTarget({venueId,regionId:'garden-region',activityId,task:'rest',districtIndex:index,point,face:[point[0]+2,point[1]+5]});
+  return {worldGraph,venueRegistry,activityTargets};
+}
+const host=build({index:5,point:[5,220]}),guest=build({index:6,point:[-15,260]});
+const hostReservations=createActivityReservationManager(),guestReservations=createActivityReservationManager();
+const record=hostReservations.reserve({actorId,planningWindowId:'day.1.slot.1',venueId,capacity:4,nowMinute:200,activityDurationMinutes:30}).reservation;
+assert.equal(guestReservations.applySnapshot(hostReservations.snapshot(),guest).applied,true);
+assert.deepEqual(guestReservations.get(record.id),record,'stable reservation ID and time window are preserved after relocation');
+const row={actorId,zone:5,regionId:'garden-region',state:'working',task:'rest',activityId,venueId,anchorX:5,anchorZ:220,targetX:6,targetZ:221,faceX:7,faceZ:225,x:6.3,z:221.2,yaw:.3,reservationId:record.id,reservationState:'active',reservationStartMinute:record.startMinute};
+const packet=createNpcActivitySnapshot([row],8),parsed=readNpcActivitySnapshot(packet,{afterRevision:7});
+assert.equal(parsed.applied,true);
+const projected=resolveSharedActivityLocation(parsed.snapshot.actors[0],guest);
+assert.ok(projected);assert.equal(projected.zone,6);assert.equal(projected.regionId,'garden-region');assert.equal(projected.venueId,venueId);assert.equal(projected.reservationId,record.id);assert.deepEqual([projected.targetX,projected.targetZ],[-14,261]);assert.deepEqual([projected.x,projected.z],[-13.7,261.2]);assert.deepEqual([projected.faceX,projected.faceZ],[-13,265]);
+const travel=resolveSharedActivityLocation({...parsed.snapshot.actors[0],state:'travel',x:0,z:240},guest);
+assert.deepEqual([travel.x,travel.z],[0,240],'in-transit position is not teleported to the moved venue');
+assert.equal(resolveSharedActivityLocation({...parsed.snapshot.actors[0],venueId:'venue.missing'},guest),null);
+assert.equal(resolveSharedActivityLocation({...parsed.snapshot.actors[0],task:'camera'},guest),null);
+assert.equal(resolveSharedActivityLocation({...parsed.snapshot.actors[0],x:46},guest),null);
+assert.equal(resolveSharedActivityLocation({...parsed.snapshot.actors[0],targetX:45},guest),null);
+assert.equal(resolveSharedActivityLocation({...parsed.snapshot.actors[0],regionId:'future-region'},guest),null);
+const backup=guestReservations.snapshot();
+const bad={...backup,revision:backup.revision+1,reservations:[{...record,venueId:'venue.missing'}]};
+assert.equal(guestReservations.applySnapshot(bad,guest).reason,'unknown-or-incompatible-venue');assert.deepEqual(guestReservations.snapshot(),backup);
+const excess={...bad,reservations:[{...record,capacity:9}]};
+assert.equal(guestReservations.applySnapshot(excess,guest).applied,false);assert.deepEqual(guestReservations.snapshot(),backup);
+// Explicit legacy numeric-only packets remain valid when old and local geometry agree.
+const legacy=createNpcActivitySnapshot([{...row,regionId:undefined,anchorX:undefined,anchorZ:undefined}],9).actors[0];
+assert.equal(resolveSharedActivityLocation(legacy,host).zone,5);
+assert.equal(resolveSharedActivityLocation(legacy,guest),null,'legacy stale far-away target is rejected rather than guessed');
+// Replica functions never accept or mutate personal progress as part of this contract.
+const privateProgress={wallet:35,inventory:['keepsake'],rewards:{one:true}};const before=structuredClone(privateProgress);
+resolveSharedActivityLocation(parsed.snapshot.actors[0],guest);guestReservations.applySnapshot(bad,guest);assert.deepEqual(privateProgress,before);
+console.log('PASS shared NPC venue/reservation stable relocation and reordered regions, local offsets, pose and unknown venue rejection, legacy compatibility and isolated progress');

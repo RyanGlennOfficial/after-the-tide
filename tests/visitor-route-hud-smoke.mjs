@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {createWorldGraph} from '../world-graph.js';
+import {resolveDestinationZone,planVisitorRoute} from '../visitor-route-hud.js';
+const classic=[['wildlands',0,196],['great-aviary',220,344],['world-ocean',374,552],['hidden-kingdom',584,712],['celestial-observatory',792,854]].map(([id,a,b])=>({id,name:id,a,b,w:30}));
+const future={id:'future-garden',name:'Future Garden',a:910,b:1000,w:30};
+const zones=[...classic,future];
+const graph=createWorldGraph();for(const z of zones)graph.registerRegion({id:z.id,name:z.name,bounds:{minX:-30,maxX:30,minZ:z.a,maxZ:z.b}});
+for(let i=0;i<classic.length-1;i++){let a=classic[i],b=classic[i+1];graph.registerLink({id:`cross:${a.id}:${b.id}`,from:a.id,to:b.id,points:[[12,a.b-10],[12,b.a+10]]})}
+const go=(zone,destination,position,worldGraph=graph,z=zones)=>planVisitorRoute({zones:z,zone,destination,position,worldGraph});
+const target={regionId:'world-ocean',zone:2,pt:[0,382]};
+assert.deepEqual(go(0,target,[0,90]).goal,[0,193.5]);assert.deepEqual(go(0,target,[0,202]).outsideGoal,[0,223]);assert.deepEqual(go(0,target,[0,202]).fallback,[0,223]);
+assert.deepEqual(go(2,{regionId:'wildlands',pt:[0,8]},[0,365]).outsideGoal,[0,341]);assert.deepEqual(go(2,target,[0,360]).outsideGoal,[0,377]);assert.deepEqual(go(2,target,[0,390]).goal,target.pt);
+assert.deepEqual(go(4,{regionId:'hidden-kingdom',pt:[0,592]},[0,805]).goal,[0,794.5]);
+assert.equal(go(4,{regionId:'future-garden',zone:5,pt:[10,930]},[0,820]),null,'no speculative route to unconnected authored region');
+assert.equal(resolveDestinationZone(zones,{regionId:'missing',zone:1}),-1);assert.equal(resolveDestinationZone(zones,{zone:1}),1);
+const relocated=[future,...classic];assert.equal(resolveDestinationZone(relocated,{regionId:'world-ocean',zone:2}),3);assert.deepEqual(go(1,target,[0,90],graph,relocated).goal,[0,193.5]);
+graph.registerLink({id:'garden:walk',from:'celestial-observatory',to:'future-garden',points:[[20,846],[25,872],[17,902],[9,920]]});
+const garden={regionId:'future-garden',zone:5,pt:[10,930]};let q=go(4,garden,[0,820]);assert.deepEqual(q.goal,[20,846]);assert.deepEqual(q.linkPoints,[[20,846],[25,872],[17,902],[9,920]]);assert.equal(q.fallback,null);
+q=go(4,garden,[22,885]);assert.deepEqual(q.outsidePoints,[[17,902],[9,920]]);
+q=go(5,{regionId:'celestial-observatory',zone:4,pt:[0,800]},[0,950]);assert.deepEqual(q.goal,[9,920]);assert.deepEqual(q.linkPoints.at(-1),[20,846]);
+assert.deepEqual(go(5,garden,[5,940]).goal,garden.pt);assert.equal(go(5,{regionId:'absent',zone:4,pt:[0,805]},[5,940]),null);
+console.log('PASS stable region resolution, exact Classic forward/backward/same-region directions, moved ordinal, disconnected future region, authored crossing and reversed crossing');

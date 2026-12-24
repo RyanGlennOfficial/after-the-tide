@@ -13,22 +13,23 @@ function normalizeActor(value) {
   if (!validId(value.actorId) || !Number.isInteger(value.zone) || value.zone < 0 || value.zone > 31) throw new TypeError('NPC activity identity or district is invalid');
   if (![value.x, value.z, value.yaw].every(finite) || Math.abs(value.x) > 10000 || Math.abs(value.z) > 10000 || Math.abs(value.yaw) > 100) throw new TypeError('NPC activity position is invalid');
   if (!ACTIVITY_STATES.has(value.state)) throw new TypeError('NPC activity state is invalid');
-  if (!optionalId(value.activityId) || !optionalId(value.venueId) || !optionalId(value.reservationId) || !optionalId(value.planningWindowId)) throw new TypeError('NPC activity references an invalid stable ID');
+  if (!optionalId(value.regionId) || !optionalId(value.activityId) || !optionalId(value.venueId) || !optionalId(value.reservationId) || !optionalId(value.planningWindowId)) throw new TypeError('NPC activity references an invalid stable ID');
   if (value.task != null && !ROUTINE_TASKS.has(value.task)) throw new TypeError('NPC routine task is invalid');
   if (value.reservationState != null && !RESERVATION_STATES.has(value.reservationState)) throw new TypeError('NPC reservation state is invalid');
   if (value.reservationStartMinute != null && (!finite(value.reservationStartMinute) || value.reservationStartMinute < 0)) throw new TypeError('NPC reservation start is invalid');
-  for (const key of ['targetX', 'targetZ', 'faceX', 'faceZ']) {
+  for (const key of ['targetX', 'targetZ', 'faceX', 'faceZ', 'anchorX', 'anchorZ']) {
     if (value[key] != null && (!finite(value[key]) || Math.abs(value[key]) > 10000)) throw new TypeError(`NPC ${key} is invalid`);
   }
   const actor = {
-    actorId: value.actorId, zone: value.zone, x: value.x, z: value.z, yaw: value.yaw,
+    actorId: value.actorId, zone: value.zone, regionId: value.regionId ?? null, x: value.x, z: value.z, yaw: value.yaw,
     state: value.state, task: value.task ?? null, activityId: value.activityId ?? null,
-    venueId: value.venueId ?? null, targetX: value.targetX ?? null, targetZ: value.targetZ ?? null,
+    venueId: value.venueId ?? null, anchorX: value.anchorX ?? null, anchorZ: value.anchorZ ?? null, targetX: value.targetX ?? null, targetZ: value.targetZ ?? null,
     faceX: value.faceX ?? null, faceZ: value.faceZ ?? null,
     reservationId: value.reservationId ?? null, reservationState: value.reservationState ?? null,
     reservationStartMinute: value.reservationStartMinute ?? null,
     planningWindowId: value.planningWindowId ?? null
   };
+  if ((actor.anchorX === null) !== (actor.anchorZ === null) || (actor.faceX === null) !== (actor.faceZ === null)) throw new TypeError('NPC activity coordinate pair is incomplete');
   if (actor.state !== 'waiting' && (!actor.activityId || !actor.venueId || actor.targetX === null || actor.targetZ === null)) {
     throw new TypeError('An active NPC routine needs its activity, venue and target');
   }

@@ -1,7 +1,7 @@
 /** Personal miniature simulation boundary; no main-park wallet, NPC or reward mutations. */
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=4;
+export const DOLLHOUSE_VERSION=5;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -16,9 +16,11 @@ export const DOLLHOUSE_SOCIAL_ACTIONS=Object.freeze(['chat','encourage','garden'
 const socialActions=new Set(DOLLHOUSE_SOCIAL_ACTIONS);
 const memoryKinds=new Set([...socialActions,'home-visit']);
 const invitationKinds=new Set(['garden','home-visit']);
-const invitationStatuses=new Set(['pending','accepted','declined','cancelled','completed']);
+const invitationStatuses=new Set(['pending','accepted','declined','cancelled','completed','expired']);
 const openInvitation=v=>v.status==='pending'||v.status==='accepted';
-const MAX_INVITATIONS=66;
+const MAX_INVITATIONS=66,INVITATION_WINDOW=60,MAX_INVITATION_LOOKAHEAD=7*1440;
+const invitationExpiry=minute=>Math.min(MAX_MINUTES,minute+INVITATION_WINDOW);
+const invitedResponder=v=>v.proposedBy===v.from?v.to:v.from;
 const relationshipId=(a,b)=>'dollhouse.relationship.'+[a,b].sort().map(v=>v.split('.').at(-1)).join('.');
 const knownPlace=id=>lotIds.has(id)||id===DOLLHOUSE_IDS.park;
 const MODES=new Set(['paused','calendar-step','independent-live','park-linked','story']);
@@ -33,8 +35,8 @@ export function createDollhouse(ownerId){
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,2,3,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
- const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4;
+ if(!src||![1,2,3,4,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4,legacySchedule=src.version<5;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
  const ids=new Set(),residents=[];
@@ -59,10 +61,16 @@ export function readDollhouse(raw,ownerId){
  const invitations=[],invIds=new Set(),openPairs=new Set();
  if(!bounded(nextInvitationId,1,1000000)||!Array.isArray(rawInvitations)||rawInvitations.length>MAX_INVITATIONS)return null;
  for(const invitation of rawInvitations){
-  if(!invitation||typeof invitation.id!=='string'||!/^dollhouse\.invitation\.[1-9][0-9]*$/.test(invitation.id)||Number(invitation.id.split('.').at(-1))>=nextInvitationId||invIds.has(invitation.id)||!ids.has(invitation.from)||!ids.has(invitation.to)||invitation.from===invitation.to||!invitationKinds.has(invitation.kind)||!invitationStatuses.has(invitation.status)||!knownPlace(invitation.destination)||invitation.kind==='garden'&&invitation.destination!==DOLLHOUSE_IDS.park||invitation.kind==='home-visit'&&!lotIds.has(invitation.destination)||!bounded(invitation.createdMinute,0,src.minute)||!bounded(invitation.updatedMinute,invitation.createdMinute,src.minute)||invitation.status==='pending'&&invitation.createdMinute!==invitation.updatedMinute)return null;
+  if(!invitation||typeof invitation.id!=='string'||!/^dollhouse\.invitation\.[1-9][0-9]*$/.test(invitation.id)||Number(invitation.id.split('.').at(-1))>=nextInvitationId||invIds.has(invitation.id)||!ids.has(invitation.from)||!ids.has(invitation.to)||invitation.from===invitation.to||!invitationKinds.has(invitation.kind)||!invitationStatuses.has(invitation.status)||!knownPlace(invitation.destination)||invitation.kind==='garden'&&invitation.destination!==DOLLHOUSE_IDS.park||invitation.kind==='home-visit'&&!lotIds.has(invitation.destination)||!bounded(invitation.createdMinute,0,src.minute)||!bounded(invitation.updatedMinute,invitation.createdMinute,src.minute)||legacySchedule&&invitation.status==='pending'&&invitation.createdMinute!==invitation.updatedMinute)return null;
+  // Existing unscheduled plans remain available on migration; never complete or
+  // expire older saves on load because the player did not agree to a time.
+  const scheduledMinute=legacySchedule?(openInvitation(invitation)?src.minute:invitation.updatedMinute):invitation.scheduledMinute;
+  const expiresMinute=legacySchedule?invitationExpiry(scheduledMinute):invitation.expiresMinute;
+  const proposedBy=legacySchedule?invitation.from:invitation.proposedBy,revision=legacySchedule?0:invitation.revision;
+  if(!bounded(scheduledMinute,invitation.createdMinute,MAX_MINUTES)||expiresMinute!==invitationExpiry(scheduledMinute)||![invitation.from,invitation.to].includes(proposedBy)||!bounded(revision,0,1000)||revision===0&&proposedBy!==invitation.from||invitation.status==='pending'&&revision===0&&invitation.createdMinute!==invitation.updatedMinute||openInvitation(invitation)&&(src.minute>expiresMinute||scheduledMinute>src.minute+MAX_INVITATION_LOOKAHEAD)||invitation.status==='completed'&&!bounded(invitation.updatedMinute,scheduledMinute,expiresMinute)||invitation.status==='expired'&&(legacySchedule||invitation.updatedMinute<=expiresMinute))return null;
   const pair=relationshipId(invitation.from,invitation.to);
   if(openInvitation(invitation)){if(openPairs.has(pair))return null;openPairs.add(pair)}
-  invIds.add(invitation.id);invitations.push({id:invitation.id,from:invitation.from,to:invitation.to,kind:invitation.kind,destination:invitation.destination,status:invitation.status,createdMinute:invitation.createdMinute,updatedMinute:invitation.updatedMinute});
+  invIds.add(invitation.id);invitations.push({id:invitation.id,from:invitation.from,to:invitation.to,kind:invitation.kind,destination:invitation.destination,status:invitation.status,createdMinute:invitation.createdMinute,updatedMinute:invitation.updatedMinute,scheduledMinute,expiresMinute,proposedBy,revision});
  }
  return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships,invitations};
 }
@@ -117,38 +125,56 @@ export function directSocialEncounter(state,id,otherId,kind){
  return s;
 }
 /** Plan a private social event without moving either resident or earning anything. */
-export function inviteResident(state,fromId,toId,kind){
+export function inviteResident(state,fromId,toId,kind,scheduledMinute=state.minute){
  const s=assertState(state),from=s.residents.find(r=>r.id===fromId),to=s.residents.find(r=>r.id===toId);
- if(!from||!to||from===to||!from.socialOpen||!to.socialOpen||!invitationKinds.has(kind)||s.nextInvitationId>=1000000||s.invitations.some(v=>openInvitation(v)&&relationshipId(v.from,v.to)===relationshipId(fromId,toId)))return null;
+ if(!bounded(scheduledMinute,s.minute,Math.min(MAX_MINUTES,s.minute+MAX_INVITATION_LOOKAHEAD))||!from||!to||from===to||!from.socialOpen||!to.socialOpen||!invitationKinds.has(kind)||s.nextInvitationId>=1000000||s.invitations.some(v=>openInvitation(v)&&relationshipId(v.from,v.to)===relationshipId(fromId,toId)))return null;
  if(s.invitations.length>=MAX_INVITATIONS){
   // Preserve every outstanding plan. Discard only the oldest resolved history if necessary.
   const index=s.invitations.findIndex(v=>!openInvitation(v));if(index<0)return null;s.invitations.splice(index,1);
  }
- s.invitations.push({id:'dollhouse.invitation.'+s.nextInvitationId++,from:fromId,to:toId,kind,destination:kind==='garden'?DOLLHOUSE_IDS.park:from.homeId,status:'pending',createdMinute:s.minute,updatedMinute:s.minute});return s;
+ s.invitations.push({id:'dollhouse.invitation.'+s.nextInvitationId++,from:fromId,to:toId,kind,destination:kind==='garden'?DOLLHOUSE_IDS.park:from.homeId,status:'pending',createdMinute:s.minute,updatedMinute:s.minute,scheduledMinute,expiresMinute:invitationExpiry(scheduledMinute),proposedBy:fromId,revision:0});return s;
 }
 function invitationReady(s,v){
  const from=s.residents.find(r=>r.id===v.from),to=s.residents.find(r=>r.id===v.to);
  return !!(from?.socialOpen&&to?.socialOpen&&(v.kind==='garden'||from.homeId===v.destination));
 }
-export function respondToInvitation(state,id,responderId,decision){
+function invitationConflicts(s,v){
+ // An accepted plan reserves the participants' visit window, not shared park seats.
+ // Legacy accepted plans are preserved, but newly accepted plans cannot overlap.
+ return s.invitations.some(q=>q.id!==v.id&&q.status==='accepted'&&[q.from,q.to].some(id=>id===v.from||id===v.to)&&v.scheduledMinute<=q.expiresMinute&&q.scheduledMinute<=v.expiresMinute&&s.minute<=q.expiresMinute);
+}
+function invitationMayBeAccepted(s,v){return v.status==='pending'&&s.minute<=v.expiresMinute&&invitationReady(s,v)&&!invitationConflicts(s,v)}
+export function canAcceptInvitation(state,id,residentId){
  const s=assertState(state),v=s.invitations.find(x=>x.id===id);
- if(!v||v.status!=='pending'||v.to!==responderId||!['accept','decline'].includes(decision)||decision==='accept'&&!invitationReady(s,v))return null;
+ return !!(v&&invitedResponder(v)===residentId&&invitationMayBeAccepted(s,v));
+}
+export function respondToInvitation(state,id,responderId,decision,expectedRevision=0){
+ const s=assertState(state),v=s.invitations.find(x=>x.id===id);
+ if(!v||v.revision!==expectedRevision||v.status!=='pending'||invitedResponder(v)!==responderId||!['accept','decline'].includes(decision)||s.minute>v.expiresMinute||decision==='accept'&&!invitationMayBeAccepted(s,v))return null;
  v.status=decision==='accept'?'accepted':'declined';v.updatedMinute=s.minute;return s;
 }
-export function cancelInvitation(state,id,residentId){
+/** A change of time withdraws prior consent; the other participant must answer
+ * the new proposal. No movement, reward, or contact with real people occurs. */
+export function rescheduleInvitation(state,id,residentId,scheduledMinute,expectedRevision=0){
  const s=assertState(state),v=s.invitations.find(x=>x.id===id);
- if(!v||!openInvitation(v)||![v.from,v.to].includes(residentId))return null;
+ if(!v||v.revision!==expectedRevision||!openInvitation(v)||![v.from,v.to].includes(residentId)||!invitationReady(s,v)||!bounded(scheduledMinute,s.minute,Math.min(MAX_MINUTES,s.minute+MAX_INVITATION_LOOKAHEAD))||scheduledMinute===v.scheduledMinute||v.revision>=1000)return null;
+ v.scheduledMinute=scheduledMinute;v.expiresMinute=invitationExpiry(scheduledMinute);v.proposedBy=residentId;v.revision++;v.status='pending';v.updatedMinute=s.minute;return s;
+}
+export function cancelInvitation(state,id,residentId,expectedRevision=0){
+ const s=assertState(state),v=s.invitations.find(x=>x.id===id);
+ if(!v||v.revision!==expectedRevision||!openInvitation(v)||![v.from,v.to].includes(residentId))return null;
  v.status='cancelled';v.updatedMinute=s.minute;return s;
 }
+function invitationMayBegin(s,v){return v.status==='accepted'&&s.minute>=v.scheduledMinute&&s.minute<=v.expiresMinute&&invitationReady(s,v)}
 export function canBeginInvitation(state,id){
  const s=assertState(state),v=s.invitations.find(x=>x.id===id);
- return !!(v&&v.status==='accepted'&&invitationReady(s,v));
+ return !!(v&&invitationMayBegin(s,v));
 }
 /** Both residents knowingly agreed to the exact place; transition together once.
  * The tabletop updates their visible location. No autonomous acceptance or forced travel. */
-export function beginInvitation(state,id,residentId){
+export function beginInvitation(state,id,residentId,expectedRevision=0){
  const s=assertState(state),v=s.invitations.find(x=>x.id===id);
- if(!v||v.status!=='accepted'||![v.from,v.to].includes(residentId)||!invitationReady(s,v))return null;
+ if(!v||v.revision!==expectedRevision||![v.from,v.to].includes(residentId)||!invitationMayBegin(s,v))return null;
  const from=s.residents.find(r=>r.id===v.from),to=s.residents.find(r=>r.id===v.to);
  from.location=v.destination;to.location=v.destination;
  if(!recordSocialEncounter(s,from,to,v.kind,{invited:true}))return null;
@@ -176,6 +202,7 @@ export function stepDollhouse(state,{minutes=60,source='player',open=false}={}){
  if(!allowed)return s;
  for(let elapsed=0;elapsed<minutes;elapsed+=15){
   s.minute+=15;
+  for(const v of s.invitations)if(openInvitation(v)&&s.minute>v.expiresMinute){v.status='expired';v.updatedMinute=s.minute}
   for(const r of s.residents){
    updateNeeds(r,{energy:-2,hunger:-2,social:-1,fun:-1});
    if(!r.autonomy)continue;

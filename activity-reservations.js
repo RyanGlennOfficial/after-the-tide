@@ -229,7 +229,7 @@ export function createActivityReservationManager({ maxRecords = 512 } = {}) {
     return Object.freeze({ schema: 1, revision, reservations: Object.freeze(records.map(immutable)) });
   }
 
-  function applySnapshot(value) {
+  function applySnapshot(value, { venueRegistry } = {}) {
     if (!value || typeof value !== 'object' || value.schema !== 1 || !Number.isInteger(value.revision) || value.revision < 0 || !Array.isArray(value.reservations) || value.reservations.length > maxRecords) {
       return Object.freeze({ applied: false, reason: 'invalid-snapshot' });
     }
@@ -237,6 +237,7 @@ export function createActivityReservationManager({ maxRecords = 512 } = {}) {
     let incoming;
     try { incoming = value.reservations.map(normalizeRecord); }
     catch { return Object.freeze({ applied: false, reason: 'invalid-record' }); }
+    if (venueRegistry && incoming.some(record => {const venue=venueRegistry.getVenue(record.venueId);return !venue || record.capacity>venue.capacity;})) return Object.freeze({applied:false,reason:'unknown-or-incompatible-venue'});
     if (new Set(incoming.map(record => record.id)).size !== incoming.length) return Object.freeze({ applied: false, reason: 'duplicate-reservation' });
     for (const venueId of new Set(incoming.filter(record => ACTIVE_STATES.has(record.state)).map(record => record.venueId))) {
       const records = incoming.filter(record => record.venueId === venueId && ACTIVE_STATES.has(record.state));

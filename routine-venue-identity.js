@@ -79,3 +79,24 @@ export function routineWildlifeVenueId({wildlifeId, authoredId}={}) {
   return CLASSIC_WILDLIFE_VENUE_IDS[key] || 'venue.routine.wildlife.'+key;
 }
 export const classicWildlifeVenueIds=CLASSIC_WILDLIFE_VENUE_IDS;
+
+// The 17 viewing points actually registered by Classic, not every exhibit alias.
+// Authored content identity, rather than district ordering/count, preserves these
+// venues when the physical layout changes. New authored content can add up to
+// four routine stops per district without displacing any historical stop.
+const CLASSIC_ACTIVE_WILDLIFE_KEYS = new Set([
+  'w-001','w-005','w-009','w-013','w-018','w-021','w-024','w-027',
+  'w-031','w-037','w-043','w-049','w-055','w-057','w-059','w-061',
+  'sky.maunakea-western'
+]);
+export function routineWildlifeExhibits(exhibits) {
+  let futureCount=0;
+  return exhibits.filter(exhibit=>{
+    const key=String(exhibit.routineIdentity||exhibit.wildlife?.id||'').toLowerCase();
+    if(CLASSIC_ACTIVE_WILDLIFE_KEYS.has(key))return true;
+    if(Object.hasOwn(CLASSIC_WILDLIFE_VENUE_IDS,key))return false;
+    if(!STABLE_KEY.test(key)||futureCount>=4)return false;
+    futureCount++;
+    return true;
+  });
+}

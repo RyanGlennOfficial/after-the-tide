@@ -26,7 +26,18 @@ const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM|
 const page=await browser.newPage({viewport:{width:1024,height:720},deviceScaleFactor:.5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
 await page.route('**/*',async route=>{const url=route.request().url(),base=url.startsWith(cdn)?cdn:origin;if(!url.startsWith(base))return route.abort();const dir=base===cdn?three:root,path=resolve(dir,url.slice(base.length).split('?')[0]||'index.html');if(!path.startsWith(dir))return route.abort();if(path===root+'index.html')return route.fulfill({contentType:'text/html',body:readFileSync(path,'utf8').replace('</script></body>',()=> '\n('+fixture.toString()+')()\n</script></body>')});return route.fulfill({path,headers:{'Access-Control-Allow-Origin':'*'}})});
 const wait=()=>page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.roomTest,{},{timeout:150000,polling:200});
-const click=name=>page.getByRole('button',{name,exact:true}).click({timeout:45000});
+// Menu choices are static DOM controls rebuilt synchronously by panelBase.
+ // The low-resource headless browser can starve Playwright's two-frame stable
+ // check while Classic's animation loop is active. Keep real pointer clicks,
+ // require every exact control to be visible and enabled, then bypass only
+ // actionability's frame-stability wait. Actual room entry/E and model render
+ // remain separately exercised; this does not claim screenshot/layout QA.
+const click=async name=>{
+ const control=page.getByRole('button',{name,exact:true});
+ await control.waitFor({state:'visible',timeout:45000});
+ assert.equal(await control.isEnabled(),true,'Choice must be enabled: '+name);
+ await control.click({force:true,timeout:45000});
+};
 const enter=async()=>{console.log('Arrival DOM',await page.evaluate(()=>({url:location.href,ready:document.readyState,intro:!!document.getElementById('intro'),button:!!document.getElementById('enter'),hidden:document.getElementById('intro')?.hidden,boot:window.RatlawBoot?.status()})));await page.locator('#enter').click({timeout:90000});await page.keyboard.press('Escape');await page.locator('#intro').waitFor({state:'hidden',timeout:40000})};
 const state=()=>page.evaluate(()=>roomTest.state());
 try{
@@ -59,4 +70,20 @@ try{
  s=await state();assert.equal(s.dollhouse.invitations[2].status,'completed');assert.ok(s.dollhouse.residents.every(r=>r.location==='dollhouse.venue.garden'));assert.ok(s.miniFigures.every(f=>f.z>.3));assert.equal(s.dollhouse.relationships[0].memories.at(-1).kind,'garden');assert.equal(s.dollhouse.relationships[0].encounters,2);assert.equal(s.dollhouse.credits,original.credits);assert.equal(s.worldWallet,park);assert.deepEqual(s.save,s.dollhouse);
  await page.evaluate(()=>roomTest.render());assert.equal(errors.length,0);
  console.log('PASS actual second consensual outing visibly relocates both miniature residents to garden, records exact shared memory and unchanged balances');
+ // Schedule and revise a future home visit. Acceptance is visible but cannot
+ // start early; the counterpart must answer the revised time.
+ await click('Invite Bea to my home in one hour');await click('Back to dollhouse');
+ assert.equal(await page.getByText(/Miniature calendar · upcoming outings and home visits/).count(),1);
+ assert.equal(await page.getByText(/Day 1, 9:00 AM · Home visit · Ari & Bea · Awaiting reply/).count(),1);
+ await click('Relationships · Bea');await click('Accept invitation from Ari');
+ assert.ok(await page.getByRole('button',{name:'Go together with Ari',exact:true}).isDisabled());
+ await click('Propose later time with Ari (Day 1, 10:00 AM)');
+ assert.equal(await page.getByRole('button',{name:'Accept invitation from Ari',exact:true}).count(),0);
+ await click('Back to dollhouse');await click('Relationships · Ari');
+ await click('Accept invitation from Bea');assert.ok(await page.getByRole('button',{name:'Go together with Bea',exact:true}).isDisabled());
+ await click('Back to dollhouse');await click('Enable calendar-step clock');await click('Advance one hour');await click('Relationships · Ari');
+ assert.ok(await page.getByRole('button',{name:'Go together with Bea',exact:true}).isDisabled());await click('Back to dollhouse');await click('Advance one hour');await click('Relationships · Ari');
+ await click('Go together with Bea');s=await state();assert.equal(s.dollhouse.invitations[3].status,'completed');assert.equal(s.dollhouse.invitations[3].revision,1);assert.equal(s.dollhouse.relationships[0].memories.at(-1).kind,'home-visit');assert.equal(s.dollhouse.relationships[0].memories.at(-1).minute,600);
+ assert.deepEqual(s.dollhouse,s.save);assert.equal(s.worldWallet,park);assert.equal(s.dollhouse.credits,original.credits);
+ console.log('PASS future invitation calendar, revised bilateral consent and explicit due-time start in actual miniature UI');
 }finally{await browser.close()}
