@@ -1,0 +1,21 @@
+// Actual phone home keyboard navigation and touch close at narrow viewport. External
+// requests are blocked; test-only complimentary admission. No network state changes.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+import {resolve,dirname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const require=createRequire(import.meta.url),{chromium}=require('playwright');
+const three=dirname(dirname(require.resolve('three')))+sep,root=fileURLToPath(new URL('../',import.meta.url));
+const origin='http://ratlaw.test/',cdn='https://cdn.jsdelivr.net/npm/three@0.170.0/';
+const fixture=()=>{renderVisit=()=>camera.updateMatrixWorld();window.phoneNavTest={admit(){if(!admission)admission={name:'Phone Navigation Test',issued:new Date().toISOString(),legacy:false,complimentary:true};arrivalSequence=null;jump(0)},state(){return {modal:modalKind,panelHidden:$('panel').hidden,focus:document.activeElement?.getAttribute('aria-label')||document.activeElement?.textContent,focusInPanel:$('panel').contains(document.activeElement),apps:phoneApps.list().map(a=>a.label),point:[x,z],wallet}}}};
+const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding']});
+const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:.5,hasTouch:true,isMobile:true});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+await page.route('**/*',async route=>{const url=route.request().url(),base=url.startsWith(cdn)?cdn:origin;if(!url.startsWith(base))return route.abort();const dir=base===cdn?three:root,path=resolve(dir,url.slice(base.length).split('?')[0]||'index.html');if(!path.startsWith(dir))return route.abort();if(path===root+'index.html')return route.fulfill({contentType:'text/html',body:readFileSync(path,'utf8').replace('</script></body>',()=> '\n('+fixture.toString()+')()\n</script></body>')});return route.fulfill({path,headers:{'Access-Control-Allow-Origin':'*'}})});
+const state=()=>page.evaluate(()=>phoneNavTest.state());const heading=name=>page.getByRole('heading',{name,exact:true}).waitFor({timeout:40000});const focus=async(name,key)=>{if(key)await page.keyboard.press(key);const s=await state();assert.equal(s.focus,name,JSON.stringify(s));assert.equal(s.focusInPanel,true)};
+try{
+ await page.goto(origin,{waitUntil:'commit',timeout:90000});await page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.phoneNavTest,{},{timeout:150000,polling:200});await page.evaluate(()=>document.getElementById('enter').click());await page.keyboard.press('Escape');await page.locator('#intro').waitFor({state:'hidden',timeout:40000});await page.evaluate(()=>phoneNavTest.admit());const before=await state();
+ await page.keyboard.press('x');await heading('Ratlaw phone');await focus('Contacts');const columns=await page.locator('.phoneApps').evaluate(e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length);assert.equal(columns,3);assert.equal((await state()).apps.length,11);
+ await focus('Map','ArrowDown');await focus('Schedule','ArrowRight');await focus('Calls','ArrowUp');await focus('Visitor guide','End');await focus('Close','Tab');await focus('Contacts','Tab');await focus('Close','Shift+Tab');await focus('Visitor guide','Shift+Tab');await focus('Contacts','Home');await focus('Map','ArrowDown');await page.keyboard.press('Enter');await heading('Sanctuary visitor map');await page.getByRole('button',{name:'Phone home',exact:true}).tap();await heading('Ratlaw phone');await focus('Map');
+ await page.getByRole('button',{name:'Close',exact:true}).tap();let s=await state();assert.equal(s.panelHidden,true);assert.deepEqual(s.point,before.point);assert.equal(s.wallet,before.wallet);await page.keyboard.press('x');await heading('Ratlaw phone');await focus('Map');await page.keyboard.press('Escape');s=await state();assert.equal(s.panelHidden,true);assert.equal(errors.length,0);console.log('PASS actual graphical phone at touch viewport: 3-column arrows, Tab/Shift+Tab containment, keyboard Map launch, touch Phone home and Close, retained app focus and Escape without movement or wallet change');
+}finally{await browser.close()}

@@ -22,7 +22,7 @@ assert.ok(moduleCode.includes("import {selectRoutineEligibleVisitors} from './np
 assert.ok(moduleCode.includes("import {filterNpcRoster} from './npc-inspector-filter.js?v=3.15.55';"),'the live module imports reusable NPC roster filtering');
 assert.ok(moduleCode.includes("import {createNpcActivityHistory} from './npc-activity-history.js?v=3.15.66';"),'the live module imports bounded NPC routine history');
 assert.ok(moduleCode.includes("import {buildNpcDiagnosticRecord} from './npc-diagnostic-report.js?v=3.15.92';"),'the live module imports privacy-limited NPC reports');
-assert.ok(moduleCode.includes("import {resolveNpcScheduleWindow} from './npc-schedule-execution.js?v=3.15.82';"),'the live module executes registered schedule windows');
+assert.ok(moduleCode.includes("import {resolveNpcScheduleWindow,resolveStaffHomeIntent} from './npc-schedule-execution.js?v=3.16.61';"),'the live module executes registered schedule windows');
 assert.ok(moduleCode.includes("id:'template.schedule.visitor-general-leisure',roleIds:['role.visitor.general-leisure'],actorRoleNames:['Visitor']"),'Visitor actors inherit one daily leisure template directly from their existing role label');
 assert.ok(moduleCode.includes("id:'template.schedule.groundskeeper-daily-shift',roleIds:['role.maintenance.groundskeeper'],actorRoleNames:['Groundskeeper']"),'Groundskeepers inherit one daily work-shift template directly from their existing role label');
 assert.ok(moduleCode.includes("venueRegistry.registerActivityHandler('work.groundskeeping'"),'the groundskeeper schedule references the existing runnable maintenance routine');

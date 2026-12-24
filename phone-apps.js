@@ -28,3 +28,20 @@ export function createPhoneAppRegistry(actions) {
 
   return Object.freeze({ register, open, list: () => [...apps.values()] });
 }
+
+// Resolve directional focus for the launcher only. The row/column count follows
+// its rendered grid, while other game modals keep their established linear keys.
+export function phoneGridFocusIndex(index,count,columns,key){
+  if(!Number.isInteger(count)||count<1||!Number.isInteger(columns)||columns<1)return -1;
+  if(!Number.isInteger(index)||index<0||index>=count)return ['arrowup','arrowleft','w','a','end'].includes(key)?count-1:0;
+  const row=Math.floor(index/columns),col=index%columns;
+  switch(key){
+    case 'arrowleft':case 'a':return col>0?index-1:index;
+    case 'arrowright':case 'd':return col<columns-1&&index+1<count?index+1:index;
+    case 'arrowup':case 'w':return row>0?index-columns:index;
+    case 'arrowdown':case 's':return (row+1)*columns<count?Math.min(count-1,index+columns):index;
+    case 'home':return 0;
+    case 'end':return count-1;
+    default:return index;
+  }
+}

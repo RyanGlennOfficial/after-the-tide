@@ -23,3 +23,14 @@ assert.throws(() => resolveNpcScheduleWindow(null), /inspection/);
 assert.throws(() => resolveNpcScheduleWindow({ status: 'active', current: { status: 'ready', entry: { id: 'bad id', activityId: 'leisure.x' } } }), /stable lowercase ID/);
 
 console.log('npc-schedule-execution-smoke: active, fallback, blocked, unregistered and outside-window schedule intents passed');
+
+const {resolveStaffHomeIntent}=await import('../npc-schedule-execution.js');
+assert.equal(resolveStaffHomeIntent({shiftActive:true}),'work');
+assert.equal(resolveStaffHomeIntent({shiftActive:false,atHome:false}),'route-home');
+assert.equal(resolveStaffHomeIntent({shiftActive:false,phase:'returning'}),'continue-return');
+assert.equal(resolveStaffHomeIntent({shiftActive:false,phase:'returning',atHome:true}),'arrive-home');
+assert.equal(resolveStaffHomeIntent({shiftActive:false,phase:'resting',atHome:true}),'stay-home');
+assert.equal(resolveStaffHomeIntent({shiftActive:false,phase:'blocked',retryReady:false}),'wait-retry');
+assert.equal(resolveStaffHomeIntent({shiftActive:false,phase:'blocked',retryReady:true}),'route-home');
+assert.equal(resolveStaffHomeIntent({shiftActive:true,phase:'resting'}),'resume-shift');
+console.log('Regular staff shift closure, local home return, arrival, retry and next-day resumption decisions passed');

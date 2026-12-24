@@ -31,3 +31,12 @@ export function resolveNpcScheduleWindow(inspection) {
     venueId: current.entry.venueId || null
   });
 }
+
+/** Bounded transition decisions for a regular staff member's local home return. */
+export function resolveStaffHomeIntent({shiftActive,phase=null,atHome=false,retryReady=true}={}) {
+  if(shiftActive)return phase?'resume-shift':'work';
+  if(atHome)return phase==='resting'?'stay-home':'arrive-home';
+  if(phase==='returning')return 'continue-return';
+  if(phase==='blocked'&&!retryReady)return 'wait-retry';
+  return 'route-home';
+}
