@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {MINI_WILLOW_BED,miniatureBedRoute} from '../dollhouse-world-layout.js';
+import {createDollhouse,createResident,readDollhouse,arriveDollhouseResident,restAtDollhouseBed,startDollhouseCareer,moveResident,directResident,DOLLHOUSE_IDS,DOLLHOUSE_LOTS} from '../dollhouse-state.js';
+const o='player.rest',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Creative']};
+const h=createResident(createDollhouse(o),profile),id=h.residents[0].id;
+assert.equal(MINI_WILLOW_BED.lotId,DOLLHOUSE_IDS.lot);assert.ok(MINI_WILLOW_BED.restSeconds>0);assert.equal(miniatureBedRoute('public.park'),null);
+const p=miniatureBedRoute(DOLLHOUSE_IDS.park);assert.ok(p.some(a=>a.id==='dollhouse.route.cottage-door'));assert.deepEqual(p.at(-1),MINI_WILLOW_BED.approach);
+const garden=arriveDollhouseResident(h,id,DOLLHOUSE_IDS.lot,DOLLHOUSE_IDS.park),rested=restAtDollhouseBed(garden,id,DOLLHOUSE_IDS.park);
+assert.equal(rested.residents[0].location,DOLLHOUSE_IDS.lot);assert.equal(rested.residents[0].needs.energy,100);assert.equal(rested.residents[0].homeId,DOLLHOUSE_IDS.lot);assert.equal(rested.credits,h.credits);assert.equal(rested.minute,h.minute);
+assert.deepEqual(rested,directResident(garden,id,'rest'));assert.equal(garden.residents[0].location,DOLLHOUSE_IDS.park);assert.equal(garden.residents[0].needs.energy,80);
+assert.equal(restAtDollhouseBed(rested,id,DOLLHOUSE_IDS.lot),null);assert.equal(restAtDollhouseBed(garden,id,DOLLHOUSE_IDS.lot),null);assert.equal(restAtDollhouseBed(moveResident(h,id,DOLLHOUSE_LOTS[1].id),id,DOLLHOUSE_LOTS[1].id),null);
+assert.equal(restAtDollhouseBed(startDollhouseCareer(h,id,'gardener'),id,DOLLHOUSE_IDS.park),null);assert.deepEqual(readDollhouse(rested,o),rested);
+console.log('PASS Willow bed approach via actual cottage doorway, guarded existing rest completion, private home and busy checks, no duplicate need effect or park/clock/currency changes');

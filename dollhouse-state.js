@@ -375,6 +375,14 @@ export function arriveDollhouseResident(state,residentId,from,to){
  if(!r||r.location!==from||!knownPlace(to)||from===to||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
  r.location=to;return s;
 }
+/** Physical Willow Cottage bed completion adapter. The visual runtime calls
+ * this only after arrival and timed rest; no mutation is permitted in advance.
+ * The guard also protects existing task reservations and other households. */
+export function restAtDollhouseBed(state,residentId,expectedFrom){
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
+ if(!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.energy>=100||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
+ return directResident(s,residentId,'rest');
+}
 export function directResident(state,id,kind){const s=assertState(state),r=s.residents.find(r=>r.id===id);if(!r||!ACTIONS.has(kind)||!action(s,r,kind))return null;return s}
 /** No offscreen catch-up: caller must explicitly request bounded clock steps. */
 export function stepDollhouse(state,{minutes=60,source='player',open=false}={}){

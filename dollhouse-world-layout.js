@@ -34,3 +34,11 @@ export function miniatureRoute(from,to){
  return null;
 }
 export function miniatureDestination(id){return MINI_DESTINATIONS.find(v=>v.id===id)||null;}
+
+// One authored physical object and its collision-free bedside landing point.
+// Rest has no new currency or clock reward; the existing rest action is used.
+export const MINI_WILLOW_BED=Object.freeze({id:'dollhouse.lot.home.bed',lotId:'dollhouse.lot.home',approach:Object.freeze({x:-6.72,z:-5.4}),sleep:Object.freeze({x:-7.8,y:.86,z:-4.62}),restSeconds:3});
+export function miniatureBedRoute(from){
+ const p=miniatureRoute(from,MINI_WILLOW_BED.lotId);if(!p)return null;
+ return [...p,MINI_WILLOW_BED.approach];
+}

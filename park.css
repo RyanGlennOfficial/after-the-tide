@@ -94,3 +94,15 @@
  .programRow{grid-template-columns:80px 1fr;gap:8px}
  .programRow .programActions{grid-column:1/-1}
 }
+
+/* Expanded world map remains the same geography, but uses a readable canvas and a nearby search/control column. */
+#hud #panel.mapMode.mapExpanded{width:min(1040px,94vw);max-width:none;left:50%;right:auto;transform:translateX(-50%);top:48px;max-height:calc(100vh - 75px)}
+#panel.mapMode.mapExpanded .mapWorkspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(235px,1fr);gap:18px;align-items:start}
+#panel.mapMode .mapViewport[hidden]{display:none!important}
+#panel.mapMode.mapExpanded .mapViewport{max-height:65vh;overflow:auto;border:1px solid #b9a176;border-radius:6px;background:#d9cba7;overscroll-behavior:contain;scrollbar-color:#ad9979 #102524}
+#panel.mapMode.mapExpanded .mapCanvas{width:100%;height:auto;max-height:none;margin:0;border:0;border-radius:0}
+#panel.mapMode.mapExpanded .mapSidebar{min-width:0}
+#panel.mapMode.mapExpanded .mapSidebar select{display:block;width:100%;margin-top:4px;padding:7px;background:#203b32;color:#f8e9cb;border:1px solid #91a294;border-radius:4px}
+#panel.mapMode.mapExpanded .mapSidebar .mapResults{max-height:220px}
+#panel.mapMode .mapSidebar label[hidden]{display:none!important}
+@media(max-width:720px){#hud #panel.mapMode.mapExpanded{width:min(96vw,455px);top:48px;padding:12px}#panel.mapMode.mapExpanded .mapWorkspace{grid-template-columns:1fr;gap:8px}#panel.mapMode.mapExpanded .mapViewport{max-height:42vh}}

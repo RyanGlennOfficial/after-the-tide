@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {buildVisitorMapRegions,mapExhibitPresentation,mapProjection,pickVisitorMapEntry,brochureMapPlacement} from '../visitor-map-regions.js';
+import {buildVisitorMapRegions,mapExhibitPresentation,mapProjection,pickVisitorMapEntry,brochureMapPlacement,mapFocusScrollTop,createMapLabelPlacer} from '../visitor-map-regions.js';
 const classic=[
 {id:'wildlands',name:'The Wildlands',a:0,b:196,w:52,y:0},
 {id:'great-aviary',name:'The Great Aviary',a:220,b:344,w:49,y:0},
@@ -48,3 +48,7 @@ assert.deepEqual(brochureMapPlacement(1000,1930),{width:308,height:595,x:143,y:8
 for(const [w,h] of [[1000,4096],[1000,2400],[1600,800]]){const b=brochureMapPlacement(w,h);assert.ok(b.width<=308&&b.height<=595);assert.ok(Math.abs(b.width/b.height-w/h)<1e-9);assert.ok(Math.abs(b.x+b.width/2-297)<1e-9);assert.ok(Math.abs(b.y+b.height/2-377.5)<1e-9)}
 assert.throws(()=>brochureMapPlacement(0,1930),TypeError);
 console.log('PASS Classic brochure placement preserved, expanded/tall/wide image fitted to portrait box without distortion');
+
+const large={oy:1700,sz:1.8,h:1930};assert.ok(mapFocusScrollTop({centerZ:100},large,1200,400)>mapFocusScrollTop({centerZ:800},large,1200,400));assert.equal(mapFocusScrollTop({centerZ:8000},large,1200,400),0);assert.equal(mapFocusScrollTop({centerZ:-8000},large,1200,400),800);assert.equal(mapFocusScrollTop({centerZ:100},large,300,400),0);
+const label=createMapLabelPlacer();assert.equal(label(100,100,80,18),true);assert.equal(label(115,108,50,18),false);assert.equal(label(250,100,50,18),true);assert.equal(label(100,150,80,18),true);assert.equal(label(NaN,0,10,10),false);
+console.log('PASS authored district focus scroll clamp and interactive label collision suppression');

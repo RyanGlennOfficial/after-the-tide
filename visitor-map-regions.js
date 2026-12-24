@@ -75,3 +75,14 @@ export function brochureMapPlacement(width,height){
   const scale=Math.min(308/width,595/height),w=width*scale,h=height*scale;
   return {width:w,height:h,x:143+(308-w)/2,y:80+(595-h)/2};
 }
+
+export function mapFocusScrollTop(region,projection,canvasHeight,viewHeight){
+ if(!region||!finite(region.centerZ)||!finite(projection?.oy)||!finite(projection?.sz)||!finite(projection?.h)||projection.h<=0||!finite(canvasHeight)||canvasHeight<=0||!finite(viewHeight)||viewHeight<=0)return 0;
+ return Math.max(0,Math.min(Math.max(0,canvasHeight-viewHeight),(projection.oy-region.centerZ*projection.sz)*canvasHeight/projection.h-viewHeight/2));
+}
+// Only interactive high-detail text uses collision suppression; the printed and
+// folded map retain their original artwork. Priority follows insertion order.
+export function createMapLabelPlacer(){
+ const used=[];
+ return (x,y,width,height)=>{if(![x,y,width,height].every(finite)||width<=0||height<=0)return false;const r={l:x-width/2-3,r:x+width/2+3,t:y-height-3,b:y+4};if(used.some(a=>a.l<r.r&&r.l<a.r&&a.t<r.b&&r.t<a.b))return false;used.push(r);return true};
+}

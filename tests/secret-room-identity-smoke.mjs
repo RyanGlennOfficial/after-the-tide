@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {classicSecretRoomSpecs,resolveSecretRoomPlacement} from '../secret-room-identity.js';
+import {discoveryRecordInRegion} from '../discovery-region-identity.js';
+import {applyRewardClaim} from '../reward-transaction.js';
+import {encodeSaveRecord,decodeSaveRecord} from '../save-contract.js';
+import {createOwnershipRef} from '../identity-contract.js';
+const zones=[{id:'wildlands',a:0,b:196},{id:'great-aviary',a:220,b:344},{id:'world-ocean',a:374,b:552},{id:'hidden-kingdom',a:584,b:712},{id:'celestial-observatory',a:792,b:854}];
+const rooms=classicSecretRoomSpecs();assert.deepEqual(rooms.map(s=>s.id),['room-retired-carriage','room-hidden-greenhouse','room-photo-darkroom','room-sanctuary-archives','room-camera-station']);assert.deepEqual(rooms.map(s=>s.reward),['postcard','guide','cameraStrap','star','pin']);
+assert.deepEqual(rooms.map(s=>resolveSecretRoomPlacement(s,zones)),[78,228,410,635,827].map((preferred,zoneIndex)=>({preferred,zoneIndex})));
+let reordered=[...zones].reverse().map(z=>({...z,a:z.a+1000,b:z.b+1000}));assert.deepEqual(rooms.map(s=>resolveSecretRoomPlacement(s,reordered)),[1078,1228,1410,1635,1827].map((preferred,i)=>({preferred,zoneIndex:4-i})));
+assert.equal(resolveSecretRoomPlacement(rooms[0],zones.slice(1)),null);const moved={...rooms[0],regionId:'world-ocean',preferredOffset:70};assert.deepEqual(resolveSecretRoomPlacement(moved,zones),{zoneIndex:2,preferred:444});assert.equal(moved.id,rooms[0].id);
+const owner=createOwnershipRef('player.room-relocation','personal');const original=rooms[0];const claimId='discovery.'+original.id+'.reward';const first=applyRewardClaim({wallet:35,bag:{},claims:{},owner,claimId,currency:1,items:{postcard:1}});assert.equal(first.applied,true);
+let discovery=discoveryRecordInRegion({name:original.title,zone:0,kind:'secret room',reward:original.reward},original.regionId);let saved=decodeSaveRecord(encodeSaveRecord({wallet:first.wallet,bag:first.bag,rewardClaims:first.claims,worldDiscoveries:{[original.id]:discovery}},{owner}));assert.equal(saved.ok,true);assert.deepEqual(saved.data.worldDiscoveries[moved.id],discovery);let repeat=applyRewardClaim({wallet:saved.data.wallet,bag:saved.data.bag,claims:saved.data.rewardClaims,owner,claimId:'discovery.'+moved.id+'.reward',currency:1,items:{postcard:1}});assert.equal(repeat.reason,'already-claimed');assert.equal(saved.data.wallet,36);assert.equal(saved.data.bag.postcard,1);
+console.log('PASS five exact secret-room IDs/rewards and preferred Classic positions, reordered/offset district relocation, unplaced region and old personal discovery/claim no-repeat.');
