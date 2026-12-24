@@ -145,3 +145,8 @@
  #miniature-world-hud .miniQueue[data-selected="false"]{display:none}
  #miniature-world-hud .miniQueue div{flex-wrap:wrap}
 }
+
+/* Portrait focus is inspectable and reversible; full overview remains one tap away. */
+#miniature-world-hud .miniViewButton{display:none}
+body.miniature-world #stage{touch-action:none}
+@media(max-width:600px){#miniature-world-hud .miniViewButton{display:block}}

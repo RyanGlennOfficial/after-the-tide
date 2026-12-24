@@ -1,8 +1,8 @@
 /** Personal miniature simulation boundary; no main-park wallet, NPC or reward mutations. */
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
-import {defaultDollhouseBuild,defaultLamp,readDollhouseBuild,placeDollhouseChair,undoDollhouseChair,placeDollhouseLamp,undoDollhouseLamp,toggleDollhouseLamp,MINI_LAMP_COST} from './dollhouse-build-state.js?v=3.16.54-mini-build2';
+import {defaultDollhouseBuild,defaultLamp,defaultEasel,readDollhouseBuild,placeDollhouseChair,undoDollhouseChair,placeDollhouseLamp,undoDollhouseLamp,toggleDollhouseLamp,MINI_LAMP_COST,MINI_EASEL_COST,placeDollhouseEasel,undoDollhouseEasel} from './dollhouse-build-state.js?v=3.16.54-mini-build3';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=13;
+export const DOLLHOUSE_VERSION=14;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -63,7 +63,7 @@ export function createDollhouse(ownerId){
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,2,3,4,5,6,7,8,9,10,11,12,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ if(!src||![1,2,3,4,5,6,7,8,9,10,11,12,13,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
  const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4,legacySchedule=src.version<5;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
@@ -159,7 +159,7 @@ export function readDollhouse(raw,ownerId){
   }
   pantries.push({id:pantry.id,lotId,portions:pantry.portions,meals:pantry.meals,lastServedMinute:pantry.lastServedMinute,task});
  }
- const build=src.version<12?defaultDollhouseBuild():readDollhouseBuild(src.version===12?{...src.build,lamp:defaultLamp()}:src.build);if(!build)return null;
+ const build=src.version<12?defaultDollhouseBuild():readDollhouseBuild(src.version===12?{...src.build,lamp:defaultLamp(),easel:defaultEasel()}:src.version===13?{...src.build,easel:defaultEasel()}:src.build);if(!build)return null;
  return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships,invitations,pottery,flowerCare,careers,pantries,build};
 }
 function assertState(state){const valid=readDollhouse(state,state?.owner?.id);if(!valid)throw new TypeError('Invalid or unsupported dollhouse state');return valid}
@@ -438,6 +438,21 @@ export function undoDollhouseLampPlacement(state){
 }
 export function toggleDollhouseLampLight(state){
  const s=assertState(state),build=toggleDollhouseLamp(s.build);if(!build)return null;s.build=build;return s;
+}
+/** Owner-paid, noncommercial miniature painting practice; the easel is
+ * purchased once. No art/media creation, park rewards or sale proceeds. */
+export function setDollhouseEaselPlacement(state,placement){
+ const s=assertState(state),first=!s.build.easel.placement,build=placeDollhouseEasel(s.build,placement);
+ if(!build||first&&s.credits<MINI_EASEL_COST)return null;
+ if(first)s.credits-=MINI_EASEL_COST;s.build=build;return s;
+}
+export function undoDollhouseEaselPlacement(state){
+ const s=assertState(state),build=undoDollhouseEasel(s.build);if(!build)return null;s.build=build;return s;
+}
+export function paintAtDollhouseEasel(state,residentId,expectedFrom){
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
+ if(!s.build.easel.placement||!r||r.homeId!==DOLLHOUSE_IDS.lot||r.location!==expectedFrom||r.needs.fun>=100||r.needs.energy<20||s.pottery.some(v=>v.residentId===residentId&&v.status==='making')||s.flowerCare.some(v=>v.task?.residentId===residentId)||s.careers.some(v=>v.residentId===residentId&&v.shift)||s.pantries.some(v=>v.task?.residentId===residentId))return null;
+ r.location=r.homeId;updateNeeds(r,{fun:22,energy:-4});return s;
 }
 export function directResident(state,id,kind){const s=assertState(state),r=s.residents.find(r=>r.id===id);if(!r||!ACTIONS.has(kind)||!action(s,r,kind))return null;return s}
 /** No offscreen catch-up: caller must explicitly request bounded clock steps. */

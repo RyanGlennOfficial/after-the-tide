@@ -4,7 +4,7 @@ const owner='player.social-test',profile={appearance:'Brown hair',outfit:'Blue s
 let s=createDollhouse(owner);
 for(const name of ['Ari','Bea','Chris'])s=createResident(s,{...profile,name});
 const [a,b,c]=s.residents.map(r=>r.id);
-assert.equal(DOLLHOUSE_VERSION,13);
+assert.equal(DOLLHOUSE_VERSION,14);
 const {relationships,invitations,nextInvitationId,...v2}=s;
 const legacy={...v2,version:2,residents:v2.residents.map(({socialOpen,...r})=>r)};
 assert.deepEqual(readDollhouse(legacy,owner),s);

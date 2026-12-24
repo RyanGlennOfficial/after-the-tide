@@ -1,4 +1,4 @@
-import {chairPlacementTransform,defaultDollhouseBuild} from './dollhouse-build-state.js?v=3.16.54-mini-build1';
+import {chairPlacementTransform,defaultDollhouseBuild,easelPlacementTransform,MINI_EASEL_ITEM} from './dollhouse-build-state.js?v=3.16.54-mini-build3';
 /** Stable miniature-only geometry and authored routes. No public park coordinates. */
 export const MINI_WORLD_ID='sim.dollhouse.ratlaw';
 export const MINI_ANCHORS=Object.freeze([
@@ -76,4 +76,18 @@ export const MINI_WILLOW_FRIDGE=Object.freeze({id:'dollhouse.lot.home.fridge',lo
 export function miniatureFridgeRoute(from){
  const p=miniatureRoute(from,MINI_WILLOW_FRIDGE.lotId);if(!p)return null;
  return [...p,{x:-5.4,z:-3.5},MINI_WILLOW_FRIDGE.approach];
+}
+
+export function miniatureEaselObject(placement){
+ const t=easelPlacementTransform(placement);if(!t)return null;
+ return {id:MINI_EASEL_ITEM,lotId:'dollhouse.lot.home',...t,paintSeconds:4};
+}
+export function miniatureEaselRoute(from,placement){
+ const e=miniatureEaselObject(placement);if(!e)return null;
+ // Follow the exterior corridor, never route through the easel or cottage wall.
+ const home=from===e.lotId, p=home?miniatureRoute(from,'dollhouse.venue.garden'):miniatureRoute(from,e.lotId);if(!p)return null;
+ const west=p.findIndex(v=>v.id==='dollhouse.route.west');if(west<0)return null;
+ const base=p.slice(0,west+1),a=e.approach;
+ if(e.rotation===3)return [...base,{x:-7.1,z:1},{x:-7.1,z:e.z+1.35},{x:a.x,z:e.z+1.35},a];
+ return [...base,{x:-7.1,z:1},{x:-7.1,z:a.z},a];
 }

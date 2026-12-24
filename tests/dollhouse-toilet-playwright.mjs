@@ -66,7 +66,7 @@ try{
  await page.keyboard.press('h');assert.ok((await world()).visual.queue.pending.some(v=>v.kind==='wash'));
  await page.getByRole('region',{name:'Selected resident action queue'}).getByRole('button',{name:'Cancel Wash at basin',exact:true}).click({force:true});
  await page.waitForFunction(()=>{const w=roomTest.world();return !w.visual.toileting&&!w.visual.travel&&!w.visual.queue.active&&w.state.residents[0].needs.bladder===100},{},{timeout:120000});w=await world();
- assert.equal(w.state.version,13);assert.equal(w.state.residents[0].location,'dollhouse.lot.home');assert.equal(w.visual.privacyVisible,false);assert.equal(w.visual.actors[0].visible,true);assert.deepEqual(w.state.residents[0].needs,{...beforeUse.residents[0].needs,bladder:100});assert.equal(w.wallet,wallet);assert.deepEqual(w.save,w.state);
+ assert.equal(w.state.version,14);assert.equal(w.state.residents[0].location,'dollhouse.lot.home');assert.equal(w.visual.privacyVisible,false);assert.equal(w.visual.actors[0].visible,true);assert.deepEqual(w.state.residents[0].needs,{...beforeUse.residents[0].needs,bladder:100});assert.equal(w.wallet,wallet);assert.deepEqual(w.save,w.state);
  console.log('PASS actual private toilet raycast, doorway approach, cancel, occupied screen and hidden actor, forced save rollback then successful bladder relief, basin queued and removed independently');
  await page.keyboard.press('Escape');w=await world();assert.equal(w.active,false);assert.equal(w.room,true);assert.deepEqual(w.position,beforeMini);
  await page.evaluate(()=>roomTest.atDoor());await page.keyboard.press('e');assert.equal((await world()).room,false);assert.deepEqual((await state()).position,before);
