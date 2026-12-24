@@ -1779,3 +1779,7 @@ Source: `MINIGAMES_AND_DATE_NIGHTS.md`, owner-requested integrated expansion. Al
 | MG-149 | Hotel-room Nonogram | Planned — not implemented | Picture-logic clues, mark/cross controls, multiple grid sizes, undo and pixel-art completion. |
 | MG-150 | Hotel-room retro text adventure | Planned — not implemented | A saveable Ratlaw computer adventure with authored rooms, commands, clues and multiple outcomes. |
 
+
+## Full Sims 4-style life simulation — owner clarification
+
+[DOLLHOUSE_LIFE_SIMULATION.md](DOLLHOUSE_LIFE_SIMULATION.md) adds 14 planned DH-S4 acceptance requirements; none marked done merely because underlying modules work. Maintain exact per-feature state and actual independent playtest evidence.

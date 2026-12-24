@@ -729,3 +729,5 @@ Generic routine actors now prefer registered local targets matching their active
 ## Keeper care-round patrols — Ratlaw 3.15.86 (partial)
 
 Keeper-role actors now inherit one shared daytime care-round activity. Static Keepers with enough clear points nearby receive a compact route in their own district; event-assigned presenters pause for the existing show, and animal-station handlers are excluded. The activity is reflected in dialogue context. This improves visible role life without claiming full care behavior, universal schedules, or a complete daily routine.
+
+**Dec 24 — Owner clarification:** full Sims 4-style Dollhouse life simulation, not a miniature walk-around. [DOLLHOUSE_LIFE_SIMULATION.md](DOLLHOUSE_LIFE_SIMULATION.md) is binding. Existing physical world/character movement is only the foundation. No implementation/completion claim for expanded requirements.

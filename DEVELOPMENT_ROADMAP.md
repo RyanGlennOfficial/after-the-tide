@@ -665,3 +665,6 @@ The DEVMENU spectator now promotes the followed NPC's existing district from coa
 ## Ratlaw 3.15.50 — Personality-shaped visitor preference profiles (partial)
 
 B3 now supplies immutable weekday/weekend leisure weights for each existing stable visitor personality label and applies them to qualifying routine visitors across the five built districts. Stable actor identity still seeds each activity choice; the first Wildlands example keeps its former baseline. Latent future interests remain non-runnable until actual content registers. This does not create all-character authored profiles, save profile editing, daily schedule execution, new activities, cross-district travel or co-op acceptance. Continue expanding profile authoring alongside the shared NPC life and schedule systems.
+
+
+**Dec 24 owner clarification — full Sims 4-style Dollhouse:** [DOLLHOUSE_LIFE_SIMULATION.md](DOLLHOUSE_LIFE_SIMULATION.md) is now binding, adds DH-S4-01–14, and clarifies the scope of DH-QOL-01–12. The actual navigable miniature world is the foundation, not completion; finish full character/household creation, Live/Build/Buy modes, object queues, autonomy, needs, career/economy, social and family life, neighborhoods and durable customization. Keep original Ratlaw presentation and preserve Classic, existing saves and gated staged integration.
