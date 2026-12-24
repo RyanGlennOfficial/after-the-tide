@@ -12,9 +12,10 @@ const origin='http://ratlaw.test/',cdn='https://cdn.jsdelivr.net/npm/three@0.170
 const fixture=()=>{
  renderVisit=()=>camera.updateMatrixWorld();
  function place(xx,zz,heading){if(!valid(xx,zz))throw Error('Invalid test approach');x=xx;z=zz;zone=position(z,x).i;third=0;camMode=-1;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=heading;pitch=0;bodyYaw=yaw;skyState(zone);cameraUpdate()}
+ const dispatch=[];window.addEventListener('keydown',e=>dispatch.push({key:e.key,trusted:e.isTrusted,repeat:e.repeat,modal:modalKind,at:performance.now(),keys:[...keys]}));window.addEventListener('keyup',e=>dispatch.push({key:e.key,trusted:e.isTrusted,up:true,modal:modalKind,at:performance.now(),keys:[...keys]}));
  window.devQa={
   state(){return {dev:devTestSession.getState(),sim:devSimulationClock.getState(),clock:calendarTotal(),point:[x,z],wallet,owner:playerOwnership.id,stamp:!!completed['stamp-0-0'],claim:rewardClaims['stamp.stamp-0-0.reward']||null,raw:localStorage.getItem('after-the-tide-life-v1'),checkpoint:devTestSession.normalSaveCheckpoint(),netRole,netPeer:!!netPeer,canSave:devTestSession.canWritePersistentData(),canJoin:devTestSession.canJoinSharedRoom()}},
-  inputStatus(){return {sequence:devSequence,active:devIsActive(),started,modal:!document.getElementById('panel').hidden,focus:document.activeElement?.tagName,focusId:document.activeElement?.id,keys:[...keys],events:window.devQaKeys||[]}},
+  inputStatus(){return {sequence:devSequence,active:devIsActive(),started,modal:!document.getElementById('panel').hidden,focus:document.activeElement?.tagName,focusId:document.activeElement?.id,keys:[...keys],events:window.devQaKeys||[],dispatch:dispatch.splice(0)}},
   movement(){
    for(let zz=15;zz<100;zz+=2)for(let xx of [0,-1,1,-2,2,-3,3]){
     let free=true;for(let dz=0;dz<=15;dz+=.15)if(!valid(xx,zz+dz)){free=false;break}
@@ -22,6 +23,7 @@ const fixture=()=>{
    }
    throw Error('No clear authored Classic walkway')
   },
+  neutral(){for(let zz=15;zz<100;zz+=2){if(!valid(0,zz))continue;place(0,zz,0);if(!interactionTarget())return [x,z]}throw Error('No neutral Classic walkway without actionable target')},
   stamp(){
    const o=amenities.find(a=>a.id==='stamp-0-0'),p=pointOf(o);
    for(const d of [2,2.6,3.2,3.8])for(let i=0;i<16;i++){
@@ -68,6 +70,15 @@ try{
  // may exceed this on software WebGL under concurrent CPU load.
  await page.evaluate(()=>{document.activeElement?.blur?.();document.body.focus()});
  const cdp=await page.context().newCDPSession(page);
+ // The fixture selects the actual existing physical stamp; only setup is direct.
+ // Both key events must reach the normal bubble handler as trusted events within
+ // the same dispatch, not after a timed synthetic replay. No reward is collected.
+ const fire=async keys=>{const events=keys.map(([key,type,repeat=false])=>({type,key,code:'Key'+key.toUpperCase(),windowsVirtualKeyCode:key.toUpperCase().charCodeAt(0),nativeVirtualKeyCode:key.toUpperCase().charCodeAt(0),autoRepeat:repeat}));await Promise.all(events.map(event=>cdp.send('Input.dispatchKeyEvent',event)))};
+ await page.evaluate(()=>devQa.stamp());await page.evaluate(()=>devQa.inputStatus());await fire([['d','rawKeyDown'],['d','keyUp'],['e','rawKeyDown'],['e','keyUp']]);
+ let physical=await page.evaluate(()=>devQa.inputStatus());assert.equal(physical.modal,true,JSON.stringify(physical));assert.equal(physical.sequence,'');assert.ok(physical.dispatch.some(e=>e.key==='e'&&e.trusted&&!e.up&&e.modal),JSON.stringify(physical));assert.ok(!physical.keys.includes('d'));assert.equal(physical.active,false);console.log('PASS immediate trusted D then E physical stamp interaction',JSON.stringify(physical.dispatch));
+ await fire([['d','rawKeyDown'],['d','keyUp'],['e','rawKeyDown'],['e','keyUp']]);let closed=await page.evaluate(()=>devQa.inputStatus());assert.equal(closed.modal,false,JSON.stringify(closed));assert.ok(closed.dispatch.some(e=>e.key==='e'&&e.trusted&&!e.up&&!e.modal),JSON.stringify(closed));assert.equal(closed.sequence,'');
+ await page.evaluate(()=>devQa.stamp());await fire([['d','rawKeyDown'],['d','rawKeyDown',true],['e','rawKeyDown'],['e','keyUp'],['d','keyUp']]);let held=await page.evaluate(()=>devQa.inputStatus());assert.equal(held.modal,true,JSON.stringify(held));assert.ok(held.dispatch.some(e=>e.key==='d'&&e.trusted&&e.repeat));assert.ok(held.dispatch.some(e=>e.key==='e'&&e.trusted&&!e.up&&e.modal));assert.ok(!held.keys.includes('d'));assert.equal(held.sequence,'');await page.keyboard.press('Escape');assert.equal((await page.evaluate(()=>devQa.inputStatus())).modal,false);assert.equal((await state()).wallet,30);assert.equal((await state()).stamp,false);console.log('PASS repeated held D, trusted E, ordinary modal E close and no stuck movement or reward',JSON.stringify(held.dispatch));
+ await page.evaluate(()=>devQa.neutral());await page.evaluate(()=>{document.activeElement?.blur?.();document.body.focus()});
  const presses=[...('devmenu.')].flatMap(key=>{
   const code=key==='.'?'Period':'Key'+key.toUpperCase(),vk=key==='.'?190:key.toUpperCase().charCodeAt(0);
   const event={key,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk};
