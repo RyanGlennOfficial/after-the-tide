@@ -2,6 +2,10 @@
 
 Baseline 2.3; existing fictional park, not a claim about real zoo facilities. Master vision: a destination, not a checklist. New lore and identities require implementation; do not advertise unbuilt attractions.
 
+## World-wide visual identity — Ratlaw Aero (owner directive, December 24, 2026)
+
+Ratlaw's long-term visual identity is an original, optimistic, ecology-forward **Frutiger Aero-inspired** sanctuary world, combining authentic natural habitats, lush gardens, carefully designed clean architecture, beautiful glass/water, accessible playful electronics, and rare surreal spectacle. This is **park-wide**; the most fantastical areas (including Bubble Fields, Sky Aquarium, Sanctuary Gateway and Rosewater Bay) are high-intensity expressions of it, **not** the only spaces with this artistic language. Real animal education and genuine wildlife habitats remain grounded; fictional flying fish/penguins and magical aquatic worlds must be marked as fantasy. Use different art intensity tiers to preserve the Wildlands, Aviary, World Ocean, Hidden Kingdom, Observatory and all future regional identities, historic layers and negative space. See [AERO_WORLD_MASTER_ROADMAP.md](AERO_WORLD_MASTER_ROADMAP.md) and [AERO_WORLD_REQUIREMENTS.csv](AERO_WORLD_REQUIREMENTS.csv) for detailed **planned** design and development requirements. Preserve the authoritative A–F roadmap, Classic world history/IDs and park-wide physical interactions.
+
 ## Geography
 
 - 01 • The Wildlands: 17 wildlife entries, 8 museum entries. Arrival plaza, The Curiosity Shop, Ice Cream Garden, Outfitters, Little Farmyard, picnic seating; Arrival plaza, Savannah overlook, Forest refuge.
