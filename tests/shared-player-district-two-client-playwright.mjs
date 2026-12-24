@@ -45,6 +45,20 @@ const fixture=()=>{
       if(!admission)admission={name:'Shared test visitor',issued:new Date().toISOString(),legacy:false,complimentary:true};
     },
     room(){multiplayerPanel()},
+    seedPrivate(label){
+      wallet=label==='host'?73:41;
+      bag={...bag,postcard:label==='host'?2:5};
+      if(!saveLife())throw Error('Could not seed isolated personal save');
+    },
+    persistentPrivate(){
+      if(!saveLife())throw Error('Could not persist personal progress');
+      const record=decodeSaveRecord(localStorage.getItem('after-the-tide-life-v1'));
+      if(!record.ok||!record.data)throw Error('Personal save did not decode');
+      const d=record.data;
+      return {owner:record.owner?.id,wallet:d.wallet,bag:d.bag,equipped:d.equipped,completed:d.completed,claims:d.rewardClaims};
+    },
+    localRegion(){return {id:zones[zone]?.id,zone,point:{x,z}}},
+    soloPacket(){locationPacket=null;return netOwnState()},
     mapPoint(xx,zz){return {walkable:valid(xx,zz),returnTrail:returnTrail(xx,zz)}},
     packet(p){locationPacket=p;networkTick(Math.max(performance.now(),netClock+121))},
     own(){
@@ -118,7 +132,12 @@ const projection=(s,id)=>{const r=select(s,id);return {id:r.id,target:r.target,r
 const pairState=(h,g,hId,gId)=>({host:projection(h,gId),guest:projection(g,hId),roster:h.roster,hostPrivate:h.privateProgress,guestPrivate:g.privateProgress});
 try{
   const host=(await client('host')).page,guest=(await client('guest')).page;
+  await host.evaluate(()=>sharedAvatarTest.seedPrivate('host'));await guest.evaluate(()=>sharedAvatarTest.seedPrivate('guest'));
   const hPrivate=await state(host),gPrivate=await state(guest);
+  const persist=page=>page.evaluate(()=>sharedAvatarTest.persistentPrivate());
+  const localRegion=page=>page.evaluate(()=>sharedAvatarTest.localRegion());
+  const hSave=await persist(host),gSave=await persist(guest);
+  assert.ok(hSave.owner&&gSave.owner);assert.notEqual(hSave.owner,gSave.owner);assert.notEqual(hSave.wallet,gSave.wallet);assert.notEqual(hSave.bag.postcard,gSave.bag.postcard);
   await room(host);await click(host,'Host a room');await waitFor(host,()=>!!sharedAvatarTest.state().room,null,90000);
   const code=(await state(host)).room;
   await room(guest);await guest.locator('#netJoinCode').fill(code);await click(guest,'Join');
@@ -187,11 +206,48 @@ try{
   assert.equal(h.wallet,hPrivate.wallet);assert.deepEqual(h.claims,hPrivate.claims);
   g=await state(guest);assert.equal(g.wallet,gPrivate.wallet);assert.deepEqual(g.claims,gPrivate.claims);
   console.log('PASS legacy Classic numeric-only packet maps exactly; no currency or reward side effects');
+  // Re-establish a known sixth-region handoff before an actual abrupt local
+  // socket loss. The app itself must recover without cross-copying saves.
+  await packet(guest,{x:2,z:900,zone:5,token:'guest-before-disconnect'});await received(host,'guest-before-disconnect');
+  await packet(host,{x:3,z:910,zone:5,token:'host-before-disconnect'});await received(guest,'host-before-disconnect');
+  const beforeDisconnectHost=await state(host),beforeDisconnectGuest=await state(guest);
+  const hRealRegion=await localRegion(host),gRealRegion=await localRegion(guest);
+  assert.ok(hRealRegion.id&&gRealRegion.id);assert.notEqual(gRealRegion.id,'test-shared-garden','actual local map region is independent from test avatar packet');
+  const disconnected=rooms.get(gId);assert.ok(disconnected?.socket);disconnected.socket.terminate();
+  await waitFor(host,()=>sharedAvatarTest.state().role==='host'&&sharedAvatarTest.state().peers.length===0&&sharedAvatarTest.state().remotes.length===0);
+  await waitFor(guest,()=>sharedAvatarTest.state().role===''&&sharedAvatarTest.state().peers.length===0&&sharedAvatarTest.state().remotes.length===0);
+  h=await state(host);g=await state(guest);
+  assert.equal(h.room,code);assert.equal(h.id,hId);assert.equal(h.roster.length,0);assert.equal(g.roster.length,0);assert.equal(g.revision,0);
+  assert.deepEqual(h.privateProgress,beforeDisconnectHost.privateProgress);assert.deepEqual(g.privateProgress,beforeDisconnectGuest.privateProgress);
+  assert.deepEqual(await persist(host),hSave);assert.deepEqual(await persist(guest),gSave);
+  const solo=await guest.evaluate(()=>sharedAvatarTest.soloPacket());
+  assert.equal(solo.regionId,gRealRegion.id);assert.equal((await localRegion(host)).id,hRealRegion.id);assert.equal((await localRegion(guest)).id,gRealRegion.id);
+  console.log('PASS actual abrupt local socket disconnect: host room stays available, guest returns to solo with real local district and both distinct personal saves intact');
+  await packet(guest,{x:4,z:905,zone:5,token:'guest-reconnect'});
+  await room(guest);await guest.locator('#netJoinCode').fill(code);await click(guest,'Join');
+  await waitFor(host,()=>sharedAvatarTest.state().peers.length===1&&sharedAvatarTest.state().peers[0].open,null,90000);
+  await waitFor(guest,()=>sharedAvatarTest.state().peers.length===1&&sharedAvatarTest.state().peers[0].open&&sharedAvatarTest.state().revision>0,null,90000);
+  const newGuestId=(await state(guest)).id;assert.notEqual(newGuestId,gId);assert.notEqual(newGuestId,hId);
+  await packet(guest,{x:4,z:905,zone:5,token:'guest-reconnected-state'});await received(host,'guest-reconnected-state');
+  await packet(host,{x:5,z:915,zone:5,token:'host-recovered-state'});await received(guest,'host-recovered-state');
+  h=await state(host);g=await state(guest);
+  assert.equal(h.id,hId);assert.equal(h.room,code);assert.ok(h.revision>beforeDisconnectHost.revision);assert.ok(g.revision>beforeDisconnectGuest.revision);
+  assert.equal(h.remotes.length,1);assert.equal(g.remotes.length,1);assert.equal(h.roster.length,1);assert.ok(!select(h,gId));
+  r=select(h,newGuestId);assert.equal(r.regionId,'test-shared-garden');assert.deepEqual([r.target.x,r.target.z,r.target.zone],[4,905,5]);
+  r=select(g,hId);assert.equal(r.regionId,'test-shared-garden');assert.deepEqual([r.target.x,r.target.z,r.target.zone],[5,915,5]);
+  assert.deepEqual(await persist(host),hSave);assert.deepEqual(await persist(guest),gSave);
+  console.log('PASS reconnect to original host room creates a new guest identity, removes stale avatar and restores fresh host world/region targets; personal saves remain separate');
   await room(guest);await click(guest,'Leave shared visit');
   await waitFor(host,()=>sharedAvatarTest.state().peers.length===0&&sharedAvatarTest.state().remotes.length===0);
   h=await state(host);g=await state(guest);
   assert.equal(h.role,'host');assert.equal(h.roster.length,0);assert.equal(g.role,'');assert.equal(g.remotes.length,0);
-  console.log('PASS guest departure removes host avatar and roster, keeps host room available and clears guest replicas');
+  assert.deepEqual(await persist(host),hSave);assert.deepEqual(await persist(guest),gSave);
+  assert.equal((await guest.evaluate(()=>sharedAvatarTest.soloPacket())).regionId,gRealRegion.id);
+  await room(host);await click(host,'Leave shared visit');
+  await waitFor(host,()=>sharedAvatarTest.state().role===''&&sharedAvatarTest.state().peers.length===0&&sharedAvatarTest.state().remotes.length===0);
+  assert.equal((await host.evaluate(()=>sharedAvatarTest.soloPacket())).regionId,hRealRegion.id);
+  assert.deepEqual(await persist(host),hSave);assert.deepEqual(await persist(guest),gSave);
+  console.log('PASS graceful departure returns both clients to solo, clears all remote replicas and preserves separate persisted saves and real map regions');
   assert.deepEqual(errors,[]);
 }catch(e){console.error('Avatar network regression failure',e,errors);for(const browser of browsers)for(const ctx of browser.contexts())for(const page of ctx.pages())console.error('State',await state(page).catch(e=>e.message));throw e}
 finally{await Promise.all(browsers.map(browser=>browser.close()));for(const c of wsServer.clients)c.terminate();await new Promise(ok=>wsServer.close(ok));server.closeAllConnections();await new Promise(ok=>server.close(ok))}

@@ -40,3 +40,11 @@ export function promenadeIndoorFraction(zones,Z,index){
   }
   return districtIndoorFraction(zones[index]);
 }
+
+// The Observatory has a distinctive authored side-connector arrival approach.
+// Its legacy geometry belongs to that district, not the last entry in the map.
+// Other districts use their own authored geometry; do not invent a matching spur.
+export function districtArrivalSpurPoints(region,side){
+  if(region?.id!=='celestial-observatory'||(side!==-1&&side!==1))return [];
+  return [[side*(region.w-5.5),region.a+.6],[side*18,region.a+6],[side*11,region.a+12],[0,region.a+17]];
+}

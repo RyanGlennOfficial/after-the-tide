@@ -18,6 +18,9 @@ const fixture=()=>{
   worldGraph.registerRegion({id:v.id,name:v.name,eraId:'ratlaw.present',levelId:'park.surface',legacyZoneIndex:i,bounds:{minX:-v.w,maxX:v.w,minZ:v.a,maxZ:v.b},metadata:{theme:v.theme,elevation:v.y}});
   // buildGeography calls buildDistrictLinks; do not duplicate its registration.
  }
+ // Inspect the actual meshes returned by the unchanged geometry helper.
+ const spurMeshes=[],actualRamp=rampPathBetween;
+ rampPathBetween=function(parent,a,b,width){const mesh=actualRamp(parent,a,b,width);if(width===4.2)spurMeshes.push({region:zones[groups.indexOf(parent)]?.id,from:[...a],to:[...b],position:mesh.position.toArray(),rotation:[mesh.rotation.x,mesh.rotation.y,mesh.rotation.z],parentMatches:mesh.parent===parent});return mesh;};
  window.restCourtTest={
   snapshot(){
    const gardens=parkLandmarks.filter(l=>l.kind==='garden').map(l=>({id:zones[l.zone].id,name:l.name,x:l.x,z:l.z}));
@@ -25,7 +28,7 @@ const fixture=()=>{
    const paths=parkLandmarks.filter(l=>l.kind==='path'&&zones[l.zone].id===futureId);
    let decoration=null;
    if(a&&l){const deck=groups[l.zone].children.find(g=>g.isGroup&&g.position.x===l.x&&g.position.z===l.z&&g.position.y===zones[l.zone].y);if(deck){let meshes=0,aqua=0,amber=0;deck.traverse(m=>{if(m.isMesh){meshes++;if(m.material===mats.tankGlow)aqua++;if(m.material===mats.amber)amber++;}});decoration={meshes,aqua,amber};}}
-   return {gardens,amenity:a?{zone:a.zone,name:a.name,x:a.x,z:a.z}:null,paths,decoration,world:worldGraph.validate().valid,region:zones.find(v=>v.id===futureId)?.id};
+   return {gardens,spurMeshes,amenity:a?{zone:a.zone,name:a.name,x:a.x,z:a.z}:null,paths,decoration,world:worldGraph.validate().valid,region:zones.find(v=>v.id===futureId)?.id};
   },
   walkable(){
    const a=amenities.find(a=>a.kind==='landmark'&&a.name==='Fixture sapphire court'),l=parkLandmarks.find(l=>l.kind==='garden'&&zones[l.zone].id===futureId);
@@ -44,8 +47,8 @@ await page.route('**/*',async route=>{const url=route.request().url(),base=url.s
  }return route.fulfill({path,headers:{'Access-Control-Allow-Origin':'*'}})});
 async function boot(url){await page.goto(url,{waitUntil:'commit',timeout:90000});await page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.restCourtTest,{},{timeout:150000,polling:200});return page.evaluate(()=>restCourtTest.snapshot());}
 try{
- const before=await boot(origin);console.log('Classic actual garden placements',before.gardens);assert.equal(before.world,true);assert.ok(before.gardens.some(g=>g.name==='Hilltop arrival terrace'&&g.id==='celestial-observatory'));assert.equal(before.region,undefined);
- const after=await boot(origin+'?expanded=1');console.log('Expanded actual garden placements',after.gardens,after.decoration);assert.equal(after.world,true);assert.equal(after.region,'fixture-rest-court');assert.deepEqual(after.gardens.filter(g=>g.id!==after.region),before.gardens);
+ const before=await boot(origin);console.log('Classic actual garden placements',before.gardens);assert.equal(before.world,true);assert.ok(before.gardens.some(g=>g.name==='Hilltop arrival terrace'&&g.id==='celestial-observatory'));assert.equal(before.region,undefined);assert.equal(before.spurMeshes.length,6);assert.ok(before.spurMeshes.every(m=>m.region==='celestial-observatory'&&m.parentMatches));console.log('Classic actual Observatory arrival approach meshes',before.spurMeshes);
+ const after=await boot(origin+'?expanded=1');console.log('Expanded actual garden placements',after.gardens,after.decoration);assert.equal(after.world,true);assert.equal(after.region,'fixture-rest-court');assert.deepEqual(after.gardens.filter(g=>g.id!==after.region),before.gardens);assert.deepEqual(after.spurMeshes,before.spurMeshes,'Appending a district must not remove or move the Observatory approach meshes');console.log('PASS exact six Observatory arrival approach meshes retained on append');
  const added=after.gardens.filter(g=>g.id===after.region);assert.equal(added.length,1);assert.equal(added[0].name,'Fixture sapphire court');assert.equal(after.amenity?.name,added[0].name);assert.equal(after.amenity.zone,5);assert.equal(after.paths.length,2);assert.ok(after.decoration?.meshes>5);assert.equal(after.decoration.aqua,1);assert.equal(after.decoration.amber,0);
  const walk=await page.evaluate(()=>restCourtTest.walkable());console.log('Actual route/court collision',walk);assert.ok(walk.route.length>0);assert.deepEqual(walk.route.at(-1),walk.end);assert.equal(walk.walkable,true);assert.equal(walk.courtCenterBlocked,true);assert.equal(walk.allRoutePointsValid,true);assert.equal(walk.elevation,15);
  assert.equal(errors.length,0);console.log('PASS Classic rest court placements preserved; authored sixth district court uses actual aquatic decor, landmark, side paths and walkable approach with real collision');

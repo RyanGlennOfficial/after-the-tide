@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {buildVisitorMapRegions,mapExhibitPresentation,mapProjection,pickVisitorMapEntry} from '../visitor-map-regions.js';
+import {buildVisitorMapRegions,mapExhibitPresentation,mapProjection,pickVisitorMapEntry,brochureMapPlacement} from '../visitor-map-regions.js';
 const classic=[
 {id:'wildlands',name:'The Wildlands',a:0,b:196,w:52,y:0},
 {id:'great-aviary',name:'The Great Aviary',a:220,b:344,w:49,y:0},
@@ -43,3 +43,8 @@ assert.equal(pickVisitorMapEntry(entries,added,12,2450,f).id,'region:future-rive
 assert.equal(pickVisitorMapEntry([],added,15,902,f).id,'region:future-garden','fail-closed if no entries yet');
 assert.equal(pickVisitorMapEntry(entries,added,NaN,902,f),null);
 console.log('PASS map-only click refuses unrelated distant destination and preserves nearby own attraction and Classic selection');
+
+assert.deepEqual(brochureMapPlacement(1000,1930),{width:308,height:595,x:143,y:80});
+for(const [w,h] of [[1000,4096],[1000,2400],[1600,800]]){const b=brochureMapPlacement(w,h);assert.ok(b.width<=308&&b.height<=595);assert.ok(Math.abs(b.width/b.height-w/h)<1e-9);assert.ok(Math.abs(b.x+b.width/2-297)<1e-9);assert.ok(Math.abs(b.y+b.height/2-377.5)<1e-9)}
+assert.throws(()=>brochureMapPlacement(0,1930),TypeError);
+console.log('PASS Classic brochure placement preserved, expanded/tall/wide image fitted to portrait box without distortion');

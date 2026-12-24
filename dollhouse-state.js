@@ -1,7 +1,7 @@
 /** Personal miniature simulation boundary; no main-park wallet, NPC or reward mutations. */
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=6;
+export const DOLLHOUSE_VERSION=7;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -27,6 +27,15 @@ const MODES=new Set(['paused','calendar-step','independent-live','park-linked','
 export const DOLLHOUSE_POTTERY=Object.freeze(['Moss bowl','Rose vase','Lake cup']);
 const POTTERY_COST=4,POTTERY_DURATION=60;
 const potteryId=(id,style)=>id+'.pottery.'+DOLLHOUSE_POTTERY.indexOf(style);
+const FLOWER_CARE_DURATION=30,FLOWER_CARE_INTERVAL=120,FLOWER_WILT_MINUTES=360;
+const flowerId=lotId=>lotId+'.flower-boxes';
+const newFlowerCare=(lotId,minute)=>({id:flowerId(lotId),lotId,lastWateredMinute:minute,task:null});
+export function describeDollhouseFlowers(care,minute){
+ if(!care)return 'None';
+ if(care.task)return 'Watering';
+ const age=minute-care.lastWateredMinute;
+ return age>=FLOWER_WILT_MINUTES?'Wilted':age>=FLOWER_CARE_INTERVAL?'Ready for watering':'Fresh';
+}
 const NEEDS=['energy','hunger','social','fun'];
 const ACTIONS=new Set(['rest','eat','visit','work','socialize']);
 const bounded=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
@@ -34,11 +43,11 @@ const short=v=>typeof v==='string'&&v.trim().length>0&&v.length<=80;
 function ownerRef(id){return createOwnershipRef(id,'personal')}
 export function createDollhouse(ownerId){
  const owner=ownerRef(ownerId);
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',nextId:1,nextInvitationId:1,credits:50,lots:defaultLots(),residents:[],relationships:[],invitations:[],pottery:[]};
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',nextId:1,nextInvitationId:1,credits:50,lots:defaultLots(),residents:[],relationships:[],invitations:[],pottery:[],flowerCare:[]};
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,2,3,4,5,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ if(!src||![1,2,3,4,5,6,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
  const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4,legacySchedule=src.version<5;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
@@ -89,7 +98,21 @@ export function readDollhouse(raw,ownerId){
   if(item.displayed){if(resident.homeId!==item.lotId||displayLots.has(item.lotId))return null;displayLots.add(item.lotId)}
   potteryIds.add(item.id);pottery.push({id:item.id,residentId:item.residentId,style:item.style,lotId:item.lotId,startedMinute:item.startedMinute,readyMinute:item.readyMinute,status:item.status,displayed:item.displayed});
  }
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships,invitations,pottery};
+ // Exactly one functional flower box per installed furnishing; clock-only decay.
+ const flowerLots=lots.filter(v=>v.decor==='Flower boxes'),flowerCare=[],flowerIds=new Set();
+ const savedFlowers=src.version<7?flowerLots.map(v=>newFlowerCare(v.id,src.minute)):src.flowerCare;
+ if(!Array.isArray(savedFlowers)||savedFlowers.length!==flowerLots.length)return null;
+ for(const care of savedFlowers){
+  if(!care||!flowerLots.some(v=>v.id===care.lotId)||care.id!==flowerId(care.lotId)||flowerIds.has(care.id)||!bounded(care.lastWateredMinute,0,src.minute))return null;
+  let task=null;
+  if(care.task!==null){
+   const t=care.task,r=residents.find(r=>r.id===t?.residentId);
+   if(!r||activeResidents.has(r.id)||r.location!==care.lotId||r.homeId!==care.lotId||!bounded(t.startedMinute,care.lastWateredMinute+FLOWER_CARE_INTERVAL,src.minute)||t.readyMinute!==t.startedMinute+FLOWER_CARE_DURATION||t.readyMinute>MAX_MINUTES||src.minute>=t.readyMinute)return null;
+   activeResidents.add(r.id);task={residentId:r.id,startedMinute:t.startedMinute,readyMinute:t.readyMinute};
+  }
+  flowerIds.add(care.id);flowerCare.push({id:care.id,lotId:care.lotId,lastWateredMinute:care.lastWateredMinute,task});
+ }
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,relationships,invitations,pottery,flowerCare};
 }
 function assertState(state){const valid=readDollhouse(state,state?.owner?.id);if(!valid)throw new TypeError('Invalid or unsupported dollhouse state');return valid}
 export function createResident(state,profile){
@@ -101,7 +124,7 @@ export function createResident(state,profile){
 export function moveResident(state,id,lotId){
  const s=assertState(state),r=s.residents.find(r=>r.id===id);
  if(!r||!lotIds.has(lotId))return null;
- interruptPottery(s,r.id);for(const item of s.pottery)if(item.residentId===r.id)item.displayed=false;
+ interruptPottery(s,r.id);interruptFlowerCare(s,r.id);for(const item of s.pottery)if(item.residentId===r.id)item.displayed=false;
  r.homeId=lotId;r.location=lotId;return s;
 }
 export function furnishDollhouseLot(state,lotId,{roof,decor}={}){
@@ -111,7 +134,11 @@ export function furnishDollhouseLot(state,lotId,{roof,decor}={}){
  // existing choice or removing a furnishing is free; new furnishings cost 5.
  const cost=decor!==undefined&&decor!=='None'&&decor!==lot.decor?5:0;
  if(s.credits<cost)return null;s.credits-=cost;
- if(roof!==undefined)lot.roof=roof;if(decor!==undefined)lot.decor=decor;return s;
+ if(roof!==undefined)lot.roof=roof;if(decor!==undefined&&decor!==lot.decor){
+  s.flowerCare=s.flowerCare.filter(c=>c.lotId!==lotId);
+  if(decor==='Flower boxes')s.flowerCare.push(newFlowerCare(lotId,s.minute));
+  lot.decor=decor;
+ }return s;
 }
 export function setDollhouseMode(state,mode){const s=assertState(state);if(!MODES.has(mode))return null;s.mode=mode;return s}
 export function setResidentAutonomy(state,id,autonomy){const s=assertState(state),r=s.residents.find(r=>r.id===id);if(!r||typeof autonomy!=='boolean')return null;r.autonomy=autonomy;return s}
@@ -194,7 +221,7 @@ export function beginInvitation(state,id,residentId,expectedRevision=0){
  const s=assertState(state),v=s.invitations.find(x=>x.id===id);
  if(!v||v.revision!==expectedRevision||![v.from,v.to].includes(residentId)||!invitationMayBegin(s,v))return null;
  const from=s.residents.find(r=>r.id===v.from),to=s.residents.find(r=>r.id===v.to);
- if(from.location!==v.destination)interruptPottery(s,from.id);if(to.location!==v.destination)interruptPottery(s,to.id);
+ if(from.location!==v.destination){interruptPottery(s,from.id);interruptFlowerCare(s,from.id)}if(to.location!==v.destination){interruptPottery(s,to.id);interruptFlowerCare(s,to.id)}
  from.location=v.destination;to.location=v.destination;
  if(!recordSocialEncounter(s,from,to,v.kind,{invited:true}))return null;
  v.status='completed';v.updatedMinute=s.minute;return s;
@@ -204,7 +231,7 @@ export function beginInvitation(state,id,residentId,expectedRevision=0){
 export function startDollhousePottery(state,residentId,style){
  const s=assertState(state),r=s.residents.find(x=>x.id===residentId);
  if(!r||!DOLLHOUSE_POTTERY.includes(style)||s.credits<POTTERY_COST||r.needs.energy<35||r.needs.hunger<35||s.minute+POTTERY_DURATION>MAX_MINUTES||s.pottery.some(i=>i.residentId===residentId&&(i.status==='making'||i.style===style)))return null;
- s.credits-=POTTERY_COST;r.location=r.homeId;
+ interruptFlowerCare(s,r.id);s.credits-=POTTERY_COST;r.location=r.homeId;
  s.pottery.push({id:potteryId(residentId,style),residentId,style,lotId:r.homeId,startedMinute:s.minute,readyMinute:s.minute+POTTERY_DURATION,status:'making',displayed:false});return s;
 }
 function interruptPottery(s,id){
@@ -223,9 +250,24 @@ export function displayDollhousePottery(state,residentId,itemId,displayed){
  if(displayed){for(const i of s.pottery)if(i.displayed&&i.lotId===r.homeId)i.displayed=false;item.lotId=r.homeId;}
  item.displayed=displayed;return s;
 }
+/** A resident may tend their own household's installed flower boxes. No park
+ * reward, money, penalty for neglect or offscreen work. One person at a time. */
+export function startDollhouseFlowerCare(state,residentId,lotId){
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId),care=s.flowerCare.find(v=>v.lotId===lotId);
+ if(!r||!care||care.task||r.homeId!==lotId||r.needs.energy<35||r.needs.hunger<35||s.minute-care.lastWateredMinute<FLOWER_CARE_INTERVAL||s.minute+FLOWER_CARE_DURATION>MAX_MINUTES||s.pottery.some(v=>v.residentId===residentId&&v.status==='making'))return null;
+ r.location=lotId;care.task={residentId,startedMinute:s.minute,readyMinute:s.minute+FLOWER_CARE_DURATION};return s;
+}
+function interruptFlowerCare(s,id){
+ const care=s.flowerCare.find(v=>v.task?.residentId===id);
+ if(!care)return false;care.task=null;return true;
+}
+export function cancelDollhouseFlowerCare(state,residentId,lotId){
+ const s=assertState(state),care=s.flowerCare.find(v=>v.lotId===lotId&&v.task?.residentId===residentId);
+ if(!care)return null;care.task=null;return s;
+}
 function updateNeeds(r,changes){for(const n of NEEDS)r.needs[n]=Math.max(0,Math.min(100,r.needs[n]+(changes[n]||0)))}
 function action(s,r,kind,automatic=false){
- if(kind!=='socialize')interruptPottery(s,r.id);
+ if(kind!=='socialize'){interruptPottery(s,r.id);interruptFlowerCare(s,r.id)}
  if(kind==='rest'){r.location=r.homeId;updateNeeds(r,{energy:25})}
  else if(kind==='eat'){r.location=r.homeId;updateNeeds(r,{hunger:25})}
  else if(kind==='visit'){r.location=DOLLHOUSE_IDS.park;updateNeeds(r,{fun:20,energy:-5})}
@@ -254,6 +296,12 @@ export function stepDollhouse(state,{minutes=60,source='player',open=false}={}){
     if(r.needs.energy<30||r.needs.hunger<30){interruptPottery(s,r.id);}
     else if(s.minute>=craft.readyMinute){craft.status='kept';updateNeeds(r,{fun:20});}
     else {continue;}
+   }
+   const care=s.flowerCare.find(v=>v.task?.residentId===r.id);
+   if(care){
+    if(r.needs.energy<30||r.needs.hunger<30)interruptFlowerCare(s,r.id);
+    else if(s.minute>=care.task.readyMinute){care.task=null;care.lastWateredMinute=s.minute;updateNeeds(r,{fun:8});}
+    else continue;
    }
    if(!r.autonomy)continue;
    if(r.needs.energy<30)action(s,r,'rest');

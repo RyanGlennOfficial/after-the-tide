@@ -21,3 +21,11 @@ assert.equal(districtAcousticIndex(expanded[5]),0);
 assert.equal(promenadeLocation(expanded,945),null);
 assert.equal(promenadeLocation(expanded,NaN),null);
 console.log('PASS exact 3,733 Classic sampled positions and lighting; sixth-district connector, slope and unknown-theme safety');
+
+const {districtArrivalSpurPoints}=await import('../district-navigation.js');
+const observatory={id:'celestial-observatory',a:772,b:854,w:29,y:25};
+assert.deepEqual(districtArrivalSpurPoints(observatory,1),[[23.5,772.6],[18,778],[11,784],[0,789]]);
+assert.deepEqual(districtArrivalSpurPoints({...observatory,a:1250},-1),[[-23.5,1250.6],[-18,1256],[-11,1262],[0,1267]]);
+assert.deepEqual(districtArrivalSpurPoints({id:'future-last',a:874,w:31},1),[]);
+assert.deepEqual(districtArrivalSpurPoints(observatory,0),[]);
+console.log('Observatory arrival spur stays with authored district when another district is appended or it is relocated');

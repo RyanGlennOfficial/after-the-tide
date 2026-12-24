@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {pendingQuestRecords,takePendingQuest,mergeQuestProgress} from '../pending-quest-progress.js';
+import {encodeSaveRecord,decodeSaveRecord} from '../save-contract.js';
+import {createOwnershipRef} from '../identity-contract.js';
+import {applyRewardClaim} from '../reward-transaction.js';
+const owner=createOwnershipRef('player.quest-rollback','personal');
+const futureId='social-future-garden-quiz',classicId='social-0-3',doneId='social-future-garden-done';
+const future={acceptedAt:1700000000000,found:false,pinned:true,goal:null,arrived:false,discoveryCount:2,wishCount:0,futureData:{step:2,token:'stable'}};
+const classic={acceptedAt:123,pinned:false,discoveryCount:0};
+const save={wallet:35,bag:{},rewardClaims:{},completed:{[doneId]:true},questStates:{[classicId]:classic,[futureId]:future,[doneId]:{acceptedAt:1}}};
+const pending=pendingQuestRecords(save.questStates,save.completed);
+assert.deepEqual(pending,{[classicId]:classic,[futureId]:future});assert.deepEqual(save.questStates[doneId],{acceptedAt:1});
+assert.deepEqual(takePendingQuest(pending,classicId,save.completed),classic);assert.equal(Object.hasOwn(pending,classicId),false);
+// Classic may hydrate its own quest, and then abandon it. The future quest has no runtime owner.
+const runtime={[classicId]:{...classic,pinned:true}};
+assert.deepEqual(mergeQuestProgress(pending,runtime,save.completed)[futureId],future);
+delete runtime[classicId];
+const rolledBack={...save,questStates:mergeQuestProgress(pending,runtime,save.completed)};
+const restored=decodeSaveRecord(encodeSaveRecord(rolledBack,{owner}));assert.equal(restored.ok,true);
+assert.deepEqual(restored.data.questStates,{[futureId]:future});assert.equal(restored.data.wallet,35);assert.deepEqual(restored.data.rewardClaims,{});
+// Re-expand: only the actual runtime owner may consume a pending record.
+const futurePending=pendingQuestRecords(restored.data.questStates,restored.data.completed);
+assert.deepEqual(takePendingQuest(futurePending,futureId,restored.data.completed),future);assert.equal(takePendingQuest(futurePending,futureId,{}),null);
+assert.deepEqual(mergeQuestProgress(futurePending,{[futureId]:future},{}),{[futureId]:future});
+assert.deepEqual(mergeQuestProgress(futurePending,{},{}),{},'Abandoned restored quest does not resurrect');
+assert.deepEqual(mergeQuestProgress({[futureId]:future},{[futureId]:future},{[futureId]:true}),{},'Completed quest is never resurrected');
+assert.deepEqual(pendingQuestRecords({'invalid key':future,'bad-array':[],'bad-null':null},{}),{});
+const claim=applyRewardClaim({wallet:35,bag:{},claims:{},owner,claimId:'quest.'+futureId+'.reward',currency:10,items:{badge:1}});assert.equal(claim.applied,true);
+const replay=applyRewardClaim({wallet:claim.wallet,bag:claim.bag,claims:claim.claims,owner,claimId:'quest.'+futureId+'.reward',currency:10,items:{badge:1}});assert.equal(replay.reason,'already-claimed');
+console.log('PASS dormant future quest survives Classic saves, exact versioned reload, hydration once, intentional abandonment/completion and no reward replay.');

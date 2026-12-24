@@ -65,3 +65,13 @@ export function pickVisitorMapEntry(entries,regions,x,z,projection){
   for(const e of eligible){const d=Math.hypot((e.x-x)*projection.sx,(e.z-z)*projection.sz);if(d<distance){closest=e;distance=d;}}
   return closest||mapOnly?.marker||null;
 }
+
+// The original portrait brochure has a 308×595pt image box at (143,80).
+// Preserve the established Classic layout exactly; fit later map proportions
+// inside the same box without stretching the authored geography.
+export function brochureMapPlacement(width,height){
+  if(!finite(width)||!finite(height)||width<=0||height<=0)throw new TypeError('Map brochure requires positive image dimensions');
+  if(width===1000&&height===1930)return {width:308,height:595,x:143,y:80};
+  const scale=Math.min(308/width,595/height),w=width*scale,h=height*scale;
+  return {width:w,height:h,x:143+(308-w)/2,y:80+(595-h)/2};
+}
