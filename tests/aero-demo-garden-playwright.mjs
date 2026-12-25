@@ -29,6 +29,23 @@ const fixture=()=>{
    const q=[[l.x+3.5,l.z+2.1],[l.x+2.8,l.z+2.6]].find(p=>valid(...p));if(!q)throw Error('No walkable fish observation point');
    const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(l.x-x,l.z-z);pitch=Math.atan2(3.30-1.78,Math.hypot(l.x-x,l.z-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data;
   },
+  kioskApproach(){
+   const a=amenities.find(o=>o.kind==='aeroKiosk'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
+   if(!a)throw Error('Missing physical AquaOS terminal');
+   let q=null;
+   for(const dx of [-2.1,-2.4,-2.7,-3.0,-3.2]){for(const dz of [-.66,-1.1,-1.5,.1,.6,-2.1]){
+     const p=[l.x+dx,l.z+dz];if(!valid(...p))continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;
+     yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();
+     if(interactionTarget()===a){q=p;break}
+   }if(q)break}
+   if(!q)throw Error('No actual walkable AquaOS target');
+   return {q,range:Math.hypot(a.x-x,a.z-z),target:interactionTarget()?.kind,wallet};
+  },
+  kioskState(){const k=amenities.find(o=>o.kind==='aeroKiosk').station;return {mode:k.mode,visible:k.app.visible,feed:k.feed.visible,time:k.time,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind}},
+  kioskCanvas(){cameraUpdate();renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png')},
+  kioskLeave(){const next=zones.findIndex((v,i)=>i!==zone);jump(next);return zone},
+  kioskSave(){if(!saveLife())throw Error('Unable to save');const raw=JSON.parse(localStorage.getItem('after-the-tide-life-v1'));return {owner:raw.owner,data:raw.data}},
+  kioskNight(){parkCalendar.minute=1320;journey.minute=1320;smoothLight(1);return {minute:journey.minute,sun:sun.intensity}},
   bubbleApproach(){
    const a=amenities.find(o=>o.kind==='aeroBubble'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
    if(!a)throw Error('Missing bubble station');
@@ -66,17 +83,36 @@ const fixture=()=>{
  };
 };
 const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding']});
-const page=await browser.newPage({viewport:{width:1024,height:720},deviceScaleFactor:process.env.RATLAW_BUBBLE_SCREENSHOT ? .3 : .5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+const page=await browser.newPage({viewport:process.env.RATLAW_KIOSK_TOUCH?{width:390,height:844}:{width:1024,height:720},hasTouch:!!process.env.RATLAW_KIOSK_TOUCH,deviceScaleFactor:process.env.RATLAW_BUBBLE_SCREENSHOT ? .3 : .5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
 await page.route('**/*',async route=>{const url=route.request().url(),base=url.startsWith(cdn)?cdn:origin;if(!url.startsWith(base))return route.abort();const dir=base===cdn?three:root,path=resolve(dir,url.slice(base.length).split('?')[0]||'index.html');if(!path.startsWith(dir))return route.abort();if(path===root+'index.html'){
  const source=readFileSync(path,'utf8'),needle='initPhysical();buildGeography();';assert.equal(source.split(needle).length,2);
  return route.fulfill({contentType:'text/html',body:source.replace(needle,()=>`initPhysical();\n(${fixture.toString()})();\nbuildGeography();`)});
  }return route.fulfill({path,headers:{'Access-Control-Allow-Origin':'*'}})});
-async function boot(url){await page.goto(url,{waitUntil:'commit',timeout:90000});await page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.demoGardenTest,{},{timeout:150000,polling:200});return page.evaluate(()=>demoGardenTest.snapshot());}
+async function boot(url){await page.goto(url,{waitUntil:'commit',timeout:90000});await page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.demoGardenTest,{},{timeout:150000,polling:200});if(process.env.RATLAW_KIOSK_TOUCH){await page.locator('#enter').tap({timeout:30000});assert.equal(await page.locator('#intro').evaluate(el=>el.hidden),true);}
+return page.evaluate(()=>demoGardenTest.snapshot());}
 try{
  const check=await boot(origin);console.log('Actual Willow Garden approach',check);
  assert.equal(check.count,1);assert.equal(check.glass,true);assert.equal(check.flowers,true);assert.equal(check.world,true);
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
- if(process.env.RATLAW_FISH_TEST){
+ if(process.env.RATLAW_KIOSK_TEST){
+  if(process.env.RATLAW_KIOSK_NIGHT){const n=await page.evaluate(()=>demoGardenTest.kioskNight());assert.equal(n.minute,1320);assert.ok(n.sun<.4);console.log('Night lighting',n)}
+  const activate=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
+  const a=await page.evaluate(()=>demoGardenTest.kioskApproach());console.log('Actual terminal approach',a);assert.equal(a.target,'aeroKiosk');assert.ok(a.range<=2.8);
+  await activate();let k=await page.evaluate(()=>demoGardenTest.kioskState());console.log('Actual terminal open',k);assert.equal(k.mode,'aquarium');assert.ok(k.visible&&k.panelHidden);assert.equal(k.wallet,check.wallet);
+  await activate();k=await page.evaluate(()=>demoGardenTest.kioskState());console.log('Actual virtual feed',k);assert.equal(k.mode,'feeding');assert.ok(k.feed&&k.panelHidden);assert.equal(k.wallet,check.wallet);
+  if(process.env.RATLAW_KIOSK_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.kioskCanvas());writeFileSync(process.env.RATLAW_KIOSK_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));}
+  await activate();k=await page.evaluate(()=>demoGardenTest.kioskState());assert.equal(k.mode,'desktop');assert.equal(k.visible,false);assert.equal(k.wallet,check.wallet);assert.ok(k.panelHidden);assert.equal(errors.length,0);console.log('PASS actual physical AquaOS interaction, feed, close; no modal nor wallet change');
+  if(process.env.RATLAW_KIOSK_COLD){
+   const before=await page.evaluate(()=>demoGardenTest.kioskSave());
+   await activate();assert.equal((await page.evaluate(()=>demoGardenTest.kioskState())).mode,'aquarium');
+   await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>demoGardenTest.kioskState().mode==='desktop',{},{timeout:30000});
+   await page.evaluate(()=>{demoGardenTest.snapshot();demoGardenTest.kioskApproach()});await activate();assert.equal((await page.evaluate(()=>demoGardenTest.kioskState())).mode,'aquarium');
+   const saved=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar'])assert.deepEqual(saved.data[key],before.data[key],key);
+   assert.equal(/aeroKiosk|AquaOS|aero.demo-garden.kiosk/.test(JSON.stringify(saved)),false);
+   await boot(origin);await page.evaluate(()=>demoGardenTest.kioskApproach());const cold=await page.evaluate(()=>demoGardenTest.kioskState());assert.equal(cold.mode,'desktop');assert.equal(cold.visible,false);assert.equal(cold.wallet,check.wallet);
+   await activate();assert.equal((await page.evaluate(()=>demoGardenTest.kioskState())).mode,'aquarium');assert.equal(errors.length,0);console.log('PASS actual district exit reset, cold save reload and reopen; no duplicated rewards or park persistence');
+  }
+ }else if(process.env.RATLAW_FISH_TEST){
   const initial=await page.evaluate(()=>demoGardenTest.fishState());assert.equal(initial.fictional,true);assert.equal(initial.count,3);
   await page.waitForFunction(t=>demoGardenTest.fishState().time>t+.2,initial.time,{timeout:45000,polling:100});
   const moved=await page.evaluate(()=>demoGardenTest.fishState());assert.notDeepEqual(initial.positions,moved.positions);console.log('Actual overhead fish advance',initial,moved);

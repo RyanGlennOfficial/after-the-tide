@@ -1,6 +1,7 @@
 // B3 demonstration garden: original, bounded sculptural planting.
 // Mount only on an already-collidable visitor planter; never add a map obstacle.
 import {createAeroMaterial} from './aero-materials.js';
+import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero2';
 export const AERO_DEMO_GARDEN_ID='aero.demo-garden.willow';
 export const AERO_BUBBLE_ID='aero.demo-garden.willow.bubbles';
 export function isAeroDemoGarden(region,rest){
@@ -103,5 +104,7 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
    if(!reducedMotion)skyTime+=Math.min(dt,.25);
    poseFish(reducedMotion);
  }};
+ // The west rim terminal faces the open visitor deck, entirely above existing planter.
+ const kiosk=createAeroKiosk(THREE,{lowCost,touch:typeof window!=='undefined'&&window.matchMedia?.('(pointer: coarse)').matches===true});kiosk.position.set(-1.13,.45,-.66);kiosk.rotation.y=-Math.PI/2;root.add(kiosk);root.aquaOS=kiosk.aquaOS;
  return root;
 }
