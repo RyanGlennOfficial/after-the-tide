@@ -6,6 +6,7 @@ import {MINI_CHAIR_CELLS,MINI_LAMP_CELLS,MINI_LAMP_COST,defaultDollhouseBuild,re
 import {createDollhouseActionQueue} from './dollhouse-action-queue.js?v=3.16.54-mini-queue2';
 import {chooseMiniatureAutonomy,MINI_AUTONOMY_IDLE_SECONDS,MINI_AUTONOMY_CANCEL_SECONDS,MINI_AUTONOMY_RETRY_SECONDS} from './dollhouse-world-autonomy.js';
 import {miniatureCameraFrustum,miniatureCameraPreset,miniaturePanDelta} from './dollhouse-camera.js';
+import {createAeroMaterial} from './aero-materials.js?v=ratlaw-aero1';
 export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,canRest,onRest,canRead,onRead,canWash,onWash,canToilet,onToilet,canEat,onEat,canPaint,onPaint,getPaintingSkill,getReadingSkill,canCook,onCook,canGardenWork,onGardenWork,getGardenerProgress,canDishes,onDishes,getDishes,canLaundry,onLaundry,getLaundry,onQueue,onBuild,onPlaceChair,onUndoChair,onPlaceLamp,onUndoLamp,onToggleLamp,onPlaceEasel,onUndoEasel,getAutonomyState,onChangeAutonomy,onAutonomy}){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xacc5b2);
  const camera=new THREE.OrthographicCamera(-12,12,9,-9,.1,100);
@@ -16,7 +17,9 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function queueChanged(){onQueue?.({...queue.snapshot(),selected,residents:[...actors].map(([id,a])=>({id,name:a.name}))})}
  function finishAction(id){const item=queue.finish(id);if(item?.automatic)suppression.set(item.residentId,Math.max(suppression.get(item.residentId)||0,sessionSeconds+MINI_AUTONOMY_RETRY_SECONDS));idleSeconds=0;queueChanged()}
  const mat=color=>{const m=new THREE.MeshStandardMaterial({color,roughness:.84});materials.push(m);return m};
- const green=mat(0x769c68),wood=mat(0x946c4d),cream=mat(0xe7d8ad),path=mat(0xd4c29c),leaf=mat(0x497d54),water=mat(0x83b4ce),roof=mat(0xa85f55),dark=mat(0x3d4f45),skin=mat(0xbc8d69);
+ const aero=kind=>{const m=createAeroMaterial(THREE,kind);materials.push(m);return m};
+ const green=mat(0x769c68),wood=mat(0x946c4d),cream=mat(0xe7d8ad),path=mat(0xd4c29c),leaf=mat(0x497d54),water=aero('water'),roof=mat(0xa85f55),dark=mat(0x3d4f45),skin=mat(0xbc8d69);
+ const glazedCeramic=aero('ceramic'),brushedMetal=aero('brushedMetal');
  const make=(g,m,parent,x,y,z)=>{geometry.push(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o};
  const box=(parent,m,x,y,z,w,h,d)=>make(new THREE.BoxGeometry(w,h,d),m,parent,x,y,z);
  const sphere=(parent,m,x,y,z,r)=>make(new THREE.SphereGeometry(r,12,8),m,parent,x,y,z);
@@ -136,7 +139,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
   buildRecord=readDollhouseBuild(next);buildChanged();status(buildRecord.lamp.lit?'Table lamp switched on.':'Table lamp switched off.');return true;
  }
  // Real basin, faucet and transient water stream against the cottage back wall.
- const sinkMeshes=[box(scene,wood,-6,.38,-6.43,1.05,.72,.68),box(scene,cream,-6,.78,-6.43,1.13,.14,.76),cylinder(scene,water,-6,.86,-6.43,.29,.035),cylinder(scene,mat(0xb8c8cc),-6,1.0,-6.66,.045,.32),box(scene,mat(0xb8c8cc),-6,1.14,-6.53,.09,.08,.29)];
+ const sinkMeshes=[box(scene,wood,-6,.38,-6.43,1.05,.72,.68),box(scene,glazedCeramic,-6,.78,-6.43,1.13,.14,.76),cylinder(scene,water,-6,.86,-6.43,.29,.035),cylinder(scene,brushedMetal,-6,1.0,-6.66,.045,.32),box(scene,brushedMetal,-6,1.14,-6.53,.09,.08,.29)];
  const sinkLabel=label(scene,'Basin · Wash',-6,1.5,-6.68);sinkLabel.scale.set(.53,.53,.53);sinkMeshes.push(sinkLabel);
  for(const mesh of sinkMeshes){mesh.userData.sink=MINI_WILLOW_SINK.id;pickables.push(mesh)}
  const washStream=cylinder(scene,mat(0x8cd4e8),-6,1.01,-6.40,.025,.23);washStream.visible=false;
@@ -151,7 +154,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function updateDishes(){const n=getDishes?.()?.dirty||0;dirtyPlates.forEach((m,i)=>m.visible=i<n)}
  function stopDishes(){scrubPlate.visible=false;scrubPlate.rotation.z=0;updateDishes()}
  // Galvanised washtub on timber stand, corrugated washboard and wicker basket.
- const tubMetal=mat(0x9cc6c6),wicker=mat(0xc59659),clothBlue=mat(0x78bcd4),clothRose=mat(0xe8a8ac);
+ const tubMetal=aero('enamel'),wicker=mat(0xc59659),clothBlue=mat(0x78bcd4),clothRose=mat(0xe8a8ac);
  const tub=group(scene,-2.05,0,-3.24);
  const laundryMeshes=[box(tub,wood,0,.3,0,1.05,.12,.75),box(tub,wood,-.42,.16,0,.1,.32,.61),box(tub,wood,.42,.16,0,.1,.32,.61),cylinder(tub,tubMetal,0,.57,0,.49,.4),cylinder(tub,water,0,.78,0,.43,.035)];
  const board=group(tub,0,.92,-.24);board.rotation.x=-.38;
@@ -171,7 +174,7 @@ export function createDollhouseWorldView(THREE,{onArrival,onStatus,canTravel,can
  function stopWater(){washStream.visible=false;for(const d of droplets)d.visible=false}
  // Compact porcelain fixture. A closed opaque screen and occupied indicator
  // represent private use; the resident is never rendered performing bodily acts.
- const porcelain=mat(0xf2eee3),privacyWood=mat(0x7b8c82);
+ const porcelain=glazedCeramic,privacyWood=mat(0x7b8c82);
  const toiletMeshes=[cylinder(scene,porcelain,-7.9,.28,-2.75,.26,.52),cylinder(scene,porcelain,-7.9,.54,-2.75,.34,.15),cylinder(scene,water,-7.9,.625,-2.75,.21,.018),box(scene,porcelain,-7.9,.78,-3.05,.65,.65,.25)];
  const toiletLabel=label(scene,'Toilet · Private',-7.9,1.38,-3.10);toiletLabel.scale.set(.52,.52,.52);toiletMeshes.push(toiletLabel);
  const privacyScreen=group(scene,-7.9,0,-2.75);
