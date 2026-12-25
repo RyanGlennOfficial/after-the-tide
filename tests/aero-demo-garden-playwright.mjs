@@ -83,7 +83,7 @@ const fixture=()=>{
  };
 };
 const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding']});
-const page=await browser.newPage({viewport:process.env.RATLAW_KIOSK_TOUCH?{width:390,height:844}:{width:1024,height:720},hasTouch:!!process.env.RATLAW_KIOSK_TOUCH,deviceScaleFactor:process.env.RATLAW_BUBBLE_SCREENSHOT ? .3 : .5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+const page=await browser.newPage({viewport:process.env.RATLAW_KIOSK_TOUCH?{width:390,height:844}:{width:1024,height:720},hasTouch:!!process.env.RATLAW_KIOSK_TOUCH,deviceScaleFactor:process.env.RATLAW_BUBBLE_SCREENSHOT ? .3 : .5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});page.on('console',msg=>{const t=msg.text();if(msg.type()==='error'&&/shader|WebGLProgram|GL_INVALID/i.test(t)){errors.push(t);console.error(t)}});
 await page.route('**/*',async route=>{const url=route.request().url(),base=url.startsWith(cdn)?cdn:origin;if(!url.startsWith(base))return route.abort();const dir=base===cdn?three:root,path=resolve(dir,url.slice(base.length).split('?')[0]||'index.html');if(!path.startsWith(dir))return route.abort();if(path===root+'index.html'){
  const source=readFileSync(path,'utf8'),needle='initPhysical();buildGeography();';assert.equal(source.split(needle).length,2);
  return route.fulfill({contentType:'text/html',body:source.replace(needle,()=>`initPhysical();\n(${fixture.toString()})();\nbuildGeography();`)});
@@ -123,12 +123,21 @@ try{
  }else{
  if(process.env.RATLAW_DEMO_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.canvas());writeFileSync(process.env.RATLAW_DEMO_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));}
  await page.keyboard.press('e');await page.locator('#panel').getByRole('heading',{name:'Willow Garden',exact:true}).waitFor({timeout:15000});await page.keyboard.press('Escape');
+ if(process.env.RATLAW_BUBBLE_NIGHT){const n=await page.evaluate(()=>demoGardenTest.kioskNight());assert.equal(n.minute,1320);assert.ok(n.sun<.4);console.log('Bubble night lighting',n)}
  const a=await page.evaluate(()=>demoGardenTest.bubbleApproach());console.log('Bubble approach',a);assert.equal(a.target,'aeroBubble');assert.equal(a.active,false);assert.ok(a.range<=2.8);
  await page.evaluate(()=>demoGardenTest.armBubbleCapture(false));await page.keyboard.press('e');
  const b=await page.evaluate(()=>demoGardenTest.lastRelease);console.log('Actual immediate release',b);assert.equal(b.active,true);assert.ok(b.meshes>=4);assert.equal(b.panelHidden,true);assert.equal(b.wallet,check.wallet);assert.ok(b.visible);
  if(process.env.RATLAW_BUBBLE_SCREENSHOT){const data=await page.evaluate(()=>{if(!demoGardenTest.bubbleState().active)throw Error('Bubble expired before visual capture');return demoGardenTest.bubbleCanvas()});writeFileSync(process.env.RATLAW_BUBBLE_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));assert.equal(errors.length,0);console.log('PASS actual E-release visual capture; reset/repeat tested separately without render readback');}else{
  await page.waitForFunction(()=>!demoGardenTest.bubbleState().active,{}, {timeout:40000,polling:100});assert.equal((await page.evaluate(()=>demoGardenTest.bubbleState())).visible,false);
  await page.evaluate(()=>demoGardenTest.armBubbleCapture(false));await page.keyboard.press('e');const repeat=await page.evaluate(()=>demoGardenTest.lastRelease);console.log('Actual repeat',repeat);assert.equal(repeat.active,true);assert.equal(repeat.wallet,check.wallet);
- assert.equal(errors.length,0);console.log('PASS actual Classic Willow Garden route, sculpture, two flowers, existing E interaction and return, actual bubble release-and-reset');}
+ assert.equal(errors.length,0);console.log('PASS actual Classic Willow Garden route, sculpture, two flowers, existing E interaction and return, actual bubble release-and-reset');
+ if(process.env.RATLAW_BUBBLE_COLD){
+  const before=await page.evaluate(()=>demoGardenTest.kioskSave());
+  await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>!demoGardenTest.bubbleState().active,{},{timeout:30000});
+  await page.evaluate(()=>{demoGardenTest.snapshot();demoGardenTest.bubbleApproach()});assert.equal((await page.evaluate(()=>demoGardenTest.bubbleState())).visible,false);
+  const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar'])assert.deepEqual(after.data[key],before.data[key],key);
+  await boot(origin);await page.evaluate(()=>demoGardenTest.bubbleApproach());const cold=await page.evaluate(()=>demoGardenTest.bubbleState());assert.equal(cold.active,false);assert.equal(cold.visible,false);assert.equal(cold.wallet,check.wallet);await page.evaluate(()=>demoGardenTest.armBubbleCapture(false));await page.keyboard.press('e');assert.equal((await page.evaluate(()=>demoGardenTest.lastRelease)).active,true);assert.equal(errors.length,0);console.log('PASS actual bubble district exit, cold reload and repeat; park save fields unchanged');
+ }
+ }
  }
 }finally{await browser.close()}

@@ -1,0 +1,5 @@
+# B43 Willow Garden soap film acceptance
+
+Original source-only Fresnel soap-film display on existing Willow Garden bubble release. Shared bounded mesh material; no external assets, network, refraction, physics, action or park progression changes. Reduced motion freezes color; low-cost mode uses static stock material. Existing eight-bubble cap and release/reset behavior preserved.
+
+Verified Dec 25, 2026: 129 Node smokes (including new material and reduced-motion tests). Actual Chromium route, original garden panel, valid physical approach, E release and visible eight bubbles, reset/repeat, unchanged $35. Day screenshot inspected; actual mobile 390×844 viewport at 22:00 and E release rendered with no shader console error; night screenshot inspected. Prior fish movement/reduced motion and AquaOS open/feed/close tests passed. Actual zone exit reset, cold save reload and repeated interaction passed with unchanged park wallet, reward, inventory, dollhouse and car fields. All screenshots and browser logs retained privately. This is a narrow visual milestone, not a complete Aero world; live public deployment and external multiplayer/feed remain separately unverified.

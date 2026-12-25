@@ -2,6 +2,7 @@
 // Mount only on an already-collidable visitor planter; never add a map obstacle.
 import {createAeroMaterial} from './aero-materials.js';
 import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero2';
+import {createAeroBubbleMaterial} from './aero-bubble-material.js?v=ratlaw-aero1';
 export const AERO_DEMO_GARDEN_ID='aero.demo-garden.willow';
 export const AERO_BUBBLE_ID='aero.demo-garden.willow.bubbles';
 export function isAeroDemoGarden(region,rest){
@@ -41,14 +42,14 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
  button.scale.set(.82,1,1);
  const nozzle=add(dispenser,new THREE.CylinderGeometry(.12,.10,.2,12),trim,0,.87,0,'bubble nozzle');
  const cloud=new THREE.Group();cloud.name='bubble cloud';root.add(cloud);cloud.visible=false;
- const bubbleMaterial=createAeroMaterial(THREE,'acrylic',{lowCost});
+ const film=createAeroBubbleMaterial(THREE,{lowCost}),bubbleMaterial=film.material;
  const bubbles=[];
  for(let i=0;i<(lowCost?5:8);i++){
    const mesh=add(cloud,new THREE.SphereGeometry(.12+(i%3)*.045,lowCost?10:16,lowCost?6:10),bubbleMaterial,1.39,1.64,.58,'floating bubble '+i);
    mesh.renderOrder=3;mesh.visible=false;bubbles.push(mesh);
  }
  let elapsed=0,active=false,generation=0;
- const stop=()=>{generation++;active=false;elapsed=0;cloud.visible=false;for(const mesh of bubbles)mesh.visible=false;button.scale.x=.82;};
+ const stop=()=>{generation++;active=false;elapsed=0;cloud.visible=false;film.reset();for(const mesh of bubbles)mesh.visible=false;button.scale.x=.82;};
  // Seed a small dispersed cloud immediately on the real release, so slow
  // devices visibly respond even before their next animation frame.
  const paint=(reducedMotion)=>{
@@ -61,7 +62,7 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
    }
  };
  root.aeroBubbles={
-   id:AERO_BUBBLE_ID,button,cloud,
+   id:AERO_BUBBLE_ID,button,cloud,film,
    get active(){return active;},
    release({schedule=null,reducedMotion=false}={}){if(active)return false;active=true;elapsed=0;cloud.visible=true;button.scale.x=.60;paint(reducedMotion);const own=++generation;if(typeof schedule==='function')schedule(()=>{if(active&&generation===own)stop();},4500);return true;},
    tick(dt,{reducedMotion=false}={}){
@@ -69,6 +70,7 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
      elapsed+=Math.min(dt,1);
      if(elapsed>=3.1){stop();return;}
      button.scale.x=elapsed<.25?.60:.82;
+     film.advance(dt,{reducedMotion});
      paint(reducedMotion);
    },stop
  };
