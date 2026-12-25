@@ -29,6 +29,13 @@ const fixture=()=>{
    const q=[[l.x+3.5,l.z+2.1],[l.x+2.8,l.z+2.6]].find(p=>valid(...p));if(!q)throw Error('No walkable fish observation point');
    const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(l.x-x,l.z-z);pitch=Math.atan2(3.30-1.78,Math.hypot(l.x-x,l.z-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data;
   },
+  guideApproach(){
+   const a=amenities.find(o=>o.kind==='aeroGuide'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');if(!a)throw Error('Missing guide');
+   let q=null;for(const dz of [2.1,2.4,2.7,3.0]){for(const dx of [0,.4,-.4,.8,-.8,1.2,-1.2]){const p=[l.x+dx,l.z+dz];if(!valid(...p))continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();if(interactionTarget()===a){q=p;break}}if(q)break}
+   if(!q)throw Error('No actual walkable guide target');return {q,range:Math.hypot(a.x-x,a.z-z),target:interactionTarget()?.kind,wallet};
+  },
+  guideState(){const g=amenities.find(o=>o.kind==='aeroGuide').station;return {active:g.active,arm:g.arm.rotation.z,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind}},
+  guideCanvas(){cameraUpdate();renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png')},
   kioskApproach(){
    const a=amenities.find(o=>o.kind==='aeroKiosk'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
    if(!a)throw Error('Missing physical AquaOS terminal');
@@ -83,7 +90,7 @@ const fixture=()=>{
  };
 };
 const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding']});
-const page=await browser.newPage({viewport:process.env.RATLAW_KIOSK_TOUCH?{width:390,height:844}:{width:1024,height:720},hasTouch:!!process.env.RATLAW_KIOSK_TOUCH,deviceScaleFactor:process.env.RATLAW_BUBBLE_SCREENSHOT ? .3 : .5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});page.on('console',msg=>{const t=msg.text();if(msg.type()==='error'&&/shader|WebGLProgram|GL_INVALID/i.test(t)){errors.push(t);console.error(t)}});
+const page=await browser.newPage({viewport:process.env.RATLAW_KIOSK_TOUCH?{width:390,height:844}:{width:1024,height:720},hasTouch:!!process.env.RATLAW_KIOSK_TOUCH,deviceScaleFactor:(process.env.RATLAW_BUBBLE_SCREENSHOT||process.env.RATLAW_GUIDE_SCREENSHOT) ? .3 : .5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});page.on('console',msg=>{const t=msg.text();if(msg.type()==='error'&&/shader|WebGLProgram|GL_INVALID/i.test(t)){errors.push(t);console.error(t)}});
 await page.route('**/*',async route=>{const url=route.request().url(),base=url.startsWith(cdn)?cdn:origin;if(!url.startsWith(base))return route.abort();const dir=base===cdn?three:root,path=resolve(dir,url.slice(base.length).split('?')[0]||'index.html');if(!path.startsWith(dir))return route.abort();if(path===root+'index.html'){
  const source=readFileSync(path,'utf8'),needle='initPhysical();buildGeography();';assert.equal(source.split(needle).length,2);
  return route.fulfill({contentType:'text/html',body:source.replace(needle,()=>`initPhysical();\n(${fixture.toString()})();\nbuildGeography();`)});
@@ -94,7 +101,16 @@ try{
  const check=await boot(origin);console.log('Actual Willow Garden approach',check);
  assert.equal(check.count,1);assert.equal(check.glass,true);assert.equal(check.flowers,true);assert.equal(check.world,true);
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
- if(process.env.RATLAW_KIOSK_TEST){
+if(process.env.RATLAW_GUIDE_TEST){
+ const greet=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
+ const a=await page.evaluate(()=>demoGardenTest.guideApproach());console.log('Actual guide approach',a);assert.equal(a.target,'aeroGuide');assert.ok(a.range<=2.8);
+ await greet();let g=await page.evaluate(()=>demoGardenTest.guideState());console.log('Actual greeting',g);assert.equal(g.active,true);assert.ok(g.arm>1);assert.equal(g.wallet,check.wallet);assert.ok(g.panelHidden);
+ if(process.env.RATLAW_GUIDE_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.guideCanvas());writeFileSync(process.env.RATLAW_GUIDE_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));}
+ await page.waitForFunction(()=>!demoGardenTest.guideState().active,{}, {timeout:40000,polling:100});assert.equal((await page.evaluate(()=>demoGardenTest.guideState())).arm,0);
+ await page.emulateMedia({reducedMotion:'reduce'});await greet();g=await page.evaluate(()=>demoGardenTest.guideState());assert.equal(g.active,true);assert.equal(g.arm,1.35);
+ const before=await page.evaluate(()=>demoGardenTest.kioskSave());await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>!demoGardenTest.guideState().active,{}, {timeout:40000,polling:100});await page.evaluate(()=>{demoGardenTest.snapshot();demoGardenTest.guideApproach()});const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar'])assert.deepEqual(after.data[key],before.data[key],key);
+ await boot(origin);await page.evaluate(()=>demoGardenTest.guideApproach());assert.equal((await page.evaluate(()=>demoGardenTest.guideState())).active,false);assert.equal(errors.length,0);console.log('PASS actual guide greet, reset, reduced-motion repeat, district exit and cold reload, no modal or park save changes');
+ }else if(process.env.RATLAW_KIOSK_TEST){
   if(process.env.RATLAW_KIOSK_NIGHT){const n=await page.evaluate(()=>demoGardenTest.kioskNight());assert.equal(n.minute,1320);assert.ok(n.sun<.4);console.log('Night lighting',n)}
   const activate=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
   const a=await page.evaluate(()=>demoGardenTest.kioskApproach());console.log('Actual terminal approach',a);assert.equal(a.target,'aeroKiosk');assert.ok(a.range<=2.8);

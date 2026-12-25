@@ -1,0 +1,5 @@
+# B44 Willow Garden glass guide acceptance
+
+An original translucent mini guide sits inside the existing Willow Garden planter. The physical guide has a distinct interaction target and a visit-local wave/status-light action; coarse-pointer visitors can tap the center crosshair. Reduced motion holds the greeting pose, and timeout, district exit, and cold save loads reset the local animation. No world-map, occupancy, reward, wallet, inventory, network or save-schema changes.
+
+Verified Dec 25, 2026: exact final runtime 130 Node checks passed, zero failed. Actual desktop E and portrait 390×844 touch at a safe 0.67 m approach produce visible greeting, with no modal and unchanged $35. Real reset, reduced-motion repeat, district exit, cold reload and protected park-save fields pass. Mobile scene screenshot inspected: original glass guide is visible, with clear eye/hand detail. Actual prior AquaOS terminal open/feed/close and Classic Willow Garden route/bubble E, eight visible meshes, reset/repeat passed in the final runtime. No new public multiplayer/live feed verification or claim of a complete Aero district.
