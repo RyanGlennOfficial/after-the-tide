@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {MINI_WILLOW_SINK,miniatureSinkRoute} from '../dollhouse-world-layout.js';
 import {DOLLHOUSE_VERSION,createDollhouse,createResident,readDollhouse,arriveDollhouseResident,washAtDollhouseSink,startDollhouseCareer,startDollhousePottery,moveResident,directResident,setDollhouseMode,stepDollhouse,setResidentAutonomy,DOLLHOUSE_IDS,DOLLHOUSE_LOTS} from '../dollhouse-state.js';
 const owner='player.wash',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Curious']};
-const h=createResident(createDollhouse(owner),profile),id=h.residents[0].id;assert.equal(DOLLHOUSE_VERSION,18);assert.equal(h.residents[0].needs.hygiene,80);
+const h=createResident(createDollhouse(owner),profile),id=h.residents[0].id;assert.equal(DOLLHOUSE_VERSION,19);assert.equal(h.residents[0].needs.hygiene,80);
 const route=miniatureSinkRoute(DOLLHOUSE_IDS.park);assert.ok(route.some(v=>v.id==='dollhouse.route.cottage-door'));assert.deepEqual(route.at(-1),MINI_WILLOW_SINK.approach);
 const garden=arriveDollhouseResident(h,id,DOLLHOUSE_IDS.lot,DOLLHOUSE_IDS.park),clean=washAtDollhouseSink(garden,id,DOLLHOUSE_IDS.park);
 assert.equal(clean.residents[0].location,DOLLHOUSE_IDS.lot);assert.deepEqual(clean.residents[0].needs,{...garden.residents[0].needs,hygiene:100});assert.equal(clean.credits,h.credits);assert.equal(clean.minute,h.minute);assert.equal(garden.residents[0].needs.hygiene,80);
@@ -11,7 +11,7 @@ assert.equal(washAtDollhouseSink(startDollhouseCareer(h,id,'gardener'),id,DOLLHO
 assert.deepEqual(stepDollhouse(h,{minutes:60}),h);const stepped=stepDollhouse(setResidentAutonomy(setDollhouseMode(clean,'calendar-step'),id,false),{minutes:60});assert.equal(stepped.residents[0].needs.hygiene,96);
 const other=moveResident({...stepped,credits:0},id,DOLLHOUSE_LOTS[1].id);const fallback=directResident(other,id,'wash');assert.equal(fallback.residents[0].needs.hygiene,100);assert.equal(fallback.credits,0);
 const prior={...stepped,version:9,residents:stepped.residents.map(r=>({...r,needs:Object.fromEntries(Object.entries(r.needs).filter(([k])=>k!=='hygiene'&&k!=='bladder'))}))};
-const migrated=readDollhouse(prior,owner);assert.equal(migrated.version,18);assert.equal(migrated.residents[0].needs.hygiene,80);assert.deepEqual(migrated.residents[0].needs,{...prior.residents[0].needs,hygiene:80,bladder:80});assert.equal(migrated.minute,prior.minute);assert.equal(migrated.credits,prior.credits);assert.deepEqual(migrated.pantries,prior.pantries);
+const migrated=readDollhouse(prior,owner);assert.equal(migrated.version,19);assert.equal(migrated.residents[0].needs.hygiene,80);assert.deepEqual(migrated.residents[0].needs,{...prior.residents[0].needs,hygiene:80,bladder:80});assert.equal(migrated.minute,prior.minute);assert.equal(migrated.credits,prior.credits);assert.deepEqual(migrated.pantries,prior.pantries);
 for(const value of [undefined,-1,101,NaN,'80'])assert.equal(readDollhouse({...h,residents:[{...h.residents[0],needs:{...h.residents[0].needs,hygiene:value}}]},owner),null);
 assert.deepEqual(readDollhouse(clean,owner),clean);assert.equal(readDollhouse(clean,'player.foreign'),null);
 console.log('PASS schema10 hygiene migration, clock-only bounded decay, physical basin scope, free recovery, no reward and old save retention');

@@ -2,7 +2,7 @@
 import {createOwnershipRef,isStableIdentityId} from './identity-contract.js';
 import {defaultDollhouseBuild,defaultLamp,defaultEasel,readDollhouseBuild,placeDollhouseChair,undoDollhouseChair,placeDollhouseLamp,undoDollhouseLamp,toggleDollhouseLamp,MINI_LAMP_COST,MINI_EASEL_COST,placeDollhouseEasel,undoDollhouseEasel} from './dollhouse-build-state.js?v=3.16.54-mini-build3';
 export const DOLLHOUSE_IDS=Object.freeze({world:'sim.dollhouse.ratlaw',table:'room.dollhouse-table',returnAnchor:'room.dollhouse-table.player-anchor',lot:'dollhouse.lot.home',park:'dollhouse.venue.garden'});
-export const DOLLHOUSE_VERSION=18;
+export const DOLLHOUSE_VERSION=19;
 export const DOLLHOUSE_LOTS=Object.freeze([
  Object.freeze({id:DOLLHOUSE_IDS.lot,label:'Willow Cottage',x:-.83,z:-.42}),
  Object.freeze({id:'dollhouse.lot.studio',label:'Artist House',x:-.30,z:-.45}),
@@ -43,6 +43,8 @@ export const DOLLHOUSE_JOBS=Object.freeze([
 const jobIds=new Set(DOLLHOUSE_JOBS.map(v=>v.id)),SHIFT_DURATION=60;
 const careerId=(residentId,job)=>residentId+'.career.'+job;
 const dayOf=minute=>Math.floor(minute/1440);
+const LAUNDRY_DURATION=30;
+const newLaundry=residentId=>({residentId,washed:0,lastWashedDay:null});
 const workHours=minute=>minute%1440>=480&&minute%1440+SHIFT_DURATION<=1020&&minute+SHIFT_DURATION<=MAX_MINUTES;
 export const dollhouseCareerRank=shifts=>shifts>=8?'Lead':shifts>=3?'Experienced':'Apprentice';
 export const dollhouseCareerPay=shifts=>shifts>=8?7:shifts>=3?6:5;
@@ -70,11 +72,11 @@ const short=v=>typeof v==='string'&&v.trim().length>0&&v.length<=80;
 function ownerRef(id){return createOwnershipRef(id,'personal')}
 export function createDollhouse(ownerId){
  const owner=ownerRef(ownerId);
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',worldAutonomy:false,nextId:1,nextInvitationId:1,credits:50,lots:defaultLots(),residents:[],skills:[],relationships:[],invitations:[],pottery:[],flowerCare:[],careers:[],pantries:defaultPantries(),cleaning:DOLLHOUSE_LOTS.map(v=>({lotId:v.id,washed:0})),build:defaultDollhouseBuild()};
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner,minute:480,mode:'paused',worldAutonomy:false,nextId:1,nextInvitationId:1,credits:50,lots:defaultLots(),residents:[],skills:[],relationships:[],invitations:[],pottery:[],flowerCare:[],careers:[],pantries:defaultPantries(),cleaning:DOLLHOUSE_LOTS.map(v=>({lotId:v.id,washed:0})),laundry:[],build:defaultDollhouseBuild()};
 }
 export function readDollhouse(raw,ownerId){
  let src;try{src=typeof raw==='string'?JSON.parse(raw):raw}catch{return null}
- if(!src||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
+ if(!src||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,DOLLHOUSE_VERSION].includes(src.version)||src.worldId!==DOLLHOUSE_IDS.world||src.owner?.id!==ownerId||src.owner?.scope!=='personal'||!isStableIdentityId(ownerId)||!MODES.has(src.mode)||!bounded(src.minute,0,MAX_MINUTES)||!bounded(src.credits,0,1000000)||!bounded(src.nextId,1,1000000)||!Array.isArray(src.residents)||src.residents.length>MAX_RESIDENTS)return null;
  const legacy=src.version===1,legacySocial=src.version<3,legacyInvitations=src.version<4,legacySchedule=src.version<5;
  const lots=legacy?defaultLots():src.lots;
  if(!Array.isArray(lots)||lots.length!==DOLLHOUSE_LOTS.length||lots.some((v,i)=>v?.id!==DOLLHOUSE_LOTS[i].id||!DOLLHOUSE_ROOFS.includes(v.roof)||!DOLLHOUSE_DECOR.includes(v.decor)))return null;
@@ -181,16 +183,25 @@ export function readDollhouse(raw,ownerId){
  if(!Array.isArray(rawCleaning)||rawCleaning.length!==pantries.length)return null;
  const cleaning=[];
  for(const [i,c] of rawCleaning.entries()){const p=pantries[i];if(!c||c.lotId!==p.lotId||!bounded(c.washed,0,p.meals))return null;cleaning.push({lotId:c.lotId,washed:c.washed})}
+ // A private resident laundry record is never projected to the shared park.
+ const rawLaundry=src.version<19?residents.map(r=>newLaundry(r.id)):src.laundry;
+ const laundry=[],laundryIds=new Set();
+ if(!Array.isArray(rawLaundry)||rawLaundry.length!==residents.length)return null;
+ for(const l of rawLaundry){
+  if(!l||!ids.has(l.residentId)||laundryIds.has(l.residentId)||!bounded(l.washed,0,dayOf(src.minute)+1)||l.washed===0&&l.lastWashedDay!==null||l.washed>0&&(!bounded(l.lastWashedDay,0,dayOf(src.minute))||l.washed>l.lastWashedDay+1))return null;
+  laundryIds.add(l.residentId);laundry.push({residentId:l.residentId,washed:l.washed,lastWashedDay:l.lastWashedDay});
+ }
+ laundry.sort((a,b)=>residents.findIndex(r=>r.id===a.residentId)-residents.findIndex(r=>r.id===b.residentId));
  const worldAutonomy=src.version<15?false:src.worldAutonomy;if(typeof worldAutonomy!=='boolean')return null;
  const build=src.version<12?defaultDollhouseBuild():readDollhouseBuild(src.version===12?{...src.build,lamp:defaultLamp(),easel:defaultEasel()}:src.version===13?{...src.build,easel:defaultEasel()}:src.build);if(!build)return null;
- return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,worldAutonomy,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,skills,relationships,invitations,pottery,flowerCare,careers,pantries,cleaning,build};
+ return {version:DOLLHOUSE_VERSION,worldId:DOLLHOUSE_IDS.world,owner:ownerRef(ownerId),minute:src.minute,mode:src.mode,worldAutonomy,nextId:src.nextId,nextInvitationId,credits:src.credits,lots:lots.map(v=>({...v})),residents,skills,relationships,invitations,pottery,flowerCare,careers,pantries,cleaning,laundry,build};
 }
 function assertState(state){const valid=readDollhouse(state,state?.owner?.id);if(!valid)throw new TypeError('Invalid or unsupported dollhouse state');return valid}
 export function createResident(state,profile){
  const s=assertState(state);
  if(s.residents.length>=MAX_RESIDENTS||s.nextId>=1000000)return null;
  const r={id:'dollhouse.resident.'+s.nextId++,name:profile?.name,appearance:profile?.appearance,outfit:profile?.outfit,stage:profile?.stage,goal:profile?.goal,traits:profile?.traits||[],autonomy:true,socialOpen:true,homeId:DOLLHOUSE_IDS.lot,location:DOLLHOUSE_IDS.lot,needs:{energy:80,hunger:80,social:80,fun:80,hygiene:80,bladder:80}};
- s.residents.push(r);s.skills.push(zeroSkills(r.id));return readDollhouse(s,s.owner.id);
+ s.residents.push(r);s.skills.push(zeroSkills(r.id));s.laundry.push(newLaundry(r.id));return readDollhouse(s,s.owner.id);
 }
 export function moveResident(state,id,lotId){
  const s=assertState(state),r=s.residents.find(r=>r.id===id);
@@ -425,6 +436,25 @@ export function washDollhouseDishes(state,residentId,expectedFrom){
  if(!next)return null;
  next.cleaning.find(v=>v.lotId===DOLLHOUSE_IDS.lot).washed++;
  next.mode=s.mode;next.worldAutonomy=s.worldAutonomy;return next;
+}
+/** One washing load per miniature resident per day. No credit or instant needs
+ * award; a validated full physical action advances ordinary private time. */
+export function describeDollhouseLaundry(state,residentId){
+ const l=state?.laundry?.find(v=>v.residentId===residentId);
+ return l?{dirty:l.lastWashedDay!==dayOf(state.minute),washed:l.washed,lastWashedDay:l.lastWashedDay}:null;
+}
+export function canWashDollhouseLaundry(state,residentId,expectedFrom){
+ const s=assertState(state),r=s.residents.find(v=>v.id===residentId);
+ return !!(r&&r.location===expectedFrom&&r.homeId===DOLLHOUSE_IDS.lot&&r.needs.energy>=20&&s.minute+LAUNDRY_DURATION<=MAX_MINUTES&&describeDollhouseLaundry(s,residentId)?.dirty&&!s.pottery.some(v=>v.residentId===r.id&&v.status==='making')&&!s.flowerCare.some(v=>v.task?.residentId===r.id)&&!s.careers.some(v=>v.residentId===r.id&&v.shift)&&!s.pantries.some(v=>v.task?.residentId===r.id));
+}
+export function washDollhouseLaundry(state,residentId,expectedFrom){
+ const s=assertState(state);if(!canWashDollhouseLaundry(s,residentId,expectedFrom))return null;
+ s.residents.find(v=>v.id===residentId).location=DOLLHOUSE_IDS.lot;
+ const next=stepDollhouse({...s,mode:'calendar-step',worldAutonomy:true},{minutes:LAUNDRY_DURATION,source:'player'});
+ if(!next)return null;
+ const l=next.laundry.find(v=>v.residentId===residentId);
+ l.washed++;l.lastWashedDay=dayOf(next.minute);
+ next.mode=s.mode;next.worldAutonomy=s.worldAutonomy;return readDollhouse(next,s.owner.id);
 }
 function interruptMeal(s,id){
  const p=s.pantries.find(v=>v.task?.residentId===id);

@@ -3,7 +3,7 @@ import {MINI_LAMP_CELLS,MINI_LAMP_COST,defaultLamp,validateLampPlacement,lampPla
 import {DOLLHOUSE_VERSION,createDollhouse,createResident,readDollhouse,setDollhouseChairPlacement,setDollhouseLampPlacement,undoDollhouseLampPlacement,toggleDollhouseLampLight} from '../dollhouse-state.js';
 const o='player.lamp',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Creative']};
 const initial=createResident(createDollhouse(o),profile),s=setDollhouseChairPlacement(initial,{cellId:'dollhouse.lot.home.chair-window',rotation:2});
-assert.equal(DOLLHOUSE_VERSION,18);assert.deepEqual(s.build.lamp,defaultLamp());assert.equal(toggleDollhouseLampLight(s),null);
+assert.equal(DOLLHOUSE_VERSION,19);assert.deepEqual(s.build.lamp,defaultLamp());assert.equal(toggleDollhouseLampLight(s),null);
 for(const c of MINI_LAMP_CELLS)for(let r=0;r<4;r++){
  const t=lampPlacementTransform({cellId:c.id,rotation:r});assert.equal(t.yaw,r*Math.PI/2);
  // All lamp transforms are tabletop sockets; rotation keeps .25m envelope

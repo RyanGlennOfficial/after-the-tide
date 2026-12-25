@@ -4,7 +4,7 @@ import {DOLLHOUSE_VERSION,DOLLHOUSE_PAINTING_SKILL,createDollhouse,createResiden
 const owner='player.skills',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Creative']};
 let h=createResident(createDollhouse(owner),profile);h=createResident(h,{...profile,name:'Bea'});
 const [a,b]=h.residents.map(r=>r.id),home=DOLLHOUSE_IDS.lot;
-assert.equal(DOLLHOUSE_VERSION,18);assert.deepEqual(h.skills,[{residentId:a,painting:0,reading:0},{residentId:b,painting:0,reading:0}]);
+assert.equal(DOLLHOUSE_VERSION,19);assert.deepEqual(h.skills,[{residentId:a,painting:0,reading:0},{residentId:b,painting:0,reading:0}]);
 const {skills,...v15}=h;assert.deepEqual(readDollhouse({...v15,version:15},owner),h);assert.equal(readDollhouse(v15,owner),null);
 for(const bad of [[{residentId:a,painting:0}], [{residentId:a,painting:0},{residentId:a,painting:0}],[{residentId:a,painting:101},{residentId:b,painting:0}],[{residentId:a,painting:-1},{residentId:b,painting:0}],[{residentId:a,painting:1.5},{residentId:b,painting:0}],[{residentId:'bogus',painting:0},{residentId:b,painting:0}]])assert.equal(readDollhouse({...h,skills:bad},owner),null);
 assert.equal(paintAtDollhouseEasel(h,a,home),null);

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {createDollhouse,createResident,readDollhouse,describeDollhouseLaundry,canWashDollhouseLaundry,washDollhouseLaundry,moveResident,arriveDollhouseResident,startDollhousePottery,DOLLHOUSE_IDS,DOLLHOUSE_VERSION} from '../dollhouse-state.js';
+import {MINI_WILLOW_LAUNDRY,miniatureLaundryRoute,miniatureLaundryReturn,MINI_DESTINATIONS} from '../dollhouse-world-layout.js';
+import {projectSharedAvatarPacket} from '../shared-avatar-public-state.js';
+const owner='player.laundry',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Curious']},home=DOLLHOUSE_IDS.lot;
+let h=createResident(createDollhouse(owner),profile);h=createResident(h,{...profile,name:'Bea'});const [a,b]=h.residents.map(r=>r.id);
+assert.equal(DOLLHOUSE_VERSION,19);
+for(const d of MINI_DESTINATIONS){const route=miniatureLaundryRoute(d.id);assert.ok(route);assert.deepEqual(route.at(-1),MINI_WILLOW_LAUNDRY.approach);assert.equal(route[0].id,d.id);for(const [i,p] of route.entries()){if(!i)continue;const a=route[i-1];for(let t=0;t<=1;t+=.05){const x=a.x+(p.x-a.x)*t,z=a.z+(p.z-a.z)*t;assert.ok(!(x>-3.43&&x<-3.17&&z<-1.65&&z>-7.15),'east wall collision');assert.ok(!(x>-8.83&&x<-8.57&&z<-1.65&&z>-7.15),'west wall collision')}}}
+assert.deepEqual(miniatureLaundryReturn().at(-1),MINI_WILLOW_LAUNDRY.finish);
+assert.equal(miniatureLaundryRoute('unknown'),null);
+assert.deepEqual(describeDollhouseLaundry(h,a),{dirty:true,washed:0,lastWashedDay:null});
+assert.equal(canWashDollhouseLaundry(h,a,DOLLHOUSE_IDS.park),false);
+assert.equal(washDollhouseLaundry(moveResident(h,a,'dollhouse.lot.studio'),a,'dollhouse.lot.studio'),null);
+assert.equal(washDollhouseLaundry(startDollhousePottery(h,a,'Moss bowl'),a,home),null);
+const initial=structuredClone(h),away=arriveDollhouseResident(h,b,home,DOLLHOUSE_IDS.park),clean=washDollhouseLaundry(away,b,DOLLHOUSE_IDS.park);
+assert.deepEqual(h,initial);assert.equal(clean.minute,away.minute+30);assert.equal(clean.credits,away.credits);assert.equal(clean.mode,away.mode);assert.equal(clean.worldAutonomy,away.worldAutonomy);
+assert.deepEqual(clean.pantries,away.pantries);assert.deepEqual(clean.skills,away.skills);assert.deepEqual(clean.build,away.build);
+assert.equal(clean.residents[1].location,home);assert.deepEqual(describeDollhouseLaundry(clean,b),{dirty:false,washed:1,lastWashedDay:0});
+assert.equal(washDollhouseLaundry(clean,b,home),null);assert.equal(describeDollhouseLaundry(clean,a).dirty,true);
+const tomorrow={...clean,minute:1440+480};assert.equal(describeDollhouseLaundry(tomorrow,b).dirty,true);const again=washDollhouseLaundry(tomorrow,b,home);assert.equal(describeDollhouseLaundry(again,b).washed,2);
+const midnight={...h,minute:1430};const after=washDollhouseLaundry(midnight,a,home);assert.equal(after.minute,1460);assert.equal(describeDollhouseLaundry(after,a).lastWashedDay,1);assert.equal(washDollhouseLaundry(after,a,home),null);
+const {laundry,...old}=h;const migrated=readDollhouse({...old,version:18},owner);assert.deepEqual(migrated,h);assert.equal(readDollhouse(old,owner),null);
+for(const bad of [{washed:-1,lastWashedDay:null},{washed:1,lastWashedDay:null},{washed:1,lastWashedDay:1},{washed:2,lastWashedDay:0},{washed:0,lastWashedDay:0}])assert.equal(readDollhouse({...h,laundry:[{residentId:a,...bad},h.laundry[1]]},owner),null);
+assert.equal(readDollhouse({...h,laundry:[h.laundry[0],h.laundry[0]]},owner),null);
+assert.deepEqual(readDollhouse(JSON.stringify(again),owner),again);assert.equal(readDollhouse(again,'player.other'),null);
+const base={id:'shared-peer',name:'Visitor',x:0,z:100,yaw:0},district={zone:0,regionId:'wildlands'},style={skin:1,hair:2,cut:'short',shirt:3,trousers:4,pose:0,seated:false,equipped:{}};
+assert.deepEqual(projectSharedAvatarPacket({...base,dollhouse:again,laundry:again.laundry},district,style),projectSharedAvatarPacket(base,district,style));
+console.log('PASS owner-private resident laundry schema19 migration, one load per day, no pay or direct needs reward, day-boundary and repeat guards');

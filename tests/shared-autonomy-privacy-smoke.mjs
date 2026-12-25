@@ -12,7 +12,7 @@ const profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adu
 const ownerA='player.autonomy-host',ownerB='player.autonomy-guest';
 const household=(owner,name)=>{const s=createResident(createDollhouse(owner),{...profile,name});return {...s,residents:s.residents.map(r=>({...r,needs:{...r.needs,hunger:24,energy:22,hygiene:19,bladder:30}}))}};
 const host=household(ownerA,'Ari'),guest=setDollhouseWorldAutonomy(household(ownerB,'Bea'),true);
-assert.equal(DOLLHOUSE_VERSION,18);assert.equal(host.worldAutonomy,false);assert.equal(guest.worldAutonomy,true);
+assert.equal(DOLLHOUSE_VERSION,19);assert.equal(host.worldAutonomy,false);assert.equal(guest.worldAutonomy,true);
 const choice=chooseMiniatureAutonomy(guest,{eligible:()=>true});assert.ok(choice);assert.equal(chooseMiniatureAutonomy(host,{eligible:()=>true}),null);
 // Independent view-session queues; resident IDs can be equal across owners,
 // but claiming/finishing a guest token must not touch the host queue or save.

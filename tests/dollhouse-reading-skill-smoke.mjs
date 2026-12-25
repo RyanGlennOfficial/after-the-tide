@@ -5,7 +5,7 @@ import {projectSharedAvatarPacket} from '../shared-avatar-public-state.js';
 const owner='player.reading',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Curious']};
 let h=createResident(createDollhouse(owner),profile);h=createResident(h,{...profile,name:'Bea'});const [a,b]=h.residents.map(r=>r.id),home=DOLLHOUSE_IDS.lot;
 h=setDollhouseEaselPlacement(h,{cellId:'dollhouse.lot.home.easel-yard',rotation:1});h=paintAtDollhouseEasel(h,a,home);
-assert.equal(DOLLHOUSE_VERSION,18);assert.equal(describeDollhousePaintingSkill(h,a).xp,10);assert.equal(describeDollhouseReadingSkill(h,a).xp,0);
+assert.equal(DOLLHOUSE_VERSION,19);assert.equal(describeDollhousePaintingSkill(h,a).xp,10);assert.equal(describeDollhouseReadingSkill(h,a).xp,0);
 const legacy={...h,version:16,skills:h.skills.map(({reading,...r})=>r)};assert.deepEqual(readDollhouse(legacy,owner),h);assert.equal(readDollhouse({...legacy,version:17},owner),null);
 for(const reading of [-1,101,1.2,'10',null])assert.equal(readDollhouse({...h,skills:h.skills.map(r=>r.residentId===a?{...r,reading}:r)},owner),null);
 let result=readAtDollhouseChair(h,a,home);assert.equal(describeDollhouseReadingSkill(result,a).xp,10);assert.equal(describeDollhousePaintingSkill(result,a).xp,10);assert.equal(result.residents[0].needs.fun,100);assert.equal(result.residents[0].needs.energy,81);assert.deepEqual(result.residents[1],h.residents[1]);assert.equal(result.skills[1].reading,0);assert.equal(result.credits,h.credits);assert.equal(result.minute,h.minute);assert.deepEqual(result.pantries,h.pantries);assert.deepEqual(result.build,h.build);

@@ -46,7 +46,7 @@ try{
  let w=await world();const initial=w.state,wallet=w.wallet;
  const yard=await page.evaluate(()=>roomTest.point(-9.5,.14,3.2)),easel=await page.evaluate(()=>roomTest.point(-9.5,1.17,3.2));
  await page.keyboard.press('b');await click('Buy yard easel (12 credits)');await page.mouse.click(yard.x,yard.y);await page.keyboard.press('r');await click('Buy and place easel (12 credits)');await page.keyboard.press('Escape');
- await page.keyboard.press('n');w=await world();const purchased=w.state,[a,b]=purchased.residents.map(r=>r.id);assert.equal(w.visual.selected,a);assert.equal(purchased.version,18);assert.deepEqual(purchased.skills,[{residentId:a,painting:0,reading:0},{residentId:b,painting:0,reading:0}]);assert.equal(purchased.credits,initial.credits-12);
+ await page.keyboard.press('n');w=await world();const purchased=w.state,[a,b]=purchased.residents.map(r=>r.id);assert.equal(w.visual.selected,a);assert.equal(purchased.version,19);assert.deepEqual(purchased.skills,[{residentId:a,painting:0,reading:0},{residentId:b,painting:0,reading:0}]);assert.equal(purchased.credits,initial.credits-12);
  const start=async()=>{await page.mouse.click(easel.x,easel.y);await page.waitForFunction(()=>roomTest.world().visual.painting!==null&&roomTest.world().visual.practiceProgress.ratio>.15,{},{timeout:90000})};
  await start();w=await world();assert.equal(w.visual.practiceProgress.visible,true);assert.equal(w.visual.actors[0].brushVisible,true);assert.deepEqual(w.state,purchased);
  await page.getByRole('button',{name:'Cancel Paint at easel',exact:true}).click({force:true});w=await world();assert.equal(w.visual.practiceProgress.visible,false);assert.equal(w.visual.actors[0].brushVisible,false);assert.deepEqual(w.state,purchased);

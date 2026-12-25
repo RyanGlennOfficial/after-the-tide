@@ -3,7 +3,7 @@ import {MINI_CHAIR_CELLS,defaultDollhouseBuild,validateChairPlacement,chairPlace
 import {miniatureChairObject,miniatureChairRoute} from '../dollhouse-world-layout.js';
 import {DOLLHOUSE_VERSION,createDollhouse,createResident,readDollhouse,setDollhouseChairPlacement,undoDollhouseChairPlacement,DOLLHOUSE_IDS} from '../dollhouse-state.js';
 const owner='player.builder',profile={name:'Ari',appearance:'Brown hair',outfit:'Blue shirt',stage:'Adult',goal:'Artist',traits:['Creative']},s=createResident(createDollhouse(owner),profile);
-assert.equal(DOLLHOUSE_VERSION,18);assert.deepEqual(s.build,defaultDollhouseBuild());
+assert.equal(DOLLHOUSE_VERSION,19);assert.deepEqual(s.build,defaultDollhouseBuild());
 for(const c of MINI_CHAIR_CELLS)for(let rotation=0;rotation<4;rotation++){
  const p={cellId:c.id,rotation},t=chairPlacementTransform(p),chair=miniatureChairObject(p),route=miniatureChairRoute(DOLLHOUSE_IDS.park,p);
  assert.ok(t);assert.equal(t.yaw,rotation*Math.PI/2);assert.deepEqual(chair.approach,{x:c.approachX,z:c.approachZ});assert.equal(chair.seat.yaw,t.yaw);

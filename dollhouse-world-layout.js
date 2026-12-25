@@ -124,3 +124,19 @@ export function miniatureGardenJobReturn(){
 // its standing approach and water fixture, never add a floor obstruction.
 export const MINI_WILLOW_DISHES=Object.freeze({id:'dollhouse.lot.home.dish-rack',lotId:MINI_WILLOW_SINK.lotId,approach:MINI_WILLOW_SINK.approach,use:MINI_WILLOW_SINK.use,washSeconds:4});
 export const miniatureDishesRoute=miniatureSinkRoute;
+
+// Willow's exterior east-side laundry, separated from the west easel sockets,
+// cottage walls, main east-west path and the neighboring house. Return along
+// the same authored pedestrian approach before the private transaction commits.
+export const MINI_WILLOW_LAUNDRY=Object.freeze({id:'dollhouse.lot.home.laundry',lotId:'dollhouse.lot.home',approach:Object.freeze({x:-2.05,z:-2.18}),use:Object.freeze({x:-2.05,y:.12,z:-2.42}),finish:Object.freeze({x:-6,z:-4}),washSeconds:4.5});
+const laundryBranch=()=>[{x:-2.05,z:1},MINI_WILLOW_LAUNDRY.approach];
+export function miniatureLaundryRoute(from){
+ const home=MINI_WILLOW_LAUNDRY.lotId, p=from===home?miniatureRoute(home,'dollhouse.venue.garden'):miniatureRoute(from,home);
+ if(!p)return null;
+ const west=p.findIndex(v=>v.id==='dollhouse.route.west');if(west<0)return null;
+ // All arrivals turn at the central path, not through the cottage's east wall.
+ return [...p.slice(0,west+1),...laundryBranch()];
+}
+export function miniatureLaundryReturn(){
+ return [MINI_WILLOW_LAUNDRY.approach,{x:-2.05,z:1},nodes.get('dollhouse.route.west'),nodes.get('dollhouse.route.cottage-door'),MINI_WILLOW_LAUNDRY.finish];
+}
