@@ -176,3 +176,20 @@
 #miniature-world-hud .miniViewButton{display:none}
 body.miniature-world #stage{touch-action:none}
 @media(max-width:600px){#miniature-world-hud .miniViewButton{display:block}}
+
+/* Short landscape screens need the miniature's physical objects to stay
+   reachable. Keep the two bottom panels in a single, bounded row. */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1000px) {
+ #miniature-world-hud .miniDock{display:flex!important;position:fixed;left:8px;right:8px;bottom:8px;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:8px;max-height:min(116px,24vh);pointer-events:none}
+ #miniature-world-hud .miniInfo,#miniature-world-hud .miniQueue{position:static!important;box-sizing:border-box;flex:0 1 auto;min-width:0;width:calc(50% - 4px);max-width:none!important;max-height:min(116px,24vh)!important;padding:6px!important;font-size:12px;overflow-wrap:anywhere}
+ #miniature-world-hud .miniInfo{overflow:hidden}
+ #miniature-world-hud .miniInfo p{margin:3px 0;line-height:1.2}
+ #miniature-world-hud .miniKeyboardHelp{display:none}
+ #miniature-world-hud .miniMobileHelp{display:block;line-height:1.2}
+ #miniature-world-hud .miniQueue{overflow:auto;pointer-events:auto;overscroll-behavior:contain}
+ #miniature-world-hud .miniQueue[data-selected="false"]{display:none}
+ #miniature-world-hud .miniTools{pointer-events:none!important;max-width:min(70vw,440px)!important}
+ #miniature-world-hud .miniTools button,#miniature-world-hud .miniQueue button{pointer-events:auto;min-width:44px;min-height:44px;box-sizing:border-box;font-size:12px;padding:5px;white-space:normal;overflow-wrap:anywhere}
+ #miniature-world-hud .miniQueue div{flex-wrap:wrap}
+ #miniature-world-hud .miniViewButton{display:block}
+}
