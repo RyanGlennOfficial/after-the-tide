@@ -20,6 +20,30 @@ const fixture=()=>{
    renderVisit=()=>camera.updateMatrixWorld();
    return {garden:[l.x,l.z],spot,route,routeValid:segments.every(Boolean),centerBlocked:!valid(l.x,l.z),target:interactionTarget()?.name,wallet,count:n,glass:!!root?.getObjectByName('glass globe'),flowers:!!root?.getObjectByName('sunflower west')&&!!root?.getObjectByName('sunflower east'),world:worldGraph.validate().valid};
   },
+  bubbleApproach(){
+   const a=amenities.find(o=>o.kind==='aeroBubble'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
+   if(!a)throw Error('Missing bubble station');
+   let q=null;
+   for(const dx of [2.2,2.5,2.8,3.1]){for(const dz of [1.75,1.15,2.1,-1.4,-1.8,.9]){
+     const p=[l.x+dx,l.z+dz];if(!valid(...p))continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;
+     yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();
+     if(interactionTarget()===a){q=p;break;}
+   }if(q)break;}
+   if(!q)throw Error('No actual walkable target for release button');
+   return {q,target:interactionTarget()?.kind,range:Math.hypot(a.x-x,a.z-z),wallet,active:a.station.active,cloudVisible:a.station.cloud.visible};
+  },
+  // Register after the game's actual key handler. Preserve the immediate state
+  // and optionally render one scene frame synchronously, even on slow CI GPUs.
+  armBubbleCapture(screenshot){
+   window.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='e')return;this.lastRelease=this.bubbleState();if(screenshot&&this.lastRelease.active)this.lastReleaseImage=this.bubbleCanvas();},{once:true});
+  },
+  bubbleState(){const a=amenities.find(o=>o.kind==='aeroBubble');return {active:a.station.active,visible:a.station.cloud.visible,meshes:a.station.cloud.children.filter(m=>m.visible).length,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind}},
+  bubbleCanvas(){
+   const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ],l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
+   const spot=[[l.x+3.5,l.z+2.1],[l.x+3.1,l.z+2.6]].find(p=>valid(...p));if(!spot)throw Error('No walkable bubble observation point');
+   [x,z]=spot;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(l.x+1.2-x,l.z+.58-z);pitch=.10;cameraUpdate();renderer.render(scene,camera);
+   const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data;
+  },
   canvas(){
    const l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
    const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];
@@ -33,7 +57,7 @@ const fixture=()=>{
  };
 };
 const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding']});
-const page=await browser.newPage({viewport:{width:1024,height:720},deviceScaleFactor:.5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+const page=await browser.newPage({viewport:{width:1024,height:720},deviceScaleFactor:process.env.RATLAW_BUBBLE_SCREENSHOT ? .3 : .5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
 await page.route('**/*',async route=>{const url=route.request().url(),base=url.startsWith(cdn)?cdn:origin;if(!url.startsWith(base))return route.abort();const dir=base===cdn?three:root,path=resolve(dir,url.slice(base.length).split('?')[0]||'index.html');if(!path.startsWith(dir))return route.abort();if(path===root+'index.html'){
  const source=readFileSync(path,'utf8'),needle='initPhysical();buildGeography();';assert.equal(source.split(needle).length,2);
  return route.fulfill({contentType:'text/html',body:source.replace(needle,()=>`initPhysical();\n(${fixture.toString()})();\nbuildGeography();`)});
@@ -45,5 +69,11 @@ try{
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
  if(process.env.RATLAW_DEMO_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.canvas());writeFileSync(process.env.RATLAW_DEMO_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));}
  await page.keyboard.press('e');await page.locator('#panel').getByRole('heading',{name:'Willow Garden',exact:true}).waitFor({timeout:15000});await page.keyboard.press('Escape');
- assert.equal(errors.length,0);console.log('PASS actual Classic Willow Garden route, sculpture, two flowers, existing E interaction and return');
+ const a=await page.evaluate(()=>demoGardenTest.bubbleApproach());console.log('Bubble approach',a);assert.equal(a.target,'aeroBubble');assert.equal(a.active,false);assert.ok(a.range<=2.8);
+ await page.evaluate(()=>demoGardenTest.armBubbleCapture(false));await page.keyboard.press('e');
+ const b=await page.evaluate(()=>demoGardenTest.lastRelease);console.log('Actual immediate release',b);assert.equal(b.active,true);assert.ok(b.meshes>=4);assert.equal(b.panelHidden,true);assert.equal(b.wallet,check.wallet);assert.ok(b.visible);
+ if(process.env.RATLAW_BUBBLE_SCREENSHOT){const data=await page.evaluate(()=>{if(!demoGardenTest.bubbleState().active)throw Error('Bubble expired before visual capture');return demoGardenTest.bubbleCanvas()});writeFileSync(process.env.RATLAW_BUBBLE_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));assert.equal(errors.length,0);console.log('PASS actual E-release visual capture; reset/repeat tested separately without render readback');}else{
+ await page.waitForFunction(()=>!demoGardenTest.bubbleState().active,{}, {timeout:40000,polling:100});assert.equal((await page.evaluate(()=>demoGardenTest.bubbleState())).visible,false);
+ await page.evaluate(()=>demoGardenTest.armBubbleCapture(false));await page.keyboard.press('e');const repeat=await page.evaluate(()=>demoGardenTest.lastRelease);console.log('Actual repeat',repeat);assert.equal(repeat.active,true);assert.equal(repeat.wallet,check.wallet);
+ assert.equal(errors.length,0);console.log('PASS actual Classic Willow Garden route, sculpture, two flowers, existing E interaction and return, actual bubble release-and-reset');}
 }finally{await browser.close()}

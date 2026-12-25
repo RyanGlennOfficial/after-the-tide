@@ -15,6 +15,12 @@ for(const lowCost of [false,true]){
  g.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(g);
  assert.ok(b.min.x>-1.7&&b.max.x<1.7&&b.min.z>-1.7&&b.max.z<1.7);
  assert.ok(b.min.y>=0&&b.max.y<2.4);
- let meshes=0;g.traverse(o=>{if(o.isMesh)meshes++});assert.ok(meshes<40);
+ let meshes=0;g.traverse(o=>{if(o.isMesh)meshes++});assert.ok(meshes<=48);
+ const station=g.aeroBubbles;assert.ok(station.button&&station.cloud);assert.equal(station.cloud.visible,false);
+ assert.equal(station.release(),true);assert.ok(station.cloud.children.filter(o=>o.visible).length>=5);assert.equal(station.release(),false);
+ for(let k=0;k<10;k++)station.tick(.1);assert.ok(station.active);assert.ok(station.cloud.children.some(o=>o.visible&&o.position.y>1.64));
+ for(let k=0;k<30;k++)station.tick(.1);assert.equal(station.active,false);assert.equal(station.cloud.visible,false);
+ assert.equal(station.release(),true);for(let k=0;k<10;k++)station.tick(.1,{reducedMotion:true});assert.ok(station.cloud.children.every(o=>!o.visible||o.position.y<2.03));station.stop();assert.equal(station.active,false);
+ const scheduled=[];const schedule=(fn,ms)=>scheduled.push({fn,ms});assert.equal(station.release({schedule}),true);assert.equal(scheduled[0].ms,4500);station.stop();assert.equal(station.release({schedule}),true);scheduled[0].fn();assert.equal(station.active,true);scheduled[1].fn();assert.equal(station.active,false);assert.equal(station.cloud.visible,false);
 }
 console.log('PASS original globe and two modeled flowers fit existing planter collider; role identity and low-cost materials checked');

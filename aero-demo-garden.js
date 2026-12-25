@@ -2,6 +2,7 @@
 // Mount only on an already-collidable visitor planter; never add a map obstacle.
 import {createAeroMaterial} from './aero-materials.js';
 export const AERO_DEMO_GARDEN_ID='aero.demo-garden.willow';
+export const AERO_BUBBLE_ID='aero.demo-garden.willow.bubbles';
 export function isAeroDemoGarden(region,rest){
  return region?.id==='wildlands'&&rest?.kind==='court'&&rest.name==='Willow Garden'&&rest.style==='planted';
 }
@@ -31,5 +32,44 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
    add(head,new THREE.SphereGeometry(.095,12,8),dark,0,0,0,'flower center');
    for(let k=0;k<10;k++){const a=k*Math.PI*2/10,p=add(head,new THREE.SphereGeometry(1,8,6),yellow,Math.cos(a)*.155,Math.sin(a)*.155,0,'petal');p.scale.set(.105,.058,.034);p.rotation.z=a;}
  }
+ // A reachable, mounted release button sits on the east planter rim, within
+ // the existing collider. The effect is entirely visitor-local and cosmetic.
+ const dispenser=new THREE.Group();dispenser.name='bubble release';dispenser.position.set(1.39,.67,.58);root.add(dispenser);
+ add(dispenser,new THREE.CylinderGeometry(.13,.16,.68,12),trim,0,.34,0,'release stem');
+ const button=add(dispenser,new THREE.SphereGeometry(.15,12,8),ceramic,.10,.72,0,'release button');
+ button.scale.set(.82,1,1);
+ const nozzle=add(dispenser,new THREE.CylinderGeometry(.12,.10,.2,12),trim,0,.87,0,'bubble nozzle');
+ const cloud=new THREE.Group();cloud.name='bubble cloud';root.add(cloud);cloud.visible=false;
+ const bubbleMaterial=createAeroMaterial(THREE,'acrylic',{lowCost});
+ const bubbles=[];
+ for(let i=0;i<(lowCost?5:8);i++){
+   const mesh=add(cloud,new THREE.SphereGeometry(.12+(i%3)*.045,lowCost?10:16,lowCost?6:10),bubbleMaterial,1.39,1.64,.58,'floating bubble '+i);
+   mesh.renderOrder=3;mesh.visible=false;bubbles.push(mesh);
+ }
+ let elapsed=0,active=false,generation=0;
+ const stop=()=>{generation++;active=false;elapsed=0;cloud.visible=false;for(const mesh of bubbles)mesh.visible=false;button.scale.x=.82;};
+ // Seed a small dispersed cloud immediately on the real release, so slow
+ // devices visibly respond even before their next animation frame.
+ const paint=(reducedMotion)=>{
+   for(let i=0;i<bubbles.length;i++){
+     const age=elapsed+.65-i*.07,mesh=bubbles[i];mesh.visible=age>=0&&age<2.6;
+     if(!mesh.visible)continue;
+     const u=age/2.6,ang=i*2.4;
+     mesh.position.set(1.39-(.20+i*.045)*u+Math.cos(ang)*.36*u,1.64+(reducedMotion?.38:1.28)*u,.58+Math.sin(ang)*.38*u);
+     mesh.scale.setScalar(Math.max(.1,Math.min(1,age*7,(2.6-age)*5)));
+   }
+ };
+ root.aeroBubbles={
+   id:AERO_BUBBLE_ID,button,cloud,
+   get active(){return active;},
+   release({schedule=null,reducedMotion=false}={}){if(active)return false;active=true;elapsed=0;cloud.visible=true;button.scale.x=.60;paint(reducedMotion);const own=++generation;if(typeof schedule==='function')schedule(()=>{if(active&&generation===own)stop();},4500);return true;},
+   tick(dt,{reducedMotion=false}={}){
+     if(!active||!Number.isFinite(dt)||dt<=0)return;
+     elapsed+=Math.min(dt,1);
+     if(elapsed>=3.1){stop();return;}
+     button.scale.x=elapsed<.25?.60:.82;
+     paint(reducedMotion);
+   },stop
+ };
  return root;
 }
