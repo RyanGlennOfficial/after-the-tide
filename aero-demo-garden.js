@@ -71,5 +71,37 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
      paint(reducedMotion);
    },stop
  };
+ // A deliberately fictional sky-fish mobile: original sculptural fish swim
+ // along staggered overhead lanes above the globe, not wildlife exhibits.
+ // The loop's vertical clearance avoids the sculpture, flowers and bubbles;
+ // only the visible garden district advances it. Reduced motion holds pose.
+ const aerial=new THREE.Group();aerial.name='fantasy aerial fish';root.add(aerial);
+ aerial.userData={featureId:'aero.demo-garden.willow.sky-fish',fictional:true,route:'overhead elliptical lanes',minimumHeight:3.3};
+ const fish=[];
+ const fins=createAeroMaterial(THREE,'acrylic',{lowCost});
+ for(let i=0;i<(lowCost?2:3);i++){
+   const f=new THREE.Group();f.name='sky fish '+i;f.userData={fictional:true,id:'willow.sky-fish.'+i};aerial.add(f);
+   const skin=new THREE.MeshStandardMaterial({color:[0x2ac8d1,0xf6b84c,0x86d2ac][i],roughness:.28,metalness:.08});
+   const body=add(f,new THREE.SphereGeometry(1,lowCost?10:16,lowCost?6:10),skin,0,0,0,'fish body');body.scale.set(.32,.15,.12);
+   const tail=new THREE.Group();tail.name='swimming tail';tail.position.x=-.28;f.add(tail);
+   for(const side of [-1,1]){const fin=add(tail,new THREE.SphereGeometry(1,8,5),fins,-.10,side*.085,0,'tail lobe');fin.scale.set(.19,.07,.035);fin.rotation.z=-side*.51;}
+   const dorsal=add(f,new THREE.SphereGeometry(1,8,5),fins,-.04,.13,0,'dorsal fin');dorsal.scale.set(.17,.10,.028);
+   for(const side of [-1,1]){const eye=add(f,new THREE.SphereGeometry(.027,8,5),dark,.18,.04,side*.10,'eye');}
+   fish.push({f,tail});
+ }
+ let skyTime=0;
+ const poseFish=(still=false)=>{for(let i=0;i<fish.length;i++){
+   const {f,tail}=fish[i],phase=skyTime*.53+i*Math.PI*2/fish.length,r=1.08+i*.09;
+   f.position.set(Math.cos(phase)*r,3.66+i*.11+(still?0:Math.sin(phase*2)*.06),Math.sin(phase)*.78);
+   // Local +X points along route tangent. All lanes remain over the planter.
+   f.rotation.y=Math.atan2(-.78*Math.cos(phase),-r*Math.sin(phase));
+   tail.rotation.y=still?0:Math.sin(skyTime*9+i)*.46;
+ }};
+ poseFish();
+ root.aeroFish={id:aerial.userData.featureId,group:aerial,get time(){return skyTime;},tick(dt,{reducedMotion=false,visible=true}={}){
+   if(!visible||!Number.isFinite(dt)||dt<=0)return;
+   if(!reducedMotion)skyTime+=Math.min(dt,.25);
+   poseFish(reducedMotion);
+ }};
  return root;
 }

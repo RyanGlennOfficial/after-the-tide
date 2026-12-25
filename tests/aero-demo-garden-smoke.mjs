@@ -12,10 +12,14 @@ for(const lowCost of [false,true]){
  assert.equal(g.userData.featureId,AERO_DEMO_GARDEN_ID);
  assert.ok(g.getObjectByName('sunflower east'));assert.ok(g.getObjectByName('sunflower west'));
  const globe=g.getObjectByName('glass globe');assert.ok(globe.material.transparent);assert.equal(globe.material.depthWrite,false);
- g.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(g);
+ g.updateMatrixWorld(true);const b=new THREE.Box3();for(const child of g.children)if(child!==g.aeroFish.group)b.union(new THREE.Box3().setFromObject(child));
  assert.ok(b.min.x>-1.7&&b.max.x<1.7&&b.min.z>-1.7&&b.max.z<1.7);
  assert.ok(b.min.y>=0&&b.max.y<2.4);
- let meshes=0;g.traverse(o=>{if(o.isMesh)meshes++});assert.ok(meshes<=48);
+ let meshes=0;g.traverse(o=>{if(o.isMesh)meshes++});assert.ok(meshes<=72);
+ const school=g.aeroFish;assert.equal(school.group.userData.fictional,true);assert.equal(school.group.children.length,lowCost?2:3);
+ const first=school.group.children[0],before=first.position.clone();school.tick(.15);assert.ok(first.position.distanceTo(before)>.01);
+ const time=school.time;school.tick(.2,{visible:false});assert.equal(school.time,time);school.tick(.2,{reducedMotion:true});assert.equal(school.time,time);assert.equal(first.getObjectByName('swimming tail').rotation.y,0);
+ for(let k=0;k<100;k++){school.tick(.2);g.updateMatrixWorld(true);const air=new THREE.Box3().setFromObject(school.group);assert.ok(air.min.y>3.3&&air.max.y<4.2);assert.ok(air.min.x>-1.7&&air.max.x<1.7&&air.min.z>-1.7&&air.max.z<1.7);}
  const station=g.aeroBubbles;assert.ok(station.button&&station.cloud);assert.equal(station.cloud.visible,false);
  assert.equal(station.release(),true);assert.ok(station.cloud.children.filter(o=>o.visible).length>=5);assert.equal(station.release(),false);
  for(let k=0;k<10;k++)station.tick(.1);assert.ok(station.active);assert.ok(station.cloud.children.some(o=>o.visible&&o.position.y>1.64));

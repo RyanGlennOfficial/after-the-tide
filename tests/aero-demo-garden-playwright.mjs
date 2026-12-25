@@ -20,6 +20,15 @@ const fixture=()=>{
    renderVisit=()=>camera.updateMatrixWorld();
    return {garden:[l.x,l.z],spot,route,routeValid:segments.every(Boolean),centerBlocked:!valid(l.x,l.z),target:interactionTarget()?.name,wallet,count:n,glass:!!root?.getObjectByName('glass globe'),flowers:!!root?.getObjectByName('sunflower west')&&!!root?.getObjectByName('sunflower east'),world:worldGraph.validate().valid};
   },
+  fishState(){
+   const root=scene.getObjectByName('aero.demo-garden.willow'),school=root.aeroFish;
+   return {fictional:school.group.userData.fictional,time:school.time,count:school.group.children.length,positions:school.group.children.map(f=>f.position.toArray()),tail:school.group.children[0].getObjectByName('swimming tail').rotation.y};
+  },
+  fishCanvas(){
+   const l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
+   const q=[[l.x+3.5,l.z+2.1],[l.x+2.8,l.z+2.6]].find(p=>valid(...p));if(!q)throw Error('No walkable fish observation point');
+   const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(l.x-x,l.z-z);pitch=Math.atan2(3.30-1.78,Math.hypot(l.x-x,l.z-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data;
+  },
   bubbleApproach(){
    const a=amenities.find(o=>o.kind==='aeroBubble'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
    if(!a)throw Error('Missing bubble station');
@@ -67,6 +76,15 @@ try{
  const check=await boot(origin);console.log('Actual Willow Garden approach',check);
  assert.equal(check.count,1);assert.equal(check.glass,true);assert.equal(check.flowers,true);assert.equal(check.world,true);
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
+ if(process.env.RATLAW_FISH_TEST){
+  const initial=await page.evaluate(()=>demoGardenTest.fishState());assert.equal(initial.fictional,true);assert.equal(initial.count,3);
+  await page.waitForFunction(t=>demoGardenTest.fishState().time>t+.2,initial.time,{timeout:45000,polling:100});
+  const moved=await page.evaluate(()=>demoGardenTest.fishState());assert.notDeepEqual(initial.positions,moved.positions);console.log('Actual overhead fish advance',initial,moved);
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>demoGardenTest.fishState().tail===0,{}, {timeout:45000});
+  const still=await page.evaluate(()=>demoGardenTest.fishState());await page.waitForTimeout(1000);assert.equal((await page.evaluate(()=>demoGardenTest.fishState())).time,still.time);console.log('Reduced motion stationary',still);
+  if(process.env.RATLAW_FISH_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.fishCanvas());writeFileSync(process.env.RATLAW_FISH_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));}
+  assert.equal(errors.length,0);console.log('PASS actual scene aerial fish motion, safe visitor approach, reduced motion');
+ }else{
  if(process.env.RATLAW_DEMO_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.canvas());writeFileSync(process.env.RATLAW_DEMO_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));}
  await page.keyboard.press('e');await page.locator('#panel').getByRole('heading',{name:'Willow Garden',exact:true}).waitFor({timeout:15000});await page.keyboard.press('Escape');
  const a=await page.evaluate(()=>demoGardenTest.bubbleApproach());console.log('Bubble approach',a);assert.equal(a.target,'aeroBubble');assert.equal(a.active,false);assert.ok(a.range<=2.8);
@@ -76,4 +94,5 @@ try{
  await page.waitForFunction(()=>!demoGardenTest.bubbleState().active,{}, {timeout:40000,polling:100});assert.equal((await page.evaluate(()=>demoGardenTest.bubbleState())).visible,false);
  await page.evaluate(()=>demoGardenTest.armBubbleCapture(false));await page.keyboard.press('e');const repeat=await page.evaluate(()=>demoGardenTest.lastRelease);console.log('Actual repeat',repeat);assert.equal(repeat.active,true);assert.equal(repeat.wallet,check.wallet);
  assert.equal(errors.length,0);console.log('PASS actual Classic Willow Garden route, sculpture, two flowers, existing E interaction and return, actual bubble release-and-reset');}
+ }
 }finally{await browser.close()}
