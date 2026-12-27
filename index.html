@@ -53,6 +53,8 @@ import {createAeroMaterial} from './aero-materials.js?v=ratlaw-aero1';
 import {isAeroDemoGarden,createAeroDemoGarden} from './aero-demo-garden.js?v=ratlaw-aero9';
 import {isAeroDewdropCourt,createAeroDewdropOrb} from './aero-dewdrop-orb.js?v=ratlaw-aero1';
 import {isAeroReflectionCourt,createAeroSecretReflection} from './aero-secret-reflection.js?v=ratlaw-aero1';
+import {createAeroEarthGlobe} from './aero-earth-globe.js?v=ratlaw-aero1';
+let aeroEntranceEarth=null;
 const aeroGardenBubbles=[],aeroGardenFish=[],aeroGardenKiosks=[],aeroGardenGuides=[],aeroGardenTerraria=[],aeroGardenAquariums=[],aeroDewdrops=[],aeroSecretReflections=[];
 import {promenadeLocation,promenadeConnectorCenter,districtAcousticIndex,promenadeIndoorFraction,districtArrivalSpurPoints} from './district-navigation.js?v=3.16.47';
 import {classicCourtStamps,stampSaveId,stampQuestTarget,stampProgress} from './stamp-identity.js?v=3.16.54';
@@ -2064,6 +2066,8 @@ for(let side of [-1,1]){
  box(g,mats.copper,0,4.97,-2.65+side*1.47,12.55,.14,.13)
 }
 box(g,mats.copper,0,5.63,-2.65,12.6,.15,.19)
+// A suspended landmark over the existing entrance; no colliders or route changes.
+const earth=createAeroEarthGlobe(THREE);earth.position.set(0,8.94,-2.65);g.add(earth);aeroEntranceEarth=earth.earthGlobe;
 let guide=person(groups[0],0,-3,-8,'Noah','Entrance guide',2001,[],['Welcome! I can help you find your way.']);guide.g.rotation.y=Math.PI;guide.entryGuide=true;for(let j=0;j<3;j++){let o=person(groups[0],0,-7-j*3,-24+j*5,['Hazel','Ari','Juniper'][j],'Visitor',2010+j,[[-7-j*3,-24+j*5],[-5,-11],[-7-j*3,-24+j*5]],['It is a lovely morning to visit the sanctuary.']);o.arrivalGuest=true}}
 function parkingCar(g,xx,zz,color,r){let c=group(g,xx,0,zz,r),paint=material(color,.46);box(c,paint,0,.58,0,1.82,.72,4.05);box(c,mats.glass,0,1.18,-.22,1.53,.66,2.05);box(c,paint,0,1.53,-.22,1.62,.13,2.1);for(let s of [-1,1])for(let f of [-1,1]){let a=cyl(c,mats.dark,s*.9,.32,f*1.26,.32,.21);a.rotation.z=Math.PI/2;let b=cyl(c,mats.stone,s*1.02,.32,f*1.26,.18,.04);b.rotation.z=Math.PI/2}for(let s of [-1,1]){box(c,mats.cream,s*.59,.63,2.04,.36,.19,.05);box(c,clothes[5],s*.59,.63,-2.04,.36,.19,.05)}return c}
 function beginArrival(cutscene=true){let k=colliders.findIndex(c=>c.arrivalCar);if(k>=0)colliders.splice(k,1);closeFeed();clearInput();x=0;z=-22;yaw=0;pitch=0;zone=0;third=0;camMode=-1;pxLast=x;pzLast=z;if(arrivalGate)arrivalGate.visible=!admission;if(cutscene){arrivalSequence={start:performance.now()};arrivalCar.position.set(0,0,-41);avatar.g.visible=false;notice('Arriving at Ratlaw · Space / Esc to skip')}else finishArrival()}
@@ -3777,7 +3781,7 @@ window.addEventListener('pagehide',()=>{stopLivePhoto();if(started){journey.last
 document.addEventListener('pointerlockchange',()=>{clearInput();if(document.pointerLockElement===stage){$('resume').hidden=true;if(!$('panel').hidden)document.exitPointerLock?.()}else if(started&&$('panel').hidden)$('resume').hidden=coarseTouchLook()});document.addEventListener('pointerlockerror',()=>{if(started&&$('panel').hidden)$('resume').hidden=coarseTouchLook()});
 stage.addEventListener('pointerdown',e=>{if(!started||!$('panel').hidden||document.pointerLockElement===stage)return;drag={x:e.clientX,y:e.clientY};dragged=false;try{stage.setPointerCapture(e.pointerId)}catch{}});
 stage.addEventListener('pointermove',e=>{if(livePhotoBusy||!started||!$('panel').hidden)return;if(document.pointerLockElement===stage){yaw-=e.movementX*.0022;pitch=Math.max(-1,Math.min(1,pitch-e.movementY*.0022));return}if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)dragged=true;yaw-=dx*.004;pitch=Math.max(-1,Math.min(1,pitch-dy*.004));drag={x:e.clientX,y:e.clientY}});
-stage.addEventListener('pointerup',e=>{if(!dragged&&!document.pointerLockElement&&started&&$('panel').hidden){if(e.pointerType==='touch'&&coarseTouchLook()&&Math.abs(e.clientX-innerWidth/2)<=innerWidth*.14&&Math.abs(e.clientY-innerHeight/2)<=innerHeight*.14&&['aeroKiosk','aeroGuide','aeroTerrarium','aeroAquarium','aeroDewdrop','aeroReflectionObserve','aeroReflectionTurn'].includes(interactionTarget()?.kind))interact();else requestLook()}drag=null});stage.addEventListener('pointercancel',()=>drag=null);
+stage.addEventListener('pointerup',e=>{if(!dragged&&!document.pointerLockElement&&started&&$('panel').hidden){if(e.pointerType==='touch'&&coarseTouchLook()&&Math.abs(e.clientX-innerWidth/2)<=innerWidth*.14&&Math.abs(e.clientY-innerHeight/2)<=innerHeight*.14&&['admission','aeroKiosk','aeroGuide','aeroTerrarium','aeroAquarium','aeroDewdrop','aeroReflectionObserve','aeroReflectionTurn'].includes(interactionTarget()?.kind))interact();else requestLook()}drag=null});stage.addEventListener('pointercancel',()=>drag=null);
 
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);css.setSize(innerWidth,innerHeight)});
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();closeFeed();$('intro').hidden=false;window.RatlawBoot.fail('Graphics context was lost. Reload on a desktop with hardware acceleration')});
@@ -3906,6 +3910,7 @@ for(const entry of aeroGardenGuides)entry.guide.tick(visualDt,{visible:entry.zon
 for(const entry of aeroGardenTerraria)entry.terrarium.tick(visualDt,{visible:entry.zone===zone,reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches});
 for(const entry of aeroGardenAquariums)entry.aquarium.tick(visualDt,{visible:entry.zone===zone,reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches});
 for(const entry of aeroSecretReflections)entry.puzzle.tick({visible:entry.zone===zone,view:camera.position});
+if(aeroEntranceEarth)aeroEntranceEarth.tick(visualDt,{visible:zone===0,reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches});
 for(const entry of aeroDewdrops)entry.orb.tick(visualDt,{visible:entry.zone===zone,minute:journey.minute,reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches});
 if(t>toastUntil&&toastUntil){$('toast').classList.remove('show');toastUntil=0}
 if(t>=nextDevReadout){nextDevReadout=t+350;devRefreshLiveReadouts();updatePhoneStatus()}
