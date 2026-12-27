@@ -29,6 +29,14 @@ const fixture=()=>{
    const q=[[l.x+3.5,l.z+2.1],[l.x+2.8,l.z+2.6]].find(p=>valid(...p));if(!q)throw Error('No walkable fish observation point');
    const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(l.x-x,l.z-z);pitch=Math.atan2(3.30-1.78,Math.hypot(l.x-x,l.z-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data;
   },
+  livingEarthApproach(){
+   const a=amenities.find(o=>o.kind==='aeroLivingEarth'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='great-aviary'&&o.name==='Canopy Rest Terrace');if(!a||!l)throw Error('Missing living Earth globe');
+   zone=l.zone;skyState(zone);let q=null;
+   for(const dx of [2.1,2.4,2.7,3.0]){for(const dz of [.42,.8,.1,1.2,-.3]){const p=[l.x+dx,l.z+dz];if(!valid(...p))continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();if(interactionTarget()===a){q=p;break}}if(q)break}
+   if(!q)throw Error('No safe Living Earth approach');return {q,centerBlocked:!valid(l.x,l.z),range:Math.hypot(a.x-x,a.z-z),target:interactionTarget()?.kind,wallet};
+  },
+  livingEarthState(){const a=amenities.find(o=>o.kind==='aeroLivingEarth').station;return {selected:a.selected,angle:a.angle,cloudAngle:a.cloudAngle,icons:a.icons.map(i=>i.scale.x),wallet,panelHidden:$('panel').hidden,toast:$('toast').textContent,target:interactionTarget()?.kind}},
+  livingEarthCanvas(){const l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='great-aviary'&&o.name==='Canopy Rest Terrace');const q=[[l.x+4.4,l.z+1.4],[l.x+4.6,l.z+.8],[l.x+4.8,l.z+2.0]].find(p=>valid(...p)&&position(p[1],p[0]).i===l.zone);if(!q)throw Error('No valid wider Living Earth view');const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(l.x+.55-x,l.z-z);pitch=Math.atan2(1.89-1.78,Math.hypot(l.x+.55-x,l.z-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data},
   reflectionApproach(which){
    const kind=which==='turn'?'aeroReflectionTurn':'aeroReflectionObserve',a=amenities.find(o=>o.kind===kind),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='hidden-kingdom'&&o.name==='Lantern Alcove');if(!a||!l)throw Error('Missing physical Lantern Alcove reflection');
    zone=l.zone;skyState(zone);let q=null,side=which==='turn'?-1:1;
@@ -132,7 +140,16 @@ try{
  const check=await boot(origin);console.log('Actual Willow Garden approach',check);
  assert.equal(check.count,1);assert.equal(check.glass,true);assert.equal(check.flowers,true);assert.equal(check.world,true);
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
-if(process.env.RATLAW_REFLECTION_TEST){
+if(process.env.RATLAW_LIVING_EARTH_TEST){
+ const observe=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
+ const a=await page.evaluate(()=>demoGardenTest.livingEarthApproach());console.log('Actual living Earth approach',a);assert.equal(a.target,'aeroLivingEarth');assert.ok(a.range<=2.8&&a.centerBlocked);
+ const idle=await page.evaluate(()=>demoGardenTest.livingEarthState());assert.equal(idle.selected,-1);await page.waitForFunction(t=>demoGardenTest.livingEarthState().cloudAngle>t+.025,idle.cloudAngle,{timeout:40000});
+ for(const [i,topic] of ['Oceans','Forests','Clouds'].entries()){await observe();const t=await page.evaluate(()=>demoGardenTest.livingEarthState());console.log('Actual lesson',t);assert.equal(t.selected,i);assert.ok(t.toast.includes(topic));assert.equal(t.icons[i],1.33);assert.ok(t.panelHidden);assert.equal(t.wallet,check.wallet);}
+ if(process.env.RATLAW_LIVING_EARTH_SCREENSHOT){const img=await page.evaluate(()=>demoGardenTest.livingEarthCanvas());writeFileSync(process.env.RATLAW_LIVING_EARTH_SCREENSHOT,Buffer.from(img.split(',')[1],'base64'));}
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(600);const still=await page.evaluate(()=>demoGardenTest.livingEarthState());await page.waitForTimeout(650);const again=await page.evaluate(()=>demoGardenTest.livingEarthState());assert.equal(again.angle,still.angle);assert.equal(again.cloudAngle,still.cloudAngle);await observe();assert.equal((await page.evaluate(()=>demoGardenTest.livingEarthState())).selected,0);
+ const before=await page.evaluate(()=>demoGardenTest.kioskSave());await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>demoGardenTest.livingEarthState().selected===-1,{},{timeout:40000});await page.evaluate(()=>demoGardenTest.livingEarthApproach());const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar'])assert.deepEqual(after.data[key],before.data[key],key);
+ await boot(origin);await page.evaluate(()=>demoGardenTest.livingEarthApproach());assert.equal((await page.evaluate(()=>demoGardenTest.livingEarthState())).selected,-1);assert.equal(errors.length,0);console.log('PASS actual Living Earth lessons, clouds, reduced motion, district reset and cold reload without modal or reward change');
+ }else if(process.env.RATLAW_REFLECTION_TEST){
  const interact=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
  let a=await page.evaluate(()=>demoGardenTest.reflectionApproach('turn'));assert.equal(a.target,'aeroReflectionTurn');assert.ok(a.centerBlocked&&a.range<2.8);await interact();let g=await page.evaluate(()=>demoGardenTest.reflectionState());assert.equal(g.selected,0);assert.match(g.toast,/Observe/);
  a=await page.evaluate(()=>demoGardenTest.reflectionApproach('observe'));assert.equal(a.target,'aeroReflectionObserve');await interact();g=await page.evaluate(()=>demoGardenTest.reflectionState());console.log('Actual mirror observation',g);assert.ok(g.revealed&&g.clue&&g.panelHidden);assert.equal(g.captures,1);assert.match(g.toast,/square/);

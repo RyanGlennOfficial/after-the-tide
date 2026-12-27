@@ -1,0 +1,9 @@
+# B50 — AERO-BUB-019: Living Earth educational globe
+
+Exact runtime/test candidate `4afed7187a18efe6266e4cb9230fd3eb2b859247` (tree `ad9241b9c24a3bbe38b6f4f694e450a546bb8565`), based on published `03be1c42ba4b96ed233850220a2a1a5d76d5dc1e`. This acceptance note does not change runtime code.
+
+- Canopy Rest Terrace's original stylized Earth globe, cloud layer, three distinct ecology topics with separate physical icon silhouettes and active scale cue. The selector is an existing-world reachable marker, not a new room or menu. The imagery is original and illustrative, not a scientific globe; lesson facts are elementary.
+- Full final exact-source smoke regression: 136/136 PASS, including new Living Earth placement/geometry, selected icon, reduced-motion and route constraints.
+- Actual desktop keyboard and portrait touch acceptance both terminal PASS, exit 0: enter park and actual Willow Garden route to the reachable marker; cycle oceans, forests and clouds via physical controls; observe selected icon scale and rotating cloud layer; reduced motion freezes rotation; district exit resets; cold reload preserves prior game state. Wallet remained $35, no modal, no reward change.
+- Both final actual WebGL screenshots inspected: globe and all three plaque icons visible in desktop and portrait; the bench is foreground scenery, not clipping the plaque. The new plaque sits within the pre-existing planter envelope; no additional collision geometry or route changes. Initial lower icon overlap and close portrait crop were corrected, then all tests rerun. Surrounding Classic architecture, vegetation, and lighting remain separate global polish work.
+- No new save schema, park time, currency, reward, map, network or live-stream changes. Local tests do not establish public Pages deployment, public multiplayer, or external feed availability; those remain separate verification gates.
