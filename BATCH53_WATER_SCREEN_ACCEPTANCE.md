@@ -1,0 +1,9 @@
+# B53 — AERO-BUB-022: physical water screen spill
+
+Exact runtime candidate `8dfb1d321122d9162e6449ef23db71d3b1210662` (tree `4f0506fef1a8f1e0a8d545ebdb438266a66b09f4`), based on the tested B52 tree published as `55ac60661ee8d8c8ad8a80cc772618524f7e37a3`. This file adds acceptance evidence only.
+
+- Mounted an original aqua display over the existing Moonlight wishing fountain: animated transparent curtain, staggered falling droplets, visible basin ripple and physical reachable west-rim interaction; no new collider or map replacement. Existing Classic wishing fountain and separately toggled B51 gravity fountain remain.
+- Exact full smoke regression: **139/139 PASS**. Final desktop keyboard and portrait touch acceptance both terminal **PASS, exit 0**. Reachable marker 0.83m, original wish target and 18 droplets preserved, physical flow and pause/resume work, reduced motion freezes animation, exiting the district resets visit-local state, and cold reload restores inactive default.
+- Independent actual previous Gravity Fountain regression on same candidate **PASS, exit 0**: original physical marker reachable at 0.86m, center blocked, upward flow toggles, original wish target/18 drops intact, reduced motion, exit/reset and cold reload all verified.
+- Final rendered desktop and portrait screenshots manually inspected: screen and spill visibly join original basin, neither new support changes the visitor path; in the narrow portrait view side supports clip the frame and existing sign remains partly behind translucent water from this close angle. Global camera, sign hierarchy, building materials and visual polish remain future work.
+- Wallet unchanged at $35: no new rewards, transaction, panel, save schema or map effects. No claim about external streams, public multiplayer or live deployment; verify the source and game separately after publication.

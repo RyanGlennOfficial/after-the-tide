@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {createWaterScreen,spillPoint,WATER_SCREEN_MARKER,WATER_SCREEN_ID} from '../aero-water-screen.js';
+const THREE=createRequire(import.meta.url)('three');
+for(let i=0;i<=100;i++)for(let j=0;j<7;j++){let [x,y,z]=spillPoint(i/100,j);assert.ok(Math.hypot(x,z)<1.38&&y>=.649&&y<=2.33);assert.ok(z>.72);}
+for(const lowCost of [true,false]){const root=createWaterScreen(THREE,{lowCost}),s=root.waterScreen;assert.equal(root.name,WATER_SCREEN_ID);assert.deepEqual(s.marker.position.toArray(),Object.values(WATER_SCREEN_MARKER));assert.ok(!s.active&&!s.sheet.visible);s.toggle();assert.ok(s.active&&s.sheet.visible&&s.ripple.visible);const m=new THREE.Matrix4(),n=new THREE.Matrix4();s.droplets.getMatrixAt(0,m);s.tick(.1);s.droplets.getMatrixAt(0,n);assert.ok(!m.equals(n));const t=s.time;s.tick(.1,{reducedMotion:true});assert.equal(s.time,t);s.tick(.1,{visible:false});assert.equal(s.time,0);assert.ok(!s.active&&!s.sheet.visible);}
+console.log('PASS original physical screen bounded spill, existing basin reach, animated drops, reduced motion, reset');
