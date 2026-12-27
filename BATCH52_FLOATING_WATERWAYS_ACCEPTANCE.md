@@ -1,0 +1,9 @@
+# B52 — AERO-BUB-021: first connected floating waterway demonstration
+
+Exact runtime candidate `f083b60d95f86cfba3c442de69b2bc142fbbd0ac` (tree `d8f25b5d3ebf820d32c297bd47e34ec1190f074e`), based on published `ff5b99604b899200aa278d96e884c37ccc4e9859`. This acceptance note does not change runtime code.
+
+- Ocean Rest Court contains a bounded connected original transparent tube circuit, two visible exchange chambers, recirculating original fish along a continuous closed curve, braces attached within the existing planter envelope and physical west-rim pause/resume. The existing chrome dewdrop is intact. This is a demonstration segment, not the complete district-spanning network requirement; extension to other authored nodes remains future work.
+- Full exact-source smoke regression: 138/138 PASS, including closed continuity, two exchange chambers, head clearance, fish movement, low-cost counts, pause, reduced-motion and district reset.
+- Actual desktop keyboard and portrait touch both terminal PASS, exit 0: reachable marker at 0.72m, center remains blocked, world graph valid, fish advance and pause, preserve dewdrop, reduced motion freezes travel, district exit resets and cold reload restores defaults. Wallet stayed $35 and no modal, reward or save changes.
+- Actual desktop WebGL screenshot shows both chamber areas, tube and fish, original sculpture and benches. Portrait screenshot shows the central tube/fish and sculpture, with end chambers partly outside the narrower frame; a viewer can turn to inspect ends. No new path obstruction or map replacement. Global architecture/lighting and wider visual design remain unfinished.
+- No new save schema, currency, reward, networking, external streams or public deployment guarantees. Public Pages verification is separate; future expansion must keep route clearance and original features.
