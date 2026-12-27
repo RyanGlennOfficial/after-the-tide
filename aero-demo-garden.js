@@ -1,5 +1,6 @@
 // B3 demonstration garden: original, bounded sculptural planting.
 // Mount only on an already-collidable visitor planter; never add a map obstacle.
+import {createAeroAquariumBubble} from './aero-aquarium-bubble.js?v=ratlaw-aero1';
 import {createAeroMaterial} from './aero-materials.js';
 import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero2';
 import {createAeroMascot} from './aero-mascot.js?v=ratlaw-aero1';
@@ -26,6 +27,9 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
  globe.renderOrder=2;
  const arc=add(root,new THREE.TorusGeometry(.45,.025,6,28),trim,0,1.86,0,'globe equator');
  arc.rotation.x=Math.PI/2;
+ const aquarium=createAeroAquariumBubble(THREE,{lowCost,shell:globe,ring:arc});aquarium.position.copy(globe.position);root.add(aquarium);root.aeroAquarium=aquarium.aquarium;
+ const viewStem=add(root,new THREE.CylinderGeometry(.08,.11,.72,10),trim,-1.34,.78,.48,'aquarium viewing marker stem');
+ const viewButton=add(root,new THREE.SphereGeometry(.11,12,8),ceramic,-1.49,1.15,.48,'aquarium viewing marker button');viewButton.material=viewButton.material.clone();viewButton.material.emissive.setHex(0x19a1b3);viewButton.material.emissiveIntensity=.22;root.aeroAquarium.marker=viewButton;
  // Individually modeled sunflowers; distinct heads, leaves and stems.
  for(const side of [-1,1]){
    const flower=new THREE.Group();flower.name=side<0?'sunflower west':'sunflower east';flower.position.set(side*.92,.40,.54);root.add(flower);
@@ -34,7 +38,7 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
    for(const s of [-1,1]){const leaf=add(flower,new THREE.SphereGeometry(1,8,6),green,s*.13,h*(s<0?.38:.60),0,'leaf');leaf.scale.set(.19,.055,.078);leaf.rotation.z=s*.55;}
    const head=new THREE.Group();head.position.set(0,h,0);head.rotation.y=side*.16;flower.add(head);
    add(head,new THREE.SphereGeometry(.095,12,8),dark,0,0,0,'flower center');
-   for(let k=0;k<10;k++){const a=k*Math.PI*2/10,p=add(head,new THREE.SphereGeometry(1,8,6),yellow,Math.cos(a)*.155,Math.sin(a)*.155,0,'petal');p.scale.set(.105,.058,.034);p.rotation.z=a;}
+   const petals=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),yellow,10);petals.name='sunflower petals';const petalPose=new THREE.Object3D();for(let k=0;k<10;k++){const a=k*Math.PI*2/10;petalPose.position.set(Math.cos(a)*.155,Math.sin(a)*.155,0);petalPose.scale.set(.105,.058,.034);petalPose.rotation.z=a;petalPose.updateMatrix();petals.setMatrixAt(k,petalPose.matrix);}petals.computeBoundingBox();head.add(petals);
  }
  // A reachable, mounted release button sits on the east planter rim, within
  // the existing collider. The effect is entirely visitor-local and cosmetic.

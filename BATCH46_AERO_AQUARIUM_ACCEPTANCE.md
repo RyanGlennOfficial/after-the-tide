@@ -1,0 +1,5 @@
+# B46 Willow Garden fantasy aquarium globe — verified local acceptance
+
+The existing hovering glass globe now contains three original stylized fantasy fish, swimming on bounded paths with tangent-aligned bodies and moving tails. A physical viewing marker on the west rim supports an E/tap Observe action at a safe 0.61 m approach. The observation animates the miniature fish and lights the physical ring without a panel; reset, district exit and cold reload preserve the park save and wallet. Reduced-motion behavior and conservative fish bounds are covered by the smoke test. Existing flower petals are instanced to preserve the mesh budget (96 full / 81 low-cost). No collision, world-map, economy, reward, network or save schema changes.
+
+Final full Node regression suite: 132/132 passed. Actual desktop and portrait touch tests passed the real approach and observation, exit and reload, and no modal or save changes. A separate actual desktop globe-facing screenshot was inspected: original fish are visible inside the existing glass sphere, with the existing walkway and garden intact. No public live feed or multiplayer verification is claimed.
