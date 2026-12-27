@@ -29,6 +29,15 @@ const fixture=()=>{
    const q=[[l.x+3.5,l.z+2.1],[l.x+2.8,l.z+2.6]].find(p=>valid(...p));if(!q)throw Error('No walkable fish observation point');
    const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(l.x-x,l.z-z);pitch=Math.atan2(3.30-1.78,Math.hypot(l.x-x,l.z-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data;
   },
+  dewdropApproach(){
+   const a=amenities.find(o=>o.kind==='aeroDewdrop'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='world-ocean'&&o.name==='Ocean Rest Court');if(!a||!l)throw Error('Missing physical Ocean Rest dewdrop');
+   zone=l.zone;skyState(zone);let q=null;
+   for(const dx of [2.1,2.4,2.7,3.0]){for(const dz of [.42,.8,.1,1.2,-.3]){const p=[l.x+dx,l.z+dz];if(!valid(...p))continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();if(interactionTarget()===a){q=p;break}}if(q)break}
+   if(!q)throw Error('No safe dewdrop approach');return {q,centerBlocked:!valid(l.x,l.z),range:Math.hypot(a.x-x,a.z-z),target:interactionTarget()?.kind,wallet};
+  },
+  dewdropState(){const a=amenities.find(o=>o.kind==='aeroDewdrop').station;return {active:a.active,day:a.day,glow:a.glow,drops:a.drops.count,marker:a.marker.material.emissiveIntensity,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind}},
+  dewdropDay(minute){parkCalendar.minute=minute;journey.minute=minute;smoothLight(1);},
+  dewdropCanvas(){const l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='world-ocean'&&o.name==='Ocean Rest Court');const old=[yaw,pitch];yaw=Math.atan2(l.x-x,l.z-z);pitch=Math.atan2(1.69-1.78,Math.hypot(l.x-x,l.z-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[yaw,pitch]=old;cameraUpdate();return data},
   aquariumApproach(){
    const a=amenities.find(o=>o.kind==='aeroAquarium'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');if(!a)throw Error('Missing aquarium globe');
    let q=null;for(const dx of [-2.1,-2.4,-2.7,-3.0]){for(const dz of [.48,.8,.1,1.2,-.3]){const p=[l.x+dx,l.z+dz];if(!valid(...p))continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();if(interactionTarget()===a){q=p;break}}if(q)break}
@@ -115,7 +124,19 @@ try{
  const check=await boot(origin);console.log('Actual Willow Garden approach',check);
  assert.equal(check.count,1);assert.equal(check.glass,true);assert.equal(check.flowers,true);assert.equal(check.world,true);
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
-if(process.env.RATLAW_AQUARIUM_TEST){
+if(process.env.RATLAW_DEWDROP_TEST){
+ const observe=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
+ const a=await page.evaluate(()=>demoGardenTest.dewdropApproach());console.log('Actual dewdrop approach',a);assert.equal(a.target,'aeroDewdrop');assert.ok(a.range<=2.8&&a.centerBlocked);
+ await page.evaluate(()=>demoGardenTest.dewdropDay(720));await page.waitForFunction(()=>demoGardenTest.dewdropState().day>.99,{},{timeout:30000});
+ await observe();let g=await page.evaluate(()=>demoGardenTest.dewdropState());console.log('Actual dewdrop observation',g);assert.ok(g.active&&g.glow>0&&g.panelHidden);assert.equal(g.drops,15);assert.equal(g.wallet,check.wallet);
+ if(process.env.RATLAW_DEWDROP_SCREENSHOT){const img=await page.evaluate(()=>demoGardenTest.dewdropCanvas());writeFileSync(process.env.RATLAW_DEWDROP_SCREENSHOT,Buffer.from(img.split(',')[1],'base64'));}
+ await page.waitForFunction(()=>!demoGardenTest.dewdropState().active,{},{timeout:40000,polling:100});
+ await page.evaluate(()=>demoGardenTest.dewdropDay(1320));await page.waitForFunction(()=>demoGardenTest.dewdropState().day===0,{},{timeout:30000});
+ await page.emulateMedia({reducedMotion:'reduce'});await observe();g=await page.evaluate(()=>demoGardenTest.dewdropState());assert.ok(g.active);assert.equal(g.glow,1);
+ if(process.env.RATLAW_DEWDROP_NIGHT_SCREENSHOT){const img=await page.evaluate(()=>demoGardenTest.dewdropCanvas());writeFileSync(process.env.RATLAW_DEWDROP_NIGHT_SCREENSHOT,Buffer.from(img.split(',')[1],'base64'));}
+ const before=await page.evaluate(()=>demoGardenTest.kioskSave());await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>!demoGardenTest.dewdropState().active,{},{timeout:40000,polling:100});await page.evaluate(()=>demoGardenTest.dewdropApproach());const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar'])assert.deepEqual(after.data[key],before.data[key],key);
+ await boot(origin);await page.evaluate(()=>demoGardenTest.dewdropApproach());assert.ok(!(await page.evaluate(()=>demoGardenTest.dewdropState())).active);assert.equal(errors.length,0);console.log('PASS actual dewdrop observation, reflective day/night, reduced motion, safe exit and reload, no modal or reward changes');
+ }else if(process.env.RATLAW_AQUARIUM_TEST){
  const observe=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
  const a=await page.evaluate(()=>demoGardenTest.aquariumApproach());console.log('Actual aquarium approach',a);assert.equal(a.target,'aeroAquarium');assert.ok(a.range<=2.8);
  const idle=await page.evaluate(()=>demoGardenTest.aquariumState());assert.ok(!idle.active);assert.equal(idle.fish,3);
