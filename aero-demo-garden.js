@@ -5,7 +5,7 @@ import {createAeroMaterial} from './aero-materials.js';
 import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero2';
 import {createAeroMascot} from './aero-mascot.js?v=ratlaw-aero1';
 import {createAeroTerrarium} from './aero-terrarium.js?v=ratlaw-aero1';
-import {createAeroBubbleMaterial} from './aero-bubble-material.js?v=ratlaw-aero1';
+import {createAeroBubbleMaterial} from './aero-bubble-material.js?v=ratlaw-aero2';
 export const AERO_DEMO_GARDEN_ID='aero.demo-garden.willow';
 export const AERO_BUBBLE_ID='aero.demo-garden.willow.bubbles';
 export function isAeroDemoGarden(region,rest){

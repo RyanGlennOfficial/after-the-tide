@@ -1,6 +1,6 @@
 // Original fictional wildlife models for explicitly authored bubble exhibits.
 // Does not alter real habitat animals, collision, visitor state, or save data.
-import {createAeroBubbleMaterial} from './aero-bubble-material.js?v=ratlaw-aero1';
+import {createAeroBubbleMaterial} from './aero-bubble-material.js?v=ratlaw-aero2';
 export const AERO_WILDLIFE_BUBBLE_ID='aero.bubble.wildlife';
 const SPECIES=Object.freeze(['fish','jelly','penguin']);
 const TAU=2*Math.PI;

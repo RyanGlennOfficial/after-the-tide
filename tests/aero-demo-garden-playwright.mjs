@@ -145,9 +145,10 @@ const fixture=()=>{
   },
   // Register after the game's actual key handler. Preserve the immediate state
   // and optionally render one scene frame synchronously, even on slow CI GPUs.
-  armBubbleCapture(screenshot){
-   window.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='e')return;this.lastRelease=this.bubbleState();if(screenshot&&this.lastRelease.active)this.lastReleaseImage=this.bubbleCanvas();},{once:true});
+  armBubbleCapture(screenshot,depart=false){
+   window.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='e')return;this.lastRelease=this.bubbleState();if(screenshot&&this.lastRelease.active)this.lastReleaseImage=this.bubbleCanvas();if(depart)this.lastDeparture=this.bubbleLeave();},{once:true});
   },
+  bubbleLeave(){const prior=this.bubbleState();if(!prior.active)throw Error("Bubble was inactive before departure");const origin=zone,district=this.kioskLeave();return {origin,district,actual:position(z,x).i,station:this.bubbleState()}},
   bubbleState(){const a=amenities.find(o=>o.kind==='aeroBubble');return {active:a.station.active,visible:a.station.cloud.visible,meshes:a.station.cloud.children.filter(m=>m.visible).length,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind}},
   bubbleCanvas(){
    const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ],l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
@@ -335,8 +336,12 @@ if(process.env.RATLAW_SWIM_TEST){
  await page.evaluate(()=>demoGardenTest.armBubbleCapture(false));await page.keyboard.press('e');const repeat=await page.evaluate(()=>demoGardenTest.lastRelease);console.log('Actual repeat',repeat);assert.equal(repeat.active,true);assert.equal(repeat.wallet,check.wallet);
  assert.equal(errors.length,0);console.log('PASS actual Classic Willow Garden route, sculpture, two flowers, existing E interaction and return, actual bubble release-and-reset');
  if(process.env.RATLAW_BUBBLE_COLD){
+  // Save before a distinct real release, then depart synchronously in the same key event.
+  // Remote-render latency must not allow the short animation to expire first.
+  await page.waitForFunction(()=>!demoGardenTest.bubbleState().active,{}, {timeout:40000,polling:100});
   const before=await page.evaluate(()=>demoGardenTest.kioskSave());
-  await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>!demoGardenTest.bubbleState().active,{},{timeout:30000});
+  await page.evaluate(()=>demoGardenTest.armBubbleCapture(false,true));await page.keyboard.press('e');
+  const boundary=await page.evaluate(()=>({released:demoGardenTest.lastRelease,departed:demoGardenTest.lastDeparture}));assert.equal(boundary.released.active,true);const departed=boundary.departed;assert.equal(departed.district,departed.actual);assert.notEqual(departed.district,departed.origin);assert.equal(departed.station.active,false);assert.equal(departed.station.visible,false);
   await page.evaluate(()=>{demoGardenTest.snapshot();demoGardenTest.bubbleApproach()});assert.equal((await page.evaluate(()=>demoGardenTest.bubbleState())).visible,false);
   const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar'])assert.deepEqual(after.data[key],before.data[key],key);
   await boot(origin);await page.evaluate(()=>demoGardenTest.bubbleApproach());const cold=await page.evaluate(()=>demoGardenTest.bubbleState());assert.equal(cold.active,false);assert.equal(cold.visible,false);assert.equal(cold.wallet,check.wallet);await page.evaluate(()=>demoGardenTest.armBubbleCapture(false));await page.keyboard.press('e');assert.equal((await page.evaluate(()=>demoGardenTest.lastRelease)).active,true);assert.equal(errors.length,0);console.log('PASS actual bubble district exit, cold reload and repeat; park save fields unchanged');
