@@ -36,6 +36,13 @@ const fixture=()=>{
   },
   guideState(){const g=amenities.find(o=>o.kind==='aeroGuide').station;return {active:g.active,arm:g.arm.rotation.z,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind}},
   guideCanvas(){cameraUpdate();renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png')},
+  terrariumApproach(){
+   const a=amenities.find(o=>o.kind==='aeroTerrarium'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');if(!a)throw Error('Missing physical flora terrarium');
+   let q=null;for(const dx of [2.10,2.4,2.7,3.0]){for(const dz of [-.94,-1.35,-.6,-1.8,-.2]){const p=[l.x+dx,l.z+dz];if(!valid(...p))continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();if(interactionTarget()===a){q=p;break}}if(q)break}
+   if(!q)throw Error('No actual walkable flora terrarium target');return {q,range:Math.hypot(a.x-x,a.z-z),target:interactionTarget()?.kind,wallet};
+  },
+  terrariumState(){const t=amenities.find(o=>o.kind==='aeroTerrarium').station;return {active:t.active,intensity:t.intensity,plants:t.plants.length,mist:t.drops.filter(x=>x.visible).length,height:t.orb.position.y,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind}},
+  terrariumCanvas(){cameraUpdate();renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png')},
   kioskApproach(){
    const a=amenities.find(o=>o.kind==='aeroKiosk'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden');
    if(!a)throw Error('Missing physical AquaOS terminal');
@@ -90,7 +97,7 @@ const fixture=()=>{
  };
 };
 const browser=await chromium.launch({executablePath:process.env.RATLAW_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-renderer-backgrounding']});
-const page=await browser.newPage({viewport:process.env.RATLAW_KIOSK_TOUCH?{width:390,height:844}:{width:1024,height:720},hasTouch:!!process.env.RATLAW_KIOSK_TOUCH,deviceScaleFactor:(process.env.RATLAW_BUBBLE_SCREENSHOT||process.env.RATLAW_GUIDE_SCREENSHOT) ? .3 : .5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});page.on('console',msg=>{const t=msg.text();if(msg.type()==='error'&&/shader|WebGLProgram|GL_INVALID/i.test(t)){errors.push(t);console.error(t)}});
+const page=await browser.newPage({viewport:process.env.RATLAW_KIOSK_TOUCH?{width:390,height:844}:{width:1024,height:720},hasTouch:!!process.env.RATLAW_KIOSK_TOUCH,deviceScaleFactor:(process.env.RATLAW_BUBBLE_SCREENSHOT||process.env.RATLAW_GUIDE_SCREENSHOT||process.env.RATLAW_TERRARIUM_SCREENSHOT) ? .3 : .5});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});page.on('console',msg=>{const t=msg.text();if(msg.type()==='error'&&/shader|WebGLProgram|GL_INVALID/i.test(t)){errors.push(t);console.error(t)}});
 await page.route('**/*',async route=>{const url=route.request().url(),base=url.startsWith(cdn)?cdn:origin;if(!url.startsWith(base))return route.abort();const dir=base===cdn?three:root,path=resolve(dir,url.slice(base.length).split('?')[0]||'index.html');if(!path.startsWith(dir))return route.abort();if(path===root+'index.html'){
  const source=readFileSync(path,'utf8'),needle='initPhysical();buildGeography();';assert.equal(source.split(needle).length,2);
  return route.fulfill({contentType:'text/html',body:source.replace(needle,()=>`initPhysical();\n(${fixture.toString()})();\nbuildGeography();`)});
@@ -101,7 +108,17 @@ try{
  const check=await boot(origin);console.log('Actual Willow Garden approach',check);
  assert.equal(check.count,1);assert.equal(check.glass,true);assert.equal(check.flowers,true);assert.equal(check.world,true);
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
-if(process.env.RATLAW_GUIDE_TEST){
+if(process.env.RATLAW_TERRARIUM_TEST){
+ const observe=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
+ const a=await page.evaluate(()=>demoGardenTest.terrariumApproach());console.log('Actual terrarium approach',a);assert.equal(a.target,'aeroTerrarium');assert.ok(a.range<=2.8);
+ const idle=await page.evaluate(()=>demoGardenTest.terrariumState());assert.equal(idle.active,false);assert.equal(idle.plants,3);
+ await observe();let t=await page.evaluate(()=>demoGardenTest.terrariumState());console.log('Actual terrarium observation',t);assert.equal(t.active,true);assert.equal(t.intensity,.85);assert.equal(t.mist,4);assert.equal(t.wallet,check.wallet);assert.ok(t.panelHidden);
+ if(process.env.RATLAW_TERRARIUM_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.terrariumCanvas());writeFileSync(process.env.RATLAW_TERRARIUM_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));}
+ await page.waitForFunction(()=>!demoGardenTest.terrariumState().active,{}, {timeout:40000,polling:100});assert.equal((await page.evaluate(()=>demoGardenTest.terrariumState())).mist,0);
+ await page.emulateMedia({reducedMotion:'reduce'});await observe();t=await page.evaluate(()=>demoGardenTest.terrariumState());assert.equal(t.active,true);assert.equal(t.height,1.05);
+ const before=await page.evaluate(()=>demoGardenTest.kioskSave());await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>!demoGardenTest.terrariumState().active,{}, {timeout:40000,polling:100});await page.evaluate(()=>{demoGardenTest.snapshot();demoGardenTest.terrariumApproach()});const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar'])assert.deepEqual(after.data[key],before.data[key],key);
+ await boot(origin);await page.evaluate(()=>demoGardenTest.terrariumApproach());assert.equal((await page.evaluate(()=>demoGardenTest.terrariumState())).active,false);assert.equal(errors.length,0);console.log('PASS actual flora observation, mist, reset, reduced-motion repeat, district exit and cold reload, no modal or park save changes');
+ }else if(process.env.RATLAW_GUIDE_TEST){
  const greet=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
  const a=await page.evaluate(()=>demoGardenTest.guideApproach());console.log('Actual guide approach',a);assert.equal(a.target,'aeroGuide');assert.ok(a.range<=2.8);
  await greet();let g=await page.evaluate(()=>demoGardenTest.guideState());console.log('Actual greeting',g);assert.equal(g.active,true);assert.ok(g.arm>1);assert.equal(g.wallet,check.wallet);assert.ok(g.panelHidden);
