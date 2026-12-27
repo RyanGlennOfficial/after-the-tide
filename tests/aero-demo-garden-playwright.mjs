@@ -29,6 +29,13 @@ const fixture=()=>{
    const q=[[l.x+3.5,l.z+2.1],[l.x+2.8,l.z+2.6]].find(p=>valid(...p));if(!q)throw Error('No walkable fish observation point');
    const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(l.x-x,l.z-z);pitch=Math.atan2(3.30-1.78,Math.hypot(l.x-x,l.z-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data;
   },
+  gravityApproach(){
+   const a=amenities.find(o=>o.kind==='aeroGravityFountain'),w=dateAttractions.find(o=>o.id==='wishing-fountain');if(!a||!w)throw Error('Missing gravity fountain');const [gx,gz]=w.center;zone=w.zone;skyState(zone);let q;
+   for(const dx of [2.1,2.4,2.7,3.0]){for(const dz of [-.52,-.2,-.85,-1.2,.2]){const p=[gx+dx,gz+dz];if(!valid(...p)||position(p[1],p[0]).i!==zone)continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();if(interactionTarget()===a){q=p;break}}if(q)break}
+   if(!q)throw Error('No walkable gravity fountain target');return {q,centerBlocked:!valid(gx,gz),range:Math.hypot(a.x-x,a.z-z),target:interactionTarget()?.kind,wallet,classicDrops:w.drops.length,wishTarget:amenities.includes(w)};
+  },
+  gravityState(){const a=amenities.find(o=>o.kind==='aeroGravityFountain').station;return {active:a.active,time:a.time,visible:a.drops.visible,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind,toast:$('toast').textContent}},
+  gravityCanvas(){const w=dateAttractions.find(o=>o.id==='wishing-fountain'),[gx,gz]=w.center;const q=[[gx+4.4,gz-1.1],[gx+4.8,gz+.8],[gx+4.4,gz+1.4],[gx+3.8,gz-2]].find(p=>valid(...p)&&position(p[1],p[0]).i===w.zone);if(!q)throw Error('No valid wider gravity fountain view');const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(gx-x,gz-z);pitch=Math.atan2(1.5-1.78,Math.hypot(gx-x,gz-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data},
   livingEarthApproach(){
    const a=amenities.find(o=>o.kind==='aeroLivingEarth'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='great-aviary'&&o.name==='Canopy Rest Terrace');if(!a||!l)throw Error('Missing living Earth globe');
    zone=l.zone;skyState(zone);let q=null;
@@ -140,7 +147,16 @@ try{
  const check=await boot(origin);console.log('Actual Willow Garden approach',check);
  assert.equal(check.count,1);assert.equal(check.glass,true);assert.equal(check.flowers,true);assert.equal(check.world,true);
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
-if(process.env.RATLAW_LIVING_EARTH_TEST){
+if(process.env.RATLAW_GRAVITY_TEST){
+ const observe=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
+ const a=await page.evaluate(()=>demoGardenTest.gravityApproach());console.log('Actual gravity approach',a);assert.equal(a.target,'aeroGravityFountain');assert.ok(a.range<=2.8&&a.centerBlocked&&a.wishTarget&&a.classicDrops===18);
+ assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,false);await observe();let t=await page.evaluate(()=>demoGardenTest.gravityState());assert.ok(t.active&&t.visible&&t.panelHidden);assert.equal(t.wallet,check.wallet);
+ await page.waitForFunction(time=>demoGardenTest.gravityState().time>time+.03,t.time,{timeout:40000});console.log('Actual gravity flow',await page.evaluate(()=>demoGardenTest.gravityState()));
+ if(process.env.RATLAW_GRAVITY_SCREENSHOT){const img=await page.evaluate(()=>demoGardenTest.gravityCanvas());writeFileSync(process.env.RATLAW_GRAVITY_SCREENSHOT,Buffer.from(img.split(',')[1],'base64'))}
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(600);const still=await page.evaluate(()=>demoGardenTest.gravityState());await page.waitForTimeout(650);assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).time,still.time);await observe();assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,false);await observe();assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,true);
+ const before=await page.evaluate(()=>demoGardenTest.kioskSave());await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>!demoGardenTest.gravityState().active,{},{timeout:40000});await page.evaluate(()=>demoGardenTest.gravityApproach());const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar','gardenWishes'])assert.deepEqual(after.data[key],before.data[key],key);
+ await boot(origin);await page.evaluate(()=>demoGardenTest.gravityApproach());assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,false);assert.equal(errors.length,0);console.log('PASS actual Gravity Fountain, bounded toggle, classic wish fixture, reduced motion, district reset and cold reload');
+ }else if(process.env.RATLAW_LIVING_EARTH_TEST){
  const observe=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
  const a=await page.evaluate(()=>demoGardenTest.livingEarthApproach());console.log('Actual living Earth approach',a);assert.equal(a.target,'aeroLivingEarth');assert.ok(a.range<=2.8&&a.centerBlocked);
  const idle=await page.evaluate(()=>demoGardenTest.livingEarthState());assert.equal(idle.selected,-1);await page.waitForFunction(t=>demoGardenTest.livingEarthState().cloudAngle>t+.025,idle.cloudAngle,{timeout:40000});
