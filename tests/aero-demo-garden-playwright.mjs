@@ -29,6 +29,13 @@ const fixture=()=>{
    const q=[[l.x+3.5,l.z+2.1],[l.x+2.8,l.z+2.6]].find(p=>valid(...p));if(!q)throw Error('No walkable fish observation point');
    const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(l.x-x,l.z-z);pitch=Math.atan2(3.30-1.78,Math.hypot(l.x-x,l.z-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data;
   },
+  swimApproach(){
+   const a=amenities.find(o=>o.kind==='aeroSwimPocket'),l=parkLandmarks.find(o=>o.kind==='garden'&&o.name==='Ocean Rest Court');if(!a||!l)throw Error('Missing swim portal');
+   zone=l.zone;skyState(zone);let q;for(const dz of [2.1,2.4,2.7,3.0,3.3]){for(const dx of [0,-.3,.3,-.7,.7]){const p=[l.x+dx,l.z+dz];if(!valid(...p)||!playerWalkable(...p))continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();if(interactionTarget()===a){q=p;break}}if(q)break}
+   if(!q)throw Error('No real walkable swim portal');return {q,target:interactionTarget()?.kind,pose:[x,z,yaw,pitch,zone],world:worldGraph.validate().valid,wallet,centerBlocked:!valid(l.x,l.z)};
+  },
+  swimState(){return {active:!!aeroSwim?.movement.active,pocket:aeroSwim?.movement.position,pose:[x,z,yaw,pitch,zone],minute:journey.minute,wallet,panel:$('panel').hidden,fish:aeroSwim?.fish.map(f=>f.position.toArray()),jumpHeight,jumpVelocity}},
+  swimCanvas(){aeroSwim.tick(0,{aspect:innerWidth/innerHeight});renderer.render(aeroSwim.scene,aeroSwim.camera);return renderer.domElement.toDataURL('image/png')},
   tubesApproach(){
    const a=amenities.find(o=>o.kind==='aeroWaterTubes'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='world-ocean'&&o.name==='Ocean Rest Court');if(!a||!l)throw Error('Missing Ocean Rest waterways');zone=l.zone;skyState(zone);let q;
    for(const dx of [-2.1,-2.4,-2.7,-3.0]){for(const dz of [-.44,-.8,-.1,-1.2,.3]){const p=[l.x+dx,l.z+dz];if(!valid(...p)||position(p[1],p[0]).i!==zone)continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();if(interactionTarget()===a){q=p;break}}if(q)break}
@@ -161,7 +168,32 @@ try{
  const check=await boot(origin);console.log('Actual Willow Garden approach',check);
  assert.equal(check.count,1);assert.equal(check.glass,true);assert.equal(check.flowers,true);assert.equal(check.world,true);
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
-if(process.env.RATLAW_TUBES_TEST){
+if(process.env.RATLAW_SWIM_TEST){
+ const touch=!!process.env.RATLAW_KIOSK_TOUCH;
+ const enter=async()=>{if(touch){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e');await page.locator('#aero-swim-hud').waitFor({timeout:20000})};
+ const session=touch?await page.context().newCDPSession(page):null;
+ const holdUntil=async(key,label,predicate)=>{let b;if(touch){b=await page.getByRole('button',{name:label,exact:true}).boundingBox();assert.ok(b);await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2,id:1}]})}else await page.keyboard.down(key);
+ try{await page.waitForFunction(predicate,{},{timeout:45000,polling:150})}finally{if(touch)await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});else await page.keyboard.up(key)}};
+ const exit=async(emergency=false)=>{if(touch)await page.getByRole('button',{name:emergency?'Emergency return':'Return at portal',exact:true}).tap();else await page.keyboard.press(emergency?'Escape':'e')};
+ const entry=await page.evaluate(()=>demoGardenTest.swimApproach());console.log('Actual swim portal approach',entry);assert.equal(entry.target,'aeroSwimPocket');assert.ok(entry.world&&entry.centerBlocked);
+ const before=await page.evaluate(()=>demoGardenTest.kioskSave());await enter();
+ const initial=await page.evaluate(()=>demoGardenTest.swimState());assert.equal(initial.active,true);assert.deepEqual(initial.pose,entry.pose);
+ if(process.env.RATLAW_SWIM_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.swimCanvas());writeFileSync(process.env.RATLAW_SWIM_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'))}
+ await page.keyboard.press('i');assert.equal((await page.evaluate(()=>demoGardenTest.swimState())).panel,true);
+ await holdUntil('w','↑',()=>demoGardenTest.swimState().pocket.z>-2.65);
+ const moved=await page.evaluate(()=>demoGardenTest.swimState());console.log('Swim motion',moved);assert.ok(moved.pocket.z>initial.pocket.z);assert.deepEqual(moved.pose,initial.pose);assert.equal(moved.minute,initial.minute);
+ await exit();assert.equal((await page.evaluate(()=>demoGardenTest.swimState())).active,true,'far return must be rejected');
+ await holdUntil(' ','Rise',()=>demoGardenTest.swimState().pocket.y>2.0);
+ const risen=await page.evaluate(()=>demoGardenTest.swimState());assert.ok(risen.pocket.y>2);assert.equal(risen.minute,initial.minute);
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(1000);const fixed=(await page.evaluate(()=>demoGardenTest.swimState())).fish;await page.waitForTimeout(700);assert.deepEqual((await page.evaluate(()=>demoGardenTest.swimState())).fish,fixed);
+ await exit(true);const returned=await page.evaluate(()=>demoGardenTest.swimState());assert.equal(returned.active,false);assert.deepEqual(returned.pose,entry.pose);assert.equal(returned.wallet,entry.wallet);assert.equal(returned.jumpHeight,0);assert.equal(returned.jumpVelocity,0);
+ await enter();assert.deepEqual((await page.evaluate(()=>demoGardenTest.swimState())).pocket,initial.pocket);
+ await exit();assert.equal((await page.evaluate(()=>demoGardenTest.swimState())).active,false,'near physical return');
+ const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar','gardenWishes'])assert.deepEqual(after.data[key],before.data[key],key);
+ await enter();await holdUntil('w','↑',()=>demoGardenTest.swimState().pocket.z>-2.65);
+ await boot(origin);await page.evaluate(()=>demoGardenTest.swimApproach());const cold=await page.evaluate(()=>demoGardenTest.swimState());assert.equal(cold.active,false);assert.equal(cold.wallet,entry.wallet);assert.equal(errors.length,0);
+ console.log('PASS actual physical swim entry, held movement/vertical input, far refusal, emergency and physical return, reduced motion, repeat and cold save');process.exitCode=0;
+}else if(process.env.RATLAW_TUBES_TEST){
  const interact=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
  const a=await page.evaluate(()=>demoGardenTest.tubesApproach());console.log('Actual waterway approach',a);assert.equal(a.target,'aeroWaterTubes');assert.ok(a.range<=2.8&&a.centerBlocked&&a.classicDewdrop&&a.world);
  const t=await page.evaluate(()=>demoGardenTest.tubesState());assert.equal(t.chambers,2);assert.equal(t.fish.length,7);await page.waitForFunction(t=>demoGardenTest.tubesState().elapsed>t+.03,t.elapsed,{timeout:40000});const moved=await page.evaluate(()=>demoGardenTest.tubesState());assert.notDeepEqual(moved.fish,t.fish);await interact();const held=await page.evaluate(()=>demoGardenTest.tubesState());assert.ok(held.paused&&held.panelHidden);assert.equal(held.wallet,check.wallet);await page.waitForTimeout(650);assert.equal((await page.evaluate(()=>demoGardenTest.tubesState())).elapsed,held.elapsed);await interact();assert.equal((await page.evaluate(()=>demoGardenTest.tubesState())).paused,false);

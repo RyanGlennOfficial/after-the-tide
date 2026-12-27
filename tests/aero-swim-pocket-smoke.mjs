@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {createSwimMovement,swimWalkable,SWIM_ENTRY,SWIM_BOUNDS,SWIM_OBSTACLES,canReturnFromPocket} from '../aero-swim-pocket.js';
+const pose={x:-8.12,z:412.5,yaw:.48,pitch:-.2,zone:2};const s=createSwimMovement();
+assert.equal(s.enter({...pose,zone:NaN}),false);assert.equal(s.enter(pose),true);assert.equal(s.enter(pose),false);assert.deepEqual(s.position,SWIM_ENTRY);assert.equal(canReturnFromPocket(s.position),true);
+for(let i=0;i<100;i++)s.step(.05,{forward:1});assert.ok(s.position.z>3.9&&s.position.z<=SWIM_BOUNDS.maxZ);assert.equal(s.leave(),null);
+for(let i=0;i<100;i++)s.step(.05,{vertical:1});assert.ok(s.position.y>4&&s.position.y<=SWIM_BOUNDS.maxY);assert.equal(s.leave(),null);
+assert.deepEqual(s.leave({emergency:true}),pose);assert.equal(s.active,false);assert.equal(s.returnPose,null);assert.deepEqual(s.position,SWIM_ENTRY);
+assert.equal(s.enter(pose),true);s.look(0,1.2);for(let i=0;i<12;i++)s.step(.05,{forward:1});assert.ok(s.position.y>2.9);assert.deepEqual(s.leave({emergency:true}),pose);
+for(const o of SWIM_OBSTACLES){assert.equal(swimWalkable(o.x,1.5,o.z),false);assert.equal(swimWalkable(o.x,3.4,o.z),true)}assert.equal(swimWalkable(NaN,1,0),false);assert.equal(swimWalkable(0,.1,0),false);assert.equal(swimWalkable(0,3,10),false);
+assert.equal(s.enter(pose),true);s.look(0,0);s.step(999,{forward:1});assert.ok(s.position.z-SWIM_ENTRY.z<.2);assert.deepEqual(s.leave(),pose);assert.equal(s.leave({emergency:true}),null);
+console.log('PASS bounded 3D swim mode, vertical control, collision and exact return pose; no persistence');
