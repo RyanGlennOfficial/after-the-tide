@@ -4,7 +4,7 @@ import {createAeroMaterial} from './aero-materials.js';
 export const AERO_KIOSK_ID='aero.demo-garden.willow.aquaos';
 export const AERO_KIOSK_SAVER_DELAY=6, AERO_KIOSK_SLEEP_DELAY=18;
 export const AERO_WALLPAPERS=Object.freeze(['Willow Sky','Ocean Glass','Bubble Sky','Sunflower Field','Rosewater Bay','Forest Light']);
-export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=false,deviceId=AERO_KIOSK_ID,locationLabel="Willow Garden",getWallpaperIndex=null,onWallpaperChange=null}={}){
+export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=false,deviceId=AERO_KIOSK_ID,locationLabel="Willow Garden",getWallpaperIndex=null,onWallpaperChange=null,getMosaic=null,onMosaicChange=null}={}){
  const root=new THREE.Group();root.name='AquaOS translucent terminal';
  root.userData={featureId:deviceId,fictionalAquarium:true};
  const ceramic=createAeroMaterial(THREE,'ceramic',{lowCost});
@@ -160,15 +160,15 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
  const paintNames=['Sky','Mint','Sun','Rose','Plum','Deep','Erase'];
  const renderPaint=()=>{const dc=desktopContext;if(!dc||!paint)return;
   dc.fillStyle='#103c52';dc.fillRect(0,0,512,360);dc.fillStyle='#e0fffc';dc.font='bold 23px sans-serif';dc.fillText('Mosaic Studio',15,28);
-  dc.fillStyle='#e0f6f3';dc.fillRect(10,42,492,281);dc.fillStyle='#103c52';dc.font='bold 16px sans-serif';dc.fillText('Make your own miniature picture.',22,64);dc.font='14px sans-serif';dc.fillText('Mouse: select  Screen: paint  Space: color  Teal: undo',22,84);
+  dc.fillStyle='#e0f6f3';dc.fillRect(10,42,492,281);dc.fillStyle='#103c52';dc.font='bold 16px sans-serif';dc.fillText(onMosaicChange?'Private picture • brushes save automatically':'Make your own miniature picture.',22,64);dc.font='14px sans-serif';dc.fillText('Mouse: select  Screen: paint  Space: color  Teal: undo',22,84);
   for(let i=0;i<24;i++){const x=22+(i%6)*59,y=100+Math.floor(i/6)*51;dc.fillStyle=paintColors[paint.cells[i]];dc.fillRect(x,y,55,47);dc.strokeStyle=i===paint.cursor?'#d58c14':'#94bfc3';dc.lineWidth=i===paint.cursor?4:1;dc.strokeRect(x+2,y+2,51,43)}
   for(let i=0;i<paintColors.length;i++){const y=99+i*29;dc.fillStyle=paintColors[i];dc.fillRect(391,y,23,22);dc.strokeStyle=i===paint.color?'#d58c14':'#61898e';dc.lineWidth=i===paint.color?3:1;dc.strokeRect(391,y,23,22);dc.fillStyle='#103c52';dc.font='bold 14px sans-serif';dc.fillText(paintNames[i],422,y+16)}
   dc.fillStyle='#e0fffc';dc.font='bold 16px sans-serif';dc.fillText('Gold: exit   •   '+paintNames[paint.color]+' selected   •   Tile '+(paint.cursor+1),16,349);desktopTexture.needsUpdate=true};
- const startPaint=()=>{paint={cells:Array(24).fill(6),cursor:0,color:0,undo:[]};mode='paint';idleArmed=false;idleTime=0;desktop.visible=true;app.visible=false;feed.visible=false;renderPaint();renderLabel('Mosaic Studio / screen: paint');return 'Mosaic Studio opened. Mouse selects; screen paints; space changes color; teal undoes; gold exits.'};
+ const startPaint=()=>{const stored=getMosaic?.();paint={cells:Array.isArray(stored)&&stored.length===24&&stored.every(n=>Number.isInteger(n)&&n>=0&&n<=6)?[...stored]:Array(24).fill(6),cursor:0,color:0,undo:[]};mode='paint';idleArmed=false;idleTime=0;desktop.visible=true;app.visible=false;feed.visible=false;renderPaint();renderLabel('Mosaic Studio / screen: paint');return 'Mosaic Studio opened. Mouse selects; screen paints; space changes color; teal undoes; gold exits.'};
  const paintNext=()=>{paint.cursor=(paint.cursor+1)%24;renderPaint();return 'Tile '+(paint.cursor+1)+' selected.'};
  const paintColor=()=>{paint.color=(paint.color+1)%paintColors.length;renderPaint();return paintNames[paint.color]+' selected.'};
- const paintApply=()=>{const i=paint.cursor,v=paint.cells[i];if(v===paint.color)return 'Tile already '+paintNames[v]+'.';paint.undo.push([i,v]);if(paint.undo.length>48)paint.undo.shift();paint.cells[i]=paint.color;renderPaint();return paint.color===6?'Tile erased.':'Tile painted '+paintNames[paint.color]+'.'};
- const paintUndo=()=>{const last=paint.undo.pop();if(!last)return 'Nothing to undo.';paint.cells[last[0]]=last[1];paint.cursor=last[0];renderPaint();return 'Last brush stroke undone.'};
+ const paintApply=()=>{const i=paint.cursor,v=paint.cells[i];if(v===paint.color)return 'Tile already '+paintNames[v]+'.';const next=[...paint.cells];next[i]=paint.color;if(onMosaicChange&&!onMosaicChange(next))return 'Picture not saved. Previous tile kept.';paint.undo.push([i,v]);if(paint.undo.length>48)paint.undo.shift();paint.cells=next;renderPaint();return paint.color===6?'Tile erased.':'Tile painted '+paintNames[paint.color]+'.'};
+ const paintUndo=()=>{const last=paint.undo.at(-1);if(!last)return 'Nothing to undo.';const next=[...paint.cells];next[last[0]]=last[1];if(onMosaicChange&&!onMosaicChange(next))return 'Picture not saved. Previous tile kept.';paint.undo.pop();paint.cells=next;paint.cursor=last[0];renderPaint();return 'Last brush stroke undone.'};
  // Tide Stacks: original single-player foundation puzzle. Cards may move only
  // from the top of three reserves onto their matching ascending tide piles.
  const tideSuits=['Sun','Leaf','Wave'],tideColors=['#f3c559','#89dfa0','#5ecce8'];

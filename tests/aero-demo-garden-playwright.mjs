@@ -399,7 +399,10 @@ if(process.env.RATLAW_SWIM_TEST){
    await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>demoGardenTest.kioskState().mode==='desktop',{},{timeout:30000});
    await page.evaluate(()=>{demoGardenTest.snapshot();demoGardenTest.kioskApproach()});await activate();assert.equal((await page.evaluate(()=>demoGardenTest.kioskState())).mode,'aquarium');
    const saved=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar'])assert.deepEqual(saved.data[key],before.data[key],key);
-   assert.equal(/aeroKiosk|AquaOS|aero.demo-garden.kiosk/.test(JSON.stringify(saved)),false);
+   // The private device may legitimately have its own record; public kiosk activity must never change it.
+   assert.deepEqual(saved.data.personalAquaOS,before.data.personalAquaOS,'private device state');
+   const {personalAquaOS,...publicSaveData}=saved.data;
+   assert.equal(/aeroKiosk|AquaOS|aero.demo-garden.kiosk/.test(JSON.stringify({...saved,data:publicSaveData})),false);
    await boot(origin);await page.evaluate(()=>demoGardenTest.kioskApproach());const cold=await page.evaluate(()=>demoGardenTest.kioskState());assert.equal(cold.mode,'desktop');assert.equal(cold.visible,false);assert.ok(cold.desktop&&cold.desktopTexture);assert.equal(cold.wallpaper,'Willow Sky');assert.equal(cold.nextSaver,'ocean');assert.equal(cold.bubbleVisible,false);assert.equal(cold.wallet,check.wallet);
    await activate();assert.equal((await page.evaluate(()=>demoGardenTest.kioskState())).mode,'aquarium');assert.equal(errors.length,0);console.log('PASS actual district exit reset, cold save reload and reopen; no duplicated rewards or park persistence');
   }
