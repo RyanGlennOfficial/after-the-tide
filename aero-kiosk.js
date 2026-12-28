@@ -59,6 +59,7 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
   ellipse(108,103,25,12,'#f9c96c');dc.fillStyle='#f9c96c';dc.beginPath();dc.moveTo(80,103);dc.lineTo(64,91);dc.lineTo(64,115);dc.closePath();dc.fill();
   dc.fillStyle='#103c52';dc.font='bold 20px sans-serif';dc.fillText('Aquarium',32,174);
   dc.fillStyle='rgba(8,50,64,.87)';dc.fillRect(26,203,170,83);dc.fillStyle='#edfffa';dc.font='bold 19px sans-serif';dc.fillText('Wallpapers',38,229);dc.font='16px sans-serif';dc.fillText('Aim at mouse',38,253);dc.fillText('Next theme',38,274);
+  dc.fillStyle='rgba(8,50,64,.88)';dc.fillRect(217,231,276,51);dc.fillStyle='#edfffa';dc.font='bold 18px sans-serif';dc.fillText('Pearl Pairs',228,252);dc.font='15px sans-serif';dc.fillText('Aim at keyboard to play',228,272);
   for(let i=0;i<6;i++){const x=234+i*42;dc.fillStyle=['#55b5ed','#2c9bad','#b8edff','#ffce45','#efadce','#58a674'][i];dc.fillRect(x,290,34,25);if(i===wallpaperIndex){dc.strokeStyle='#fff';dc.lineWidth=3;dc.strokeRect(x-2,288,38,29)}}
   dc.fillStyle='#e0fffc';dc.font='bold 18px sans-serif';dc.fillText(AERO_WALLPAPERS[wallpaperIndex],14,349);dc.textAlign='right';dc.fillText('Willow Garden',500,349);dc.textAlign='left';
   desktopTexture.needsUpdate=true;
@@ -120,15 +121,34 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
   bubbleMat.uniforms.background.value.setHSL(.49+.037*Math.sin(t*.26),.64,.20+.025*Math.cos(t*.23));
  };
  const control=touch?'Tap':'E';
- let mode='desktop',time=0,feedTime=0,pressTime=0,idleTime=0,idleArmed=false,saverKind=null,nextSaver='ocean';const keyY=key.position.y;
+ let mode='desktop',time=0,feedTime=0,pressTime=0,idleTime=0,idleArmed=false,saverKind=null,nextSaver='ocean',puzzle=null,puzzleRound=0;const keyY=key.position.y;
+ // Original eight-tile matching game. All interaction stays on this physical monitor.
+ const puzzleSymbols=['SUN','WAVE','LEAF','PEARL'],puzzleColors=['#f5bf45','#4cc4ed','#9ce28b','#f5b8ed'];
+ const renderPuzzle=()=>{
+  const dc=desktopContext;if(!dc||!puzzle)return;
+  dc.fillStyle='#103c52';dc.fillRect(0,0,512,360);dc.fillStyle='#d9f6f5';dc.fillRect(9,43,494,280);
+  dc.fillStyle='#e0fffc';dc.font='bold 24px sans-serif';dc.fillText('Pearl Pairs',15,28);dc.font='16px sans-serif';dc.textAlign='right';dc.fillText(puzzle.pairs+' / 4 pairs',497,28);dc.textAlign='left';
+  dc.fillStyle='#103c52';dc.font='bold 17px sans-serif';dc.fillText('Match identical symbols',23,65);dc.font='15px sans-serif';dc.fillText('Mouse: next tile   Screen: turn tile   Keyboard: exit',23,85);
+  for(let i=0;i<8;i++){const x=24+(i%4)*119,y=103+Math.floor(i/4)*99,shown=puzzle.matched.includes(i)||puzzle.open.includes(i),v=puzzle.deck[i];dc.fillStyle=puzzle.matched.includes(i)?'#c9edba':shown?'#efffff':'#17617c';dc.fillRect(x,y,106,87);
+   dc.strokeStyle=i===puzzle.cursor?'#f5b533':puzzle.matched.includes(i)?'#2d8551':'#6ba6ac';dc.lineWidth=i===puzzle.cursor?5:2;dc.strokeRect(x+2,y+2,102,83);
+   dc.textAlign='center';dc.fillStyle=shown?'#103c52':'#eefeff';dc.font='bold 14px sans-serif';dc.fillText(shown?puzzleSymbols[v]:'Tile '+(i+1),x+53,y+68);dc.font='bold 28px sans-serif';
+   if(shown){dc.fillStyle=puzzleColors[v];dc.beginPath();dc.ellipse(x+53,y+29,v===1?31:18,v===2?23:18,v===2?-.6:0,0,Math.PI*2);dc.fill();if(v===0){dc.fillStyle='#fff0ac';dc.beginPath();dc.ellipse(x+53,y+29,8,8,0,0,Math.PI*2);dc.fill()}}else dc.fillText('?',x+53,y+42);dc.textAlign='left';
+  }
+  dc.fillStyle='#e0fffc';dc.font='bold 16px sans-serif';dc.fillText(puzzle.pairs===4?'All four pairs matched! Keyboard: exit.':puzzle.open.length===2?'Not a match. Choose another tile.':puzzle.open.length===1?'Find the matching symbol.':'Choose any hidden tile.',17,349);
+  desktopTexture.needsUpdate=true;
+ };
+ const startPuzzle=()=>{const base=[0,1,2,3,2,0,3,1],shift=puzzleRound++%8;puzzle={deck:base.map((_,i)=>base[(i+shift)%8]),cursor:0,open:[],matched:[],pairs:0,moves:0};mode='puzzle';idleArmed=false;idleTime=0;desktop.visible=true;app.visible=false;feed.visible=false;renderPuzzle();renderLabel('Pearl Pairs / mouse: next');return 'Pearl Pairs opened. Mouse selects; screen turns; keyboard exits.'};
+ const puzzleNext=()=>{if(!puzzle||puzzle.pairs===4)return 'All pairs matched. Use keyboard to exit.';for(let n=0;n<8;n++){puzzle.cursor=(puzzle.cursor+1)%8;if(!puzzle.matched.includes(puzzle.cursor)&&!(puzzle.open.length===1&&puzzle.open[0]===puzzle.cursor))break}renderPuzzle();return 'Tile '+(puzzle.cursor+1)+' selected.'};
+ const puzzleFlip=()=>{if(!puzzle||puzzle.pairs===4)return 'All pairs matched. Use keyboard to exit.';if(puzzle.open.length===2)puzzle.open=[];const i=puzzle.cursor;if(puzzle.matched.includes(i)||puzzle.open.includes(i)){renderPuzzle();return 'Choose another hidden tile.'}puzzle.open.push(i);if(puzzle.open.length===2){puzzle.moves++;const [a,b]=puzzle.open;if(puzzle.deck[a]===puzzle.deck[b]){puzzle.matched.push(a,b);puzzle.pairs++;puzzle.open=[];renderPuzzle();if(puzzle.pairs===4){renderLabel('Pearl Pairs / all matched!');return 'All four pairs matched in '+puzzle.moves+' attempts.'}return 'A matching pair!'}}renderPuzzle();return puzzle.open.length===2?'Not a match. Select another tile.':puzzleSymbols[puzzle.deck[i]]+' revealed.'};
  const depress=()=>{pressTime=.18;key.position.y=keyY-.012};
- const reset=({preserveNext=false}={})=>{if(!preserveNext){nextSaver='ocean';if(wallpaperIndex!==0){wallpaperIndex=0;renderDesktop()}}saverKind=null;screen.material=screenBase;mode='desktop';time=0;feedTime=0;pressTime=0;idleTime=0;idleArmed=false;key.position.y=keyY;desktop.visible=true;app.visible=false;feed.visible=false;screen.material.color.setHex(0x113e59);key.material=ceramic;renderLabel('AquaOS / '+control+': open aquarium')};
+ const reset=({preserveNext=false}={})=>{const wasPuzzle=mode==='puzzle';if(!preserveNext){nextSaver='ocean';puzzleRound=0;if(wallpaperIndex!==0){wallpaperIndex=0;renderDesktop()}}if(wasPuzzle)renderDesktop();puzzle=null;saverKind=null;screen.material=screenBase;mode='desktop';time=0;feedTime=0;pressTime=0;idleTime=0;idleArmed=false;key.position.y=keyY;desktop.visible=true;app.visible=false;feed.visible=false;screen.material.color.setHex(0x113e59);key.material=ceramic;renderLabel('AquaOS / '+control+': open aquarium')};
  const pose=()=>{for(let i=0;i<fish.length;i++){const f=fish[i],a=time*.9+i*2.1;if(mode==='feeding'){const u=Math.min(1,feedTime/.85);f.position.set(Math.sin(a)*.19*(1-u)+(.07*(i-1))*u,.84+Math.cos(a)*.09*(1-u)+(.06-i*.018)*u,.194);f.scale.x=1}else{f.position.set(Math.sin(a)*.22,.84+Math.cos(a)*.105,.194);f.scale.x=Math.cos(a)<0?-1:1}}for(const p of feed.children)p.position.y=.99-Math.min(feedTime*.06,.15)};
  reset();
  root.aquaOS={
-  id:AERO_KIOSK_ID,app,screen,desktop,feed,key,inputBase,keycaps,mouse,bubbleCount,bubblePositions,get bubbleVisible(){return screen.material===bubbleMat},get wallpaper(){return AERO_WALLPAPERS[wallpaperIndex]},get saverKind(){return saverKind},get nextSaver(){return nextSaver},get mode(){return mode},get time(){return time},get idleTime(){return idleTime},get idleArmed(){return idleArmed},
-  cycleWallpaper(){if(mode==='screensaver'||mode==='sleep'){reset({preserveNext:true});return 'AquaOS awake. Use the mouse again to change wallpaper.'}if(mode!=='desktop')return 'Close the aquarium before changing wallpaper.';wallpaperIndex=(wallpaperIndex+1)%AERO_WALLPAPERS.length;time=0;idleTime=0;idleArmed=true;renderDesktop();renderLabel(AERO_WALLPAPERS[wallpaperIndex]+' / '+control+': aquarium');return 'Wallpaper: '+AERO_WALLPAPERS[wallpaperIndex]+'.';},
-  activate(){depress();if(mode==='screensaver'||mode==='sleep'){reset({preserveNext:true});depress();return 'AquaOS awake.'}if(mode==='desktop'){mode='aquarium';desktop.visible=false;app.visible=true;screen.material.color.setHex(0x17617c);renderLabel('Aquarium / '+control+': feed');pose();return 'Aquarium simulation opened.'}
+  id:AERO_KIOSK_ID,app,screen,desktop,feed,key,inputBase,keycaps,mouse,bubbleCount,bubblePositions,get bubbleVisible(){return screen.material===bubbleMat},get wallpaper(){return AERO_WALLPAPERS[wallpaperIndex]},get saverKind(){return saverKind},get nextSaver(){return nextSaver},get mode(){return mode},get puzzle(){return puzzle?{cursor:puzzle.cursor,open:[...puzzle.open],matched:[...puzzle.matched],pairs:puzzle.pairs,moves:puzzle.moves}:null},get time(){return time},get idleTime(){return idleTime},get idleArmed(){return idleArmed},
+  togglePuzzle(){if(mode==='puzzle'){reset({preserveNext:true});idleArmed=true;return 'Pearl Pairs closed.'}if(mode==='screensaver'||mode==='sleep'){reset({preserveNext:true});return 'AquaOS awake. Use keyboard again for Pearl Pairs.'}if(mode!=='desktop')return 'Close the aquarium before starting Pearl Pairs.';return startPuzzle()},
+  cycleWallpaper(){if(mode==='puzzle')return puzzleNext();if(mode==='screensaver'||mode==='sleep'){reset({preserveNext:true});return 'AquaOS awake. Use the mouse again to change wallpaper.'}if(mode!=='desktop')return 'Close the aquarium before changing wallpaper.';wallpaperIndex=(wallpaperIndex+1)%AERO_WALLPAPERS.length;time=0;idleTime=0;idleArmed=true;renderDesktop();renderLabel(AERO_WALLPAPERS[wallpaperIndex]+' / '+control+': aquarium');return 'Wallpaper: '+AERO_WALLPAPERS[wallpaperIndex]+'.';},
+  activate(){depress();if(mode==='puzzle')return puzzleFlip();if(mode==='screensaver'||mode==='sleep'){reset({preserveNext:true});depress();return 'AquaOS awake.'}if(mode==='desktop'){mode='aquarium';desktop.visible=false;app.visible=true;screen.material.color.setHex(0x17617c);renderLabel('Aquarium / '+control+': feed');pose();return 'Aquarium simulation opened.'}
    if(mode==='aquarium'){mode='feeding';feedTime=0;feed.visible=true;key.material=metal;renderLabel('Feeding / '+control+': close');pose();return 'Virtual fish fed. '+control+' closes the aquarium.'}
    reset({preserveNext:true});idleArmed=true;depress();return 'AquaOS closed.'},
   tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(mode!=='desktop'||pressTime>0||idleArmed||nextSaver!=='ocean'||wallpaperIndex!==0)reset();return}if(!Number.isFinite(dt)||dt<=0)return;
@@ -151,7 +171,7 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
     if(mode==='screensaver'){time+=step*.55;if(saverKind==='bubble')bubblePose(time);else pose();}
     return;
    }
-   if(mode==='sleep')return;
+   if(mode==='sleep'||mode==='puzzle')return;
    time+=step;if(mode==='feeding')feedTime+=Math.min(dt,.25);pose();if(feedTime>2.5)feed.visible=false;
   },reset
  };

@@ -37,6 +37,14 @@ for(const lowCost of [false,true]){
  k.activate();assert.equal(k.mode,'desktop');assert.ok(!k.feed.visible&&!k.bubbleVisible);assert.equal(k.nextSaver,'ocean');
  k.activate();k.activate();k.activate();k.tick(.25,{visible:false});assert.equal(k.mode,'desktop');assert.equal(k.idleArmed,false);assert.equal(k.wallpaper,'Willow Sky');
  k.activate();k.tick(.25,{visible:false});assert.equal(k.mode,'desktop');assert.equal(k.time,0);
+ assert.match(k.togglePuzzle(),/Pearl Pairs opened/);assert.equal(k.mode,'puzzle');assert.ok(k.desktop.visible&&!k.app.visible);
+ const choose=(i)=>{for(let n=0;n<8&&k.puzzle.cursor!==i;n++)k.cycleWallpaper();assert.equal(k.puzzle.cursor,i);k.activate()};
+ choose(0);choose(1);assert.equal(k.puzzle.open.length,2);assert.equal(k.puzzle.moves,1);assert.equal(k.puzzle.pairs,0);
+ choose(0);choose(5);assert.equal(k.puzzle.pairs,1);
+ choose(1);choose(7);assert.equal(k.puzzle.pairs,2);
+ choose(2);choose(4);choose(3);choose(6);assert.equal(k.puzzle.pairs,4);assert.equal(k.puzzle.moves,5);
+ k.tick(20,{reducedMotion:true});assert.equal(k.mode,'puzzle');assert.match(k.togglePuzzle(),/closed/);assert.equal(k.puzzle,null);assert.equal(k.mode,'desktop');
+ k.togglePuzzle();k.tick(.25,{visible:false});assert.equal(k.puzzle,null);assert.equal(k.mode,'desktop');
  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);assert.ok(bounds.max.y<1.3&&bounds.max.x<.5&&bounds.min.x>-.5);
 }
 console.log('PASS AquaOS physical case, original simulated aquarium open/feed/close/reset, reduced motion and local bounds');

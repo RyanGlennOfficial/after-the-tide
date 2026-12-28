@@ -2,7 +2,7 @@
 // Mount only on an already-collidable visitor planter; never add a map obstacle.
 import {createAeroAquariumBubble} from './aero-aquarium-bubble.js?v=ratlaw-aero2';
 import {createAeroMaterial} from './aero-materials.js';
-import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero6';
+import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero7';
 import {createAeroMascot} from './aero-mascot.js?v=ratlaw-aero1';
 import {createAeroTerrarium} from './aero-terrarium.js?v=ratlaw-aero1';
 import {createAeroBubbleMaterial} from './aero-bubble-material.js?v=ratlaw-aero2';
