@@ -25,7 +25,13 @@ for(const lowCost of [false,true]){
  assert.match(k.activate(),/awake/);assert.equal(k.mode,'desktop');assert.ok(!k.idleArmed&&k.desktop.visible&&!k.feed.visible);
  k.activate();k.activate();k.activate();
  for(let i=0;i<AERO_KIOSK_SAVER_DELAY*4;i++)k.tick(.25);
- assert.equal(k.mode,'screensaver');k.activate();assert.equal(k.mode,'desktop');assert.ok(!k.feed.visible);
+ assert.equal(k.mode,'screensaver');assert.equal(k.saverKind,'bubble');assert.equal(k.bubbleVisible,true);assert.ok(!k.app.visible&&!k.feed.visible);
+ const beforeBubble=k.bubblePositions.map(p=>p.toArray());assert.equal(k.bubbleCount,lowCost?4:6);assert.ok(k.screen.material.isShaderMaterial);
+ k.tick(.25);assert.notDeepEqual(k.bubblePositions.map(p=>p.toArray()),beforeBubble);
+ const holdBubble=k.bubblePositions.map(p=>p.toArray());k.tick(.25,{reducedMotion:true});assert.deepEqual(k.bubblePositions.map(p=>p.toArray()),holdBubble);
+ for(const pos of k.bubblePositions.slice(0,k.bubbleCount)){assert.ok(Math.abs(pos.x)+pos.z<.34);assert.ok(Math.abs(pos.y)+pos.z<.24)}
+ for(let i=0;i<AERO_KIOSK_SLEEP_DELAY*4;i++)k.tick(.25);assert.equal(k.mode,'sleep');assert.equal(k.bubbleVisible,false);
+ k.activate();assert.equal(k.mode,'desktop');assert.ok(!k.feed.visible&&!k.bubbleVisible);assert.equal(k.nextSaver,'ocean');
  k.activate();k.activate();k.activate();k.tick(.25,{visible:false});assert.equal(k.mode,'desktop');assert.equal(k.idleArmed,false);
  k.activate();k.tick(.25,{visible:false});assert.equal(k.mode,'desktop');assert.equal(k.time,0);
  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);assert.ok(bounds.max.y<1.3&&bounds.max.x<.5&&bounds.min.x>-.5);

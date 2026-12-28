@@ -64,18 +64,48 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
  for(let i=0;i<24;i++){const row=Math.floor(i/8),col=i%8;keyMatrix.makeTranslation(-.267+col*.052+(row%2)*.012,.495,.188+row*.030);keycaps.setMatrixAt(i,keyMatrix)}keycaps.instanceMatrix.needsUpdate=true;root.add(keycaps);
  const key=box(root,ceramic,-.085,.495,.286,.21,.032,.033,'physical AquaOS key');
  const mouse=add(root,new THREE.SphereGeometry(.065,lowCost?8:16,lowCost?6:12),acrylic,.293,.488,.243,'AquaOS translucent mouse');mouse.scale.set(.76,.58,1.12);
+ // Original Bubble Drift uses the existing screen plane and a fixed six-slot
+ // uniform pool, so both detail modes preserve the garden's exact mesh budget.
+ const bubbleCount=lowCost?4:6;
+ const bubblePositions=Array.from({length:6},()=>new THREE.Vector3(0,0,0));
+ const palette=[0x80e6ff,0xe9a6fa,0xa9f9c6,0xffe995,0x9bd6ff,0xf7d9f8].map(c=>new THREE.Color(c));
+ const screenBase=screen.material;
+ const bubbleMat=new THREE.ShaderMaterial({uniforms:{bubbles:{value:bubblePositions},palette:{value:palette},background:{value:new THREE.Color(0x146176)}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`varying vec2 vUv;uniform vec3 bubbles[6];uniform vec3 palette[6];uniform vec3 background;
+   void main(){vec2 xy=(vUv-.5)*vec2(.68,.48);vec3 color=background;
+    for(int i=0;i<6;i++){
+     vec3 b=bubbles[i];if(b.z<=0.0)continue;
+     vec2 p=(xy-b.xy)/b.z;float d=length(p);
+     if(d>=1.0)continue;
+     float rim=smoothstep(.68,.91,d)*(1.0-smoothstep(.96,1.0,d));
+     float glint=1.0-smoothstep(.08,.30,length((p-vec2(-.35,.43))*vec2(1.0,1.75)));
+     float inner=(1.0-d)*.12+.12;float alpha=max(inner,rim*.86+glint*.8);
+     vec3 tint=mix(palette[i],vec3(.98,1.0,1.0),clamp(rim*.28+glint,0.0,1.0));
+     color=mix(color,tint,clamp(alpha,0.0,.96));
+    }
+    gl_FragColor=vec4(color,1.0);
+    #include <colorspace_fragment>
+   }`});
+ const bubblePose=(t)=>{
+  for(let i=0;i<bubbleCount;i++){
+   const radius=.046+(i%3)*.014,phase=i*2.399963+t*(.18+(i%2)*.055);
+   bubblePositions[i].set(Math.sin(phase)*(.268-radius),Math.cos(phase*1.31+i)*(.20-radius),radius);
+  }
+  bubbleMat.uniforms.background.value.setHSL(.49+.037*Math.sin(t*.26),.64,.20+.025*Math.cos(t*.23));
+ };
  const control=touch?'Tap':'E';
- let mode='desktop',time=0,feedTime=0,pressTime=0,idleTime=0,idleArmed=false;const keyY=key.position.y;
+ let mode='desktop',time=0,feedTime=0,pressTime=0,idleTime=0,idleArmed=false,saverKind=null,nextSaver='ocean';const keyY=key.position.y;
  const depress=()=>{pressTime=.18;key.position.y=keyY-.012};
- const reset=()=>{mode='desktop';time=0;feedTime=0;pressTime=0;idleTime=0;idleArmed=false;key.position.y=keyY;desktop.visible=true;app.visible=false;feed.visible=false;screen.material.color.setHex(0x113e59);key.material=ceramic;renderLabel('AquaOS / '+control+': open aquarium')};
+ const reset=({preserveNext=false}={})=>{if(!preserveNext)nextSaver='ocean';saverKind=null;screen.material=screenBase;mode='desktop';time=0;feedTime=0;pressTime=0;idleTime=0;idleArmed=false;key.position.y=keyY;desktop.visible=true;app.visible=false;feed.visible=false;screen.material.color.setHex(0x113e59);key.material=ceramic;renderLabel('AquaOS / '+control+': open aquarium')};
  const pose=()=>{for(let i=0;i<fish.length;i++){const f=fish[i],a=time*.9+i*2.1;if(mode==='feeding'){const u=Math.min(1,feedTime/.85);f.position.set(Math.sin(a)*.19*(1-u)+(.07*(i-1))*u,.84+Math.cos(a)*.09*(1-u)+(.06-i*.018)*u,.194);f.scale.x=1}else{f.position.set(Math.sin(a)*.22,.84+Math.cos(a)*.105,.194);f.scale.x=Math.cos(a)<0?-1:1}}for(const p of feed.children)p.position.y=.99-Math.min(feedTime*.06,.15)};
  reset();
  root.aquaOS={
-  id:AERO_KIOSK_ID,app,screen,desktop,feed,key,inputBase,keycaps,mouse,get mode(){return mode},get time(){return time},get idleTime(){return idleTime},get idleArmed(){return idleArmed},
-  activate(){depress();if(mode==='screensaver'||mode==='sleep'){reset();depress();return 'AquaOS awake.'}if(mode==='desktop'){mode='aquarium';desktop.visible=false;app.visible=true;screen.material.color.setHex(0x17617c);renderLabel('Aquarium / '+control+': feed');pose();return 'Aquarium simulation opened.'}
+  id:AERO_KIOSK_ID,app,screen,desktop,feed,key,inputBase,keycaps,mouse,bubbleCount,bubblePositions,get bubbleVisible(){return screen.material===bubbleMat},get saverKind(){return saverKind},get nextSaver(){return nextSaver},get mode(){return mode},get time(){return time},get idleTime(){return idleTime},get idleArmed(){return idleArmed},
+  activate(){depress();if(mode==='screensaver'||mode==='sleep'){reset({preserveNext:true});depress();return 'AquaOS awake.'}if(mode==='desktop'){mode='aquarium';desktop.visible=false;app.visible=true;screen.material.color.setHex(0x17617c);renderLabel('Aquarium / '+control+': feed');pose();return 'Aquarium simulation opened.'}
    if(mode==='aquarium'){mode='feeding';feedTime=0;feed.visible=true;key.material=metal;renderLabel('Feeding / '+control+': close');pose();return 'Virtual fish fed. '+control+' closes the aquarium.'}
-   reset();idleArmed=true;depress();return 'AquaOS closed.'},
-  tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(mode!=='desktop'||pressTime>0||idleArmed)reset();return}if(!Number.isFinite(dt)||dt<=0)return;
+   reset({preserveNext:true});idleArmed=true;depress();return 'AquaOS closed.'},
+  tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(mode!=='desktop'||pressTime>0||idleArmed||nextSaver!=='ocean')reset();return}if(!Number.isFinite(dt)||dt<=0)return;
    if(reducedMotion){pressTime=0;key.position.y=keyY;return}
    if(pressTime>0){pressTime=Math.max(0,pressTime-dt);key.position.y=keyY-.012*(pressTime/.18)}
    const step=Math.min(dt,.25);
@@ -83,14 +113,16 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
     if(!idleArmed)return;
     idleTime+=step;
     if(idleTime>=AERO_KIOSK_SLEEP_DELAY){
-     mode='sleep';app.visible=false;desktop.visible=false;feed.visible=false;screen.material.color.setHex(0x071a24);
+     mode='sleep';app.visible=false;screen.material=screenBase;desktop.visible=false;feed.visible=false;screen.material.color.setHex(0x071a24);
      renderLabel('Power saving / '+control+': wake');return;
     }
     if(mode==='desktop'&&idleTime>=AERO_KIOSK_SAVER_DELAY){
-     mode='screensaver';time=0;desktop.visible=false;app.visible=true;feed.visible=false;
-     screen.material.color.setHex(0x146176);renderLabel('Ocean drift / '+control+': wake');pose();
+     mode='screensaver';time=0;desktop.visible=false;feed.visible=false;saverKind=nextSaver;nextSaver=saverKind==='ocean'?'bubble':'ocean';
+     app.visible=saverKind==='ocean';screen.material=saverKind==='bubble'?bubbleMat:screenBase;
+     if(saverKind==='ocean'){screen.material.color.setHex(0x146176);renderLabel('Ocean drift / '+control+': wake');pose()}
+     else{renderLabel('Bubble drift / '+control+': wake');bubblePose(0)}
     }
-    if(mode==='screensaver'){time+=step*.55;pose();}
+    if(mode==='screensaver'){time+=step*.55;if(saverKind==='bubble')bubblePose(time);else pose();}
     return;
    }
    if(mode==='sleep')return;
