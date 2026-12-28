@@ -55,6 +55,10 @@ for(const lowCost of [false,true]){
  k.activate();assert.equal(k.paint.cells[0],0);k.cycleWallpaper();k.togglePuzzle();k.activate();assert.equal(k.paint.cells[1],1);assert.equal(k.paint.undo,2);assert.match(k.toggleReef(),/undone/);assert.equal(k.paint.cells[1],6);assert.equal(k.paint.cursor,1);k.activate();
  for(let i=0;i<5;i++)k.togglePuzzle();assert.equal(k.paint.color,6);assert.match(k.activate(),/erased/);assert.equal(k.paint.cells[1],6);k.toggleReef();assert.equal(k.paint.cells[1],1);assert.equal(k.mode,'paint');k.tick(.25,{reducedMotion:true});assert.equal(k.mode,'paint');
  assert.match(k.togglePaint(),/closed/);assert.equal(k.paint,null);assert.equal(k.mode,'desktop');k.togglePaint();assert.deepEqual(k.paint.cells,Array(24).fill(6));k.tick(.25,{visible:false});assert.equal(k.paint,null);assert.equal(k.mode,'desktop');
+ assert.match(k.toggleTide(),/Tide Stacks opened/);assert.equal(k.mode,'tide');assert.deepEqual(k.tide.foundation,[0,0,0]);
+ const chooseTide=i=>{for(let n=0;n<3&&k.tide.cursor!==i;n++)k.cycleWallpaper();assert.equal(k.tide.cursor,i)};
+ chooseTide(1);assert.match(k.activate(),/lower rank/);assert.deepEqual(k.tide.foundation,[0,0,0]);chooseTide(0);k.activate();assert.deepEqual(k.tide.foundation,[1,0,0]);assert.match(k.toggleReef(),/undone/);assert.deepEqual(k.tide.foundation,[0,0,0]);
+ for(const i of [0,1,1,2,0,1,2,0,2]){chooseTide(i);k.activate()};assert.deepEqual(k.tide.foundation,[3,3,3]);assert.deepEqual(k.tide.reserve,[[],[],[]]);assert.ok(k.tide.won);assert.match(k.toggleReef(),/undone/);assert.equal(k.tide.won,false);k.activate();assert.ok(k.tide.won);k.tick(.25,{reducedMotion:true});assert.equal(k.mode,'tide');assert.match(k.toggleTide(),/closed/);assert.equal(k.tide,null);k.toggleTide();assert.deepEqual(k.tide.foundation,[0,0,0]);k.tick(.25,{visible:false});assert.equal(k.tide,null);
  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);assert.ok(bounds.max.y<1.3&&bounds.max.x<.5&&bounds.min.x>-.5);
 }
 console.log('PASS AquaOS physical case, original simulated aquarium open/feed/close/reset, reduced motion and local bounds');
