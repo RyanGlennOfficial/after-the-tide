@@ -51,6 +51,10 @@ for(const lowCost of [false,true]){
  k.toggleReef();for(let i=0;i<16;i++){if([1,10,12].includes(i)||k.reef.revealed.includes(i))continue;chooseReef(i);k.activate()}
  assert.equal(k.reef.state,'won');assert.equal(k.reef.revealed.length,13);assert.match(k.toggleReef(),/closed/);assert.equal(k.reef,null);
  k.toggleReef();k.tick(.25,{visible:false});assert.equal(k.reef,null);assert.equal(k.mode,'desktop');
+ assert.match(k.togglePaint(),/Mosaic Studio opened/);assert.equal(k.mode,'paint');assert.deepEqual(k.paint.cells,Array(24).fill(6));assert.ok(k.desktop.visible&&!k.app.visible);
+ k.activate();assert.equal(k.paint.cells[0],0);k.cycleWallpaper();k.togglePuzzle();k.activate();assert.equal(k.paint.cells[1],1);assert.equal(k.paint.undo,2);assert.match(k.toggleReef(),/undone/);assert.equal(k.paint.cells[1],6);assert.equal(k.paint.cursor,1);k.activate();
+ for(let i=0;i<5;i++)k.togglePuzzle();assert.equal(k.paint.color,6);assert.match(k.activate(),/erased/);assert.equal(k.paint.cells[1],6);k.toggleReef();assert.equal(k.paint.cells[1],1);assert.equal(k.mode,'paint');k.tick(.25,{reducedMotion:true});assert.equal(k.mode,'paint');
+ assert.match(k.togglePaint(),/closed/);assert.equal(k.paint,null);assert.equal(k.mode,'desktop');k.togglePaint();assert.deepEqual(k.paint.cells,Array(24).fill(6));k.tick(.25,{visible:false});assert.equal(k.paint,null);assert.equal(k.mode,'desktop');
  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);assert.ok(bounds.max.y<1.3&&bounds.max.x<.5&&bounds.min.x>-.5);
 }
 console.log('PASS AquaOS physical case, original simulated aquarium open/feed/close/reset, reduced motion and local bounds');
