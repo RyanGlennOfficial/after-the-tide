@@ -2,6 +2,7 @@
 // no remote cameras, economy, wildlife, saves, or network ownership.
 import {createAeroMaterial} from './aero-materials.js';
 export const AERO_KIOSK_ID='aero.demo-garden.willow.aquaos';
+export const AERO_KIOSK_SAVER_DELAY=6, AERO_KIOSK_SLEEP_DELAY=18;
 export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=false}={}){
  const root=new THREE.Group();root.name='AquaOS translucent terminal';
  root.userData={featureId:AERO_KIOSK_ID,fictionalAquarium:true};
@@ -64,21 +65,36 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
  const key=box(root,ceramic,-.085,.495,.286,.21,.032,.033,'physical AquaOS key');
  const mouse=add(root,new THREE.SphereGeometry(.065,lowCost?8:16,lowCost?6:12),acrylic,.293,.488,.243,'AquaOS translucent mouse');mouse.scale.set(.76,.58,1.12);
  const control=touch?'Tap':'E';
- let mode='desktop',time=0,feedTime=0,pressTime=0;const keyY=key.position.y;
+ let mode='desktop',time=0,feedTime=0,pressTime=0,idleTime=0,idleArmed=false;const keyY=key.position.y;
  const depress=()=>{pressTime=.18;key.position.y=keyY-.012};
- const reset=()=>{mode='desktop';time=0;feedTime=0;pressTime=0;key.position.y=keyY;desktop.visible=true;app.visible=false;feed.visible=false;screen.material.color.setHex(0x113e59);key.material=ceramic;renderLabel('AquaOS / '+control+': open aquarium')};
+ const reset=()=>{mode='desktop';time=0;feedTime=0;pressTime=0;idleTime=0;idleArmed=false;key.position.y=keyY;desktop.visible=true;app.visible=false;feed.visible=false;screen.material.color.setHex(0x113e59);key.material=ceramic;renderLabel('AquaOS / '+control+': open aquarium')};
  const pose=()=>{for(let i=0;i<fish.length;i++){const f=fish[i],a=time*.9+i*2.1;if(mode==='feeding'){const u=Math.min(1,feedTime/.85);f.position.set(Math.sin(a)*.19*(1-u)+(.07*(i-1))*u,.84+Math.cos(a)*.09*(1-u)+(.06-i*.018)*u,.194);f.scale.x=1}else{f.position.set(Math.sin(a)*.22,.84+Math.cos(a)*.105,.194);f.scale.x=Math.cos(a)<0?-1:1}}for(const p of feed.children)p.position.y=.99-Math.min(feedTime*.06,.15)};
  reset();
  root.aquaOS={
-  id:AERO_KIOSK_ID,app,screen,desktop,feed,key,inputBase,keycaps,mouse,get mode(){return mode},get time(){return time},
-  activate(){depress();if(mode==='desktop'){mode='aquarium';desktop.visible=false;app.visible=true;screen.material.color.setHex(0x17617c);renderLabel('Aquarium / '+control+': feed');pose();return 'Aquarium simulation opened.'}
+  id:AERO_KIOSK_ID,app,screen,desktop,feed,key,inputBase,keycaps,mouse,get mode(){return mode},get time(){return time},get idleTime(){return idleTime},get idleArmed(){return idleArmed},
+  activate(){depress();if(mode==='screensaver'||mode==='sleep'){reset();depress();return 'AquaOS awake.'}if(mode==='desktop'){mode='aquarium';desktop.visible=false;app.visible=true;screen.material.color.setHex(0x17617c);renderLabel('Aquarium / '+control+': feed');pose();return 'Aquarium simulation opened.'}
    if(mode==='aquarium'){mode='feeding';feedTime=0;feed.visible=true;key.material=metal;renderLabel('Feeding / '+control+': close');pose();return 'Virtual fish fed. '+control+' closes the aquarium.'}
-   reset();depress();return 'AquaOS closed.'},
-  tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(mode!=='desktop'||pressTime>0)reset();return}if(!Number.isFinite(dt)||dt<=0)return;
+   reset();idleArmed=true;depress();return 'AquaOS closed.'},
+  tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(mode!=='desktop'||pressTime>0||idleArmed)reset();return}if(!Number.isFinite(dt)||dt<=0)return;
    if(reducedMotion){pressTime=0;key.position.y=keyY;return}
    if(pressTime>0){pressTime=Math.max(0,pressTime-dt);key.position.y=keyY-.012*(pressTime/.18)}
-   if(mode==='desktop')return;
-   time+=Math.min(dt,.25);if(mode==='feeding')feedTime+=Math.min(dt,.25);pose();if(feedTime>2.5)feed.visible=false;
+   const step=Math.min(dt,.25);
+   if(mode==='desktop'||mode==='screensaver'){
+    if(!idleArmed)return;
+    idleTime+=step;
+    if(idleTime>=AERO_KIOSK_SLEEP_DELAY){
+     mode='sleep';app.visible=false;desktop.visible=false;feed.visible=false;screen.material.color.setHex(0x071a24);
+     renderLabel('Power saving / '+control+': wake');return;
+    }
+    if(mode==='desktop'&&idleTime>=AERO_KIOSK_SAVER_DELAY){
+     mode='screensaver';time=0;desktop.visible=false;app.visible=true;feed.visible=false;
+     screen.material.color.setHex(0x146176);renderLabel('Ocean drift / '+control+': wake');pose();
+    }
+    if(mode==='screensaver'){time+=step*.55;pose();}
+    return;
+   }
+   if(mode==='sleep')return;
+   time+=step;if(mode==='feeding')feedTime+=Math.min(dt,.25);pose();if(feedTime>2.5)feed.visible=false;
   },reset
  };
  return root;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {createAeroKiosk,AERO_KIOSK_ID} from '../aero-kiosk.js';
+import {createAeroKiosk,AERO_KIOSK_ID,AERO_KIOSK_SAVER_DELAY,AERO_KIOSK_SLEEP_DELAY} from '../aero-kiosk.js';
 const require=createRequire(import.meta.url),THREE=require('three');
 for(const lowCost of [false,true]){
  const model=createAeroKiosk(THREE,{lowCost}),k=model.aquaOS;
@@ -14,7 +14,19 @@ for(const lowCost of [false,true]){
  const t=k.time;k.tick(.25,{reducedMotion:true});assert.equal(k.time,t);
  k.activate();assert.equal(k.mode,'feeding');assert.ok(k.feed.visible);
  for(let i=0;i<12;i++)k.tick(.25);assert.equal(k.feed.visible,false);
- k.activate();assert.equal(k.mode,'desktop');assert.equal(k.app.visible,false);assert.ok(k.desktop.visible);
+ k.activate();assert.equal(k.mode,'desktop');assert.equal(k.app.visible,false);assert.ok(k.desktop.visible);assert.ok(k.idleArmed);
+ for(let i=0;i<AERO_KIOSK_SAVER_DELAY*4;i++)k.tick(.25);
+ assert.equal(k.mode,'screensaver');assert.ok(k.app.visible&&!k.desktop.visible&&!k.feed.visible);
+ const drift=fish.position.clone(),clock=k.time;k.tick(.25);assert.notDeepEqual(fish.position.toArray(),drift.toArray());
+ const held=k.time,idle=k.idleTime;k.tick(.25,{reducedMotion:true});assert.equal(k.time,held);assert.equal(k.idleTime,idle);assert.ok(held>clock);
+ for(let i=0;i<AERO_KIOSK_SLEEP_DELAY*4;i++)k.tick(.25);
+ assert.equal(k.mode,'sleep');assert.ok(!k.app.visible&&!k.feed.visible&&!k.desktop.visible);
+ const asleep=k.time;k.tick(.25);assert.equal(k.time,asleep);
+ assert.match(k.activate(),/awake/);assert.equal(k.mode,'desktop');assert.ok(!k.idleArmed&&k.desktop.visible&&!k.feed.visible);
+ k.activate();k.activate();k.activate();
+ for(let i=0;i<AERO_KIOSK_SAVER_DELAY*4;i++)k.tick(.25);
+ assert.equal(k.mode,'screensaver');k.activate();assert.equal(k.mode,'desktop');assert.ok(!k.feed.visible);
+ k.activate();k.activate();k.activate();k.tick(.25,{visible:false});assert.equal(k.mode,'desktop');assert.equal(k.idleArmed,false);
  k.activate();k.tick(.25,{visible:false});assert.equal(k.mode,'desktop');assert.equal(k.time,0);
  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);assert.ok(bounds.max.y<1.3&&bounds.max.x<.5&&bounds.min.x>-.5);
 }

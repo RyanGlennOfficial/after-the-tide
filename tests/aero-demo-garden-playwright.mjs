@@ -127,7 +127,7 @@ const fixture=()=>{
    if(!q)throw Error('No actual walkable AquaOS target');
    return {q,range:Math.hypot(a.x-x,a.z-z),target:interactionTarget()?.kind,wallet};
   },
-  kioskState(){const k=amenities.find(o=>o.kind==='aeroKiosk').station;return {mode:k.mode,visible:k.app.visible,desktop:k.desktop.visible,desktopTexture:!!k.desktop.material.map,keys:k.keycaps.count,mouse:k.mouse.visible,feed:k.feed.visible,time:k.time,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind}},
+  kioskState(){const k=amenities.find(o=>o.kind==='aeroKiosk').station;return {mode:k.mode,visible:k.app.visible,desktop:k.desktop.visible,desktopTexture:!!k.desktop.material.map,keys:k.keycaps.count,mouse:k.mouse.visible,feed:k.feed.visible,time:k.time,idleTime:k.idleTime,idleArmed:k.idleArmed,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind}},
   kioskCanvas(){cameraUpdate();renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png')},
   kioskLeave(){const next=zones.findIndex((v,i)=>i!==zone);jump(next);return zone},
   kioskSave(){if(!saveLife())throw Error('Unable to save');const raw=JSON.parse(localStorage.getItem('after-the-tide-life-v1'));return {owner:raw.owner,data:raw.data}},
@@ -310,6 +310,14 @@ if(process.env.RATLAW_SWIM_TEST){
   await activate();k=await page.evaluate(()=>demoGardenTest.kioskState());console.log('Actual virtual feed',k);assert.equal(k.mode,'feeding');assert.ok(k.feed&&k.panelHidden);assert.equal(k.wallet,check.wallet);
   if(process.env.RATLAW_KIOSK_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.kioskCanvas());writeFileSync(process.env.RATLAW_KIOSK_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));}
   await activate();k=await page.evaluate(()=>demoGardenTest.kioskState());assert.equal(k.mode,'desktop');assert.equal(k.visible,false);assert.ok(k.desktop);assert.equal(k.wallet,check.wallet);assert.ok(k.panelHidden);assert.equal(errors.length,0);console.log('PASS actual physical AquaOS interaction, feed, close; no modal nor wallet change');
+  if(process.env.RATLAW_KIOSK_SAVER){
+   assert.ok(k.idleArmed);
+   await page.waitForFunction(()=>demoGardenTest.kioskState().mode==='screensaver',{},{timeout:90000,polling:120});let saver=await page.evaluate(()=>demoGardenTest.kioskState());assert.ok(saver.visible&&!saver.desktop&&!saver.feed&&saver.panelHidden);
+   if(process.env.RATLAW_KIOSK_SAVER_SCREENSHOT){const data=await page.evaluate(()=>demoGardenTest.kioskCanvas());writeFileSync(process.env.RATLAW_KIOSK_SAVER_SCREENSHOT,Buffer.from(data.split(',')[1],'base64'));}
+   await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(400);const held=await page.evaluate(()=>demoGardenTest.kioskState());await page.waitForTimeout(500);const still=await page.evaluate(()=>demoGardenTest.kioskState());assert.equal(still.time,held.time);assert.equal(still.idleTime,held.idleTime);
+   await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForFunction(()=>demoGardenTest.kioskState().mode==='sleep',{},{timeout:120000,polling:120});let sleep=await page.evaluate(()=>demoGardenTest.kioskState());assert.ok(!sleep.visible&&!sleep.desktop&&!sleep.feed&&sleep.panelHidden);assert.equal(sleep.wallet,check.wallet);
+   await activate();let woke=await page.evaluate(()=>demoGardenTest.kioskState());assert.equal(woke.mode,'desktop');assert.ok(woke.desktop&&!woke.idleArmed&&!woke.feed);console.log('PASS actual screensaver motion freeze, low-power sleep, physical wake without feeding',saver,sleep,woke);
+  }
   if(process.env.RATLAW_KIOSK_COLD){
    const before=await page.evaluate(()=>demoGardenTest.kioskSave());
    await activate();assert.equal((await page.evaluate(()=>demoGardenTest.kioskState())).mode,'aquarium');
