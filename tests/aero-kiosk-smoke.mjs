@@ -45,6 +45,12 @@ for(const lowCost of [false,true]){
  choose(2);choose(4);choose(3);choose(6);assert.equal(k.puzzle.pairs,4);assert.equal(k.puzzle.moves,5);
  k.tick(20,{reducedMotion:true});assert.equal(k.mode,'puzzle');assert.match(k.togglePuzzle(),/closed/);assert.equal(k.puzzle,null);assert.equal(k.mode,'desktop');
  k.togglePuzzle();k.tick(.25,{visible:false});assert.equal(k.puzzle,null);assert.equal(k.mode,'desktop');
+ assert.match(k.toggleReef(),/Reef Survey opened/);assert.equal(k.mode,'reef');assert.ok(k.desktop.visible&&!k.app.visible);
+ const chooseReef=i=>{for(let n=0;n<16&&k.reef.cursor!==i;n++)k.cycleWallpaper();assert.equal(k.reef.cursor,i)};
+ chooseReef(3);assert.match(k.togglePuzzle(),/marker placed/);assert.ok(k.reef.flags.includes(3));assert.match(k.activate(),/Remove the marker/);assert.match(k.togglePuzzle(),/removed/);assert.match(k.activate(),/Reef reached/);assert.equal(k.reef.state,'lost');assert.match(k.toggleReef(),/closed/);
+ k.toggleReef();for(let i=0;i<16;i++){if([1,10,12].includes(i)||k.reef.revealed.includes(i))continue;chooseReef(i);k.activate()}
+ assert.equal(k.reef.state,'won');assert.equal(k.reef.revealed.length,13);assert.match(k.toggleReef(),/closed/);assert.equal(k.reef,null);
+ k.toggleReef();k.tick(.25,{visible:false});assert.equal(k.reef,null);assert.equal(k.mode,'desktop');
  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);assert.ok(bounds.max.y<1.3&&bounds.max.x<.5&&bounds.min.x>-.5);
 }
 console.log('PASS AquaOS physical case, original simulated aquarium open/feed/close/reset, reduced motion and local bounds');
