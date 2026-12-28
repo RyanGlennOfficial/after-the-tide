@@ -1,6 +1,6 @@
 // B3 demonstration garden: original, bounded sculptural planting.
 // Mount only on an already-collidable visitor planter; never add a map obstacle.
-import {createAeroAquariumBubble} from './aero-aquarium-bubble.js?v=ratlaw-aero1';
+import {createAeroAquariumBubble} from './aero-aquarium-bubble.js?v=ratlaw-aero2';
 import {createAeroMaterial} from './aero-materials.js';
 import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero2';
 import {createAeroMascot} from './aero-mascot.js?v=ratlaw-aero1';
@@ -48,19 +48,21 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
  button.scale.set(.82,1,1);
  const nozzle=add(dispenser,new THREE.CylinderGeometry(.12,.10,.2,12),trim,0,.87,0,'bubble nozzle');
  const cloud=new THREE.Group();cloud.name='bubble cloud';root.add(cloud);cloud.visible=false;
- const film=createAeroBubbleMaterial(THREE,{lowCost}),bubbleMaterial=film.material;
+ const fineFilm=createAeroBubbleMaterial(THREE,{lowCost}),economyFilm=lowCost?fineFilm:createAeroBubbleMaterial(THREE,{lowCost:true});
+ let film=fineFilm,highDetail=!lowCost,lastReducedMotion=false;const bubbleMaterial=film.material;
  const bubbles=[];
  for(let i=0;i<(lowCost?5:8);i++){
    const mesh=add(cloud,new THREE.SphereGeometry(.12+(i%3)*.045,lowCost?10:16,lowCost?6:10),bubbleMaterial,1.39,1.64,.58,'floating bubble '+i);
    mesh.renderOrder=3;mesh.visible=false;bubbles.push(mesh);
  }
  let elapsed=0,active=false,generation=0;
- const stop=()=>{generation++;active=false;elapsed=0;cloud.visible=false;film.reset();for(const mesh of bubbles)mesh.visible=false;button.scale.x=.82;};
+ const stop=()=>{generation++;active=false;elapsed=0;cloud.visible=false;fineFilm.reset();economyFilm.reset();for(const mesh of bubbles)mesh.visible=false;button.scale.x=.82;};
  // Seed a small dispersed cloud immediately on the real release, so slow
  // devices visibly respond even before their next animation frame.
  const paint=(reducedMotion)=>{
+   lastReducedMotion=reducedMotion;
    for(let i=0;i<bubbles.length;i++){
-     const age=elapsed+.65-i*.07,mesh=bubbles[i];mesh.visible=age>=0&&age<2.6;
+     const age=elapsed+.65-i*.07,mesh=bubbles[i];mesh.visible=(highDetail||i<5)&&age>=0&&age<2.6;
      if(!mesh.visible)continue;
      const u=age/2.6,ang=i*2.4;
      mesh.position.set(1.39-(.20+i*.045)*u+Math.cos(ang)*.36*u,1.64+(reducedMotion?.38:1.28)*u,.58+Math.sin(ang)*.38*u);
@@ -68,7 +70,8 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
    }
  };
  root.aeroBubbles={
-   id:AERO_BUBBLE_ID,button,cloud,film,
+   id:AERO_BUBBLE_ID,button,cloud,get film(){return film},get highDetail(){return highDetail},
+   setHighDetail(high){highDetail=!!high&&!lowCost;film=highDetail?fineFilm:economyFilm;for(const mesh of bubbles)mesh.material=film.material;if(active)paint(lastReducedMotion);},
    get active(){return active;},
    release({schedule=null,reducedMotion=false}={}){if(active)return false;active=true;elapsed=0;cloud.visible=true;button.scale.x=.60;paint(reducedMotion);const own=++generation;if(typeof schedule==='function')schedule(()=>{if(active&&generation===own)stop();},4500);return true;},
    tick(dt,{reducedMotion=false}={}){
@@ -107,7 +110,7 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
    tail.rotation.y=still?0:Math.sin(skyTime*9+i)*.46;
  }};
  poseFish();
- root.aeroFish={id:aerial.userData.featureId,group:aerial,get time(){return skyTime;},tick(dt,{reducedMotion=false,visible=true}={}){
+ root.aeroFish={id:aerial.userData.featureId,group:aerial,setHighDetail(high){fish.forEach(({f},i)=>f.visible=!!high||i<2);},get time(){return skyTime;},tick(dt,{reducedMotion=false,visible=true}={}){
    if(!visible||!Number.isFinite(dt)||dt<=0)return;
    if(!reducedMotion)skyTime+=Math.min(dt,.25);
    poseFish(reducedMotion);

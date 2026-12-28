@@ -50,7 +50,7 @@ import {districtPopulationProfile,socialQuestIdentity,groundskeeperIdentity,dist
 import {districtRestGeography,districtRestCourts} from './district-rest-geography.js';
 import {usesAeroAquaticRest} from './aero-region-style.js?v=ratlaw-aero1';
 import {createAeroMaterial} from './aero-materials.js?v=ratlaw-aero1';
-import {isAeroDemoGarden,createAeroDemoGarden} from './aero-demo-garden.js?v=ratlaw-aero10';
+import {isAeroDemoGarden,createAeroDemoGarden} from './aero-demo-garden.js?v=ratlaw-aero11';
 import {isAeroDewdropCourt,createAeroDewdropOrb} from './aero-dewdrop-orb.js?v=ratlaw-aero1';
 import {isAeroReflectionCourt,createAeroSecretReflection} from './aero-secret-reflection.js?v=ratlaw-aero1';
 import {createAeroEarthGlobe} from './aero-earth-globe.js?v=ratlaw-aero1';
@@ -59,9 +59,9 @@ import {createGravityFountain,GRAVITY_MARKER} from './aero-gravity-fountain.js?v
 import {createWaterScreen,WATER_SCREEN_MARKER} from './aero-water-screen.js?v=ratlaw-aero1';
 import {isWaterTubesCourt,createWaterTubes,WATER_TUBES_MARKER} from './aero-water-tubes.js?v=ratlaw-aero1';
 import {createUndergrass,UNDERGRASS_ID} from './aero-undergrass.js?v=ratlaw-aero1';
-import {createSwimPocket,canReturnFromPocket,SWIM_POCKET_ID} from './aero-swim-pocket.js?v=ratlaw-aero1';
-import {findAviaryTransitPair as selectAeroTransit,createTransitBubble,createTransitLanding} from './aero-bubble-transit.js?v=ratlaw-aero1';
-import {createAeroWildlifeBubble,AERO_WILDLIFE_BUBBLE_ID} from './aero-bubble-wildlife.js?v=ratlaw-aero2';
+import {createSwimPocket,canReturnFromPocket,SWIM_POCKET_ID} from './aero-swim-pocket.js?v=ratlaw-aero2';
+import {findAviaryTransitPair as selectAeroTransit,createTransitBubble,createTransitLanding} from './aero-bubble-transit.js?v=ratlaw-aero2';
+import {createAeroWildlifeBubble,AERO_WILDLIFE_BUBBLE_ID} from './aero-bubble-wildlife.js?v=ratlaw-aero3';
 let aeroTransit=null,aeroTransitVisuals=[],aeroTransitRide=null;
 let aeroSwim=null,swimHud=null,swimStyle=null,swimCss='',swimDrag=null;
 let aeroEntranceEarth=null;
@@ -3880,7 +3880,7 @@ window.addEventListener('blur',()=>{if(aeroTransitRide){clearInput();aeroTransit
 function enterAeroSwim(){
  if(aeroSwim?.movement.active||!restReady()||netPeer||netRole||lanternRoomReturn||dollhouseWorld||jumpHeight||jumpVelocity||!$('panel').hidden){notice('Finish your current activity before swimming.');return false}
  const target=interactionTarget();if(target?.kind!=='aeroSwimPocket'||!playerWalkable(x,z))return false;
- if(!aeroSwim)aeroSwim=createSwimPocket(THREE);
+ if(!aeroSwim){aeroSwim=createSwimPocket(THREE);aeroSwim.setHighDetail(highDetail);}
  if(!aeroSwim.movement.enter({x,z,yaw,pitch,zone}))return false;
  clearInput();lockAttempt++;if(document.pointerLockElement===stage)document.exitPointerLock?.();swimCss=$('css').style.display;$('css').style.display='none';$('resume').hidden=true;
  swimStyle=document.createElement('style');swimStyle.textContent='body.aero-swim #hud{visibility:hidden!important;pointer-events:none!important} body.aero-swim #hud *{visibility:hidden!important;pointer-events:none!important}';document.head.append(swimStyle);document.body.classList.add('aero-swim');
@@ -4030,7 +4030,8 @@ const habitat=installHabitat({scene,camera,renderer,skyMat,starfield,sun,hemi,ma
 for(const [room,name] of [[lanternGardenRoom?.g,'inn-garden-ceiling'],[lanternRoom?.group,'inn-private-ceiling'],[lanternCelestialRoom?.g,'inn-celestial-ceiling'],[lanternClockRoom?.g,'inn-clock-ceiling']]){const ceiling=room?.getObjectByName(name);if(ceiling)ceiling.castShadow=true;}
 
 let highDetail=true
-$('detail').onclick=()=>{highDetail=!highDetail;habitat.quality(highDetail);$('detail').textContent='Graphics · '+(highDetail?'High':'Economy')}
+function setAeroGraphicsDetail(high){for(const station of aeroGardenBubbles)station.setHighDetail(high);for(const {school} of aeroGardenFish)school.setHighDetail(high);for(const {aquarium} of aeroGardenAquariums)aquarium.setHighDetail(high);for(const {station} of aeroWildlifeBubbles)for(const bubble of station.bubbles)bubble.setHighDetail(high);for(const {cabin} of aeroTransitVisuals)cabin.setHighDetail(high);aeroSwim?.setHighDetail(high);}
+$('detail').onclick=()=>{highDetail=!highDetail;habitat.quality(highDetail);setAeroGraphicsDetail(highDetail);$('detail').textContent='Graphics · '+(highDetail?'High':'Economy')}
 $('tools').append($('more'))
 function toggleTools(open){
  $('tools').classList.toggle('expanded',open)

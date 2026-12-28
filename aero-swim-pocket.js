@@ -36,7 +36,8 @@ export function createSwimPocket(THREE){
  for(let j=0;j<9;j++){const z=-4+j;add('Lagoon glass floor inlay',new THREE.BoxGeometry(5.65,.025,.88),lagoon,0,.464,z);for(const x of [-2.96,2.96])add('Pearlescent illuminated floor edge',new THREE.BoxGeometry(.06,.03,.78),glow,x,.48,z)}
  for(const x of [-3.4,3.4])add('Rounded perimeter base',new THREE.BoxGeometry(.18,.24,8.9),teal,x,.47,0);
  for(let k=0;k<4;k++){const z=-3.1+k*1.9;for(const x of [-3.24,3.24]){add('Waterline gold detail',new THREE.SphereGeometry(.09,12,8),champagne,x,2.15,z)}}
- add('Translucent water-air canopy',new THREE.SphereGeometry(1,40,20),glass,0,2.45,0).scale.set(3.65,2.75,4.95);
+ const canopy=add('Translucent water-air canopy',new THREE.SphereGeometry(1,40,20),glass,0,2.45,0);canopy.scale.set(3.65,2.75,4.95);const fineCanopy=canopy.geometry,economyCanopy=new THREE.SphereGeometry(1,24,12);
+ let highDetail=true;
  for(let j=0;j<5;j++){const r=add('Aqua chamber structural arch',new THREE.TorusGeometry(3.53,.075,8,48),teal,0,2.15,-4+j*2);r.scale.y=.67;}
  for(const o of SWIM_OBSTACLES){add('Solid kelp display plinth',new THREE.CylinderGeometry(o.r,o.r,.65,20),ceramic,o.x,.72,o.z);add('Solid kelp pillar',new THREE.CylinderGeometry(o.r*.76,o.r*.76,1.64,20),glass,o.x,1.56,o.z);
  add('Kelp display luminous cap',new THREE.CylinderGeometry(o.r*.92,o.r*.92,.10,24),glow,o.x,2.38,o.z);
@@ -48,5 +49,5 @@ export function createSwimPocket(THREE){
  for(let k=0;k<5;k++){const z=-3.85+k*.54;add('Exit path lights',new THREE.BoxGeometry(.14,.033,.22),glow,-.43,.50,z);add('Exit path lights',new THREE.BoxGeometry(.14,.033,.22),glow,.43,.50,z)}
  const fish=[];for(let j=0;j<8;j++){const g=new THREE.Group();g.name='Original fantasy pocket fish';let body=new THREE.Mesh(new THREE.SphereGeometry(1,14,9),mat(j%2?0xffce75:0x4eecfa));body.scale.set(.25,.11,.075);g.add(body);let tail=new THREE.Mesh(new THREE.ConeGeometry(.09,.16,5),mat(j%2?0xf39075:0x17a9c9));tail.rotation.z=-Math.PI/2;tail.position.x=-.26;g.add(tail);root.add(g);fish.push(g)}
  let time=0;function tick(dt,{reducedMotion=false,aspect=1}={}){if(!movement.active)return;const p=movement.position;camera.aspect=Math.max(.1,aspect);camera.updateProjectionMatrix();camera.position.set(p.x,p.y,p.z);camera.lookAt(p.x+Math.sin(p.yaw)*Math.cos(p.pitch),p.y+Math.sin(p.pitch),p.z+Math.cos(p.yaw)*Math.cos(p.pitch));camera.updateMatrixWorld();if(!reducedMotion&&dt>0&&Number.isFinite(dt))time=(time+Math.min(dt,.075))%1000;for(let j=0;j<fish.length;j++){let a=time*.38+j*Math.PI/4,r=2.45-.22*(j%3);fish[j].position.set(Math.cos(a)*r,2.75+.32*Math.sin(a*2+j),Math.sin(a)*3.2);fish[j].rotation.y=Math.atan2(-Math.sin(a)*r,Math.cos(a)*3.2)-Math.PI/2}}
- return {id:SWIM_POCKET_ID,scene,camera,movement,tick,fish,ring,plaque};
+ return {id:SWIM_POCKET_ID,scene,camera,movement,tick,fish,ring,plaque,canopy,get highDetail(){return highDetail},setHighDetail(high){highDetail=!!high;canopy.geometry=highDetail?fineCanopy:economyCanopy;for(let j=0;j<fish.length;j++)fish[j].visible=highDetail||j<4;}};
 }

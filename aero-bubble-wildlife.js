@@ -15,8 +15,10 @@ export function createAeroWildlifeBubble(THREE,{species='fish',compatibleSpecies
  if(!SPECIES.includes(species)||!Array.isArray(compatibleSpecies)||!compatibleSpecies.includes(species))throw new Error('Wildlife is not compatible with authored bubble volume');
  sampleWildlifeBubble(0,{radius,period,offset});
  const root=new THREE.Group();root.name=AERO_WILDLIFE_BUBBLE_ID+'.'+species;root.userData={featureId:root.name,fictional:true,compatibleSpecies:[...compatibleSpecies],radius};
- const film=createAeroBubbleMaterial(THREE,{lowCost});
- const shell=new THREE.Mesh(new THREE.SphereGeometry(radius,lowCost?12:24,lowCost?8:16),film.material);shell.name='authored transparent wildlife bubble';shell.renderOrder=3;root.add(shell);
+ const fineFilm=createAeroBubbleMaterial(THREE,{lowCost}),economyFilm=lowCost?fineFilm:createAeroBubbleMaterial(THREE,{lowCost:true});
+ const fineGeometry=new THREE.SphereGeometry(radius,lowCost?12:24,lowCost?8:16),economyGeometry=lowCost?fineGeometry:new THREE.SphereGeometry(radius,12,8);
+ let film=fineFilm,highDetail=!lowCost;
+ const shell=new THREE.Mesh(fineGeometry,film.material);shell.name='authored transparent wildlife bubble';shell.renderOrder=3;root.add(shell);
  const actor=new THREE.Group();actor.name='fantasy '+species;root.add(actor);
  const mat=(color)=>new THREE.MeshStandardMaterial({color,roughness:.36,metalness:.04});
  const skin=mat(species==='fish'?0x1db7c7:species==='jelly'?0xd695dd:0x294862),white=mat(0xecfbf6),orange=mat(0xf2aa38),eye=mat(0x192b3e);
@@ -33,6 +35,6 @@ export function createAeroWildlifeBubble(THREE,{species='fish',compatibleSpecies
  let time=0,state=sampleWildlifeBubble(0,{radius,period,offset});
  const pose=still=>{state=sampleWildlifeBubble(time,{radius,period,offset});actor.position.set(...state.position);actor.rotation.y=state.heading;for(let i=0;i<limbs.length;i++)limbs[i].rotation.z=still?0:Math.sin(time*6+i)*.24};
  pose(false);
- root.wildlifeBubble={id:root.name,shell,actor,film,get time(){return time},get inside(){return state.inside},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible||!Number.isFinite(dt)||dt<=0)return;if(!reducedMotion)time=(time+Math.min(dt,.25))%period;film.advance(dt,{reducedMotion});pose(reducedMotion)},reset(){time=0;film.reset();pose(true)}};
+ root.wildlifeBubble={id:root.name,shell,actor,get film(){return film},get highDetail(){return highDetail},setHighDetail(high){highDetail=!!high&&!lowCost;film=highDetail?fineFilm:economyFilm;shell.material=film.material;shell.geometry=highDetail?fineGeometry:economyGeometry;},get time(){return time},get inside(){return state.inside},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible||!Number.isFinite(dt)||dt<=0)return;if(!reducedMotion)time=(time+Math.min(dt,.25))%period;film.advance(dt,{reducedMotion});pose(reducedMotion)},reset(){time=0;fineFilm.reset();economyFilm.reset();pose(true)}};
  return root;
 }

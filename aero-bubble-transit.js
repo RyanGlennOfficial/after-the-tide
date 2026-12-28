@@ -53,7 +53,8 @@ export function createTransitBubble(THREE,{lowCost=false}={}){
  const trim=new THREE.MeshStandardMaterial({color:0xe8fff6,metalness:.38,roughness:.23});
  const teal=new THREE.MeshStandardMaterial({color:0x127a8a,roughness:.4});
  const shell=new THREE.Mesh(new THREE.SphereGeometry(1.38,lowCost?20:32,lowCost?12:22),glass);
- shell.position.y=1.45;root.add(shell);
+ shell.position.y=1.45;shell.name='Transit bubble shell';root.add(shell);const fineShell=shell.geometry,economyShell=lowCost?fineShell:new THREE.SphereGeometry(1.38,20,12);
+ root.setHighDetail=high=>{shell.geometry=high&&!lowCost?fineShell:economyShell;};
  const base=new THREE.Mesh(new THREE.CylinderGeometry(.91,1.03,.15,lowCost?16:28),trim);base.position.y=.3;root.add(base);
  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.04,7,lowCost?30:44),teal);ring.rotation.x=Math.PI/2;ring.position.y=.39;root.add(ring);
  const seat=new THREE.Mesh(new THREE.BoxGeometry(.72,.12,.43),teal);seat.position.set(0,.72,-.37);root.add(seat);
