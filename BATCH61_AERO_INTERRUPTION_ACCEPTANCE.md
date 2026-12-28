@@ -1,0 +1,8 @@
+# B61 — AERO-BUB-030 temporary bubble movement interruption
+
+Baseline: verified B60 main 3414a3a5193ec950590a346e93209f50ff29e93f. Exact tested local candidate 2bc07817ee975b4523116a11d468b1030383041f, tree f579c8b57025f847e2e5efb400ec1d3ceeaceef3.
+
+- Hidden-document handling releases captured pointer and clears held keys/drag while in transit or swim; real document departure returns through the existing validated origin path before ordinary save, removes temporary controls, and keeps the ordinary camera lock from taking over active swim movement.
+- 144/144 smoke tests passed. Actual sequential desktop and CDP portrait touch transit and swimming tests all exited 0. The test registers a trusted pagehide observer after the production handler, captures actual runtime state in sessionStorage, reloads the real page, and reads the record. Both transit profiles returned at their audited origin [33.65, 321], inactive with safe stops and visible station state; both swim profiles returned to [44, 417.04], inactive with HUD/body flags and held input cleared. Wallet remained 35 and no reward/claim changes were observed.
+- Real boarding and physical entry, movement and camera, early or distant refusal, cancellation/return, reduced motion, cold reload and repeat interaction also passed in the existing harnesses. Evidence: b61-transit-desktop.log, b61-transit-touch.log, b61-swim-desktop.log, b61-swim-touch.log, b61-smokes.log; reproduce with tests/aero-bubble-transit-playwright.mjs and tests/aero-demo-garden-playwright.mjs.
+- No map change, new save schema, reward, or new assets. No assertion of a tested remote disconnect, public co-op, full browser background-tab suspension, or external live-feed behavior. Public deployment verification is separate.
