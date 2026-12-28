@@ -12,7 +12,22 @@ const fixture=()=>{
   approach(){if(!admission)admission={name:'Wildlife rehearsal',issued:new Date().toISOString(),legacy:false,complimentary:true};started=true;arrivalSequence=null;closePanel();keys.clear();third=0;camMode=-1;jumpHeight=jumpVelocity=0;
    const entry=aeroWildlifeBubbles[0];if(!entry)throw Error('Wildlife display not constructed');const s=entry.station;zone=entry.zone;skyState(zone);const [wx,wz]=s.center;x=wx;z=wz+2.55;
    if(!playerWalkable(x,z))throw Error('Unsafe visitor approach');pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(wx-x,wz+1.03-z);pitch=Math.atan2(position(wz,wx).y+1.34-playerGroundHeight(x,z)-1.78,Math.hypot(wx-x,wz+1.03-z));cameraUpdate();renderVisit=()=>camera.updateMatrixWorld();return this.state();},
-  state(){const e=aeroWildlifeBubbles[0],s=e?.station;return {count:aeroWildlifeBubbles.length,zone:e?.zone,center:s?.center,paused:s?.paused,inside:s?.bubbles.map(b=>b.inside),time:s?.bubbles.map(b=>b.time),positions:s?.bubbles.map(b=>b.actor.position.toArray()),names:s?.bubbles.map(b=>b.actor.name),root:s?.root.name,safe:s?playerWalkable(...s.center):null,approach:playerWalkable(x,z),target:interactionTarget()?.kind,panel:$('panel').hidden,wallet,claims:JSON.stringify(rewardClaims),render:renderer.info.render.calls,parkMinute:parkCalendar.minute,sunIntensity:sun.intensity,sunDirection:sun.position.clone().normalize().toArray(),insideFraction:promenadeIndoorFraction(zones,z,zone),light:s?.bubbles.map(b=>({strength:b.film.material.uniforms.sunStrength.value,direction:b.film.material.uniforms.sunWorld.value.toArray(),phase:b.film.phase}))}},
+  state(){const e=aeroWildlifeBubbles[0],s=e?.station;return {count:aeroWildlifeBubbles.length,zone:e?.zone,center:s?.center,paused:s?.paused,inside:s?.bubbles.map(b=>b.inside),time:s?.bubbles.map(b=>b.time),positions:s?.bubbles.map(b=>b.actor.position.toArray()),names:s?.bubbles.map(b=>b.actor.name),root:s?.root.name,safe:s?playerWalkable(...s.center):null,approach:playerWalkable(x,z),target:interactionTarget()?.kind,panel:$('panel').hidden,wallet,claims:JSON.stringify(rewardClaims),render:renderer.info.render.calls,visitor:[x,z],parkMinute:parkCalendar.minute,sunIntensity:sun.intensity,sunDirection:sun.position.clone().normalize().toArray(),insideFraction:promenadeIndoorFraction(zones,z,zone),light:s?.bubbles.map(b=>({strength:b.film.material.uniforms.sunStrength.value,direction:b.film.material.uniforms.sunWorld.value.toArray(),phase:b.film.phase}))}},
+  closeView(dx,dz,mode=0){const e=aeroWildlifeBubbles[0],s=e.station,[wx,wz]=s.center;zone=e.zone;skyState(zone);keys.clear();
+   x=wx+dx;z=wz+dz;if(!playerWalkable(x,z))return {walkable:false,dx,dz};pxLast=x;pzLast=z;footX=x;footZ=z;third=mode;camMode=-1;jumpHeight=jumpVelocity=0;
+   const target=s.root.getObjectByName('Bubble wildlife observation control').getWorldPosition(new THREE.Vector3());const dy=target.y-playerGroundHeight(x,z)-1.78;
+   yaw=Math.atan2(target.x-x,target.z-z);pitch=Math.atan2(dy,Math.hypot(target.x-x,target.z-z));cameraUpdate();
+   const projected=target.clone().project(camera);const shells=s.bubbles.map(b=>({distance:b.shell.getWorldPosition(new THREE.Vector3()).distanceTo(camera.position),radius:b.shell.geometry.parameters.radius,transparent:b.shell.material.transparent,depthWrite:b.shell.material.depthWrite,order:b.shell.renderOrder}));
+   return {walkable:true,dx,dz,mode,target:interactionTarget()?.kind,projected:projected.toArray(),camera:camera.position.toArray(),shells};},
+  filmView(dx,dz,pair){const e=aeroWildlifeBubbles[0],s=e.station,[wx,wz]=s.center;zone=e.zone;skyState(zone);keys.clear();third=0;camMode=-1;
+   x=wx+dx;z=wz+dz;if(!playerWalkable(x,z)||position(z,x).i!==e.zone)return null;pxLast=x;pzLast=z;footX=x;footZ=z;jumpHeight=jumpVelocity=0;
+   const centers=s.bubbles.map(b=>b.shell.getWorldPosition(new THREE.Vector3()));const aim=centers[pair[0]].clone().add(centers[pair[1]]).multiplyScalar(.5);
+   yaw=Math.atan2(aim.x-x,aim.z-z);pitch=Math.atan2(aim.y-playerGroundHeight(x,z)-1.78,Math.hypot(aim.x-x,aim.z-z));cameraUpdate();
+   const right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion),up=new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion),aspect=camera.aspect;
+   const shapes=centers.map((center,i)=>{const p=center.clone().project(camera),r=s.bubbles[i].shell.geometry.parameters.radius,q=center.clone().addScaledVector(right,r).project(camera),u=center.clone().addScaledVector(up,r).project(camera);return {x:p.x,y:p.y,z:p.z,rx:Math.abs(q.x-p.x),ry:Math.abs(u.y-p.y),clearance:center.distanceTo(camera.position)-r,visible:s.bubbles[i].shell.visible}});
+   const [a,b]=pair.map(i=>shapes[i]),dist=Math.hypot((a.x-b.x)*aspect,a.y-b.y),radii=(a.rx+b.rx)*aspect;
+   const fits=[a,b].every(v=>v.z>=-1&&v.z<=1&&Math.abs(v.x)+v.rx<=.98&&Math.abs(v.y)+v.ry<=.98&&v.clearance>.04&&v.visible);return {dx,dz,pair,ratio:dist/radii,fits,shapes};},
+  filmOverlap(){let best=null;for(const dx of [-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6])for(const dz of [-2,-1.5,0,1.5,2,3,4])for(const pair of [[0,1],[1,2],[0,2]]){const v=this.filmView(dx,dz,pair);if(v?.fits&&Number.isFinite(v.ratio)&&(!best||v.ratio<best.ratio))best=v;}if(best)this.filmView(best.dx,best.dz,best.pair);return best;},
   lighting(minute){parkCalendar.minute=minute;normalizeCalendar();smoothLight(1);return this.state()},
   capture(){renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png')},
   leave(){const q=[[0,35],[0,48],[0,62],[2,35]].find(([a,b])=>playerWalkable(a,b)&&position(b,a).i===0);if(!q)throw Error('No safe off-zone fixture');[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;zone=0;skyState(zone);cameraUpdate();return position(z,x).i;},
@@ -29,6 +44,27 @@ const state=()=>page.evaluate(()=>wildlifeQA.state());const press=async()=>{if(t
 try{
  await page.goto(origin,{waitUntil:'commit',timeout:90000});await page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.wildlifeQA,{},{timeout:150000,polling:200});if(touch){await page.locator('#enter').tap({timeout:30000});assert.equal(await page.locator('#intro').evaluate(e=>e.hidden),true)}
  const start=await page.evaluate(()=>wildlifeQA.approach());console.log('Actual approach',start);assert.equal(start.count,1);assert.equal(start.zone,2);assert.equal(start.safe,false);assert.equal(start.approach,true);assert.deepEqual(start.names,['fantasy fish','fantasy penguin','fantasy jelly']);assert.equal(start.target,'aeroWildlifeBubble');
+ if(process.env.RATLAW_BUBBLE_CLOSEUP_QA){
+  const poses=await page.evaluate(()=>[[0,1.50,0],[0,1.75,0],[-1.25,1.70,0],[1.25,1.70,0],[0,2.55,0],[0,-2.55,0],[0,1.50,2]].map(p=>wildlifeQA.closeView(...p)));
+  console.log('Actual closeup poses',JSON.stringify(poses));
+  for(const pose of poses.filter(p=>p.walkable)){assert.ok(pose.shells.every(b=>b.distance>b.radius+.04&&b.transparent&&!b.depthWrite&&b.order===3),'camera outside film, transparent sorting contract');}
+  for(const pose of poses.slice(0,5).filter(p=>p.walkable)){assert.ok(Math.abs(pose.projected[0])<.01&&Math.abs(pose.projected[1])<.01);assert.equal(pose.target,'aeroWildlifeBubble','visible exact reticle at '+JSON.stringify(pose));}
+  assert.equal(poses[0].walkable,true,'nearest front approach must be walkable');assert.notEqual(poses[5].target,'aeroWildlifeBubble','no through-display rear interaction');
+  if(process.env.RATLAW_BUBBLE_CLOSEUP_SCREENSHOT){for(const [name,dx,dz] of [['front',0,1.5],['left',-1.25,1.7],['right',1.25,1.7]]){const p=await page.evaluate(([dx,dz])=>wildlifeQA.closeView(dx,dz),[dx,dz]);if(p.walkable){const png=await page.evaluate(()=>wildlifeQA.capture());writeFileSync(process.env.RATLAW_BUBBLE_CLOSEUP_SCREENSHOT+'-'+name+'.png',Buffer.from(png.split(',')[1],'base64'));}}}
+  if(process.env.RATLAW_BUBBLE_OVERLAP_QA){
+   const view=await page.evaluate(()=>wildlifeQA.filmOverlap());console.log('Actual film-centered overlap candidate',JSON.stringify(view));
+   assert.ok(view?.fits,'a safe actual film-centered viewpoint must be available');assert.ok(view.ratio<.95,'adjacent real transparent film silhouettes must overlap on screen at the selected safe viewpoint');
+   const image=await page.evaluate(()=>wildlifeQA.capture());if(process.env.RATLAW_BUBBLE_CLOSEUP_SCREENSHOT)writeFileSync(process.env.RATLAW_BUBBLE_CLOSEUP_SCREENSHOT+'-film-overlap.png',Buffer.from(image.split(',')[1],'base64'));
+   assert.ok(view.shapes.every(v=>v.clearance>.04),'camera stays outside every adjacent film');
+   console.log('Actual projection ratio distance/sum of radii:',view.ratio);
+  }
+  await page.evaluate(()=>wildlifeQA.closeView(0,1.5));
+  const near=await state();
+  await press();await page.waitForFunction(()=>wildlifeQA.state().paused,{timeout:30000});assert.equal((await state()).panel,true);
+  await press();await page.waitForFunction(()=>!wildlifeQA.state().paused,{timeout:30000});
+  if(!touch){await page.keyboard.down('w');await page.waitForTimeout(700);await page.keyboard.up('w');const after=await state();assert.ok(after.visitor[1]>=near.center[1]+1.45,'actual walking must not cross display collision');}
+  await page.evaluate(()=>wildlifeQA.approach());
+ }
  await page.waitForFunction(before=>wildlifeQA.state().positions.some((p,i)=>p.some((v,j)=>Math.abs(v-before[i][j])>.01)),start.positions,{timeout:120000,polling:200});const moved=await state();assert.equal(moved.wallet,start.wallet);assert.equal(moved.claims,start.claims);
  if(process.env.RATLAW_SHIMMER_QA){
    const matchesLight=({light,sunIntensity,sunDirection})=>light.every(l=>Math.abs(l.strength-Math.max(0,Math.min(1,sunIntensity/2.5)))<.005&&l.direction.every((v,i)=>Math.abs(v-sunDirection[i])<.005));
