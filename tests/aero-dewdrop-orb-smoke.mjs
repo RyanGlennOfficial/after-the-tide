@@ -11,7 +11,8 @@ for(const lowCost of [false,true]){
  const matrix=new THREE.Matrix4(),pos=new THREE.Vector3();
  for(let i=0;i<s.drops.count;i++){s.drops.getMatrixAt(i,matrix);pos.setFromMatrixPosition(matrix);assert.ok(Math.abs(pos.distanceTo(s.orb.position)-.665)<1e-5)}
  assert.ok(s.orb.material.isShaderMaterial);s.tick(.1,{minute:720});assert.equal(s.day,1);s.tick(.1,{minute:1320});assert.equal(s.day,0);
- const scheduled=[];assert.ok(s.observe({schedule:(f)=>scheduled.push(f)}));assert.equal(s.glow,1);assert.ok(!s.observe());s.tick(.2,{reducedMotion:true});assert.equal(s.glow,1);s.tick(.2,{visible:false});assert.equal(s.active,false);assert.equal(s.glow,0);
+ assert.equal(s.prism,false);assert.ok(s.togglePrism());assert.equal(s.prism,true);assert.equal(s.orb.material.uniforms.prism.value,1);assert.equal(s.dropMat.color.getHex(),0xffd9ec);assert.equal(s.stem.material.emissive.getHex(),0xc04fa4);
+ const scheduled=[];assert.ok(s.observe({schedule:(f)=>scheduled.push(f)}));assert.equal(s.glow,1);assert.ok(!s.observe());assert.equal(s.togglePrism(),false);assert.equal(s.prism,true);s.tick(.2,{reducedMotion:true});assert.equal(s.glow,1);s.tick(.2,{visible:false});assert.equal(s.active,false);assert.equal(s.glow,0);assert.equal(s.prism,false);assert.equal(s.orb.material.uniforms.prism.value,0);assert.equal(s.dropMat.color.getHex(),0xe0fcff);
  assert.ok(s.observe());scheduled[0]();assert.ok(s.active);for(let i=0;i<4;i++)s.tick(1);assert.equal(s.active,false);
 }
-console.log('PASS chrome orb has bounded surface drops, day/night reflection palette, reduced motion, visit reset and original collider footprint');
+console.log('PASS chrome orb has bounded surface drops, physical prism selector, day/night reflection palette, reduced motion, visit reset and original collider footprint');
