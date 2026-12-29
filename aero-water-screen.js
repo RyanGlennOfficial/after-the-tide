@@ -2,8 +2,9 @@
 // All placement is inside the pre-existing basin and collision envelope.
 export const WATER_SCREEN_ID='aero.moonlight.water-screen';
 export const WATER_SCREEN_MARKER=Object.freeze({x:-1.27,y:1.14,z:.42});
-export function spillPoint(u,lane){
- const t=Math.max(0,Math.min(1,u)),x=(lane-3)*.145;
+export const WATER_SCREEN_FLOW_MARKER=Object.freeze({x:WATER_SCREEN_MARKER.x,y:.85,z:WATER_SCREEN_MARKER.z});
+export function spillPoint(u,lane,mode='curtain'){
+ const t=Math.max(0,Math.min(1,u)),x=(lane-3)*.145*(mode==='ribbon'?.48:1);
  return [x,2.33-1.68*t,.79+.39*Math.sin(t*Math.PI/2)];
 }
 export function createWaterScreen(THREE,{lowCost=false}={}){
@@ -26,14 +27,16 @@ export function createWaterScreen(THREE,{lowCost=false}={}){
  const controlMat=new THREE.MeshStandardMaterial({color:0x45dfcc,emissive:0x158c86,emissiveIntensity:.48,roughness:.24});
  box('Basin control stem',.09,.49,.09,WATER_SCREEN_MARKER.x,.84,WATER_SCREEN_MARKER.z,porcelain);
  const marker=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),controlMat);marker.name='Screen spill control';marker.position.set(WATER_SCREEN_MARKER.x,WATER_SCREEN_MARKER.y,WATER_SCREEN_MARKER.z);root.add(marker);
+ const flowMat=new THREE.MeshStandardMaterial({color:0xf1a5d5,emissive:0x9c427e,emissiveIntensity:.55,roughness:.28});
+ const flowMarker=new THREE.Mesh(new THREE.SphereGeometry(.105,14,10),flowMat);flowMarker.name='Screen spill width selector';flowMarker.position.set(WATER_SCREEN_FLOW_MARKER.x,WATER_SCREEN_FLOW_MARKER.y,WATER_SCREEN_FLOW_MARKER.z);root.add(flowMarker);
  const water=new THREE.MeshStandardMaterial({color:0x74e3fa,emissive:0x28adca,emissiveIntensity:.38,transparent:true,opacity:.58,roughness:.16,side:THREE.DoubleSide,depthWrite:false});
  const verts=[],idx=[];for(let n=0;n<=24;n++){const t=n/24,p=spillPoint(t,0),q=spillPoint(t,6);verts.push(p[0]-.055,p[1],p[2],q[0]+.055,q[1],q[2]);if(n<24){const a=n*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(idx);geo.computeVertexNormals();const sheet=new THREE.Mesh(geo,water);sheet.name='Continuous water curtain into existing basin';sheet.renderOrder=5;root.add(sheet);
  const count=lowCost?35:63,droplets=new THREE.InstancedMesh(new THREE.SphereGeometry(.027,8,6),new THREE.MeshStandardMaterial({color:0xd4fbff,emissive:0x49c9da,emissiveIntensity:.7,roughness:.2}),count);droplets.name='Moving screen spill droplets';droplets.frustumCulled=false;root.add(droplets);
  const ripple=new THREE.Mesh(new THREE.TorusGeometry(.17,.018,5,24),glow);ripple.rotation.x=Math.PI/2;ripple.position.set(0,.65,1.10);root.add(ripple);
- const obj=new THREE.Object3D();let active=false,time=0;
- const paint=()=>{sheet.visible=droplets.visible=ripple.visible=active;screen.emissiveIntensity=active?1.12:.40;controlMat.emissiveIntensity=active?1.05:.48;
- for(let i=0;i<count;i++){const lane=i%7,t=(Math.floor(i/7)/(count/7)+lane*.117+time*.59)%1,p=spillPoint(t,lane);obj.position.set(...p);obj.scale.set(.7,2.6,.75);obj.updateMatrix();droplets.setMatrixAt(i,obj.matrix)}droplets.instanceMatrix.needsUpdate=true;ripple.scale.setScalar(1+.32*Math.sin(time*6));};
- const station={id:WATER_SCREEN_ID,root,marker,sheet,droplets,ripple,get active(){return active},get time(){return time},toggle(){active=!active;time=0;paint();return active?'Water screen: flowing into the fountain basin.':'Water screen: spill paused.'},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(active||time)this.reset();return}if(!active||reducedMotion||!Number.isFinite(dt)||dt<=0)return;time=(time+Math.min(dt,.1))%1000;paint()},reset(){active=false;time=0;paint()}};
+ const obj=new THREE.Object3D();let active=false,time=0,mode='curtain';
+ const paint=()=>{sheet.scale.x=mode==='ribbon'?.48:1;water.color.setHex(mode==='ribbon'?0xacefff:0x74e3fa);flowMat.emissiveIntensity=mode==='ribbon'?1.12:.55;sheet.visible=droplets.visible=ripple.visible=active;screen.emissiveIntensity=active?1.12:.40;controlMat.emissiveIntensity=active?1.05:.48;
+ for(let i=0;i<count;i++){const lane=i%7,t=(Math.floor(i/7)/(count/7)+lane*.117+time*.59)%1,p=spillPoint(t,lane,mode);obj.position.set(...p);obj.scale.set(.7,2.6,.75);obj.updateMatrix();droplets.setMatrixAt(i,obj.matrix)}droplets.instanceMatrix.needsUpdate=true;ripple.scale.setScalar(1+.32*Math.sin(time*6));};
+ const station={id:WATER_SCREEN_ID,root,marker,flowMarker,sheet,droplets,ripple,get mode(){return mode},get active(){return active},get time(){return time},toggle(){active=!active;time=0;paint();return active?'Water screen: flowing into the fountain basin.':'Water screen: spill paused.'},selectFlow(){if(!active)return 'Start the water screen before adjusting its spill.';mode=mode==='curtain'?'ribbon':'curtain';paint();return mode==='ribbon'?'Water screen: narrow ribbon.':'Water screen: wide curtain.'},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(active||time||mode!=='curtain')this.reset();return}if(!active||reducedMotion||!Number.isFinite(dt)||dt<=0)return;time=(time+Math.min(dt,.1))%1000;paint()},reset(){active=false;time=0;mode='curtain';paint()}};
  paint();root.waterScreen=station;return root;
 }
