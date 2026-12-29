@@ -60,12 +60,22 @@ const fixture=()=>{
   },
   screenState(){const a=amenities.find(o=>o.kind==='aeroWaterScreen').station;return {active:a.active,time:a.time,visible:a.sheet.visible,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind,toast:$('toast').textContent}},
   screenCanvas(){const w=dateAttractions.find(o=>o.id==='wishing-fountain'),[gx,gz]=w.center;const q=[[gx,gz+4.1],[gx+.4,gz+3.9],[gx-1.1,gz+3.6],[gx+1.1,gz+3.6],[gx,gz+3.15]].find(p=>valid(...p)&&position(p[1],p[0]).i===w.zone);if(!q)throw Error('No valid water screen view');const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(gx-x,gz-z);pitch=Math.atan2(2.3-1.78,Math.hypot(gx-x,gz-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data},
-  gravityApproach(){
-   const a=amenities.find(o=>o.kind==='aeroGravityFountain'),w=dateAttractions.find(o=>o.id==='wishing-fountain');if(!a||!w)throw Error('Missing gravity fountain');const [gx,gz]=w.center;zone=w.zone;skyState(zone);let q;
+  gravityApproach(pattern=false){
+   const a=amenities.find(o=>o.kind===(pattern?'aeroGravityPattern':'aeroGravityFountain')),w=dateAttractions.find(o=>o.id==='wishing-fountain');if(!a||!w)throw Error('Missing gravity fountain');const [gx,gz]=w.center;zone=w.zone;skyState(zone);let q;
    for(const dx of [2.1,2.4,2.7,3.0]){for(const dz of [-.52,-.2,-.85,-1.2,.2]){const p=[gx+dx,gz+dz];if(!valid(...p)||position(p[1],p[0]).i!==zone)continue;[x,z]=p;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(a.x-x,a.z-z);pitch=Math.atan2(a.y-zones[zone].y-1.78,Math.hypot(a.x-x,a.z-z));cameraUpdate();if(interactionTarget()===a){q=p;break}}if(q)break}
    if(!q)throw Error('No walkable gravity fountain target');return {q,centerBlocked:!valid(gx,gz),range:Math.hypot(a.x-x,a.z-z),target:interactionTarget()?.kind,wallet,classicDrops:w.drops.length,wishTarget:amenities.includes(w)};
   },
-  gravityState(){const a=amenities.find(o=>o.kind==='aeroGravityFountain').station;return {active:a.active,time:a.time,visible:a.drops.visible,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind,toast:$('toast').textContent}},
+  gravityState(){const a=amenities.find(o=>o.kind==='aeroGravityFountain').station;return {active:a.active,time:a.time,pattern:a.pattern,color:a.drops.material.color.getHex(),visible:a.drops.visible,wallet,panelHidden:$('panel').hidden,target:interactionTarget()?.kind,toast:$('toast').textContent}},
+  gravityIsolatedCanvas(){
+   const a=amenities.find(o=>o.kind==='aeroGravityFountain').station;
+   const isolated=new THREE.Scene();isolated.background=new THREE.Color(0x28465b);const w=dateAttractions.find(o=>o.id==='wishing-fountain');
+   const model=a.root.clone(true);model.position.set(0,0,0);isolated.add(model);
+   // Actual installed basin meshes from the existing Classic fountain, not recreated test models.
+   for(const child of w.root.children){if(child.isMesh&&child.geometry.type==='CylinderGeometry'&&Math.abs(child.position.x)<.01&&Math.abs(child.position.z)<.01&&child.position.y<1.23&&child.visible){isolated.add(child.clone(true))}}
+   isolated.add(new THREE.HemisphereLight(0xffffff,0x456d65,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(3,6,4);isolated.add(sun);
+   const view=new THREE.PerspectiveCamera(36,1,.01,25);view.position.set(4.8,3.5,2.3);view.lookAt(0,1.08,0);
+   const canvas=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});try{canvas.setSize(420,420);canvas.render(isolated,view);return canvas.domElement.toDataURL('image/png')}finally{canvas.dispose()}
+  },
   gravityCanvas(){const w=dateAttractions.find(o=>o.id==='wishing-fountain'),[gx,gz]=w.center;const q=[[gx+4.4,gz-1.1],[gx+4.8,gz+.8],[gx+4.4,gz+1.4],[gx+3.8,gz-2]].find(p=>valid(...p)&&position(p[1],p[0]).i===w.zone);if(!q)throw Error('No valid wider gravity fountain view');const old=[x,z,yaw,pitch,pxLast,pzLast,footX,footZ];[x,z]=q;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(gx-x,gz-z);pitch=Math.atan2(1.5-1.78,Math.hypot(gx-x,gz-z));cameraUpdate();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');[x,z,yaw,pitch,pxLast,pzLast,footX,footZ]=old;cameraUpdate();return data},
   undergrassApproach(){
    const a=amenities.find(o=>o.kind==='aeroUndergrass'),l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='great-aviary'&&o.name==='Canopy Rest Terrace');if(!a||!l)throw Error('Missing undergrass water window');
@@ -263,12 +273,22 @@ if(process.env.RATLAW_PUBLIC_BENCH_TEST){
  }else if(process.env.RATLAW_GRAVITY_TEST){
  const observe=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
  const a=await page.evaluate(()=>demoGardenTest.gravityApproach());console.log('Actual gravity approach',a);assert.equal(a.target,'aeroGravityFountain');assert.ok(a.range<=2.8&&a.centerBlocked&&a.wishTarget&&a.classicDrops===18);
- assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,false);await observe();let t=await page.evaluate(()=>demoGardenTest.gravityState());assert.ok(t.active&&t.visible&&t.panelHidden);assert.equal(t.wallet,check.wallet);
+ assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,false);
+ if(process.env.RATLAW_GRAVITY_PATTERN_TEST){
+  const p=await page.evaluate(()=>demoGardenTest.gravityApproach(true));console.log('Actual gravity pattern approach',p);assert.equal(p.target,'aeroGravityPattern');await observe();assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).pattern,'arc');await page.evaluate(()=>demoGardenTest.gravityApproach());
+ }
+ await observe();let t=await page.evaluate(()=>demoGardenTest.gravityState());assert.ok(t.active&&t.visible&&t.panelHidden);assert.equal(t.wallet,check.wallet);
  await page.waitForFunction(time=>demoGardenTest.gravityState().time>time+.03,t.time,{timeout:40000});console.log('Actual gravity flow',await page.evaluate(()=>demoGardenTest.gravityState()));
+ if(process.env.RATLAW_GRAVITY_PATTERN_TEST){
+  if(process.env.RATLAW_GRAVITY_ISOLATED_PREFIX){const img=await page.evaluate(()=>demoGardenTest.gravityIsolatedCanvas());writeFileSync(process.env.RATLAW_GRAVITY_ISOLATED_PREFIX+'-arc.png',Buffer.from(img.split(',')[1],'base64'))}
+  await page.evaluate(()=>demoGardenTest.gravityApproach(true));await observe();const pattern=await page.evaluate(()=>demoGardenTest.gravityState());console.log('Actual spiral pattern',pattern);assert.equal(pattern.pattern,'spiral');assert.equal(pattern.color,0xe8b5ff);assert.ok(pattern.active&&pattern.panelHidden);assert.equal(pattern.wallet,check.wallet);
+  if(process.env.RATLAW_GRAVITY_ISOLATED_PREFIX){const img=await page.evaluate(()=>demoGardenTest.gravityIsolatedCanvas());writeFileSync(process.env.RATLAW_GRAVITY_ISOLATED_PREFIX+'-spiral.png',Buffer.from(img.split(',')[1],'base64'))}
+  await observe();assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).pattern,'arc');await observe();assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).pattern,'spiral');await page.evaluate(()=>demoGardenTest.gravityApproach());
+ }
  if(process.env.RATLAW_GRAVITY_SCREENSHOT){const img=await page.evaluate(()=>demoGardenTest.gravityCanvas());writeFileSync(process.env.RATLAW_GRAVITY_SCREENSHOT,Buffer.from(img.split(',')[1],'base64'))}
  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(600);const still=await page.evaluate(()=>demoGardenTest.gravityState());await page.waitForTimeout(650);assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).time,still.time);await observe();assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,false);await observe();assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,true);
  const before=await page.evaluate(()=>demoGardenTest.kioskSave());await page.evaluate(()=>demoGardenTest.kioskLeave());await page.waitForFunction(()=>!demoGardenTest.gravityState().active,{},{timeout:40000});await page.evaluate(()=>demoGardenTest.gravityApproach());const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar','gardenWishes'])assert.deepEqual(after.data[key],before.data[key],key);
- await boot(origin);await page.evaluate(()=>demoGardenTest.gravityApproach());assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,false);assert.equal(errors.length,0);console.log('PASS actual Gravity Fountain, bounded toggle, classic wish fixture, reduced motion, district reset and cold reload');
+ await boot(origin);await page.evaluate(()=>demoGardenTest.gravityApproach());assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).active,false);assert.equal((await page.evaluate(()=>demoGardenTest.gravityState())).pattern,'arc');assert.equal(errors.length,0);console.log('PASS actual Gravity Fountain, bounded toggle, classic wish fixture, reduced motion, district reset and cold reload');
  }else if(process.env.RATLAW_UNDERGRASS_TEST){
  const observe=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
  const a=await page.evaluate(()=>demoGardenTest.undergrassApproach());console.log('Actual undergrass approach',a);assert.equal(a.target,'aeroUndergrass');assert.ok(a.range<=2.8&&a.centerBlocked&&a.world&&a.routeValid&&a.separation>=6);
