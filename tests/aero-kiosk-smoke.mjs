@@ -72,3 +72,19 @@ for(const method of ['activate','cycleWallpaper','togglePuzzle','toggleReef','to
 personal.tick(.25);assert.equal(personal.time,0);assert.equal(personal.idleTime,0);assert.equal(changed,0);assert.match(personal.togglePower(),/powered on/);assert.equal(personal.mode,'desktop');assert.equal(personal.wallpaper,'Bubble Sky');
 personal.togglePower();personal.tick(.25,{visible:false});assert.equal(personal.mode,'desktop');assert.equal(personal.powered,true);assert.equal(changed,0);
 console.log('PASS private manual power state, disabled app actions, saved theme preserved, leave reset and no public switch');
+
+// Rosewater is an alternate physical shell, not an alternate set of app rules.
+for(const lowCost of [false,true]){
+ const aqua=createAeroKiosk(THREE,{lowCost,powerControl:true});
+ const rose=createAeroKiosk(THREE,{lowCost,powerControl:true,shellVariant:'rosewater'}),k=rose.aquaOS;
+ assert.equal(aqua.userData.shellVariant,'aqua');assert.equal(rose.userData.shellVariant,'rosewater');
+ const aCase=aqua.getObjectByName('translucent case'),rCase=rose.getObjectByName('translucent case');
+ assert.equal(aCase.material.color.getHex(),0xa0e5e7);assert.equal(rCase.material.color.getHex(),0xf6a9ce);assert.ok(rCase.material.transparent);assert.equal(rCase.geometry.type,'ExtrudeGeometry');
+ let aBounds=new THREE.Box3().setFromObject(aCase),rBounds=new THREE.Box3().setFromObject(rCase);
+ for(const axis of ['x','y','z']){assert.ok(Math.abs(aBounds.min[axis]-rBounds.min[axis])<.001);assert.ok(Math.abs(aBounds.max[axis]-rBounds.max[axis])<.001)}
+ assert.equal(rose.children.filter(m=>m.name==='Rosewater illuminated side trim').length,2);assert.equal(aqua.children.filter(m=>m.name==='Rosewater illuminated side trim').length,0);
+ for(const control of ['screen','mouse','key','powerButton'])assert.deepEqual(k[control].position.toArray(),aqua.aquaOS[control].position.toArray());
+ assert.equal(k.powerButton.material.color.getHex(),0xffc4e4);k.togglePower();assert.equal(k.powerButton.material.color.getHex(),0x775569);assert.equal(k.mode,'off');k.togglePower();assert.equal(k.powerButton.material.color.getHex(),0xffc4e4);
+ k.activate();assert.equal(k.mode,'aquarium');k.activate();k.activate();assert.equal(k.mode,'desktop');k.togglePuzzle();assert.equal(k.mode,'puzzle');k.togglePuzzle();assert.equal(k.mode,'desktop');
+}
+console.log('PASS Rosewater rounded casing, equal bounds, pink illumination and same application controls');
