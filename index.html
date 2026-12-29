@@ -50,9 +50,9 @@ import {districtPopulationProfile,socialQuestIdentity,groundskeeperIdentity,dist
 import {districtRestGeography,districtRestCourts} from './district-rest-geography.js';
 import {usesAeroAquaticRest} from './aero-region-style.js?v=ratlaw-aero1';
 import {createAeroMaterial} from './aero-materials.js?v=ratlaw-aero1';
-import {isAeroDemoGarden,createAeroDemoGarden} from './aero-demo-garden.js?v=ratlaw-aero21';
-import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero12';
-import {PERSONAL_AQUAOS_ID,PERSONAL_AQUAOS_WALLPAPERS,createPersonalAquaOS,readPersonalAquaOS,setPersonalAquaOSWallpaper,setPersonalAquaOSMosaic} from './personal-aquaos-state.js?v=2';
+import {isAeroDemoGarden,createAeroDemoGarden} from './aero-demo-garden.js?v=ratlaw-aero22';
+import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero13';
+import {PERSONAL_AQUAOS_ID,PERSONAL_AQUAOS_WALLPAPERS,createPersonalAquaOS,readPersonalAquaOS,setPersonalAquaOSWallpaper,setPersonalAquaOSMosaic,carePersonalAquaOSAquarium} from './personal-aquaos-state.js?v=3';
 import {isAeroDewdropCourt,createAeroDewdropOrb} from './aero-dewdrop-orb.js?v=ratlaw-aero1';
 import {isAeroReflectionCourt,createAeroSecretReflection} from './aero-secret-reflection.js?v=ratlaw-aero1';
 import {createAeroEarthGlobe} from './aero-earth-globe.js?v=ratlaw-aero1';
@@ -1238,7 +1238,7 @@ function buildLanternGuestRoom(i,cx,cz,exterior,desk){
  const aquaDeskMat=material(0x9bc9c8,.52),aquaDeskTop=material(0x456f79,.44);
  for(const xx of [-.47,.47])for(const zz of [-.23,.23])box(aquaDesk,aquaDeskMat,xx,.39,zz,.09,.78,.09);
  box(aquaDesk,aquaDeskTop,0,.79,0,1.22,.09,.72);
- const terminal=createAeroKiosk(THREE,{deviceId:PERSONAL_AQUAOS_ID,locationLabel:'Private room',lowCost:true,touch:coarseTouchLook(),getWallpaperIndex:()=>PERSONAL_AQUAOS_WALLPAPERS.indexOf(personalAquaOSState?.wallpaper),onWallpaperChange:storePersonalWallpaper,getMosaic:()=>personalAquaOSState?.mosaic,onMosaicChange:storePersonalMosaic});
+ const terminal=createAeroKiosk(THREE,{deviceId:PERSONAL_AQUAOS_ID,locationLabel:'Private room',lowCost:true,touch:coarseTouchLook(),getWallpaperIndex:()=>PERSONAL_AQUAOS_WALLPAPERS.indexOf(personalAquaOSState?.wallpaper),onWallpaperChange:storePersonalWallpaper,getMosaic:()=>personalAquaOSState?.mosaic,onMosaicChange:storePersonalMosaic,getAquarium:()=>personalAquaOSState?.aquarium,onAquariumCare:storePersonalAquariumCare});
  terminal.position.y=.83;terminal.scale.setScalar(.92);aquaDesk.add(terminal);
  // Real tabletop and miniature structures rather than a flat menu shortcut.
  const model=group(g,-2.15,0,-.25);for(let a of [-1,1])for(let b of [-1,1])box(model,wood,a*1.15,.42,b*.72,.16,.84,.16);box(model,wood,0,.91,0,2.7,.18,1.9);box(model,grass,0,1.025,0,2.55,.07,1.75);box(model,water,.62,1.08,.25,.72,.035,.48);box(model,mats.path,0,1.07,.03,.23,.025,1.58);
@@ -1366,6 +1366,12 @@ function storePersonalMosaic(cells){
  const prior=personalAquaOSState,base=prior||createPersonalAquaOS(playerIdentity.id);
  const next=setPersonalAquaOSMosaic(base,playerIdentity.id,cells,{deviceId:PERSONAL_AQUAOS_ID,roomId:lanternRoom.roomId,solo:true});if(!next)return false;
  personalAquaOSState=next;if(!saveLife()){personalAquaOSState=prior;return false}return true;
+}
+function storePersonalAquariumCare(action){
+ if(!personalAquaOSAvailable()||personalAquaOSUnreadable)return null;
+ const prior=personalAquaOSState,base=prior||createPersonalAquaOS(playerIdentity.id);
+ const next=carePersonalAquaOSAquarium(base,playerIdentity.id,action,{deviceId:PERSONAL_AQUAOS_ID,roomId:lanternRoom.roomId,solo:true});if(!next)return null;
+ personalAquaOSState=next;if(!saveLife()){personalAquaOSState=prior;return null}return {...next.aquarium};
 }
 function personalAquaOSTarget(){
  if(!personalAquaOSAvailable())return null;
