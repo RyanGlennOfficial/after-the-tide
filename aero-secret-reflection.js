@@ -16,21 +16,23 @@ export function createAeroSecretReflection(THREE,{lowCost=false}={}){
  const clueDisk=new THREE.Mesh(new THREE.CircleGeometry(.24,32),new THREE.MeshBasicMaterial({color:0x152b48,side:THREE.DoubleSide}));clueDisk.position.z=.735;clue.add(clueDisk);
  const glyphMat=new THREE.MeshBasicMaterial({color:0xffecae,side:THREE.DoubleSide});
  const glyph=new THREE.Mesh(shapes[2],glyphMat);glyph.position.z=.743;glyph.rotation.z=Math.PI/4;clue.add(glyph);clue.visible=false;
- const markers=[];
+ const markers=[],stems=[];
  for(const [x,z,n] of [[1.48,.42,'reflection observation marker'],[-1.48,.42,'reflection selector marker']]){
-  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.065,.09,.75,9),trim);stem.position.set(x,.70,z);root.add(stem);
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.065,.09,.75,9),trim);stem.position.set(x,.70,z);root.add(stem);stems.push(stem);
   const marker=new THREE.Mesh(new THREE.SphereGeometry(.13,12,8),glowMat.clone());marker.name=n;marker.position.set(x,1.10,z);root.add(marker);markers.push(marker);
  }
+ stems[0].name='Rose pattern replay stem';stems[0].material=trim.clone();stems[0].material.color.setHex(0xe499bc);stems[0].material.emissive.setHex(0x994268);
  const selectorGlyph=new THREE.Mesh(shapes[0],new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));selectorGlyph.position.set(-1.48,1.33,.42);root.add(selectorGlyph);
  const target=new THREE.WebGLCubeRenderTarget(lowCost?32:64,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
  const camera=new THREE.CubeCamera(.1,32,target);camera.position.copy(sphere.position);root.add(camera);
- let revealed=false,selected=0,solved=false,captures=0;
- const update=()=>{clue.visible=revealed;selectorGlyph.geometry=shapes[selected];selectorGlyph.rotation.z=selected===2?Math.PI/4:0;markers[0].material.emissiveIntensity=revealed?1:.35;markers[1].material.emissiveIntensity=solved?1.4:.35;glyphMat.color.setHex(solved?0xacffce:0xffecae)};
- function reset(){revealed=false;selected=0;solved=false;mirror.envMap=null;mirror.needsUpdate=true;update()}
+ let revealed=false,selected=0,goal=2,round=0,solved=false,captures=0;
+ const update=()=>{clue.visible=revealed;glyph.geometry=shapes[goal];glyph.rotation.z=goal===2?Math.PI/4:0;selectorGlyph.geometry=shapes[selected];selectorGlyph.rotation.z=selected===2?Math.PI/4:0;markers[0].material.emissiveIntensity=revealed?1:.35;markers[1].material.emissiveIntensity=solved?1.4:.35;glyphMat.color.setHex(solved?0xacffce:0xffecae);stems[0].material.emissiveIntensity=solved?.8:.18};
+ function reset(){revealed=false;selected=0;goal=2;round=0;solved=false;mirror.envMap=null;mirror.needsUpdate=true;update()}
  function capture(renderer,scene){if(!renderer||!scene)return false;const visible=sphere.visible,cv=clue.visible;try{sphere.visible=false;clue.visible=false;camera.update(renderer,scene);mirror.envMap=target.texture;mirror.needsUpdate=true;captures++;return true}catch{return false}finally{sphere.visible=visible;clue.visible=cv;}}
  function face(group,view){if(view){const p=new THREE.Vector3();group.getWorldPosition(p);group.lookAt(view.x,p.y,view.z)}}
- const state={id:AERO_REFLECTION_ID,root,sphere,markers,clue,selectorGlyph,target,get revealed(){return revealed},get selected(){return selected},get solved(){return solved},get captures(){return captures},
-  observe({renderer,scene,view}={}){if(!revealed){capture(renderer,scene);revealed=true;update()}face(clue,view);return solved?'The hidden reflection is restored.':'The reflection hides a square. Turn the other marker until it shows a square.'},
-  turn(){if(!revealed)return 'Observe the mirror orb first.';if(solved)return 'The square is aligned. The hidden reflection is restored.';selected=(selected+1)%REFLECTION_SYMBOLS.length;solved=selected===2;update();return solved?'Square aligned! The hidden reflection is restored.':`The selector shows a ${REFLECTION_SYMBOLS[selected]}.`;},
+ const state={id:AERO_REFLECTION_ID,root,sphere,markers,stems,clue,glyph,selectorGlyph,target,get revealed(){return revealed},get selected(){return selected},get goal(){return goal},get round(){return round},get solved(){return solved},get captures(){return captures},
+  observe({renderer,scene,view}={}){if(!revealed){capture(renderer,scene);revealed=true;update()}face(clue,view);return solved?'The hidden reflection is restored. Press the rose stem to try another pattern.':`The reflection hides a ${REFLECTION_SYMBOLS[goal]}. Turn the other marker until it shows a ${REFLECTION_SYMBOLS[goal]}.`},
+  turn(){if(!revealed)return 'Observe the mirror orb first.';if(solved)return `The ${REFLECTION_SYMBOLS[goal]} is aligned. The hidden reflection is restored.`;selected=(selected+1)%REFLECTION_SYMBOLS.length;solved=selected===goal;update();const symbol=REFLECTION_SYMBOLS[goal];return solved?`${symbol[0].toUpperCase()+symbol.slice(1)} aligned! The hidden reflection is restored. Press the rose stem for a new pattern.`:`The selector shows a ${REFLECTION_SYMBOLS[selected]}.`;},
+  nextPattern(){if(!revealed)return 'Observe the mirror orb first.';if(!solved)return 'Align the current clue before changing the pattern.';round=(round+1)%REFLECTION_SYMBOLS.length;goal=(goal+1)%REFLECTION_SYMBOLS.length;selected=(goal+1)%REFLECTION_SYMBOLS.length;solved=false;update();return `New pattern: the reflection hides a ${REFLECTION_SYMBOLS[goal]}. Turn the selector to match.`;},
   tick({visible=true,view}={}){if(!visible){if(revealed||selected||solved)reset();return}face(clue,view);face(selectorGlyph,view)},reset};reset();root.secretReflection=state;return root;
 }
