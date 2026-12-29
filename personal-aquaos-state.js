@@ -45,3 +45,20 @@ export function carePersonalAquaOSAquarium(state,ownerId,action,{deviceId,roomId
  else return null;
  return {...s,aquarium:a};
 }
+
+// A fixed, genuinely bounded directory of the owner's existing saved app data.
+// Payload sizes are logical ASCII JSON bytes, not browser quota or whole-save size.
+export const PERSONAL_AQUAOS_DISK_CAPACITY=128;
+export function listPersonalAquaOSFiles(raw,ownerId,{deviceId,roomId,solo}={}){
+ if(!validOwner(ownerId)||solo!==true||deviceId!==PERSONAL_AQUAOS_ID||roomId!==PERSONAL_AQUAOS_ROOM)return null;
+ if(raw===null||raw===undefined)return {files:[],usedBytes:0,capacity:PERSONAL_AQUAOS_DISK_CAPACITY};
+ const s=readPersonalAquaOS(raw,ownerId);if(!s)return null;
+ const files=[];
+ const add=(id,folder,name,data)=>files.push({id:PERSONAL_AQUAOS_ID+'.file.'+id,folder,name,data,bytes:JSON.stringify(data).length});
+ add('wallpaper','Preferences','Wallpaper.cfg',s.wallpaper);
+ if(Object.hasOwn(s,'mosaic'))add('mosaic','Pictures','Mosaic.pic',[...s.mosaic]);
+ if(Object.hasOwn(s,'aquarium'))add('aquarium','Ecosystems','Aquarium.tank',{...s.aquarium});
+ const usedBytes=files.reduce((n,f)=>n+f.bytes,0);
+ if(usedBytes>PERSONAL_AQUAOS_DISK_CAPACITY)return null;
+ return {files,usedBytes,capacity:PERSONAL_AQUAOS_DISK_CAPACITY};
+}

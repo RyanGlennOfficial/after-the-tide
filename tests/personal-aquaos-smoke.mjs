@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createPersonalAquaOS,readPersonalAquaOS,setPersonalAquaOSWallpaper,setPersonalAquaOSMosaic,carePersonalAquaOSAquarium,PERSONAL_AQUAOS_ID,PERSONAL_AQUAOS_ROOM,PERSONAL_AQUAOS_WALLPAPERS} from '../personal-aquaos-state.js';
+import {createPersonalAquaOS,readPersonalAquaOS,setPersonalAquaOSWallpaper,setPersonalAquaOSMosaic,carePersonalAquaOSAquarium,listPersonalAquaOSFiles,PERSONAL_AQUAOS_ID,PERSONAL_AQUAOS_ROOM,PERSONAL_AQUAOS_WALLPAPERS} from '../personal-aquaos-state.js';
 const owner='player.qa-aquaos',base=createPersonalAquaOS(owner),scope={deviceId:PERSONAL_AQUAOS_ID,roomId:PERSONAL_AQUAOS_ROOM,solo:true};
 assert.equal(base.wallpaper,'willow-sky');
 for(const id of PERSONAL_AQUAOS_WALLPAPERS){
@@ -44,3 +44,18 @@ assert.deepEqual(carePersonalAquaOSAquarium(empty,owner,'visit',scope).aquarium,
 let full={...clean,aquarium:{visits:1,food:5,clarity:4}};
 assert.deepEqual(carePersonalAquaOSAquarium(full,owner,'feed',scope).aquarium,full.aquarium);
 console.log('PASS bounded aquarium visit, feed, water care, persistence and ownership gates');
+
+assert.deepEqual(listPersonalAquaOSFiles(null,owner,scope),{files:[],usedBytes:0,capacity:128});
+const all={...mosaic,aquarium:{visits:9999,food:5,clarity:5}};
+const disk=listPersonalAquaOSFiles(all,owner,scope);
+assert.deepEqual(disk.files.map(f=>f.name),['Wallpaper.cfg','Mosaic.pic','Aquarium.tank']);
+assert.equal(disk.usedBytes,disk.files.reduce((n,f)=>n+JSON.stringify(f.data).length,0));
+assert.ok(disk.usedBytes<=disk.capacity);assert.ok(disk.files.every(f=>f.id.startsWith(PERSONAL_AQUAOS_ID+'.file.')));
+assert.equal(new Set(disk.files.map(f=>f.id)).size,3);
+disk.files[1].data[0]=3;assert.equal(all.mosaic[0],0);
+disk.files[2].data.food=0;assert.equal(all.aquarium.food,5);
+assert.equal(listPersonalAquaOSFiles(all,'player.foreign',scope),null);
+assert.equal(listPersonalAquaOSFiles(all,owner,{...scope,solo:false}),null);
+assert.equal(listPersonalAquaOSFiles(all,owner,{...scope,deviceId:'public.demo'}),null);
+assert.equal(listPersonalAquaOSFiles(all,owner,{...scope,roomId:'wrong.room'}),null);
+console.log('PASS bounded read-only file directory, stable IDs, actual payload size, ownership and data-copy isolation');
