@@ -19,11 +19,46 @@ export function createCloudGraphic(THREE,{lowCost=false}={}){
  }
  const texture=new THREE.DataTexture(data,w,h,THREE.RGBAFormat);texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearFilter;texture.needsUpdate=true;return texture;
 }
+// B83: each physical selection opens a small original, three-dimensional
+// habitat inside the existing globe. These are illustrative displays, not a map.
+function createEcosystemDisplays(THREE,{lowCost=false}={}){
+ const root=new THREE.Group();root.name='Living Earth interior displays';
+ const mat=(color,emissiveIntensity=.10)=>new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity,roughness:.53});
+ const water=mat(0x238eca,.19),sand=mat(0xe7cf89),green=mat(0x54b975),leaf=mat(0x337b36),wood=mat(0x87522b),white=mat(0xf2faff,.22),rain=mat(0x80d9ff,.35);
+ const sphere=new THREE.SphereGeometry(1,lowCost?10:16,lowCost?7:10);
+ const cone=new THREE.ConeGeometry(1,1,lowCost?7:10),cylinder=new THREE.CylinderGeometry(1,1,1,lowCost?12:24);
+ function put(g,geo,m,name,x,y,z,sx,sy,sz){const o=new THREE.Mesh(geo,m);o.name=name;o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o}
+ function platform(g,m){put(g,cylinder,m,'habitat platform',0,-.30,0,.43,.055,.43)}
+ const oceans=new THREE.Group();oceans.name='Oceans interior';root.add(oceans);platform(oceans,water);
+ put(oceans,sphere,sand,'seabed shoal',-.12,-.24,.07,.28,.07,.20);
+ for(let i=0;i<3;i++){
+  const a=new THREE.Group();a.name='ocean fish '+(i+1);a.position.set((i%2?-.12:.12),-.08+i*.13,(i-1)*.21);a.rotation.y=i%2?Math.PI:0;oceans.add(a);
+  const fm=mat([0xf5c54c,0xf18170,0x80e6d3][i],.20);
+  put(a,sphere,fm,'fish body',0,0,0,.065,.075,.14);
+  const tail=put(a,cone,fm,'fish tail',0,0,-.15,.075,.10,.045);tail.rotation.x=Math.PI/2;
+ }
+ const forests=new THREE.Group();forests.name='Forests interior';root.add(forests);platform(forests,green);
+ for(const [i,x,z,h] of [[0,-.19,-.19,.31],[1,.17,-.12,.38],[2,-.10,.19,.40],[3,.20,.15,.28]]){
+  put(forests,cylinder,wood,'tree trunk '+i,x,-.25+h*.29,z,.026,h*.58,.026);
+  put(forests,cone,leaf,'tree canopy '+i,x,-.25+h*.72,z,.13,h*.64,.13);
+ }
+ put(forests,sphere,water,'forest stream',.02,-.247,.02,.075,.023,.31);
+ const clouds=new THREE.Group();clouds.name='Clouds interior';root.add(clouds);platform(clouds,green);
+ put(clouds,sphere,water,'water-cycle lake',.04,-.26,.03,.27,.043,.18);
+ for(const [x,y,z,r] of [[-.14,.18,-.10,.12],[0,.27,-.04,.15],[.13,.18,.03,.12],[.01,.16,.13,.12]])put(clouds,sphere,white,'cloud vapor',x,y,z,r,r,r);
+ for(let i=0;i<5;i++)put(clouds,sphere,rain,'rain droplet '+(i+1),(i%2?.13:-.10),-.08+(i%3)*.071,(i-2)*.10,.019,.044,.019);
+ return {root,groups:[oceans,forests,clouds]};
+}
 export function createLivingEarth(THREE,{lowCost=false}={}){
  const root=new THREE.Group();root.name=LIVING_EARTH_ID;root.userData={featureId:LIVING_EARTH_ID,educational:true,illustrative:true};
  const axis=new THREE.Group();axis.position.set(0,2.04,0);axis.rotation.z=-23.4*Math.PI/180;root.add(axis);
  const earth=new THREE.Mesh(new THREE.SphereGeometry(.65,lowCost?20:40,lowCost?12:24),new THREE.MeshStandardMaterial({map:createEarthGraphic(THREE,{lowCost}),roughness:.36,emissive:0x154564,emissiveIntensity:.20}));earth.name='Living Earth globe';axis.add(earth);
  const cloud=new THREE.Mesh(new THREE.SphereGeometry(.671,lowCost?20:40,lowCost?12:24),new THREE.MeshBasicMaterial({map:createCloudGraphic(THREE,{lowCost}),transparent:true,opacity:.82,depthWrite:false}));cloud.name='Illustrated moving cloud layer';cloud.renderOrder=2;axis.add(cloud);
+ // A clear bubble replaces the opaque globe only while a lesson is selected.
+ // The original idle graphic, meridian, selector and cloud layer remain intact.
+ const interior=createEcosystemDisplays(THREE,{lowCost});axis.add(interior.root);
+ const shell=new THREE.Mesh(new THREE.SphereGeometry(.65,lowCost?20:32,lowCost?12:20),new THREE.MeshBasicMaterial({color:0x77dfff,transparent:true,opacity:.13,depthWrite:false,side:THREE.FrontSide}));shell.name='Living Earth transparent habitat shell';shell.renderOrder=3;axis.add(shell);
+
  const trim=new THREE.MeshStandardMaterial({color:0xb0e6e8,metalness:.6,roughness:.25});
  const meridian=new THREE.Mesh(new THREE.TorusGeometry(.73,.027,8,40),trim);axis.add(meridian);
  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.065,.11,.55,12),trim);stem.position.set(0,1.04,0);root.add(stem);
@@ -46,9 +81,9 @@ export function createLivingEarth(THREE,{lowCost=false}={}){
   if(i===2)for(const [x,y,r] of [[-.075,0,.067],[0,.037,.09],[.075,0,.067]]){const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,7),iconMat[i]);m.position.set(x,y,0);a.add(m)}
  }
  let selected=-1,angle=.44,cloudAngle=.55;
- const paint=()=>{earth.rotation.y=angle;cloud.rotation.y=cloudAngle;const color=EARTH_TOPICS[Math.max(0,selected)].color;ringMat.color.setHex(color);ringMat.emissive.setHex(color);ringMat.emissiveIntensity=selected<0?.25:.8;controlMat.color.setHex(color);controlMat.emissive.setHex(color);for(let i=0;i<icons.length;i++){icons[i].scale.setScalar(i===selected?1.33:1);iconMat[i].emissiveIntensity=i===selected?.95:.12;}cloud.material.opacity=selected===2?1:.82;};
+ const paint=()=>{earth.rotation.y=angle;cloud.rotation.y=cloudAngle;const color=EARTH_TOPICS[Math.max(0,selected)].color;ringMat.color.setHex(color);ringMat.emissive.setHex(color);ringMat.emissiveIntensity=selected<0?.25:.8;controlMat.color.setHex(color);controlMat.emissive.setHex(color);for(let i=0;i<icons.length;i++){icons[i].scale.setScalar(i===selected?1.33:1);iconMat[i].emissiveIntensity=i===selected?.95:.12;}earth.visible=selected<0;shell.visible=selected>=0;interior.root.visible=selected>=0;interior.root.rotation.y=angle;for(let i=0;i<interior.groups.length;i++)interior.groups[i].visible=i===selected;cloud.material.opacity=selected<0?.82:selected===2?.36:.25;};
  const reset=()=>{selected=-1;angle=.44;cloudAngle=.55;paint()};
- const state={id:LIVING_EARTH_ID,root,earth,cloud,ring,marker,icons,get selected(){return selected},get angle(){return angle},get cloudAngle(){return cloudAngle},
+ const state={id:LIVING_EARTH_ID,root,earth,cloud,ring,marker,icons,shell,interior,get selected(){return selected},get angle(){return angle},get cloudAngle(){return cloudAngle},
   observe(){selected=(selected+1)%EARTH_TOPICS.length;paint();const topic=EARTH_TOPICS[selected];return topic.name+': '+topic.fact;},
   tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(selected!==-1||angle!==.44||cloudAngle!==.55)reset();return}if(reducedMotion||!Number.isFinite(dt)||dt<=0)return;const step=Math.min(dt,.1);angle=(angle+step*.075)%(Math.PI*2);cloudAngle=(cloudAngle+step*.105)%(Math.PI*2);paint()},reset};
  reset();root.livingEarth=state;return root;
