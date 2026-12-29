@@ -14,6 +14,7 @@ for(const lowCost of [false,true]){
  t.tick(.25,{visible:false});assert.equal(t.active,false);assert.equal(t.intensity,.06);assert.ok(t.drops.every(x=>!x.visible));
  assert.equal(t.observe({schedule,reducedMotion:true}),true);timers[0].fn();assert.equal(t.active,true);timers[1].fn();assert.equal(t.active,false);
  assert.equal(t.observe(),true);for(let i=0;i<20;i++)t.tick(.25);assert.equal(t.active,false);
+ assert.equal(t.growth,0);assert.match(t.toggleLight(),/Grow light on/);assert.equal(t.lit,true);assert.equal(t.intensity,.48);for(let cycle=0;cycle<4;cycle++){assert.equal(t.observe(),true);assert.equal(t.observe(),false);assert.match(t.toggleLight(),/Wait/);for(let i=0;i<20;i++)t.tick(.25);assert.equal(t.growth,Math.min(3,cycle+1));}t.tick(.25,{visible:false});assert.equal(t.growth,0);assert.equal(t.lit,false);
  root.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(root);assert.ok(bounds.max.y<1.5);assert.ok(bounds.min.y>=0);
 }
 console.log('PASS original flora sphere bounds, observation, mist, motion reduction, exit and stale-timer reset');

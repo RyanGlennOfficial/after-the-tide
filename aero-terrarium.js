@@ -1,4 +1,4 @@
-// B45: original miniature flora inside a hovering observation sphere.
+// B45/B78: original miniature flora and visit-local physical light/watering care.
 // Everything is mounted over the existing planter; no new collider or save state.
 import {createAeroMaterial} from './aero-materials.js';
 export const AERO_TERRARIUM_ID='aero.demo-garden.willow.terrarium';
@@ -34,16 +34,18 @@ export function createAeroTerrarium(THREE,{lowCost=false}={}){
  for(let i=0;i<4;i++){const a=new THREE.Object3D();a.name='mist droplet '+i;a.visible=false;orb.add(a);drops.push(a)}
  const dummy=new THREE.Object3D(),matrix=new THREE.Matrix4();
  function setPart(batch,index,plant,x,y,z,sx,sy,sz,rz=0){dummy.position.set(x,y,z);dummy.scale.set(sx,sy,sz);dummy.rotation.set(0,0,rz);dummy.updateMatrix();matrix.multiplyMatrices(plant.matrix,dummy.matrix);batch.setMatrixAt(index,matrix)}
- const paintPlantBatches=()=>{for(let i=0;i<3;i++){const plant=plants[i],h=.23+i*.035;plant.updateMatrix();setPart(stemBatch,i,plant,0,h/2,0,1,h,1);for(const side of [-1,1])setPart(leafBatch,i*2+(side>0?1:0),plant,side*.052,h*(side<0?.48:.75),0,.075,.028,.043,side*.48);setPart(tipBatch,i,plant,0,h,0,.037,.043,.031)}for(const b of [stemBatch,leafBatch,tipBatch])b.instanceMatrix.needsUpdate=true};
- let active=false,elapsed=0,generation=0,hoverTime=0;
- const paint=(still=false)=>{orb.position.y=1.05+(still?0:Math.sin(hoverTime*1.4)*.035);lightMat.emissiveIntensity=active?.85:.06;mistBatch.visible=active;for(let i=0;i<drops.length;i++){const a=drops[i],theta=i*Math.PI/2+elapsed*.7;a.visible=active;a.position.set(Math.cos(theta)*.245,still?.12:.18-Math.min(.30,elapsed*.085)+i*.012,Math.sin(theta)*.245);a.updateMatrix();mistBatch.setMatrixAt(i,a.matrix)}mistBatch.instanceMatrix.needsUpdate=true;for(let i=0;i<plants.length;i++)plants[i].rotation.z=active&&!still?Math.sin(elapsed*4+i)*.08:0;paintPlantBatches()};
- const stop=()=>{generation++;active=false;elapsed=0;hoverTime=0;paint(true)};
- root.terrarium={id:AERO_TERRARIUM_ID,orb,shell,ring,plants,drops,get active(){return active;},get intensity(){return lightMat.emissiveIntensity;},observe({schedule=null,reducedMotion=false}={}){
-  if(active)return false;active=true;elapsed=0;paint(reducedMotion);const own=++generation;
-  if(typeof schedule==='function')schedule(()=>{if(active&&generation===own)stop()},6500);return true;
+ const paintPlantBatches=()=>{for(let i=0;i<3;i++){const plant=plants[i],h=(.23+i*.035)*(1+growth*.075);plant.updateMatrix();setPart(stemBatch,i,plant,0,h/2,0,1,h,1);for(const side of [-1,1])setPart(leafBatch,i*2+(side>0?1:0),plant,side*.052,h*(side<0?.48:.75),0,.075,.028,.043,side*.48);setPart(tipBatch,i,plant,0,h,0,.037,.043,.031)}for(const b of [stemBatch,leafBatch,tipBatch])b.instanceMatrix.needsUpdate=true};
+ let active=false,elapsed=0,generation=0,hoverTime=0,lit=false,growth=0,waterEligible=false;
+ const paint=(still=false)=>{orb.position.y=1.05+(still?0:Math.sin(hoverTime*1.4)*.035);lightMat.emissiveIntensity=active?.85:lit?.48:.06;mistBatch.visible=active;for(let i=0;i<drops.length;i++){const a=drops[i],theta=i*Math.PI/2+elapsed*.7;a.visible=active;a.position.set(Math.cos(theta)*.245,still?.12:.18-Math.min(.30,elapsed*.085)+i*.012,Math.sin(theta)*.245);a.updateMatrix();mistBatch.setMatrixAt(i,a.matrix)}mistBatch.instanceMatrix.needsUpdate=true;for(let i=0;i<plants.length;i++)plants[i].rotation.z=active&&!still?Math.sin(elapsed*4+i)*.08:0;paintPlantBatches()};
+ const stop=()=>{generation++;active=false;waterEligible=false;elapsed=0;hoverTime=0;paint(true)};
+ const finish=()=>{if(active&&waterEligible&&lit)growth=Math.min(3,growth+1);stop()};
+ const reset=()=>{lit=false;growth=0;stop()};
+ root.terrarium={id:AERO_TERRARIUM_ID,orb,shell,ring,plants,drops,get active(){return active;},get intensity(){return lightMat.emissiveIntensity;},get lit(){return lit;},get growth(){return growth;},toggleLight(){if(active)return 'Wait for the mist to finish.';lit=!lit;paint(true);return lit?'Grow light on. Observe to water the sprouts.':'Grow light off.';},observe({schedule=null,reducedMotion=false}={}){
+  if(active)return false;active=true;waterEligible=lit;elapsed=0;paint(reducedMotion);const own=++generation;
+  if(typeof schedule==='function')schedule(()=>{if(active&&generation===own)finish()},6500);return true;
  },tick(dt,{visible=true,reducedMotion=false}={}){
-  if(!visible){if(active||hoverTime)stop();return}if(!Number.isFinite(dt)||dt<=0)return;
-  const step=Math.min(dt,.25);if(!reducedMotion)hoverTime+=step;if(active){elapsed+=step;if(elapsed>=4.5){stop();return}}paint(reducedMotion);
+  if(!visible){if(active||hoverTime||lit||growth)reset();return}if(!Number.isFinite(dt)||dt<=0)return;
+  const step=Math.min(dt,.25);if(!reducedMotion)hoverTime+=step;if(active){elapsed+=step;if(elapsed>=4.5){finish();return}}paint(reducedMotion);
  },stop};
  paint(true);return root;
 }
