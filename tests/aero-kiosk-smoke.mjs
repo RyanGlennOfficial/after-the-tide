@@ -6,6 +6,7 @@ for(const lowCost of [false,true]){
  const model=createAeroKiosk(THREE,{lowCost}),k=model.aquaOS;
  assert.equal(k.id,AERO_KIOSK_ID);assert.equal(model.userData.fictionalAquarium,true);
  assert.ok(model.getObjectByName('translucent case').material.transparent);
+ assert.equal(k.powerButton,null);assert.match(k.togglePower(),/no manual power/);assert.equal(k.powered,true);
  assert.equal(k.mode,'desktop');assert.equal(k.app.visible,false);assert.ok(k.desktop.visible);assert.equal(k.disk,null);assert.match(k.toggleDisk(),/unavailable/);assert.equal(k.mode,'desktop');
  assert.equal(AERO_WALLPAPERS.length,6);assert.equal(k.wallpaper,AERO_WALLPAPERS[0]);for(const name of AERO_WALLPAPERS.slice(1)){assert.match(k.cycleWallpaper(),/Wallpaper/);assert.equal(k.wallpaper,name)}assert.equal(k.cycleWallpaper(),'Wallpaper: Willow Sky.');
  k.cycleWallpaper();assert.equal(k.wallpaper,'Ocean Glass');k.tick(.25,{visible:false});assert.equal(k.wallpaper,'Willow Sky');
@@ -62,3 +63,12 @@ for(const lowCost of [false,true]){
  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);assert.ok(bounds.max.y<1.3&&bounds.max.x<.5&&bounds.min.x>-.5);
 }
 console.log('PASS AquaOS physical case, original simulated aquarium open/feed/close/reset, reduced motion and local bounds');
+
+// The owner-private switch adds exactly one physical mesh and never changes a saved wallpaper.
+let changed=0;const personal=createAeroKiosk(THREE,{powerControl:true,getWallpaperIndex:()=>2,onWallpaperChange:()=>{changed++;return true}}).aquaOS;
+assert.ok(personal.powerButton);assert.equal(personal.wallpaper,'Bubble Sky');assert.equal(personal.powered,true);personal.togglePuzzle();assert.equal(personal.mode,'puzzle');
+assert.match(personal.togglePower(),/powered off/);assert.equal(personal.powered,false);assert.equal(personal.mode,'off');assert.equal(personal.puzzle,null);assert.ok(!personal.desktop.visible&&!personal.app.visible&&!personal.feed.visible);assert.equal(personal.screen.material.color.getHex(),0x06141c);
+for(const method of ['activate','cycleWallpaper','togglePuzzle','toggleReef','togglePaint','toggleTide','toggleDisk'])assert.match(personal[method](),/is off/);
+personal.tick(.25);assert.equal(personal.time,0);assert.equal(personal.idleTime,0);assert.equal(changed,0);assert.match(personal.togglePower(),/powered on/);assert.equal(personal.mode,'desktop');assert.equal(personal.wallpaper,'Bubble Sky');
+personal.togglePower();personal.tick(.25,{visible:false});assert.equal(personal.mode,'desktop');assert.equal(personal.powered,true);assert.equal(changed,0);
+console.log('PASS private manual power state, disabled app actions, saved theme preserved, leave reset and no public switch');
