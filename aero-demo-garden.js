@@ -1,6 +1,6 @@
 // B3 demonstration garden: original, bounded sculptural planting.
 // Mount only on an already-collidable visitor planter; never add a map obstacle.
-import {createAeroAquariumBubble} from './aero-aquarium-bubble.js?v=ratlaw-aero2';
+import {createAeroAquariumBubble} from './aero-aquarium-bubble.js?v=ratlaw-aero3';
 import {createAeroMaterial} from './aero-materials.js';
 import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero16';
 import {createAeroMascot} from './aero-mascot.js?v=ratlaw-aero1';
@@ -28,7 +28,8 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
  const arc=add(root,new THREE.TorusGeometry(.45,.025,6,28),trim,0,1.86,0,'globe equator');
  arc.rotation.x=Math.PI/2;
  const aquarium=createAeroAquariumBubble(THREE,{lowCost,shell:globe,ring:arc});aquarium.position.copy(globe.position);root.add(aquarium);root.aeroAquarium=aquarium.aquarium;
- const viewStem=add(root,new THREE.CylinderGeometry(.08,.11,.72,10),trim,-1.34,.78,.48,'aquarium viewing marker stem');
+ const viewStem=add(root,new THREE.CylinderGeometry(.08,.11,.72,10),trim,-1.34,.78,.48,'aquarium current switch stem');
+ viewStem.material=viewStem.material.clone();viewStem.material.emissive.setHex(0x0a96b8);viewStem.material.emissiveIntensity=.04;root.aeroAquarium.currentSwitch=viewStem;
  const viewButton=add(root,new THREE.SphereGeometry(.11,12,8),ceramic,-1.49,1.15,.48,'aquarium viewing marker button');viewButton.material=viewButton.material.clone();viewButton.material.emissive.setHex(0x19a1b3);viewButton.material.emissiveIntensity=.22;root.aeroAquarium.marker=viewButton;
  // Individually modeled sunflowers; distinct heads, leaves and stems.
  for(const side of [-1,1]){
