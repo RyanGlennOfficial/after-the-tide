@@ -31,11 +31,23 @@ export function createAeroEarthGlobe(THREE,{lowCost=false}={}){
  const axis=new THREE.Group();axis.rotation.z=-23.4*Math.PI/180;root.add(axis);
  const globe=new THREE.Mesh(new THREE.SphereGeometry(1.62,lowCost?24:48,lowCost?16:32),new THREE.MeshStandardMaterial({map:createEarthGraphic(THREE,{lowCost}),roughness:.36,metalness:.05,emissive:0x17486a,emissiveIntensity:.33}));
  globe.name='original illustrated Earth';axis.add(globe);
+ // A thin, authored atmospheric limb follows the sphere without hiding the
+ // geographic illustration. Back faces, depth testing and a bounded Fresnel
+ // alpha keep the center and the existing chrome meridian readable.
+ const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.70,lowCost?24:48,lowCost?16:32),
+  new THREE.ShaderMaterial({
+   uniforms:{rimColor:{value:new THREE.Color(0x72e6ff)}},
+   vertexShader:'varying vec3 vNormal; varying vec3 vView; void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vNormal=normalize(normalMatrix*normal);vView=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+   fragmentShader:'uniform vec3 rimColor; varying vec3 vNormal; varying vec3 vView; void main(){float limb=pow(1.0-abs(dot(normalize(vNormal),normalize(vView))),2.2);gl_FragColor=vec4(rimColor,clamp(limb*0.72,0.0,0.72));}',
+   side:THREE.BackSide,transparent:true,depthTest:true,depthWrite:false
+  }));
+ atmosphere.name='Earth atmospheric limb';axis.add(atmosphere);
+
  const meridian=new THREE.Mesh(new THREE.TorusGeometry(1.83,.065,10,64),chrome);meridian.name='Suspension meridian';axis.add(meridian);
  const lowerMount=new THREE.Mesh(new THREE.CylinderGeometry(.20,.32,.48,16),enamel);lowerMount.position.y=-2.07;root.add(lowerMount);
  const bracket=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,1.05,12),chrome);bracket.position.y=-2.74;root.add(bracket);
  const topCap=new THREE.Mesh(new THREE.SphereGeometry(.13,12,8),enamel);topCap.position.y=1.84;axis.add(topCap);
  let angle=.44;globe.rotation.y=angle;
- const state={id:AERO_EARTH_GLOBE_ID,root,axis,globe,get angle(){return angle},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible||reducedMotion||!Number.isFinite(dt)||dt<=0)return;angle=(angle+Math.min(dt,.1)*.085)%(Math.PI*2);globe.rotation.y=angle}};
+ const state={id:AERO_EARTH_GLOBE_ID,root,axis,globe,atmosphere,get angle(){return angle},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible||reducedMotion||!Number.isFinite(dt)||dt<=0)return;angle=(angle+Math.min(dt,.1)*.085)%(Math.PI*2);globe.rotation.y=angle}};
  root.earthGlobe=state;return root;
 }
