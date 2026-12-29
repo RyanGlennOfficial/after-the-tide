@@ -9,6 +9,15 @@ const three=dirname(dirname(require.resolve('three')))+sep,root=fileURLToPath(ne
 const origin='http://ratlaw.test/',cdn='https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const fixture=()=>{
  window.demoGardenTest={
+  publicBenchApproach(variant){
+   const all=benches.filter(b=>b.aeroBenchVariant===variant),available=all.filter(b=>!b.occupant);if(!available.length)throw Error('No vacant real '+variant+' bench');
+   const counts={willow:benches.filter(b=>b.aeroBenchVariant==='willow').length,ocean:benches.filter(b=>b.aeroBenchVariant==='ocean').length,classic:benches.filter(b=>!b.aeroBenchVariant).length};
+   let q=null,chosen=null;
+   for(const b of available){const p=pointOf(b);zone=position(p.z,p.x).i;skyState(zone);for(const radius of [1.9,2.2,2.5,2.8,3.1]){for(let j=0;j<16;j++){const a=j*Math.PI/8,spot=[p.x+Math.cos(a)*radius,p.z+Math.sin(a)*radius];if(!valid(...spot)||position(spot[1],spot[0]).i!==zone||!benchExit(b,spot))continue;[x,z]=spot;pxLast=x;pzLast=z;footX=x;footZ=z;yaw=Math.atan2(p.x-x,p.z-z);pitch=Math.atan2(p.y+.62-zones[zone].y-1.78,Math.hypot(p.x-x,p.z-z));cameraUpdate();if(interactionTarget()===b){q=spot;chosen=b;break}}if(q)break}if(q)break;}
+   if(!q)throw Error('No actual walkable '+variant+' bench approach');const pos=pointOf(chosen);return {counts,q,seat:[pos.x,pos.z],range:Math.hypot(pos.x-x,pos.z-z),target:interactionTarget()?.aeroBenchVariant,valid:valid(...q),exit:benchExit(chosen,q),wallet};
+  },
+  publicBenchState(){return {variant:seated?.aeroBenchVariant??null,kind:seated?.kind??null,position:[x,z],walkable:valid(x,z),wallet,panelHidden:$('panel').hidden,bodyYaw};},
+  publicBenchCanvas(sitting=false){const prior=third;if(sitting)third=2;camMode=-1;cameraUpdate();posePlayer(performance.now(),.016);const bodyVisible=avatar.g.visible;renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');third=prior;camMode=-1;cameraUpdate();return {data,bodyVisible};},
   snapshot(){
    const l=parkLandmarks.find(o=>o.kind==='garden'&&zones[o.zone].id==='wildlands'&&o.name==='Willow Garden'),a=amenities.find(o=>o.kind==='landmark'&&o.name===l.name);
    const root=groups[l.zone].getObjectByName('aero.demo-garden.willow');let n=0;scene.traverse(o=>{if(o.name==='aero.demo-garden.willow')n++});
@@ -180,14 +189,27 @@ await page.route('**/*',async route=>{const url=route.request().url(),base=url.s
  const source=readFileSync(path,'utf8'),needle='initPhysical();buildGeography();';assert.equal(source.split(needle).length,2);
  return route.fulfill({contentType:'text/html',body:source.replace(needle,()=>`initPhysical();\n(${fixture.toString()})();\nbuildGeography();`)});
  }return route.fulfill({path,headers:{'Access-Control-Allow-Origin':'*'}})});
-async function boot(url,{cold=false}={}){await page.goto(url,{waitUntil:'commit',timeout:90000});await page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.demoGardenTest,{},{timeout:150000,polling:200});if(process.env.RATLAW_KIOSK_TOUCH){await page.locator('#enter').tap({timeout:30000});assert.equal(await page.locator('#intro').evaluate(el=>el.hidden),true);}else if(process.env.RATLAW_ECONOMY_QA||process.env.RATLAW_KIOSK_TEST){await page.locator('#enter').click({timeout:30000});assert.equal(await page.locator('#intro').evaluate(el=>el.hidden),true);}// Graphics detail is a session-local toggle in production, not a save field.
+async function boot(url,{cold=false}={}){await page.goto(url,{waitUntil:'commit',timeout:90000});await page.waitForFunction(()=>window.RatlawBoot?.status().state==='ready'&&window.demoGardenTest,{},{timeout:150000,polling:200});if(process.env.RATLAW_KIOSK_TOUCH){await page.locator('#enter').tap({timeout:30000});assert.equal(await page.locator('#intro').evaluate(el=>el.hidden),true);}else if(process.env.RATLAW_ECONOMY_QA||process.env.RATLAW_KIOSK_TEST||process.env.RATLAW_PUBLIC_BENCH_TEST){await page.locator('#enter').click({timeout:30000});assert.equal(await page.locator('#intro').evaluate(el=>el.hidden),true);}// Graphics detail is a session-local toggle in production, not a save field.
 if(process.env.RATLAW_ECONOMY_QA&&!cold){await page.evaluate(()=>demoGardenTest.snapshot());await page.locator('#hud:not(.arriving)').waitFor({timeout:30000});const click=async id=>process.env.RATLAW_KIOSK_TOUCH?await page.locator(id).tap({timeout:30000}):await page.locator(id).click({timeout:30000});if(!/Economy/.test(await page.locator('#detail').textContent())){if(!await page.locator('#detail').isVisible())await click('#more');await click('#detail');}assert.match(await page.locator('#detail').textContent(),/Economy/);}
 return page.evaluate(()=>demoGardenTest.snapshot());}
 try{
  const check=await boot(origin);console.log('Actual Willow Garden approach',check);
  assert.equal(check.count,1);assert.equal(check.glass,true);assert.equal(check.flowers,true);assert.equal(check.world,true);
  assert.deepEqual(check.garden,[-40,93.38666666666667]);assert.equal(check.target,'Willow Garden');assert.equal(check.centerBlocked,true);assert.equal(check.routeValid,true);assert.ok(check.route.length>0);
-if(process.env.RATLAW_SWIM_TEST){
+if(process.env.RATLAW_PUBLIC_BENCH_TEST){
+ const click=async()=>{if(process.env.RATLAW_KIOSK_TOUCH){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e')};
+ const before=await page.evaluate(()=>demoGardenTest.kioskSave());
+ for(const variant of ['willow','ocean']){
+  const a=await page.evaluate(v=>demoGardenTest.publicBenchApproach(v),variant);console.log('Actual bench approach',variant,a);assert.equal(a.target,variant);assert.ok(a.valid&&a.exit&&a.range<=3.6&&a.counts.willow===2&&a.counts.ocean>=2&&a.counts.classic>0);
+  if(process.env.RATLAW_BENCH_SCREENSHOT){const img=await page.evaluate(()=>demoGardenTest.publicBenchCanvas());writeFileSync(process.env.RATLAW_BENCH_SCREENSHOT+'-'+variant+'-approach.png',Buffer.from(img.data.split(',')[1],'base64'))}
+  await click();let seated=await page.evaluate(()=>demoGardenTest.publicBenchState());assert.equal(seated.variant,variant);assert.deepEqual(seated.position,a.seat);assert.ok(seated.panelHidden);assert.equal(seated.wallet,a.wallet);
+  if(process.env.RATLAW_BENCH_SCREENSHOT){const img=await page.evaluate(()=>demoGardenTest.publicBenchCanvas(true));writeFileSync(process.env.RATLAW_BENCH_SCREENSHOT+'-'+variant+'-seated.png',Buffer.from(img.data.split(',')[1],'base64'));console.log('Seated front-view avatar',variant,img.bodyVisible);assert.ok(img.bodyVisible,'front-view seat avatar should be visible') }
+  await click();const standing=await page.evaluate(()=>demoGardenTest.publicBenchState());assert.equal(standing.kind,null);assert.ok(standing.walkable&&standing.panelHidden);assert.notDeepEqual(standing.position,a.seat);
+  await page.evaluate(v=>demoGardenTest.publicBenchApproach(v),variant);await click();await page.keyboard.down('w');await page.waitForFunction(()=>!demoGardenTest.publicBenchState().kind,{},{timeout:15000,polling:100});await page.keyboard.up('w');assert.ok((await page.evaluate(()=>demoGardenTest.publicBenchState())).walkable);
+ }
+ const after=await page.evaluate(()=>demoGardenTest.kioskSave());for(const key of ['wallet','trail','bag','rewardClaims','worldEncounterAwards','dollhouse','playerCar'])assert.deepEqual(after.data[key],before.data[key],key);
+ await boot(origin,{cold:true});assert.equal((await page.evaluate(()=>demoGardenTest.publicBenchState())).kind,null);assert.equal(errors.length,0);console.log('PASS two distinct physical Aero public seating variants, existing Classic seats and route preserved, actual sit/stand/movement, safe cold reload and unchanged economy');
+}else if(process.env.RATLAW_SWIM_TEST){
  const touch=!!process.env.RATLAW_KIOSK_TOUCH;
  const enter=async()=>{if(touch){const v=page.viewportSize();await page.touchscreen.tap(v.width/2,v.height/2)}else await page.keyboard.press('e');await page.locator('#aero-swim-hud').waitFor({timeout:20000})};
  const session=touch?await page.context().newCDPSession(page):null;
