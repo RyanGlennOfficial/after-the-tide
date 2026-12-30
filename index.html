@@ -56,8 +56,8 @@ import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero16';
 import {PERSONAL_AQUAOS_ID,PERSONAL_AQUAOS_WALLPAPERS,createPersonalAquaOS,readPersonalAquaOS,setPersonalAquaOSWallpaper,setPersonalAquaOSMosaic,carePersonalAquaOSAquarium,listPersonalAquaOSFiles} from './personal-aquaos-state.js?v=4';
 import {isAeroDewdropCourt,createAeroDewdropOrb} from './aero-dewdrop-orb.js?v=ratlaw-aero1';
 import {isAeroReflectionCourt,createAeroSecretReflection} from './aero-secret-reflection.js?v=ratlaw-aero2';
-import {createAeroEarthGlobe} from './aero-earth-globe.js?v=ratlaw-aero82';
-import {isLivingEarthCourt,createLivingEarth} from './aero-living-earth.js?v=ratlaw-aero-b83';
+import {createAeroEarthGlobe} from './aero-earth-globe.js?v=ratlaw-b93';
+import {isLivingEarthCourt,createLivingEarth} from './aero-living-earth.js?v=ratlaw-b93';
 import {createGravityFountain,GRAVITY_MARKER,GRAVITY_PATTERN_MARKER} from './aero-gravity-fountain.js?v=ratlaw-aero1-b84';
 import {createWaterScreen,WATER_SCREEN_MARKER,WATER_SCREEN_FLOW_MARKER} from './aero-water-screen.js?v=ratlaw-aero2';
 import {isWaterTubesCourt,createWaterTubes,WATER_TUBES_MARKER,WATER_TUBES_DIRECTION_MARKER} from './aero-water-tubes.js?v=ratlaw-aero1-b85';
@@ -4132,7 +4132,7 @@ const habitat=installHabitat({scene,camera,renderer,skyMat,starfield,sun,hemi,ma
 for(const [room,name] of [[lanternGardenRoom?.g,'inn-garden-ceiling'],[lanternRoom?.group,'inn-private-ceiling'],[lanternCelestialRoom?.g,'inn-celestial-ceiling'],[lanternClockRoom?.g,'inn-clock-ceiling']]){const ceiling=room?.getObjectByName(name);if(ceiling)ceiling.castShadow=true;}
 
 let highDetail=true
-function setAeroGraphicsDetail(high){for(const station of aeroGardenBubbles)station.setHighDetail(high);for(const {school} of aeroGardenFish)school.setHighDetail(high);for(const {aquarium} of aeroGardenAquariums)aquarium.setHighDetail(high);for(const {station} of aeroWildlifeBubbles)for(const bubble of station.bubbles)bubble.setHighDetail(high);for(const {cabin} of aeroTransitVisuals)cabin.setHighDetail(high);aeroSwim?.setHighDetail(high);}
+function setAeroGraphicsDetail(high){for(const station of aeroGardenBubbles)station.setHighDetail(high);for(const {school} of aeroGardenFish)school.setHighDetail(high);for(const {aquarium} of aeroGardenAquariums)aquarium.setHighDetail(high);for(const {station} of aeroWildlifeBubbles)for(const bubble of station.bubbles)bubble.setHighDetail(high);for(const {cabin} of aeroTransitVisuals)cabin.setHighDetail(high);aeroSwim?.setHighDetail(high);aeroEntranceEarth?.setHighDetail(high);for(const {earth} of aeroLivingEarths)earth.setHighDetail(high);}
 $('detail').onclick=()=>{highDetail=!highDetail;habitat.quality(highDetail);setAeroGraphicsDetail(highDetail);$('detail').textContent='Graphics · '+(highDetail?'High':'Economy')}
 $('tools').append($('more'))
 function toggleTools(open){

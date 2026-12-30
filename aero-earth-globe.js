@@ -47,7 +47,17 @@ export function createAeroEarthGlobe(THREE,{lowCost=false}={}){
  const lowerMount=new THREE.Mesh(new THREE.CylinderGeometry(.20,.32,.48,16),enamel);lowerMount.position.y=-2.07;root.add(lowerMount);
  const bracket=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,1.05,12),chrome);bracket.position.y=-2.74;root.add(bracket);
  const topCap=new THREE.Mesh(new THREE.SphereGeometry(.13,12,8),enamel);topCap.position.y=1.84;axis.add(topCap);
- let angle=.44;globe.rotation.y=angle;
- const state={id:AERO_EARTH_GLOBE_ID,root,axis,globe,atmosphere,get angle(){return angle},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible||reducedMotion||!Number.isFinite(dt)||dt<=0)return;angle=(angle+Math.min(dt,.1)*.085)%(Math.PI*2);globe.rotation.y=angle}};
+ let angle=.44,highDetail=!lowCost;globe.rotation.y=angle;
+ // Keep the mounted object, material, transform and limb intact; release the
+ // previous GPU resources on a deliberate quality change, not on each tick.
+ function setHighDetail(high){
+  high=!!high&&!lowCost;if(high===highDetail)return;
+  const low=!high,oldGlobe=globe.geometry,oldLimb=atmosphere.geometry,oldMap=globe.material.map;
+  globe.geometry=new THREE.SphereGeometry(1.62,high?48:24,high?32:16);
+  atmosphere.geometry=new THREE.SphereGeometry(1.70,high?48:24,high?32:16);
+  globe.material.map=createEarthGraphic(THREE,{lowCost:low});globe.material.needsUpdate=true;
+  oldGlobe.dispose();oldLimb.dispose();oldMap.dispose();highDetail=high;
+ }
+ const state={id:AERO_EARTH_GLOBE_ID,root,axis,globe,atmosphere,get angle(){return angle},get highDetail(){return highDetail},setHighDetail,tick(dt,{visible=true,reducedMotion=false}={}){if(!visible||reducedMotion||!Number.isFinite(dt)||dt<=0)return;angle=(angle+Math.min(dt,.1)*.085)%(Math.PI*2);globe.rotation.y=angle}};
  root.earthGlobe=state;return root;
 }
