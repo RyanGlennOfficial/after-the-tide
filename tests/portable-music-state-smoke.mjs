@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {newPocketProfile,readPocketProfile,revisePocketProfile,nextPocketTrack,POCKET_TRACK_IDS} from '../portable-music-state.js';
+import {encodeSaveRecord,decodeSaveRecord} from '../save-contract.js';
+const owner='visitor-test',p=newPocketProfile(owner),[a,b,c,d]=POCKET_TRACK_IDS;
+assert.deepEqual(p.playlist,[a,b,c,d]);
+let q=revisePocketProfile(p,'remove',a);assert.equal(q.selected,b);assert.equal(p.selected,a);assert.deepEqual(q.playlist,[b,c,d]);
+q=revisePocketProfile(q,'later',b);assert.deepEqual(q.playlist,[c,b,d]);
+q=revisePocketProfile(q,'add',a);assert.deepEqual(q.playlist,[c,b,d,a]);
+assert.equal(revisePocketProfile(q,'add',a),null);
+q=revisePocketProfile(q,'select',d);q=revisePocketProfile(q,'volume',.35);
+assert.equal(nextPocketTrack(q,d),a);assert.equal(nextPocketTrack(q,c,-1),a);
+q=revisePocketProfile(q,'shuffle');assert.notEqual(nextPocketTrack(q,d,1,()=>0),d);assert.notEqual(nextPocketTrack(q,d,1,()=>.999),d);
+assert.equal(revisePocketProfile(q,'volume',NaN),null);assert.equal(revisePocketProfile(q,'volume',1.1),null);
+assert.equal(readPocketProfile({...q,playlist:[a,a]},owner),null);assert.equal(readPocketProfile(q,'foreign'),null);assert.equal(readPocketProfile({...q,selected:'garbage'},owner),null);
+let last=newPocketProfile(owner);for(let id of [b,c,d])last=revisePocketProfile(last,'remove',id);assert.equal(revisePocketProfile(last,'remove',a),null);
+const raw=encodeSaveRecord({wallet:27,bag:{aquaPlayer:1},equipped:{hand:'aquaPlayer'},portableMusicProfile:q},{owner:{id:owner,scope:'personal'}});
+const saved=decodeSaveRecord(raw);assert.equal(saved.ok,true);assert.deepEqual(readPocketProfile(saved.data.portableMusicProfile,saved.owner.id),q);assert.equal(saved.data.wallet,27);assert.equal(saved.data.portableMusicProfile.playing,undefined);
+console.log('PASS stable original theme IDs, curated order, volume limits, shuffle, owner isolation and save envelope');
