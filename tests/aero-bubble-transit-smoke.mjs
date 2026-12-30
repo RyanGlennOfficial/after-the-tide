@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {createTransitNetwork,createTransitBubble,createTransitLanding,TRANSIT_ID,findAviaryTransitPair,AVIARY_TRANSIT_CORRIDORS} from '../aero-bubble-transit.js';
+import {createTransitNetwork,createTransitBubble,createTransitLanding,TRANSIT_ID,findAviaryTransitPair,AVIARY_TRANSIT_CORRIDORS,describeTransitDeparture} from '../aero-bubble-transit.js';
 const THREE=createRequire(import.meta.url)('three');
 const stops=[{id:'a',label:'Canopy',zone:1,dock:[0,1,0],accessibleExit:[0,0,1]},{id:'b',label:'Ocean',zone:1,dock:[10,1,0],accessibleExit:[10,0,1]}];
 const routes=[{id:'ab',from:'a',to:'b',seconds:10,waypoints:[[0,1,0],[5,2,0],[10,1,0]]},{id:'ba',from:'b',to:'a',seconds:10,waypoints:[[10,1,0],[5,2,0],[0,1,0]]}];
@@ -8,6 +8,9 @@ let arrivalClear=true;
 const check=(p,z,kind)=>z===1&&p[1]>=0&&(kind!=='exit'||p[0]!==10||arrivalClear);
 const n=createTransitNetwork({stops,routes,validatePoint:check});
 assert.deepEqual(n.departures('a'),[{id:'ab',to:'Ocean',seconds:10}]);
+assert.deepEqual(describeTransitDeparture(n,'a'),{stop:'Canopy',route:'ab',destination:'Ocean',seconds:10,title:'Canopy',subtitle:'To Ocean · 10s'});
+assert.equal(describeTransitDeparture(n,'missing'),null);
+assert.equal(describeTransitDeparture(n,'b').destination,'Canopy');
 assert.equal(n.board('ab',{zone:1,position:[10,0,1]}).ok,false);assert.equal(n.board('ab',{zone:2,position:[0,0,1]}).ok,false);
 assert.equal(n.board('ab',{zone:1,position:[0,0,1]}).ok,true);assert.equal(n.board('ab',{zone:1,position:[0,0,1]}).ok,false);
 assert.equal(n.dismount().ok,false);

@@ -47,6 +47,12 @@ export function createTransitNetwork({stops,routes,validatePoint}){
  };
  return Object.freeze(api);
 }
+// Wayfinding derives its text from the same registered route used to board.
+export function describeTransitDeparture(network,stopId){
+ const stop=network?.stops?.find(s=>s.id===stopId),route=stop&&network.departures(stop.id)[0];
+ if(!route||!Number.isFinite(route.seconds)||route.seconds<=0)return null;
+ return Object.freeze({stop:stop.label,route:route.id,destination:route.to,seconds:route.seconds,title:stop.label,subtitle:`To ${route.to} · ${route.seconds}s`});
+}
 export function createTransitBubble(THREE,{lowCost=false}={}){
  const root=new THREE.Group();root.name=TRANSIT_ID;root.userData={featureId:TRANSIT_ID,fictional:true,prototype:true};
  const glass=new THREE.MeshStandardMaterial({color:0x92f4f1,transparent:true,opacity:.25,depthWrite:false,roughness:.12,side:THREE.DoubleSide});
