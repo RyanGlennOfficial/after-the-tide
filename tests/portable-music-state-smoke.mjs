@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
-import {newPocketProfile,readPocketProfile,revisePocketProfile,nextPocketTrack,POCKET_TRACK_IDS} from '../portable-music-state.js';
+import {newPocketProfile,readPocketProfile,revisePocketProfile,nextPocketTrack,POCKET_TRACK_IDS,POCKET_SHELLS,POCKET_WEAR,POCKET_SHELL_COLORS} from '../portable-music-state.js';
 import {encodeSaveRecord,decodeSaveRecord} from '../save-contract.js';
 const owner='visitor-test',p=newPocketProfile(owner),[a,b,c,d]=POCKET_TRACK_IDS;
-assert.deepEqual(p.playlist,[a,b,c,d]);
+assert.deepEqual(p.playlist,[a,b,c,d]);assert.equal(p.shell,'aqua');assert.equal(p.wear,'hand');
+const legacy={...p};delete legacy.shell;delete legacy.wear;assert.deepEqual(readPocketProfile(legacy,owner),p);
+for(const shell of POCKET_SHELLS){const variant=revisePocketProfile(p,'shell',shell);assert.equal(variant.shell,shell);assert.deepEqual(variant.playlist,p.playlist);assert.equal(variant.owner,owner);assert.ok(POCKET_SHELL_COLORS[shell].body)}
+assert.equal(new Set(POCKET_SHELLS.map(v=>POCKET_SHELL_COLORS[v].body)).size,4);
+assert.deepEqual(POCKET_WEAR,['hand','wrist']);const wrist=revisePocketProfile(revisePocketProfile(p,'shell','pink'),'wear','wrist');assert.equal(wrist.wear,'wrist');assert.equal(wrist.shell,'pink');assert.equal(p.shell,'aqua');assert.equal(p.wear,'hand');
+assert.equal(revisePocketProfile(p,'shell','red'),null);assert.equal(revisePocketProfile(p,'wear','neck'),null);assert.equal(readPocketProfile({...p,shell:'red'},owner),null);assert.equal(readPocketProfile({...p,wear:null},owner),null);
 let q=revisePocketProfile(p,'remove',a);assert.equal(q.selected,b);assert.equal(p.selected,a);assert.deepEqual(q.playlist,[b,c,d]);
 q=revisePocketProfile(q,'later',b);assert.deepEqual(q.playlist,[c,b,d]);
 q=revisePocketProfile(q,'add',a);assert.deepEqual(q.playlist,[c,b,d,a]);
