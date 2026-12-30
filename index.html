@@ -62,7 +62,7 @@ import {createGravityFountain,GRAVITY_MARKER,GRAVITY_PATTERN_MARKER} from './aer
 import {createWaterScreen,WATER_SCREEN_MARKER,WATER_SCREEN_FLOW_MARKER} from './aero-water-screen.js?v=ratlaw-aero2';
 import {isWaterTubesCourt,createWaterTubes,WATER_TUBES_MARKER,WATER_TUBES_DIRECTION_MARKER} from './aero-water-tubes.js?v=ratlaw-aero1-b85';
 import {createUndergrass,UNDERGRASS_ID} from './aero-undergrass.js?v=ratlaw-aero1';
-import {createSwimPocket,canReturnFromPocket,SWIM_POCKET_ID} from './aero-swim-pocket.js?v=ratlaw-aero2';
+import {createSwimPocket,canReturnFromPocket,SWIM_POCKET_ID} from './aero-swim-pocket.js?v=ratlaw-b87-waterline';
 import {findAviaryTransitPair as selectAeroTransit,createTransitBubble,createTransitLanding} from './aero-bubble-transit.js?v=ratlaw-aero2';
 import {createAeroWildlifeBubble,AERO_WILDLIFE_BUBBLE_ID} from './aero-bubble-wildlife.js?v=ratlaw-aero3';
 let aeroTransit=null,aeroTransitVisuals=[],aeroTransitRide=null;
@@ -3939,6 +3939,11 @@ for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])stag
  else if(type==='pointerup'||type==='pointercancel')ride.drag=null;
 },true);
 window.addEventListener('blur',()=>{if(aeroTransitRide){clearInput();aeroTransitRide.drag=null}});
+function updateSwimStatus(){
+ const status=$('swim-status');if(!status||!aeroSwim?.movement.active)return;
+ const msg=(aeroSwim.medium==='air'?'Above the waterline · Sink to swim. ':'Underwater · Rise to the surface. ')+(canReturnFromPocket(aeroSwim.movement.position)?'Return portal within reach.':'Return to the glowing ring to leave.');
+ if(status.textContent!==msg)status.textContent=msg;
+}
 function enterAeroSwim(){
  if(aeroSwim?.movement.active||!restReady()||netPeer||netRole||lanternRoomReturn||dollhouseWorld||jumpHeight||jumpVelocity||!$('panel').hidden){notice('Finish your current activity before swimming.');return false}
  const target=interactionTarget();if(target?.kind!=='aeroSwimPocket'||!playerWalkable(x,z))return false;
@@ -3953,6 +3958,7 @@ function enterAeroSwim(){
  if(coarseTouchLook()){for(const [label,key] of [['↑','w'],['←','a'],['↓','s'],['→','d'],['Rise',' '],['Sink','c']])button(label,null,key)}
  else {const help=document.createElement('small');help.style.cssText='position:absolute;bottom:72px;left:12px;padding:8px;background:#14576de8;border-radius:8px';help.textContent='WASD swim · drag to look · Space rise · C sink · E at portal · Esc emergency return';swimHud.append(help)}
  button('Return at portal',()=>leaveAeroSwim(false));button('Emergency return',()=>leaveAeroSwim(true));document.body.append(swimHud);
+ aeroSwim.tick(0,{aspect:innerWidth/innerHeight,reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches});updateSwimStatus();
  return true;
 }
 function leaveAeroSwim(emergency=false){
@@ -4121,7 +4127,7 @@ if(aeroSwim?.movement.active){
  const axis=(positive,negative)=>Number(positive.some(k=>keys.has(k)))-Number(negative.some(k=>keys.has(k)));
  aeroSwim.movement.step(realDt,{forward:axis(['w','arrowup'],['s','arrowdown']),strafe:axis(['d'],['a']),vertical:axis([' '],['c']),turn:axis(['arrowleft'],['arrowright'])});
  aeroSwim.tick(realDt,{aspect:innerWidth/innerHeight,reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches});
- const status=$('swim-status'),msg=canReturnFromPocket(aeroSwim.movement.position)?'Return portal within reach.':'Explore the chamber. Return to the glowing ring to leave.';if(status.textContent!==msg)status.textContent=msg;
+ updateSwimStatus();
  renderer.render(aeroSwim.scene,aeroSwim.camera);return;
 }
 if(dollhouseWorld){dollhouseWorldHud.style.display=$('panel').hidden?'flex':'none';if($('panel').hidden)dollhouseWorld.tick(realDt);renderer.render(dollhouseWorld.scene,dollhouseWorld.camera);return}
