@@ -3009,16 +3009,20 @@ if(chosen){let [xx,zz]=chosen;let deck=group(p,xx,v.y,zz);rectangle(deck,mats.pa
    const bubblePlaces=[[-1.30,1.16,.09],[0,1.77,-.26],[1.30,1.16,.09]];
    const bubbles=['fish','penguin','jelly'].map((species,j)=>{const b=createAeroWildlifeBubble(THREE,{species,radius:.37,period:12+j*2,offset:.08+j*.13});b.position.set(...bubblePlaces[j]);display.add(b);
      cyl(display,mats.aeroCourtEnamel,bubblePlaces[j][0],.45,bubblePlaces[j][2],.35,.08);cyl(display,mats.aeroCourtWater,bubblePlaces[j][0],.51,bubblePlaces[j][2],.29,.04);return b.wildlifeBubble});
-   // Physical, high-contrast status cards identify each authored passage without relying on color.
+   // An authored compact front console keeps all three live passage cards readable
+   // together at the normal portrait approach; still physical, not a HUD overlay.
+   // Nothing protrudes beyond the existing exhibit collision boundary.
+   box(display,mats.aeroCourtCeramic,0,.84,1.077,.88,.64,.058);
    const labels=['Fish','Penguin','Jelly'].map((species,j)=>{
-    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=168;const ctx=canvas.getContext('2d');
+    const canvas=document.createElement('canvas');canvas.width=640;canvas.height=144;const ctx=canvas.getContext('2d');
     const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
-    const material=new THREE.MeshBasicMaterial({map:texture});const card=mesh(new THREE.PlaneGeometry(1.04,.34),material,display,bubblePlaces[j][0],.74,1.09);
+    const material=new THREE.MeshBasicMaterial({map:texture});const card=mesh(new THREE.PlaneGeometry(.82,.18),material,display,0,1.04-j*.20,1.109);
     card.name='Wildlife passage label '+species;card.userData.species=species;
     const update=phase=>{if(card.userData.phase===phase)return;card.userData.phase=phase;
-     ctx.fillStyle='#092e3d';ctx.fillRect(0,0,512,168);ctx.strokeStyle=phase==='Crossing'?'#8af9e0':'#b9dcda';ctx.lineWidth=7;ctx.strokeRect(7,7,498,154);
-     ctx.textAlign='center';ctx.fillStyle='#e9fff5';ctx.font='bold 50px sans-serif';ctx.fillText(species,256,65,470);
-     ctx.fillStyle=phase==='Crossing'?'#a0ffde':'#c4e9ed';ctx.font='bold 42px sans-serif';ctx.fillText(phase,256,126,462);texture.needsUpdate=true;};
+     ctx.fillStyle='#092e3d';ctx.fillRect(0,0,640,144);ctx.strokeStyle=phase==='Crossing'?'#8af9e0':'#b9dcda';ctx.lineWidth=6;ctx.strokeRect(7,7,626,130);
+     ctx.beginPath();ctx.moveTo(306,22);ctx.lineTo(306,122);ctx.stroke();
+     ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#e9fff5';ctx.font='bold 56px sans-serif';ctx.fillText(species,24,75,267);
+     ctx.textAlign='right';ctx.fillStyle=phase==='Crossing'?'#a0ffde':'#c4e9ed';ctx.font='bold 52px sans-serif';ctx.fillText(phase,616,75,290);texture.needsUpdate=true;};
     update(bubbles[j].approach);return {card,update};});
    const heading=group(display,0,2.39,-.80);box(heading,mats.aeroCourtCeramic,0,0,-.04,2.76,.47,.08);
    mesh(new THREE.PlaneGeometry(2.65,.42),new THREE.MeshBasicMaterial({map:wayfindingTexture('Bubble wildlife','Fictional exhibits • observe or pause')}),heading,0,0,.013);for(const side of [-1,1])box(display,mats.aeroCourtEnamel,side*1.30,1.37,-.85,.045,1.93,.045);
