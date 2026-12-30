@@ -3962,7 +3962,7 @@ for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])stag
  else if(type==='pointermove'&&ride.drag?.id===e.pointerId){ride.lookYaw=Math.max(-Math.PI,Math.min(Math.PI,ride.lookYaw-(e.clientX-ride.drag.x)*.004));ride.lookPitch=Math.max(-.65,Math.min(.65,ride.lookPitch-(e.clientY-ride.drag.y)*.004));ride.drag={id:e.pointerId,x:e.clientX,y:e.clientY}}
  else if(type==='pointerup'||type==='pointercancel')ride.drag=null;
 },true);
-window.addEventListener('blur',()=>{if(aeroTransitRide){clearInput();aeroTransitRide.drag=null}});
+
 function updateSwimStatus(){
  const status=$('swim-status');if(!status||!aeroSwim?.movement.active)return;
  const msg=(aeroSwim.medium==='air'?'Above the waterline · Sink to swim. ':'Underwater · Rise to the surface. ')+(canReturnFromPocket(aeroSwim.movement.position)?'Return portal within reach.':'Return to the glowing ring to leave.');
@@ -4005,7 +4005,7 @@ for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])stag
  else if(type==='pointermove'&&swimDrag?.id===e.pointerId){const p=aeroSwim.movement.position;aeroSwim.movement.look(p.yaw-(e.clientX-swimDrag.x)*.004,p.pitch-(e.clientY-swimDrag.y)*.004);swimDrag={id:e.pointerId,x:e.clientX,y:e.clientY}}
  else if(type==='pointerup'||type==='pointercancel')swimDrag=null;
 },true);
-window.addEventListener('blur',()=>{if(aeroSwim?.movement.active){clearInput();swimDrag=null}});
+
 
 window.addEventListener('keydown',e=>{if(devIsActive()&&!$('devConsole').hidden){if(e.key==='Escape'){e.preventDefault();devClosePanel()}return}if(devIsActive()&&devTestSession.getState().followActorId){let direction=['ArrowUp','ArrowLeft'].includes(e.key)?-1:['ArrowDown','ArrowRight'].includes(e.key)?1:0;if(direction){e.preventDefault();if(!e.repeat)devCycleFollowActor(direction);return}if(e.key.toLowerCase()==='v'){e.preventDefault();if(!e.repeat)devToggleFollowView();return}e.preventDefault();if(e.key==='Escape')devStopFollow();return}if(!started)return;let k=e.key.toLowerCase();if(arrivalSequence){if(k==='escape'||k===' '||k==='enter'){e.preventDefault();finishArrival()}return}if(livePhotoBusy){e.preventDefault();if(k==='escape')setPhotoMode(false);return}if(k==='f1'){e.preventDefault();if(!e.repeat){if(modalKind==='controls')closePanel();else controlsPanel()}return}if(modalKey(e,k))return;if(!e.repeat&&['q','y','o','u','z','f11','x','b','t','[',']'].includes(k)){e.preventDefault();if(k==='q')questManager();else if(k==='y')navigationSettings();else if(k==='o')appearancePanel();else if(k==='u')audioSettings();else if(k==='z')$('audio').onclick();else if(k==='f11')$('fullscreen').onclick();else if(k==='x'&&photoMode)$('photoGuides').onclick();else if(k==='b')toggleBinoculars();else if(k==='t')toggleFlashlight();else if((k==='['||k===']')&&zone===4&&scopeControls.some(o=>Math.hypot(x-o.x,z-o.z)<5))cycle(k==='['?-1:1);return}if(boatRide&&(k==='e'||k==='escape'&&!photoMode)){e.preventDefault();if(!e.repeat)requestBoatReturn();return}if(boatRide&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)){e.preventDefault();if(!boatRide.returning)keys.add(k);return}if(wheelRide&&['escape','e'].includes(k)&&!photoMode){e.preventDefault();if(!e.repeat)requestWheelReturn();return}if(wheelRide&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','m'].includes(k)){e.preventDefault();return}if(!e.repeat&&k==='k'){e.preventDefault();setPhotoMode(!photoMode);return}if(!e.repeat&&k==='g'){e.preventDefault();galleryPanel();return}if(!e.repeat&&k==='l'){e.preventDefault();pennyAlbum();return}if(photoMode&&[' ','+','=','-','_','escape'].includes(k)){e.preventDefault();if(k==='escape')setPhotoMode(false);else if(k===' '&&!e.repeat)requestPhoto();else if(k!==' ')adjustPhotoZoom(k==='-'||k==='_'?-1:1);return}if(k===' '){e.preventDefault();if(!e.repeat){keys.add(' ');jumpPlayer()}return}if(k===playerStyle.viewKey&&!e.repeat){e.preventDefault();toggleView();return}if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','e','m','i','v','j','f','r','n','h','p','escape'].includes(k))return;e.preventDefault();if(e.repeat&&!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k))return;if(k==='e')interact();else if(k==='i')inventory();else if(k==='m')map();else if(k==='j')journal();else if(k==='p')cyclePose();else if(k==='n')cycleNavigation();else if(k==='h')toggleCinema();else if(k==='f')bite();else if(k==='r'&&held)returnAnimal('You gently return the animal.');else if(k==='escape'){if(seated?.kind==='aquaDeskSeat')standUp();clearInput()}else if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)){if(seated&&['w','a','s','d','arrowup','arrowdown'].includes(k))standUp();keys.add(k)}});
 devBindConsole();window.addEventListener('keydown',devCaptureEvent,true);window.addEventListener('keyup',devCaptureEvent,true);
@@ -4025,15 +4025,29 @@ function clearAeroInterruptedInput(){
  if(captured!==undefined&&stage.hasPointerCapture?.(captured)){try{stage.releasePointerCapture(captured)}catch{}}
  clearInput();if(aeroTransitRide)aeroTransitRide.drag=null;swimDrag=null;
 }
+// Route every interruption through the same guarded return paths. Graphics
+// loss has its own native event and can occur without a page departure.
+function returnFromAeroInterruption(){
+ const active=!!aeroTransitRide||!!aeroSwim?.movement.active;
+ if(!active)return false;
+ clearAeroInterruptedInput();
+ if(aeroTransitRide)leaveAeroTransit(true);
+ if(aeroSwim?.movement.active)leaveAeroSwim(true);
+ return !aeroTransitRide&&!aeroSwim?.movement.active;
+}
+stage.addEventListener('lostpointercapture',e=>{
+ if(aeroTransitRide?.drag?.id===e.pointerId)aeroTransitRide.drag=null;
+ if(swimDrag?.id===e.pointerId)swimDrag=null;
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearAeroInterruptedInput()});
-window.addEventListener('pagehide',()=>{stopLivePhoto();if(started){clearAeroInterruptedInput();if(aeroTransitRide)leaveAeroTransit(true);if(aeroSwim?.movement.active)leaveAeroSwim(true);journey.lastSaved=journey.furthest;saveLife()}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',clearInput);
+window.addEventListener('pagehide',()=>{stopLivePhoto();if(started){returnFromAeroInterruption();journey.lastSaved=journey.furthest;saveLife()}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{clearAeroInterruptedInput();clearInput()});
 document.addEventListener('pointerlockchange',()=>{clearInput();if(document.pointerLockElement===stage){$('resume').hidden=true;if(!$('panel').hidden)document.exitPointerLock?.()}else if(started&&$('panel').hidden)$('resume').hidden=coarseTouchLook()});document.addEventListener('pointerlockerror',()=>{if(started&&$('panel').hidden)$('resume').hidden=coarseTouchLook()});
 stage.addEventListener('pointerdown',e=>{if(!started||!$('panel').hidden||document.pointerLockElement===stage)return;drag={x:e.clientX,y:e.clientY};dragged=false;try{stage.setPointerCapture(e.pointerId)}catch{}});
 stage.addEventListener('pointermove',e=>{if(livePhotoBusy||!started||!$('panel').hidden)return;if(document.pointerLockElement===stage){yaw-=e.movementX*.0022;pitch=Math.max(-1,Math.min(1,pitch-e.movementY*.0022));return}if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)dragged=true;yaw-=dx*.004;pitch=Math.max(-1,Math.min(1,pitch-dy*.004));drag={x:e.clientX,y:e.clientY}});
 stage.addEventListener('pointerup',e=>{if(!dragged&&!document.pointerLockElement&&started&&$('panel').hidden){if(e.pointerType==='touch'&&coarseTouchLook()&&Math.abs(e.clientX-innerWidth/2)<=innerWidth*.14&&Math.abs(e.clientY-innerHeight/2)<=innerHeight*.14&&(interactionTarget()?.aeroBenchVariant||['admission','aquaDeskSeat','aquaDeskStand','aeroKiosk','aeroKioskWallpaper','aeroKioskPuzzle','aeroKioskReef','aeroKioskPaint','aeroKioskTide','aeroKioskDisk','aeroKioskPower','aeroGuide','aeroTerrarium','aeroTerrariumLight','aeroAquarium','aeroAquariumCurrent','aeroDewdrop','aeroDewdropLens','aeroReflectionObserve','aeroReflectionTurn','aeroReflectionPattern','aeroUndergrass','aeroWildlifeBubble','aeroLivingEarth','aeroWaterScreen','aeroWaterScreenFlow','aeroGravityFountain','aeroGravityPattern','aeroWaterTubes','aeroWaterTubesDirection','aeroSwimPocket','aeroTransitBoard'].includes(interactionTarget()?.kind)))interact();else requestLook()}drag=null});stage.addEventListener('pointercancel',()=>drag=null);
 
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);css.setSize(innerWidth,innerHeight)});
-renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();closeFeed();$('intro').hidden=false;window.RatlawBoot.fail('Graphics context was lost. Reload on a desktop with hardware acceleration')});
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();closeFeed();if(started&&returnFromAeroInterruption()){journey.lastSaved=journey.furthest;saveLife()}$('intro').hidden=false;window.RatlawBoot.fail('Graphics context was lost. Reload on a desktop with hardware acceleration')});
 $('enter').onclick=()=>{started=true;$('intro').hidden=true;last=performance.now();simulationTime=last;initSound();skyState(0);if(!admission)beginArrival(true);else{jump(0);requestLook()}};
 function simulationWorldStep(t,dt){
 if(arrivalSequence){arrivalTick(t);return}
