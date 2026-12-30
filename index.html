@@ -64,7 +64,7 @@ import {isWaterTubesCourt,createWaterTubes,WATER_TUBES_MARKER,WATER_TUBES_DIRECT
 import {createUndergrass,UNDERGRASS_ID} from './aero-undergrass.js?v=ratlaw-aero1';
 import {createSwimPocket,canReturnFromPocket,SWIM_POCKET_ID} from './aero-swim-pocket.js?v=ratlaw-b87-waterline';
 import {findAviaryTransitPair as selectAeroTransit,createTransitBubble,createTransitLanding,describeTransitDeparture} from './aero-bubble-transit.js?v=ratlaw-aero3';
-import {createAeroWildlifeBubble,AERO_WILDLIFE_BUBBLE_ID} from './aero-bubble-wildlife.js?v=ratlaw-aero3';
+import {createAeroWildlifeBubble,AERO_WILDLIFE_BUBBLE_ID} from './aero-bubble-wildlife.js?v=ratlaw-aero4';
 let aeroTransit=null,aeroTransitVisuals=[],aeroTransitRide=null;
 let aeroSwim=null,swimHud=null,swimStyle=null,swimCss='',swimDrag=null;
 let aeroEntranceEarth=null;
@@ -3009,10 +3009,21 @@ if(chosen){let [xx,zz]=chosen;let deck=group(p,xx,v.y,zz);rectangle(deck,mats.pa
    const bubblePlaces=[[-1.30,1.16,.09],[0,1.77,-.26],[1.30,1.16,.09]];
    const bubbles=['fish','penguin','jelly'].map((species,j)=>{const b=createAeroWildlifeBubble(THREE,{species,radius:.37,period:12+j*2,offset:.08+j*.13});b.position.set(...bubblePlaces[j]);display.add(b);
      cyl(display,mats.aeroCourtEnamel,bubblePlaces[j][0],.45,bubblePlaces[j][2],.35,.08);cyl(display,mats.aeroCourtWater,bubblePlaces[j][0],.51,bubblePlaces[j][2],.29,.04);return b.wildlifeBubble});
+   // Physical, high-contrast status cards identify each authored passage without relying on color.
+   const labels=['Fish','Penguin','Jelly'].map((species,j)=>{
+    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=168;const ctx=canvas.getContext('2d');
+    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
+    const material=new THREE.MeshBasicMaterial({map:texture});const card=mesh(new THREE.PlaneGeometry(1.04,.34),material,display,bubblePlaces[j][0],.74,1.09);
+    card.name='Wildlife passage label '+species;card.userData.species=species;
+    const update=phase=>{if(card.userData.phase===phase)return;card.userData.phase=phase;
+     ctx.fillStyle='#092e3d';ctx.fillRect(0,0,512,168);ctx.strokeStyle=phase==='Crossing'?'#8af9e0':'#b9dcda';ctx.lineWidth=7;ctx.strokeRect(7,7,498,154);
+     ctx.textAlign='center';ctx.fillStyle='#e9fff5';ctx.font='bold 50px sans-serif';ctx.fillText(species,256,65,470);
+     ctx.fillStyle=phase==='Crossing'?'#a0ffde':'#c4e9ed';ctx.font='bold 42px sans-serif';ctx.fillText(phase,256,126,462);texture.needsUpdate=true;};
+    update(bubbles[j].approach);return {card,update};});
    const heading=group(display,0,2.39,-.80);box(heading,mats.aeroCourtCeramic,0,0,-.04,2.76,.47,.08);
    mesh(new THREE.PlaneGeometry(2.65,.42),new THREE.MeshBasicMaterial({map:wayfindingTexture('Bubble wildlife','Fictional exhibits • observe or pause')}),heading,0,0,.013);for(const side of [-1,1])box(display,mats.aeroCourtEnamel,side*1.30,1.37,-.85,.045,1.93,.045);
    const statusMat=new THREE.MeshStandardMaterial({color:0x83e8e4,emissive:0x267e85,emissiveIntensity:.7,roughness:.25});const marker=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),statusMat);marker.name='Bubble wildlife observation control';marker.position.set(0,1.34,1.03);display.add(marker);cyl(display,mats.aeroCourtEnamel,0,.81,1.03,.055,.82);
-   let paused=false;const station={id:AERO_WILDLIFE_BUBBLE_ID,root:display,bubbles,center:[wx,wz],get paused(){return paused},toggle(){paused=!paused;statusMat.emissiveIntensity=paused?.15:.7;return paused?'Bubble wildlife: motion paused.':'Bubble wildlife: motion restored.'},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(paused||bubbles.some(b=>b.time)){paused=false;statusMat.emissiveIntensity=.7;bubbles.forEach(b=>b.reset())}return}if(!paused)bubbles.forEach(b=>b.tick(dt,{visible,reducedMotion}))}};
+   let paused=false;const refreshLabels=()=>labels.forEach((l,j)=>l.update(bubbles[j].approach));const station={id:AERO_WILDLIFE_BUBBLE_ID,root:display,bubbles,labels,center:[wx,wz],get paused(){return paused},toggle(){paused=!paused;statusMat.emissiveIntensity=paused?.15:.7;return paused?'Bubble wildlife: motion paused.':'Bubble wildlife: motion restored.'},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible){if(paused||bubbles.some(b=>b.time)){paused=false;statusMat.emissiveIntensity=.7;bubbles.forEach(b=>b.reset());refreshLabels()}return}if(!paused){bubbles.forEach(b=>b.tick(dt,{visible,reducedMotion}));refreshLabels()}}};
    collide(i,wx,wz,4.74,2.24);aeroWildlifeBubbles.push({zone:i,station});amenities.push({kind:'aeroWildlifeBubble',id:station.id,zone:i,x:wx,y:v.y+1.34,z:wz+1.03,name:'bubble wildlife motion control',station});
   }
  }

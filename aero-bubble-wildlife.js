@@ -4,16 +4,21 @@ import {createAeroBubbleMaterial} from './aero-bubble-material.js?v=ratlaw-aero2
 export const AERO_WILDLIFE_BUBBLE_ID='aero.bubble.wildlife';
 const SPECIES=Object.freeze(['fish','jelly','penguin']);
 const TAU=2*Math.PI;
-export function sampleWildlifeBubble(time,{radius=.48,period=12,offset=0}={}){
- if(!Number.isFinite(time)||!Number.isFinite(radius)||radius<.35||radius>.65||!Number.isFinite(period)||period<8||period>30||!Number.isFinite(offset))throw new Error('Invalid authored bubble wildlife lane');
+export function sampleWildlifeBubble(time,{species='fish',radius=.48,period=12,offset=0}={}){
+ if(!SPECIES.includes(species)||!Number.isFinite(time)||!Number.isFinite(radius)||radius<.35||radius>.65||!Number.isFinite(period)||period<8||period>30||!Number.isFinite(offset))throw new Error('Invalid authored bubble wildlife lane');
  const phase=((time/period+offset)%1+1)%1*TAU;
- const point=t=>[radius*1.85*Math.cos(t),radius*.12*Math.sin(t*2),Math.sin(t)>=0?radius*.09*Math.sin(t):radius*1.68*Math.sin(t)];
- const position=point(phase),after=point(phase+.002);
- return {position,heading:Math.atan2(-(after[2]-position[2]),after[0]-position[0]),inside:Math.hypot(...position)<radius*.7};
+ // Distinct authored motions without changing the existing bounded swept volume.
+ const point=t=>{const p=species==='fish'?t+.14*Math.sin(t):species==='jelly'?t-.12*Math.sin(t*2):t;
+   const y=species==='jelly'?.25*Math.sin(p*2):species==='penguin'?.21*Math.sin(p):.12*Math.sin(p*2);
+   return [radius*1.85*Math.cos(p),radius*y,Math.sin(p)>=0?radius*.09*Math.sin(p):radius*1.68*Math.sin(p)]};
+ const position=point(phase),after=point(phase+.002),distance=Math.hypot(...position),nextDistance=Math.hypot(...after);
+ const inside=distance<radius*.7;
+ const approach=inside?'Crossing':distance>radius*1.25?'Circling':nextDistance<distance?'Approaching':'Departing';
+ return {position,heading:Math.atan2(-(after[2]-position[2]),after[0]-position[0]),inside,approach};
 }
 export function createAeroWildlifeBubble(THREE,{species='fish',compatibleSpecies=[species],radius=.48,period=12,offset=0,lowCost=false}={}){
  if(!SPECIES.includes(species)||!Array.isArray(compatibleSpecies)||!compatibleSpecies.includes(species))throw new Error('Wildlife is not compatible with authored bubble volume');
- sampleWildlifeBubble(0,{radius,period,offset});
+ sampleWildlifeBubble(0,{species,radius,period,offset});
  const root=new THREE.Group();root.name=AERO_WILDLIFE_BUBBLE_ID+'.'+species;root.userData={featureId:root.name,fictional:true,compatibleSpecies:[...compatibleSpecies],radius};
  const fineFilm=createAeroBubbleMaterial(THREE,{lowCost}),economyFilm=lowCost?fineFilm:createAeroBubbleMaterial(THREE,{lowCost:true});
  const fineGeometry=new THREE.SphereGeometry(radius,lowCost?12:24,lowCost?8:16),economyGeometry=lowCost?fineGeometry:new THREE.SphereGeometry(radius,12,8);
@@ -32,9 +37,13 @@ export function createAeroWildlifeBubble(THREE,{species='fish',compatibleSpecies
  }else{
   part('body',skin,[0,-.015,0],[.115,.19,.105]);part('belly',white,[.075,-.03,0],[.07,.135,.085]);part('head',skin,[.015,.16,0],[.09,.084,.083]);part('beak',orange,[.108,.16,0],[.056,.025,.036]);for(const side of [-1,1]){part('eye',eye,[.051,.18,side*.068],[.016,.016,.016]);limbs.push(part('flipper '+side,skin,[0,-.015,side*.105],[.055,.115,.026]));part('foot',orange,[.055,-.18,side*.053],[.06,.024,.042]);}
  }
- let time=0,state=sampleWildlifeBubble(0,{radius,period,offset});
- const pose=still=>{state=sampleWildlifeBubble(time,{radius,period,offset});actor.position.set(...state.position);actor.rotation.y=state.heading;for(let i=0;i<limbs.length;i++)limbs[i].rotation.z=still?0:Math.sin(time*6+i)*.24};
+ let time=0,state=sampleWildlifeBubble(0,{species,radius,period,offset});
+ const pose=still=>{state=sampleWildlifeBubble(time,{species,radius,period,offset});actor.position.set(...state.position);actor.rotation.y=state.heading;
+  actor.rotation.z=still?0:species==='penguin'?.14*Math.sin(time*2):species==='fish'?.09*Math.sin(time*5):0;
+  const pulse=still||species!=='jelly'?0:.08*Math.sin(time*3);actor.scale.set(1+pulse,1-pulse,1+pulse);
+  for(let i=0;i<limbs.length;i++)limbs[i].rotation.z=still?0:Math.sin(time*(species==='fish'?9:species==='jelly'?3:4)+i)*(species==='fish'?.33:.20);
+ };
  pose(false);
- root.wildlifeBubble={id:root.name,shell,actor,get film(){return film},get highDetail(){return highDetail},setHighDetail(high){highDetail=!!high&&!lowCost;film=highDetail?fineFilm:economyFilm;shell.material=film.material;shell.geometry=highDetail?fineGeometry:economyGeometry;},get time(){return time},get inside(){return state.inside},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible||!Number.isFinite(dt)||dt<=0)return;if(!reducedMotion)time=(time+Math.min(dt,.25))%period;film.advance(dt,{reducedMotion});pose(reducedMotion)},reset(){time=0;fineFilm.reset();economyFilm.reset();pose(true)}};
+ root.wildlifeBubble={id:root.name,shell,actor,get film(){return film},get highDetail(){return highDetail},setHighDetail(high){highDetail=!!high&&!lowCost;film=highDetail?fineFilm:economyFilm;shell.material=film.material;shell.geometry=highDetail?fineGeometry:economyGeometry;},get time(){return time},get inside(){return state.inside},get approach(){return state.approach},tick(dt,{visible=true,reducedMotion=false}={}){if(!visible||!Number.isFinite(dt)||dt<=0)return;if(!reducedMotion)time=(time+Math.min(dt,.25))%period;film.advance(dt,{reducedMotion});pose(reducedMotion)},reset(){time=0;fineFilm.reset();economyFilm.reset();pose(true)}};
  return root;
 }
