@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {musicIconFrame} from '../aero-music-icons.js';
+const ev={at:1000,zone:1,track:2,gain:.6};
+const state=(opts={})=>musicIconFrame(ev,{now:1200,zone:1,track:2,...opts});
+assert.equal(state().visible,true);assert.ok(state().opacity>.58);assert.ok(state().lift>0);
+assert.deepEqual(state({reducedMotion:true}),{visible:true,opacity:.85,lift:0,scale:1});
+for(const x of [{now:999},{now:1631},{zone:0},{track:1},{track:undefined},{enabled:false}])assert.equal(state(x).visible,false);
+assert.equal(musicIconFrame(null,{now:1200,zone:1,track:2}).visible,false);
+assert.equal(musicIconFrame({...ev,gain:0},{now:1200,zone:1,track:2}).visible,false);
+console.log('PASS actual-event expiry, track and district gates, mute/disabled gate, stable reduced-motion icon');
