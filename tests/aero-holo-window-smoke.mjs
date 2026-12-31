@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {newHoloWindow,holoAction,HOLO_LIMIT} from '../aero-holo-window.js';
+let s=newHoloWindow();assert.deepEqual(s,{x:0,y:0,grabbed:false});
+assert.equal(holoAction(s,'move',.1,.1),null);s=holoAction(s,'grab');assert.equal(s.grabbed,true);
+s=holoAction(s,'move',100,100);assert.deepEqual(s,{x:HOLO_LIMIT.x,y:HOLO_LIMIT.maxY,grabbed:true});
+s=holoAction(s,'move',-100,-100);assert.deepEqual(s,{x:-HOLO_LIMIT.x,y:HOLO_LIMIT.minY,grabbed:true});
+assert.equal(holoAction(s,'move',NaN,1),null);
+s=holoAction(s,'release');assert.equal(s.grabbed,false);assert.equal(holoAction(s,'move',.1,0),null);
+assert.deepEqual(holoAction(s,'reset'),newHoloWindow());assert.equal(holoAction(null,'grab'),null);
+console.log('PASS Holo Window bounded world-plane state, grab, release, reset and invalid input');
