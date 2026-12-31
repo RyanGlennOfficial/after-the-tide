@@ -1,0 +1,8 @@
+# B102 — AERO-DEV-016 Aqua Signal handset (bounded museum prop)
+
+Baseline B101 remote main `8f6d8deda5f22ffcba1c2418cf576bdbf83e32a1`, identical local tree `8eed7913101eee9dc06592c0807df8e93d6caab3`; independently verified live Pages B101 index hash `45e1726462a8a9c4792f3355852d1145176057ed` at 11:30 UTC, Dec 31.
+
+- A translucent teal, glass and metal Aqua Signal information handset is physically mounted beside the museum media cabinet. Separate high-contrast Power and Next interaction targets work via the existing desktop E and touch ray. Next while off is rejected; power activates the clock page, Next cycles through live park clock/day, district, conditions and existing X smartphone instructions; wrap and off reset safely. No calls/messages or access to user records, no changed existing smartphone, ownership, route, inventory or wallet.
+- Real desktop and 390×844 portrait touch acceptance passed: safe approach to actual buttons, off Next rejection, actual power/clock, district, conditions, about, wrap, off, unreachable rejection, existing smartphone opens/closes and unchanged wallet/bag. Inspected actual close-up screenshots after label refinement; desktop clock and both buttons legible; tight portrait close approach naturally crops the left edge but individual button interactions were verified.
+- 150 exact smoke scripts passed. Original actual museum media cabinet and Classic Willow Garden route/flowers/bubble release-reset both passed. Existing actual Lantern Inn circulation passed: distinct Celestial room and chart interaction, safe return, and original guest access and wallet unchanged.
+- Broader future phone ownership/shared-world scope stays open. No changes to established room, museum and suite media systems. No new music/audio.
