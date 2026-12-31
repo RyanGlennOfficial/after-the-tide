@@ -1,0 +1,9 @@
+# B98 — AERO-DEV-014 MiniDisc and CD physical collection (bounded verified implementation)
+
+Baseline verified B97 remote main `a0f205f3d4e6ef1760e050f2d7e325f36d4a47f4`, local previous tree `8740c385995e9309ec21975948207c1a17058312`.
+
+- Four distinct original fictional collectible media editions, two MiniDiscs and two CDs, on the existing shop shelf. Physical purchase, owner-private inventory, held and inserted meshes, price and rollback, device compatibility, actual edition liner-note unlocks and persistent last accepted media state. MiniDiscs insert in the existing owned Aqua Pocket Player; CDs insert in the existing Willow jukebox. Existing four original sanctuary tunes remain freely available; no new audio, account, shared ownership or external media.
+- Exact desktop full interaction passed (post-fix desktop-front exit 0). Actual shop purchase and failed-save rollback, held media, compatible pocket insertion and liner note, failed save rollback, physical approach to jukebox and insertion with visible CD geometry and note, cold owner-private save and silent reload.
+- First real 390×844 touch run identified a missing jukebox center-tap category and physically misaligned collider. Corrected actual rotated cabinet interaction face, collider and mobile tap routing. Post-fix portrait-front full interaction exit 0 with actual cabinet on screen and compatible disc insertion; no click/interaction bypass. Screenshot b98-touch-front-jukebox inspected.
+- 149 exact-source smoke files, Classic garden paid miniature shift/rollback/cold save, and Classic Inn full connected circulation and guest-room return regression all passed exit 0 on final source; no change to original save ownership. No multiplayer or separate live-site claim. QA logs and images retained privately in qa-evidence/b98, not in published source.
+- Status: local tested implementation, publication/hosted entry pending.
