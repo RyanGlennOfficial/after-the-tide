@@ -1,0 +1,7 @@
+# B110 — Aqua Pulse physical repair workbench (AERO-DEV-024 partial)
+
+The original fictional workbench in Wildlands museum has three deterministic faults (cell, lens, relay). Inspect reveals diagnostic context, select a component, physically fit it, and test the output. Incorrect component and premature test leave the fault unresolved. Successful restoration powers the actual indicator and rotor. Reset unlocks only after restoration and advances to a new fault. Reduced motion holds the rotor steady; no rewards, new music, save keys, bag or wallet changes. Existing notice system repeats the diagnostic text while close-up readout is cropped.
+
+- Final source 158/158 smoke tests passed. Exact desktop keyboard and 390×844 touch tests passed on actual game controls with a walkable physical approach to every selected button; incorrect component, premature test, restoration, active rotor, reduced motion, reset, distance gate, original phone, wallet and bag verified. Fixture-only setup does not ship in runtime.
+- Desktop and portrait restored views inspected. Portrait close-range framing crops side instruments; the individual physical controls remain reachable by aiming and the existing notice relays the current result. More accessible mobile framing and additional repair tasks remain open. The rotor assertion polls for actual motion rather than assuming a fixed render time.
+- Public deployment/entry verification remains separate. No map redesign.
