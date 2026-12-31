@@ -19,3 +19,16 @@ assert.equal(placeMediaEdition(display,owner,bag,1,'willowDisc',{privateRoom:tru
 const savedDisplay=decodeSaveRecord(encodeSaveRecord({wallet:17,bag,mediaCollection:display},{owner:{id:owner,scope:'personal'}}));assert.deepEqual(readMediaCollection(savedDisplay.data.mediaCollection,owner),display);
 display=placeMediaEdition(display,owner,bag,0,null,{privateRoom:true,solo:true});assert.equal(display.display[0],null);assert.ok(insertEdition(display,'willowDisc',bag,'pocket'));assert.equal(bag.willowDisc,1);
 console.log('PASS private display slots, migration, duplicate/carry/insertion exclusion, retrieval and cold save');
+const {mediaDisplayLocation}=await import('../media-collection-state.js');
+assert.deepEqual(readMediaCollection({schema:1,owner,unlocked:[],pocketDisc:null,lastCD:null,display:[null,null,null,null]},owner).museumDisplay,[null,null,null,null]);
+assert.equal(placeMediaEdition(c,owner,bag,0,'willowDisc',{museumCase:true,solo:false}),null);
+assert.equal(placeMediaEdition(c,owner,bag,0,'willowDisc',{museumCase:true,privateRoom:true,solo:true}),null);
+let museum=placeMediaEdition(c,owner,bag,0,'willowDisc',{museumCase:true,solo:true});assert.equal(mediaDisplayLocation(museum,'willowDisc'),'museum');assert.equal(insertEdition(museum,'willowDisc',bag,'pocket'),null);
+assert.equal(placeMediaEdition(museum,owner,bag,1,'willowDisc',{privateRoom:true,solo:true}),null);
+museum=placeMediaEdition(museum,owner,bag,1,'aviaryCD',{privateRoom:true,solo:true});assert.equal(mediaDisplayLocation(museum,'aviaryCD'),'room');
+assert.equal(placeMediaEdition(museum,owner,bag,1,'aviaryCD',{museumCase:true,solo:true}),null);
+assert.equal(readMediaCollection({...museum,museumDisplay:['willowDisc','aviaryCD',null,null]},owner),null);
+assert.equal(readMediaCollection({...museum,museumDisplay:[null]},owner),null);
+assert.deepEqual(readMediaCollection(JSON.parse(JSON.stringify(museum)),owner),museum);
+museum=placeMediaEdition(museum,owner,bag,0,null,{museumCase:true,solo:true});assert.equal(mediaDisplayLocation(museum,'willowDisc'),null);assert.ok(insertEdition(museum,'willowDisc',bag,'pocket'));assert.equal(bag.willowDisc,1);
+console.log('PASS two media display locations, cross-location uniqueness, museum solo scope, schema migration and retrieval');
