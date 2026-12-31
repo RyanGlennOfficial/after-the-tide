@@ -412,7 +412,7 @@ Every large device is a model the player can physically approach, sit at, switch
 - [ ] **AERO-DEV-012 — Music library and playlists.** Players can curate tracks, shuffle, pause, view titles and keep independent volume settings.
 - [ ] **AERO-DEV-013 — Portable music player variants.** Aqua, lime, chrome and pink shells and wrist/hand props with proper animation.
 - [ ] **AERO-DEV-014 — Mini-disc and CD collection.** Genuine collectible media object models; insert into compatible original fictional devices to unlock intended content.
-- [ ] **AERO-DEV-015 — Disc display shelves.** Physical album and disc collections can be mounted in personal rooms, museum cases and guest suites.
+- [ ] **AERO-DEV-015 — Disc display shelves.** Physical album and disc collections can be mounted in personal rooms, museum cases and guest suites. First bounded private guest-room shelf passed physical desktop and portrait mounting/retrieval, rollback, cold reload and Classic regressions (B99; [acceptance](BATCH99_ROOM_MEDIA_DISPLAY_ACCEPTANCE.md)); museum cases and other guest-suite displays remain open.
 - [ ] **AERO-DEV-016 — Translucent phone prop.** A fictional retro phone with original screens and secondary information functions, without replacing existing park smartphone systems.
 - [ ] **AERO-DEV-017 — Translucent handheld game device.** A functional original portable minigame platform with proper power/menu/exit behavior.
 - [ ] **AERO-DEV-018 — Interactive gadget museum.** Show original licensed/original gadgets with functioning demos and contextual educational signage.

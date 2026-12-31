@@ -9,3 +9,13 @@ let c=insertEdition(initial,'willowDisc',bag,'pocket');assert.deepEqual(initial.
 const raw=encodeSaveRecord({wallet:17,bag,mediaCollection:c},{owner:{id:owner,scope:'personal'}}),save=decodeSaveRecord(raw);assert.deepEqual(readMediaCollection(save.data.mediaCollection,save.owner.id),c);assert.equal(save.data.wallet,17);assert.deepEqual(save.data.bag,bag);assert.equal(save.data.mediaCollection.playing,undefined);const legacy=decodeSaveRecord(encodeSaveRecord({wallet:27,bag:{aquaPlayer:1}},{owner:{id:owner,scope:'personal'}}));assert.equal(legacy.data.mediaCollection,undefined);
 const source=readFileSync(new URL('../index.html',import.meta.url),'utf8');for(const marker of ['function insertOwnedMedia','function buildMediaEdition','shop.mediaDisplay=group','Insert CD · ','Insert MiniDisc · ','mediaCollection:mediaUnreadable?mediaRaw','previous collection retained'])assert.ok(source.toLowerCase().includes(marker.toLowerCase()),marker);
 console.log('PASS four original physical media editions; compatible device and ownership guards, unique ledger, persistence, prior save preservation');
+const {placeMediaEdition,MEDIA_DISPLAY_SLOTS}=await import('../media-collection-state.js');
+assert.equal(MEDIA_DISPLAY_SLOTS.length,4);
+assert.deepEqual(readMediaCollection({schema:1,owner,unlocked:[],pocketDisc:null,lastCD:null},owner).display,[null,null,null,null]);
+assert.equal(placeMediaEdition(c,owner,bag,0,'willowDisc'),null);
+assert.equal(placeMediaEdition(c,'wrong-owner',bag,0,'willowDisc',{privateRoom:true,solo:true}),null);
+let display=placeMediaEdition(c,owner,bag,0,'willowDisc',{privateRoom:true,solo:true});assert.equal(display.display[0],'willowDisc');assert.equal(insertEdition(display,'willowDisc',bag,'pocket'),null);
+assert.equal(placeMediaEdition(display,owner,bag,1,'willowDisc',{privateRoom:true,solo:true}),null);assert.equal(placeMediaEdition(display,owner,bag,0,'reefDisc',{privateRoom:true,solo:true}),null);
+const savedDisplay=decodeSaveRecord(encodeSaveRecord({wallet:17,bag,mediaCollection:display},{owner:{id:owner,scope:'personal'}}));assert.deepEqual(readMediaCollection(savedDisplay.data.mediaCollection,owner),display);
+display=placeMediaEdition(display,owner,bag,0,null,{privateRoom:true,solo:true});assert.equal(display.display[0],null);assert.ok(insertEdition(display,'willowDisc',bag,'pocket'));assert.equal(bag.willowDisc,1);
+console.log('PASS private display slots, migration, duplicate/carry/insertion exclusion, retrieval and cold save');
