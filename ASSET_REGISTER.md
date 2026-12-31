@@ -137,3 +137,6 @@ No new assets or dependencies. Moved the existing seven-day string table into ea
 - `sanctuary.webp` is original AI-generated title art depicting a fox above the sanctuary. It is a menu illustration.
 - `biomes.webp` is an original AI-generated four-panel landscape atlas used as scenery behind modeled animals and for labeled offline views. The live camera sources are unchanged.
 - `habitat.js` generates the forest, sky, light effects and water detail at runtime with Three.js. It adds no external services.
+
+### B107 graphics startup dependency recovery
+Root import map now reuses the existing exact Three.js 0.170.0 MIT minified distribution in wild/ (original notice retained), and vendors only the unmodified official CSS3DRenderer.js and Reflector.js from the same pinned npm version under vendor/three-0.170.0 with MIT license. No engine version change or original asset substitution.
