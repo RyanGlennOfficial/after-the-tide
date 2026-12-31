@@ -2,7 +2,7 @@
 // Mount only on an already-collidable visitor planter; never add a map obstacle.
 import {createAeroAquariumBubble} from './aero-aquarium-bubble.js?v=ratlaw-aero3';
 import {createAeroMaterial} from './aero-materials.js';
-import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-aero16';
+import {createAeroKiosk} from './aero-kiosk.js?v=ratlaw-b108';
 import {createAeroMascot} from './aero-mascot.js?v=ratlaw-aero1';
 import {createAeroTerrarium} from './aero-terrarium.js?v=ratlaw-aero2';
 import {createAeroBubbleMaterial} from './aero-bubble-material.js?v=ratlaw-aero2';
@@ -117,7 +117,7 @@ export function createAeroDemoGarden(THREE,{lowCost=false}={}){
    poseFish(reducedMotion);
  }};
  // The west rim terminal faces the open visitor deck, entirely above existing planter.
- const kiosk=createAeroKiosk(THREE,{lowCost,touch:typeof window!=='undefined'&&window.matchMedia?.('(pointer: coarse)').matches===true});kiosk.position.set(-1.13,.45,-.66);kiosk.rotation.y=-Math.PI/2;root.add(kiosk);root.aquaOS=kiosk.aquaOS;
+ const kiosk=createAeroKiosk(THREE,{lowCost,livingPortal:true,touch:typeof window!=='undefined'&&window.matchMedia?.('(pointer: coarse)').matches===true});kiosk.position.set(-1.13,.45,-.66);kiosk.rotation.y=-Math.PI/2;root.add(kiosk);root.aquaOS=kiosk.aquaOS;
  const guide=createAeroMascot(THREE,{lowCost});guide.position.set(0,.41,1.31);root.add(guide);root.aeroGuide=guide.guide;
  const terrarium=createAeroTerrarium(THREE,{lowCost});terrarium.position.set(1.10,.42,-.94);root.add(terrarium);root.aeroTerrarium=terrarium.terrarium;
  return root;
