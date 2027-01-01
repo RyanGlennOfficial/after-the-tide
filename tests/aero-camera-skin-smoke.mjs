@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {CAMERA_SKINS,cameraSkin,nextCameraSkin} from '../aero-camera-skin.js';
+assert.equal(cameraSkin(undefined).id,'classic');
+assert.equal(cameraSkin('not-a-skin').id,'classic');
+assert.equal(new Set(CAMERA_SKINS.map(s=>s.id)).size,4);
+assert.equal(new Set(CAMERA_SKINS.map(s=>s.body)).size,4);
+let s=cameraSkin(null);for(let i=0;i<4;i++)s=nextCameraSkin(s.id);assert.equal(s.id,'classic');
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+assert.match(html,/photoCameraSkin=cameraSkin\(saved.photoCameraSkin\).id/);
+assert.match(html,/photoLedger,rewardClaims,photoFeatures,photoCameraSkin,portraitPurchases/);
+assert.match(html,/photoRig.shellMat.color.set\(s.body\)/);
+assert.match(html,/interactionTarget\(\)!==o\|\|photoMode\|\|saveWriteBlocked/);
+assert.match(html,/if\(!saveLife\(\)\)\{photoCameraSkin=before/);
+assert.match(html,/function capturePhoto[\s\S]*?change\(photoRig,false\)/);
+console.log('PASS four optional camera skins use existing physical rig, saved selection and unchanged canonical photo capture');
