@@ -17,3 +17,7 @@ assert.equal(signalDisplay('contrast',true).text,'#ffffff');assert.equal(signalD
 
 const {handheldDisplay,handheldStateText}=await import('../aero-device-display.js');
 assert.equal(handheldDisplay('contrast',true).text,'#ffffff');assert.ok(handheldDisplay('large',true).state>handheldDisplay('standard',true).state);assert.equal(handheldStateText({screen:'tide',target:2,lane:0}),'TARGET 3 · NET 1');assert.deepEqual(handheldStateText({screen:'bubble',cells:[1,0,1,0,1]}),['ON','OFF','ON','OFF','ON']);
+
+const {DEVICE_DISPLAY_PREF_KEY,readDeviceDisplayPreference,writeDeviceDisplayPreference}=await import('../aero-device-display.js');
+const fake=new Map(),storage={getItem:k=>fake.get(k),setItem:(k,v)=>fake.set(k,v)};
+assert.equal(readDeviceDisplayPreference(storage),'standard');assert.equal(writeDeviceDisplayPreference(storage,'large'),true);assert.equal(fake.get(DEVICE_DISPLAY_PREF_KEY),'large');assert.equal(readDeviceDisplayPreference(storage),'large');assert.equal(writeDeviceDisplayPreference(storage,'invalid'),false);assert.equal(readDeviceDisplayPreference(storage),'large');assert.equal(readDeviceDisplayPreference({getItem(){throw Error('blocked')}}),'standard');assert.equal(writeDeviceDisplayPreference({setItem(){throw Error('blocked')}},'contrast'),false);assert.equal(fake.size,1);

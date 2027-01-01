@@ -6,6 +6,10 @@ export const DEVICE_DISPLAY_MODES=Object.freeze([
 ]);
 export function deviceDisplay(mode){return DEVICE_DISPLAY_MODES.find(m=>m.id===mode)||DEVICE_DISPLAY_MODES[0]}
 export function nextDeviceDisplay(mode){const i=DEVICE_DISPLAY_MODES.findIndex(m=>m.id===mode);return DEVICE_DISPLAY_MODES[(i+1)%DEVICE_DISPLAY_MODES.length].id}
+// Device presentation is a local browser preference, independent of visit saves.
+export const DEVICE_DISPLAY_PREF_KEY='ratlaw-museum-display-v1';
+export function readDeviceDisplayPreference(storage){try{return deviceDisplay(storage.getItem(DEVICE_DISPLAY_PREF_KEY)).id}catch{return 'standard'}}
+export function writeDeviceDisplayPreference(storage,mode){if(!DEVICE_DISPLAY_MODES.some(m=>m.id===mode))return false;try{storage.setItem(DEVICE_DISPLAY_PREF_KEY,mode);return true}catch{return false}}
 export function tankReadingText(channel,level,target,matched){return channel.toUpperCase()+'   '+level+' / '+target+'   '+(matched?'OK':'SET')}
 
 // Smaller handset display: shared identity with sizes fitted to the original LCD.

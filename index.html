@@ -41,7 +41,7 @@ import {GADGET_REPAIR_ID,newRepair,repairPress,repairFrame} from './aero-gadget-
 import {cameraSkin,nextCameraSkin} from './aero-camera-skin.js?v=ratlaw-b111';
 import {AVATAR_SYMBOL_ID,AVATAR_SYMBOLS,createAvatarSymbols} from './aero-avatar-symbols.js?v=ratlaw-b112';
 import {TANK_JOB_ID,TANK_SHIFT,TANK_CHANNELS,TANK_LEVELS,tankClaimId,newTankJob,tankPress,tankFrame} from './aero-tank-job.js?v=ratlaw-b113';
-import {deviceDisplay,nextDeviceDisplay,tankReadingText,signalDisplay,handheldDisplay,handheldStateText} from './aero-device-display.js?v=ratlaw-b116';
+import {deviceDisplay,nextDeviceDisplay,tankReadingText,signalDisplay,handheldDisplay,handheldStateText,readDeviceDisplayPreference,writeDeviceDisplayPreference} from './aero-device-display.js?v=ratlaw-b117';
 import {SIGNAL_PHONE_ID,newSignalPhone,pressSignalPhone,signalPhoneScreen} from './aero-signal-phone.js?v=ratlaw-b102';
 import {MEDIA_EDITIONS,MEDIA_IDS,newMediaCollection,readMediaCollection,insertEdition,MEDIA_DISPLAY_SLOTS,SUITE_MEDIA_SLOTS,placeMediaEdition,mediaDisplayLocation} from './media-collection-state.js?v=3.16.60-b101';
 import {readCompanion,adoptCompanion,updateCompanion,companionStep} from './companion-state.js?v=3.16.56';
@@ -1024,6 +1024,15 @@ function interactMuseumMediaSlot(o){
  refreshCarry();syncMuseumMediaCase();notice(id?MEDIA_EDITIONS[id].name+' mounted in your museum case.':MEDIA_EDITIONS[current].name+' returned to your collection.');return true
 }
 // A physical fictional retro information handset, not the existing social phone.
+let museumDisplayMode='standard';try{museumDisplayMode=readDeviceDisplayPreference(localStorage)}catch{}
+function cycleMuseumDisplay(){
+ museumDisplayMode=nextDeviceDisplay(museumDisplayMode);let stored=false;
+ if(!devIsActive()){try{stored=writeDeviceDisplayPreference(localStorage,museumDisplayMode)}catch{}}
+ if(signalPhoneDemo){signalPhoneDemo.display=museumDisplayMode;if(signalPhoneDemo.state.powered)updateSignalPhone();else paintSignalPhone({})}
+ if(handheldDemo){handheldDemo.displayMode=museumDisplayMode;paintHandheld()}
+ if(tankJobDesk){tankJobDesk.displayMode=museumDisplayMode;paintTankJob(true)}
+ return deviceDisplay(museumDisplayMode).label+' · All three museum displays'+(stored?' · Saved':' · This visit only');
+}
 let signalPhoneDemo=null;
 function buildSignalPhoneDemo(){
  const anchor=museum.find(e=>e.zone===0);if(!anchor)return;
@@ -1049,7 +1058,7 @@ function buildSignalPhoneDemo(){
  }
  sign(root,0,2.18,.14,0,'Aqua Signal','Original retro information phone',1.30,.32);
  collide(0,root.position.x,root.position.z,1.24,.94,root.rotation.y);
- signalPhoneDemo={root,phone,canvas,texture,screen,buttons,state:newSignalPhone(),display:'standard',last:null,displayPaint:null};
+ signalPhoneDemo={root,phone,canvas,texture,screen,buttons,state:newSignalPhone(),display:museumDisplayMode,last:null,displayPaint:null};
  paintSignalPhone({}); // off screen has no dependency on the calendar boot stage
 }
 function paintSignalPhone(info){
@@ -1065,7 +1074,7 @@ function updateSignalPhone(){
 }
 function interactSignalPhone(o){
  if(!signalPhoneDemo||!admission||lanternRoomReturn||zone!==0||!signalPhoneDemo.buttons.includes(o)||interactionTarget()!==o)return false;
- if(o.key==='display'){signalPhoneDemo.display=nextDeviceDisplay(signalPhoneDemo.display);if(signalPhoneDemo.state.powered)updateSignalPhone();else paintSignalPhone({});const f=JSON.parse(signalPhoneDemo.last);notice('Aqua Signal · '+deviceDisplay(signalPhoneDemo.display).label+' · '+f.title+': '+f.main+' · '+f.detail);return true}
+ if(o.key==='display'){const mode=cycleMuseumDisplay();const f=JSON.parse(signalPhoneDemo.last);notice('Aqua Signal · '+mode+' · '+f.title+': '+f.main+' · '+f.detail);return true}
  const next=pressSignalPhone(signalPhoneDemo.state,o.key);if(!next){notice('Press the physical power button before changing the information screen.');return false}
  signalPhoneDemo.state=next;if(next.powered)updateSignalPhone();else paintSignalPhone({});
  notice(next.powered?(o.key==='power'?'Aqua Signal is on. Use its Next key to change screens.':'Aqua Signal · '+signalPhoneScreen(next).title):'Aqua Signal is off.');return true
@@ -1094,7 +1103,7 @@ function buildHandheldDemo(){
  }
  sign(root,0,2.17,.12,0,'Tide Pocket','Original portable games · museum demo',1.5,.35);
  collide(0,root.position.x,root.position.z,1.49,.94,root.rotation.y);
- handheldDemo={root,pocket,c,t,lcd,buttons,state:newHandheld(),frame:null,displayMode:'standard'};paintHandheld()
+ handheldDemo={root,pocket,c,t,lcd,buttons,state:newHandheld(),frame:null,displayMode:museumDisplayMode};paintHandheld()
 }
 function paintHandheld(){
  const d=handheldDemo;if(!d)return;const f=handheldFrame(d.state);d.frame=f;
@@ -1116,7 +1125,7 @@ function paintHandheld(){
 }
 function interactHandheld(o){
  if(!handheldDemo||!admission||lanternRoomReturn||zone!==0||!handheldDemo.buttons.includes(o)||interactionTarget()!==o)return false;
- if(o.key==='display'){handheldDemo.displayMode=nextDeviceDisplay(handheldDemo.displayMode);paintHandheld();notice('Tide Pocket text: '+deviceDisplay(handheldDemo.displayMode).label+'.');return true}
+ if(o.key==='display'){notice('Tide Pocket text: '+cycleMuseumDisplay()+'.');return true}
  const next=pressHandheld(handheldDemo.state,o.key);if(!next){notice(handheldDemo.state.screen==='off'?'Press PWR before using Tide Pocket.':'Use A to replay or MENU to exit.');return false}
  handheldDemo.state=next;paintHandheld();return true
 }
@@ -1238,7 +1247,7 @@ function buildTankJobDesk(){
  }
  sign(root,0,2.13,.1,0,'Aqua Control','Training tank · 08:00–17:00 · $3 / day',2.12,.34);
  collide(0,root.position.x,root.position.z,2.15,.95,root.rotation.y);
- tankJobDesk={root,panel,c,tx,lamp,filterMat,bubbles,buttons,state:newTankJob(parkCalendar.day),displayMode:'standard',frame:null,cache:''};paintTankJob(true)
+ tankJobDesk={root,panel,c,tx,lamp,filterMat,bubbles,buttons,state:newTankJob(parkCalendar.day),displayMode:museumDisplayMode,frame:null,cache:''};paintTankJob(true)
 }
 function tankJobContext(){const day=parkCalendar.day,minute=parkCalendar.minute;return {day,minute,claimed:Object.hasOwn(rewardClaims??{},tankClaimId(day))}}
 function paintTankJob(force=false){
@@ -1252,7 +1261,7 @@ function paintTankJob(force=false){
 }
 function interactTankJob(o){
  const d=tankJobDesk;if(!d||!admission||lanternRoomReturn||zone!==0||!d.buttons.includes(o)||interactionTarget()!==o)return false;
- if(o.key==='display'){d.displayMode=nextDeviceDisplay(d.displayMode);paintTankJob(true);const readable=d.frame?TANK_CHANNELS.map((k,i)=>tankReadingText(k,TANK_LEVELS[d.frame.levels[i]],TANK_LEVELS[d.frame.targets[i]],d.frame.matches[i])).join(' · '):'';notice('Display: '+deviceDisplay(d.displayMode).label+'. '+readable+' (OK: matched; SET: adjust.)');return true}
+ if(o.key==='display'){const mode=cycleMuseumDisplay();const readable=d.frame?TANK_CHANNELS.map((k,i)=>tankReadingText(k,TANK_LEVELS[d.frame.levels[i]],TANK_LEVELS[d.frame.targets[i]],d.frame.matches[i])).join(' · '):'';notice('Display: '+mode+'. '+readable+' (OK: matched; SET: adjust.)');return true}
  if(netRole||devIsActive()||saveWriteBlocked){notice('Paid training shifts require a personal offline visit with saving enabled.');return false}
  const ctx=tankJobContext(),next=tankPress(d.state,o.key,ctx);if(!next)return false;d.state=next;
  if(o.key==='submit'&&tankFrame(next,ctx)?.canClaim){
