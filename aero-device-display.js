@@ -14,3 +14,15 @@ export function signalDisplay(mode,powered){
  if(selected.id==='standard')return {top:powered?'#d4f8ec':'#48665e',bottom:powered?'#72b9af':'#243e3f',border:'#265f63',text:powered?'#194742':'#bdd8cd',title:37,main:54,detail:29,footer:25};
  return {top:selected.background,bottom:selected.background,border:selected.border,text:selected.text,title:large?46:37,main:large?66:54,detail:large?36:29,footer:large?33:25};
 }
+
+// Handheld game LCD: keep the same game geometry, add explicit state labels in all skins.
+export function handheldDisplay(mode,powered){
+ const d=deviceDisplay(mode),large=d.id==='large';
+ if(d.id==='standard')return {top:powered?'#d5f7e2':'#53706a',bottom:powered?'#87c3ab':'#294744',border:'#386b64',text:powered?'#173e39':'#d8e9e0',selection:'#246b61',selectedText:'#e4fff2',shape:'#24594e',on:'#e2ffca',off:'#588979',title:42,menu:38,state:30,footer:29,result:53,cell:24};
+ return {top:d.background,bottom:d.background,border:d.border,text:d.text,selection:'#ffffff',selectedText:'#080c12',shape:'#ffffff',on:'#ffffff',off:'#080c12',title:large?52:42,menu:large?48:38,state:large?40:30,footer:large?36:29,result:large?62:53,cell:large?31:24};
+}
+export function handheldStateText(frame){
+ if(frame.screen==='tide')return 'TARGET '+(frame.target+1)+' · NET '+(frame.lane+1);
+ if(frame.screen==='bubble')return frame.cells.map(v=>v?'ON':'OFF');
+ return frame.screen==='off'?'OFF':frame.screen==='menu'?'ON':'';
+}

@@ -41,7 +41,7 @@ import {GADGET_REPAIR_ID,newRepair,repairPress,repairFrame} from './aero-gadget-
 import {cameraSkin,nextCameraSkin} from './aero-camera-skin.js?v=ratlaw-b111';
 import {AVATAR_SYMBOL_ID,AVATAR_SYMBOLS,createAvatarSymbols} from './aero-avatar-symbols.js?v=ratlaw-b112';
 import {TANK_JOB_ID,TANK_SHIFT,TANK_CHANNELS,TANK_LEVELS,tankClaimId,newTankJob,tankPress,tankFrame} from './aero-tank-job.js?v=ratlaw-b113';
-import {deviceDisplay,nextDeviceDisplay,tankReadingText,signalDisplay} from './aero-device-display.js?v=ratlaw-b115';
+import {deviceDisplay,nextDeviceDisplay,tankReadingText,signalDisplay,handheldDisplay,handheldStateText} from './aero-device-display.js?v=ratlaw-b116';
 import {SIGNAL_PHONE_ID,newSignalPhone,pressSignalPhone,signalPhoneScreen} from './aero-signal-phone.js?v=ratlaw-b102';
 import {MEDIA_EDITIONS,MEDIA_IDS,newMediaCollection,readMediaCollection,insertEdition,MEDIA_DISPLAY_SLOTS,SUITE_MEDIA_SLOTS,placeMediaEdition,mediaDisplayLocation} from './media-collection-state.js?v=3.16.60-b101';
 import {readCompanion,adoptCompanion,updateCompanion,companionStep} from './companion-state.js?v=3.16.56';
@@ -1086,36 +1086,37 @@ function buildHandheldDemo(){
  const c=document.createElement('canvas');c.width=768;c.height=410;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
  box(pocket,mats.dark,0,.14,.142,.89,.45,.05);
  const lcd=mesh(new THREE.PlaneGeometry(.84,.415),new THREE.MeshBasicMaterial({map:t}),pocket,0,.14,.18);lcd.name='Tide Pocket active LCD';
- const buttons=[];for(const [xx,yy,key,label] of [[-.34,-.21,'left','◀'],[-.13,-.21,'right','▶'],[.34,-.21,'action','A'],[-.22,-.38,'power','PWR'],[.19,-.38,'menu','MENU']]){
+ const buttons=[];for(const [xx,yy,key,label] of [[-.34,-.21,'left','◀'],[-.13,-.21,'right','▶'],[.105,-.21,'display','TEXT'],[.34,-.21,'action','A'],[-.22,-.38,'power','PWR'],[.19,-.38,'menu','MENU']]){
   const wide=key==='menu'||key==='power'?.29:.19;box(pocket,rim,xx,yy,.20,wide,.14,.049);box(pocket,keymat,xx,yy,.235,wide-.025,.112,.033);
   const lc=document.createElement('canvas');lc.width=256;lc.height=128;const ink=lc.getContext('2d');ink.fillStyle='#e1fff5';ink.fillRect(0,0,256,128);ink.fillStyle='#23484b';ink.font='bold 60px sans-serif';ink.textAlign='center';ink.textBaseline='middle';ink.fillText(label,128,64,243);
   const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;mesh(new THREE.PlaneGeometry(wide-.038,.085),new THREE.MeshBasicMaterial({map:lt}),pocket,xx,yy,.255);
-  pocket.updateWorldMatrix(true,false);const p=pocket.localToWorld(new THREE.Vector3(xx,yy,.26));const o={kind:'aeroHandheld',key,zone:0,x:p.x,y:p.y,z:p.z,name:{power:'Tide Pocket power',menu:'Tide Pocket menu',left:'Tide Pocket left',right:'Tide Pocket right',action:'Tide Pocket action'}[key]};buttons.push(o);amenities.push(o)
+  pocket.updateWorldMatrix(true,false);const p=pocket.localToWorld(new THREE.Vector3(xx,yy,.26));const o={kind:'aeroHandheld',key,zone:0,x:p.x,y:p.y,z:p.z,name:{power:'Tide Pocket power',menu:'Tide Pocket menu',left:'Tide Pocket left',right:'Tide Pocket right',action:'Tide Pocket action',display:'Tide Pocket text display'}[key]};buttons.push(o);amenities.push(o)
  }
  sign(root,0,2.17,.12,0,'Tide Pocket','Original portable games · museum demo',1.5,.35);
  collide(0,root.position.x,root.position.z,1.49,.94,root.rotation.y);
- handheldDemo={root,pocket,c,t,lcd,buttons,state:newHandheld(),frame:null};paintHandheld()
+ handheldDemo={root,pocket,c,t,lcd,buttons,state:newHandheld(),frame:null,displayMode:'standard'};paintHandheld()
 }
 function paintHandheld(){
  const d=handheldDemo;if(!d)return;const f=handheldFrame(d.state);d.frame=f;
- const ctx=d.c.getContext('2d'),w=d.c.width,h=d.c.height,off=f.screen==='off',g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,off?'#53706a':'#d5f7e2');g.addColorStop(1,off?'#294744':'#87c3ab');
- ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.lineWidth=12;ctx.strokeStyle='#386b64';ctx.strokeRect(10,10,w-20,h-20);ctx.fillStyle=off?'#d8e9e0':'#153e39';ctx.textAlign='center';ctx.font='bold 42px sans-serif';ctx.fillText(f.title,w/2,65,w-55);
- if(f.screen==='off'){ctx.font='bold 64px sans-serif';ctx.fillText('STANDBY',w/2,210)}
+ const ctx=d.c.getContext('2d'),w=d.c.width,h=d.c.height,off=f.screen==='off',skin=handheldDisplay(d.displayMode,!off),g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,skin.top);g.addColorStop(1,skin.bottom);
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.lineWidth=12;ctx.strokeStyle=skin.border;ctx.strokeRect(10,10,w-20,h-20);ctx.fillStyle=skin.text;ctx.textAlign='center';ctx.font='bold '+skin.title+'px sans-serif';ctx.fillText(f.title,w/2,65,w-55);
+ if(off){ctx.font='bold 64px sans-serif';ctx.fillText('STANDBY · OFF',w/2,210,w-52)}
  if(f.screen==='menu'){
-  f.games.forEach((name,i)=>{if(i===f.selected){ctx.fillStyle='#246b61';ctx.fillRect(105,105+i*95,w-210,76);ctx.fillStyle='#e4fff2'}else ctx.fillStyle='#173e39';ctx.font='bold 38px sans-serif';ctx.fillText((i===f.selected?'›  ':'')+name,w/2,155+i*95)})
+  f.games.forEach((name,i)=>{if(i===f.selected){ctx.fillStyle=skin.selection;ctx.fillRect(105,105+i*95,w-210,76);ctx.fillStyle=skin.selectedText}else ctx.fillStyle=skin.text;ctx.font='bold '+skin.menu+'px sans-serif';ctx.fillText((i===f.selected?'›  ':'')+name,w/2,155+i*95,w-230)})
  }
  if(f.screen==='tide'){
-  for(let i=0;i<3;i++){let x=145+i*240;ctx.lineWidth=5;ctx.strokeStyle='#518e7e';ctx.strokeRect(x-91,103,182,174);if(i===f.target){ctx.fillStyle='#236d66';ctx.beginPath();ctx.arc(x,155,30,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e2fceb';ctx.font='bold 36px sans-serif';ctx.fillText('○',x,168)}if(i===f.lane){ctx.fillStyle='#24594e';ctx.fillRect(x-64,237,128,26);ctx.fillRect(x-64,218,12,26);ctx.fillRect(x+52,218,12,26)}}
-  ctx.fillStyle='#173e39';ctx.font='bold 30px sans-serif';ctx.fillText('CATCH '+f.score+'  ·  DROP '+(f.step+1)+'/8',w/2,312)
+  for(let i=0;i<3;i++){let x=145+i*240;ctx.lineWidth=5;ctx.strokeStyle=skin.border;ctx.strokeRect(x-91,103,182,158);ctx.fillStyle=skin.text;ctx.font='bold '+skin.cell+'px sans-serif';ctx.fillText(String(i+1),x,131);if(i===f.target){ctx.fillStyle=skin.shape;ctx.beginPath();ctx.arc(x,166,30,0,Math.PI*2);ctx.fill();ctx.fillStyle=skin.selectedText;ctx.font='bold 36px sans-serif';ctx.fillText('○',x,179)}if(i===f.lane){ctx.fillStyle=skin.shape;ctx.fillRect(x-64,222,128,26);ctx.fillRect(x-64,203,12,26);ctx.fillRect(x+52,203,12,26)}}
+  ctx.fillStyle=skin.text;ctx.font='bold '+skin.state+'px sans-serif';ctx.fillText(handheldStateText(f),w/2,300,w-50);ctx.font='bold '+skin.footer+'px sans-serif';ctx.fillText('CATCH '+f.score+'  ·  DROP '+(f.step+1)+'/8',w/2,336,w-50)
  }
  if(f.screen==='bubble'){
-  f.cells.forEach((on,i)=>{const x=104+i*140;ctx.fillStyle=on?'#e2ffca':'#588979';ctx.strokeStyle='#245b50';ctx.lineWidth=6;ctx.beginPath();ctx.arc(x,194,44,0,Math.PI*2);ctx.fill();ctx.stroke();if(i===f.cursor){ctx.lineWidth=8;ctx.strokeRect(x-57,137,114,115)}});ctx.fillStyle='#173e39';ctx.font='bold 31px sans-serif';ctx.fillText('LIGHT ALL FIVE · '+f.moves+'/8',w/2,312)
+  const labels=handheldStateText(f);f.cells.forEach((on,i)=>{const x=104+i*140;ctx.fillStyle=on?skin.on:skin.off;ctx.strokeStyle=skin.border;ctx.lineWidth=6;ctx.beginPath();ctx.arc(x,187,44,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=skin.text;ctx.font='bold '+skin.cell+'px sans-serif';ctx.fillText(labels[i],x,267,105);if(i===f.cursor){ctx.lineWidth=8;ctx.strokeRect(x-57,127,114,115);ctx.fillText('▼',x,119)}});ctx.fillStyle=skin.text;ctx.font='bold '+skin.state+'px sans-serif';ctx.fillText('LIGHT ALL FIVE · '+f.moves+'/8',w/2,323,w-50)
  }
- if(f.screen==='result'){ctx.fillStyle='#173e39';ctx.font='bold 53px sans-serif';ctx.fillText(f.detail,w/2,205,w-50)}
- ctx.fillStyle=off?'#d8e9e0':'#173e39';ctx.font='bold 29px sans-serif';ctx.fillText(f.screen==='result'?f.hint:f.detail,w/2,373,w-48);d.t.needsUpdate=true
+ if(f.screen==='result'){ctx.fillStyle=skin.text;ctx.font='bold '+skin.result+'px sans-serif';ctx.fillText(f.detail,w/2,205,w-50)}
+ ctx.fillStyle=skin.text;ctx.font='bold '+skin.footer+'px sans-serif';ctx.fillText(f.screen==='result'?f.hint:f.detail,w/2,373,w-48);d.t.needsUpdate=true
 }
 function interactHandheld(o){
  if(!handheldDemo||!admission||lanternRoomReturn||zone!==0||!handheldDemo.buttons.includes(o)||interactionTarget()!==o)return false;
+ if(o.key==='display'){handheldDemo.displayMode=nextDeviceDisplay(handheldDemo.displayMode);paintHandheld();notice('Tide Pocket text: '+deviceDisplay(handheldDemo.displayMode).label+'.');return true}
  const next=pressHandheld(handheldDemo.state,o.key);if(!next){notice(handheldDemo.state.screen==='off'?'Press PWR before using Tide Pocket.':'Use A to replay or MENU to exit.');return false}
  handheldDemo.state=next;paintHandheld();return true
 }
