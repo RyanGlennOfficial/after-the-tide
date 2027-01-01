@@ -1,0 +1,5 @@
+# B125 — My Files active application accessibility (AERO-DEV-028 partial)
+
+The physical black TEXT key now redraws My Files in high contrast and large high-contrast type, both for the file list and the read-only preview. The current selected file has a double outline, arrow, and explicit Selected label; named mosaic tile colors make the preview meaningful without relying on color. File sizes and storage use are legible, and Aquarium.tank displays visits, food and water readings. No file, cursor, private data, player-life save or permission changed when switching modes.
+
+All 162 smoke files and the full actual desktop E and 390×844 portrait touch private-terminal regressions passed, including exact canvas restoration in both modes, distinct display canvases, stable selected file and preview data, safe leave, cold reload and foreign-owner rejection. Inspected actual desktop and portrait screenshots. Candidate source verified; publication separately verified. Other device applications and gamepad remain open.
