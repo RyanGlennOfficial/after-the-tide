@@ -7,7 +7,7 @@ for(const lowCost of [false,true]){
  assert.equal(k.id,AERO_KIOSK_ID);assert.equal(model.userData.fictionalAquarium,true);
  assert.ok(model.getObjectByName('translucent case').material.transparent);
  assert.equal(k.powerButton,null);assert.match(k.togglePower(),/no manual power/);assert.equal(k.powered,true);
- assert.equal(k.mode,'desktop');assert.equal(k.app.visible,false);assert.ok(k.desktop.visible);assert.equal(k.disk,null);assert.match(k.toggleDisk(),/unavailable/);assert.equal(k.mode,'desktop');
+ assert.equal(k.mode,'desktop');assert.equal(k.displayMode,'standard');k.setDisplay('large');assert.equal(k.displayMode,'large');assert.equal(k.wallpaper,'Willow Sky');k.reset();assert.equal(k.displayMode,'large');k.setDisplay('contrast');assert.equal(k.displayMode,'contrast');k.setDisplay('standard');assert.equal(k.app.visible,false);assert.ok(k.desktop.visible);assert.equal(k.disk,null);assert.match(k.toggleDisk(),/unavailable/);assert.equal(k.mode,'desktop');
  assert.equal(AERO_WALLPAPERS.length,6);assert.equal(k.wallpaper,AERO_WALLPAPERS[0]);for(const name of AERO_WALLPAPERS.slice(1)){assert.match(k.cycleWallpaper(),/Wallpaper/);assert.equal(k.wallpaper,name)}assert.equal(k.cycleWallpaper(),'Wallpaper: Willow Sky.');
  k.cycleWallpaper();assert.equal(k.wallpaper,'Ocean Glass');k.tick(.25,{visible:false});assert.equal(k.wallpaper,'Willow Sky');
  k.cycleWallpaper();assert.equal(k.wallpaper,'Ocean Glass');

@@ -1,6 +1,7 @@
 // Original AquaOS demonstration terminal. Visitor-local fictional aquarium;
 // no remote cameras, economy, wildlife, saves, or network ownership.
 import {createAeroMaterial} from './aero-materials.js';
+import {deviceDisplay} from './aero-device-display.js?v=ratlaw-b120';
 export const AERO_KIOSK_ID='aero.demo-garden.willow.aquaos';
 export const AERO_KIOSK_SAVER_DELAY=6, AERO_KIOSK_SLEEP_DELAY=18;
 export const AERO_WALLPAPERS=Object.freeze(['Willow Sky','Ocean Glass','Bubble Sky','Sunflower Field','Rosewater Bay','Forest Light']);
@@ -37,7 +38,7 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
  const desktop=add(root,new THREE.PlaneGeometry(.68,.48),desktopMaterial,0,.84,.181,'AquaOS original desktop');
  const desktopCanvas=canvasFactory?.()??(typeof document!=='undefined'?document.createElement('canvas'):null);
  const savedWallpaper=()=>{const n=getWallpaperIndex?.();return Number.isInteger(n)&&n>=0&&n<AERO_WALLPAPERS.length?n:0};
- let desktopContext=null,desktopTexture=null,wallpaperIndex=savedWallpaper();
+ let desktopContext=null,desktopTexture=null,wallpaperIndex=savedWallpaper(),displayMode='standard',lastRibbon='';
  if(desktopCanvas){
   desktopCanvas.width=512;desktopCanvas.height=360;desktopContext=desktopCanvas.getContext('2d');
   if(desktopContext){desktopTexture=new THREE.CanvasTexture(desktopCanvas);desktopTexture.colorSpace=THREE.SRGBColorSpace;desktopMaterial.map=desktopTexture;desktopMaterial.color.setHex(0xffffff);desktopMaterial.needsUpdate=true;}
@@ -67,8 +68,16 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
    hills('#1f705a','#58a674');ellipse(412,77,41,41,'#f1ffd0');
    for(const [x,y,r] of [[260,168,47],[354,210,54],[454,145,48],[480,242,55]]){dc.fillStyle='#426753';dc.fillRect(x-5,y,10,360-y);ellipse(x,y,r,r*.9,'#347d62');ellipse(x-r*.28,y-r*.3,r*.57,r*.52,'#70b98b')}
   }else{hills('#30a28c','#6fcf72');for(const [x,y,r] of [[374,124,48],[442,68,20],[278,180,24]])glass(x,y,r)}
+  if(displayMode!=='standard'){
+   const style=deviceDisplay(displayMode),large=style.id==='large';dc.fillStyle=style.background;dc.fillRect(0,0,512,360);dc.strokeStyle=style.border;dc.lineWidth=3;dc.strokeRect(3,3,506,354);
+   dc.fillStyle=style.text;dc.font='bold '+(large?36:29)+'px sans-serif';dc.fillText('AquaOS',16,39);dc.textAlign='right';dc.font='bold '+(large?23:19)+'px sans-serif';dc.fillText(style.label,494,39,260);dc.textAlign='left';
+   dc.strokeStyle=style.border;dc.beginPath();dc.moveTo(14,52);dc.lineTo(498,52);dc.stroke();dc.font='bold '+(large?25:21)+'px sans-serif';
+   const entries=[['Aquarium','Screen'],['Wallpapers','Mouse'],['Pearl Pairs','Space'],['Reef Survey','Teal'],['Mosaic Studio','Gold'],['Tide Stacks','Purple'],...(getDisk?[['My Files','Pink']]:livingPortal?[['Living Desktop','Pink']]:[]),['Display mode','Black key']];
+   for(let i=0;i<entries.length;i++){const x=17+(i%2)*247,y=82+Math.floor(i/2)*61;dc.fillStyle=style.text;dc.font='bold '+(large?24:20)+'px sans-serif';dc.fillText(entries[i][0],x,y,232);dc.font=(large?21:17)+'px sans-serif';dc.fillText(entries[i][1],x,y+25,232)}
+   dc.strokeStyle=style.border;dc.beginPath();dc.moveTo(14,318);dc.lineTo(498,318);dc.stroke();dc.font='bold '+(large?23:18)+'px sans-serif';dc.fillText(AERO_WALLPAPERS[wallpaperIndex],16,346,238);dc.textAlign='right';dc.fillText(locationLabel,495,346,228);dc.textAlign='left';desktopTexture.needsUpdate=true;return;
+  }
   dc.fillStyle='#103c52';dc.fillRect(0,0,512,36);dc.fillRect(0,326,512,34);
-  dc.fillStyle='#e0fffc';dc.font='bold 23px sans-serif';dc.fillText('AquaOS',16,26);
+  dc.fillStyle='#e0fffc';dc.font='bold 23px sans-serif';dc.fillText('AquaOS',16,26);dc.font='bold 15px sans-serif';dc.textAlign='right';dc.fillText('Black key: text',498,25);dc.textAlign='left';
   dc.fillStyle='#ecffff';dc.fillRect(27,58,168,94);dc.fillStyle='#17617c';dc.fillRect(32,63,158,84);
   ellipse(108,103,25,12,'#f9c96c');dc.fillStyle='#f9c96c';dc.beginPath();dc.moveTo(80,103);dc.lineTo(64,91);dc.lineTo(64,115);dc.closePath();dc.fill();
   dc.fillStyle='#103c52';dc.font='bold 20px sans-serif';dc.fillText(onAquariumCare?'My Aquarium':'Aquarium',32,174);
@@ -84,7 +93,7 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
  const canvas=canvasFactory?.()??(typeof document!=='undefined'?document.createElement('canvas'):null);
  let ctx=null,texture=null;
  if(canvas){canvas.width=512;canvas.height=80;ctx=canvas.getContext('2d');if(ctx){texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;labelMaterial.map=texture;labelMaterial.color.setHex(0xffffff);labelMaterial.needsUpdate=true;}}
- const renderLabel=(str)=>{if(!ctx)return;ctx.fillStyle='#062e36';ctx.fillRect(0,0,512,80);ctx.font='bold 35px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#baffeb';ctx.fillText(str,256,40,502);texture.needsUpdate=true};
+ const renderLabel=(str)=>{lastRibbon=str;if(!ctx)return;const style=deviceDisplay(displayMode),std=style.id==='standard';ctx.fillStyle=std?'#062e36':style.background;ctx.fillRect(0,0,512,80);if(!std){ctx.strokeStyle=style.border;ctx.lineWidth=3;ctx.strokeRect(3,3,506,74)}ctx.font='bold '+(style.id==='large'?45:35)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=std?'#baffeb':style.text;ctx.fillText(str,256,40,496);texture.needsUpdate=true};
  const app=new THREE.Group();app.name='AquaOS aquarium simulation';root.add(app);app.visible=false;
  const plantMat=new THREE.MeshBasicMaterial({color:0x59cc89});
  for(let j=0;j<3;j++){const p=add(app,new THREE.PlaneGeometry(.047,.09+j*.01),plantMat,-.28+j*.045,.675,.184,'aquarium plant');p.rotation.z=(j-1)*.26}
@@ -101,7 +110,7 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
  const inputBase=box(root,metal,-.085,.469,.232,.49,.034,.15,'AquaOS keyboard deck');
  const keycaps=new THREE.InstancedMesh(new THREE.BoxGeometry(.041,.018,.025),ceramic,24);
  keycaps.name='AquaOS raised keyboard caps';const keyMatrix=new THREE.Matrix4();
- for(let i=0;i<24;i++){const row=Math.floor(i/8),col=i%8;keyMatrix.makeTranslation(-.267+col*.052+(row%2)*.012,.495,.188+row*.030);keycaps.setMatrixAt(i,keyMatrix)}keycaps.instanceMatrix.needsUpdate=true;for(let i=0;i<24;i++)keycaps.setColorAt(i,new THREE.Color(i===0?0x54dcae:i===7?0xffce65:i===3?0xb997ed:i===5&&(getDisk||livingPortal)?0xff9fcf:0xffffff));keycaps.instanceColor.needsUpdate=true;root.add(keycaps);
+ for(let i=0;i<24;i++){const row=Math.floor(i/8),col=i%8;keyMatrix.makeTranslation(-.267+col*.052+(row%2)*.012,.495,.188+row*.030);keycaps.setMatrixAt(i,keyMatrix)}keycaps.instanceMatrix.needsUpdate=true;for(let i=0;i<24;i++)keycaps.setColorAt(i,new THREE.Color(i===0?0x54dcae:i===2?0x20252b:i===7?0xffce65:i===3?0xb997ed:i===5&&(getDisk||livingPortal)?0xff9fcf:0xffffff));keycaps.instanceColor.needsUpdate=true;root.add(keycaps);
  const key=box(root,ceramic,-.085,.495,.286,.21,.032,.033,'physical AquaOS key');
  const mouse=add(root,new THREE.SphereGeometry(.065,lowCost?8:16,lowCost?6:12),acrylic,.293,.488,.243,'AquaOS translucent mouse');mouse.scale.set(.76,.58,1.12);
  // Original Bubble Drift uses the existing screen plane and a fixed six-slot
@@ -220,7 +229,7 @@ export function createAeroKiosk(THREE,{lowCost=false,canvasFactory=null,touch=fa
  const pose=()=>{for(let i=0;i<fish.length;i++){const f=fish[i],tank=mode==='aquarium'||mode==='feeding'?tankStatus():null,a=time*(tank?(tank.food===0?.25:.55+tank.food*.085):.9)+i*2.1;if(mode==='feeding'){const u=Math.min(1,feedTime/.85);f.position.set(Math.sin(a)*.19*(1-u)+(.07*(i-1))*u,.84+Math.cos(a)*.09*(1-u)+(.06-i*.018)*u,.194);f.scale.x=1}else{f.position.set(Math.sin(a)*.22,.84+Math.cos(a)*.105,.194);f.scale.x=Math.cos(a)<0?-1:1}}for(const p of feed.children)p.position.y=.99-Math.min(feedTime*.06,.15)};
  reset();
  root.aquaOS={
-  id:deviceId,shellVariant:rose?'rosewater':'aqua',app,screen,desktop,feed,key,inputBase,keycaps,mouse,powerButton,portalButton,get powered(){return mode!=='off'},bubbleCount,bubblePositions,get bubbleVisible(){return screen.material===bubbleMat},get wallpaper(){return AERO_WALLPAPERS[wallpaperIndex]},get saverKind(){return saverKind},get nextSaver(){return nextSaver},get mode(){return mode},get puzzle(){return puzzle?{cursor:puzzle.cursor,open:[...puzzle.open],matched:[...puzzle.matched],pairs:puzzle.pairs,moves:puzzle.moves}:null},get reef(){return reef?{cursor:reef.cursor,revealed:[...reef.revealed],flags:[...reef.flags],state:reef.state}:null},get paint(){return paint?{cursor:paint.cursor,color:paint.color,cells:[...paint.cells],undo:paint.undo.length}:null},get tide(){return tide?{reserve:tide.reserve.map(a=>[...a]),foundation:[...tide.foundation],cursor:tide.cursor,undo:tide.undo.length,won:tide.won}:null},get aquarium(){const a=tankStatus();return a?{...a}:null},get disk(){return disk?{files:disk.files.map(f=>({...f,data:Array.isArray(f.data)?[...f.data]:typeof f.data==='object'?{...f.data}:f.data})),usedBytes:disk.usedBytes,capacity:disk.capacity,cursor:disk.cursor,open:disk.open}:null},get time(){return time},get idleTime(){return idleTime},get idleArmed(){return idleArmed},
+  id:deviceId,shellVariant:rose?'rosewater':'aqua',get displayMode(){return displayMode},get ribbon(){return lastRibbon},setDisplay(modeId){const next=deviceDisplay(modeId).id;if(next===displayMode)return;displayMode=next;if(!['puzzle','reef','paint','tide','disk'].includes(mode))renderDesktop();renderLabel(lastRibbon)},app,screen,desktop,feed,key,inputBase,keycaps,mouse,powerButton,portalButton,get powered(){return mode!=='off'},bubbleCount,bubblePositions,get bubbleVisible(){return screen.material===bubbleMat},get wallpaper(){return AERO_WALLPAPERS[wallpaperIndex]},get saverKind(){return saverKind},get nextSaver(){return nextSaver},get mode(){return mode},get puzzle(){return puzzle?{cursor:puzzle.cursor,open:[...puzzle.open],matched:[...puzzle.matched],pairs:puzzle.pairs,moves:puzzle.moves}:null},get reef(){return reef?{cursor:reef.cursor,revealed:[...reef.revealed],flags:[...reef.flags],state:reef.state}:null},get paint(){return paint?{cursor:paint.cursor,color:paint.color,cells:[...paint.cells],undo:paint.undo.length}:null},get tide(){return tide?{reserve:tide.reserve.map(a=>[...a]),foundation:[...tide.foundation],cursor:tide.cursor,undo:tide.undo.length,won:tide.won}:null},get aquarium(){const a=tankStatus();return a?{...a}:null},get disk(){return disk?{files:disk.files.map(f=>({...f,data:Array.isArray(f.data)?[...f.data]:typeof f.data==='object'?{...f.data}:f.data})),usedBytes:disk.usedBytes,capacity:disk.capacity,cursor:disk.cursor,open:disk.open}:null},get time(){return time},get idleTime(){return idleTime},get idleArmed(){return idleArmed},
   togglePower(){if(!powerButton)return 'This terminal has no manual power switch.';if(mode==='off'){reset({preserveNext:true});return 'AquaOS powered on.'}reset({preserveNext:true});mode='off';desktop.visible=false;app.visible=false;feed.visible=false;screen.material.color.setHex(0x06141c);powerMat.color.setHex(offColor);renderLabel('Power off / press the switch');return 'AquaOS powered off. Saved files are kept.';},
   toggleDisk(){if(mode==='off')return 'AquaOS is off. Press the power switch.';if(!getDisk)return 'Private disk unavailable.';if(mode==='disk'){reset({preserveNext:true});idleArmed=true;return 'My Files closed.'}if(mode==='screensaver'||mode==='sleep'){reset({preserveNext:true});return 'AquaOS awake. Use pink again for My Files.'}if(mode!=='desktop')return 'Close the active program before opening My Files.';return startDisk()},
   toggleTide(){if(mode==='off')return 'AquaOS is off. Press the power switch.';if(mode==='tide'){reset({preserveNext:true});idleArmed=true;return 'Tide Stacks closed.'}if(mode==='screensaver'||mode==='sleep'){reset({preserveNext:true});return 'AquaOS awake. Use purple again for Tide Stacks.'}if(mode!=='desktop')return 'Close the active program before starting Tide Stacks.';return startTide()},
