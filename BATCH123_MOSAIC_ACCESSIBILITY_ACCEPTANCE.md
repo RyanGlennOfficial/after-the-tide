@@ -1,0 +1,5 @@
+# B123 — Mosaic Studio active application accessibility (AERO-DEV-028 partial)
+
+The existing physical black TEXT key now redraws the active Mosaic Studio in standard, high contrast or larger high contrast. Each tile retains its color but adds an explicit ink label, selected brush is named and highlighted, and a double focus outline and tile index preserve cursor readability without color alone. Original standard canvas, painting, undo, controls and saves are unchanged.
+
+All 162 smoke files passed. Exact final actual private-terminal desktop E and 390×844 portrait touch completed the full physical play regression including Mosaic paint, selected brush/cursor and undo state, all three display modes, visually distinct canvas and exact restoration of standard, safe exit, cold reload and foreign-owner rejection. Screenshots inspected. Save check allows legitimate autonomous park-clock advance and retained NPC knowledge while every other life-save field is deeply equal. Public active app and gamepad not claimed; Tide Stacks, My Files and other device families remain open.
