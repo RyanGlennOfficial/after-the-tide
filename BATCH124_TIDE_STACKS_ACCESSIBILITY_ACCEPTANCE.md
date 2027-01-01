@@ -1,0 +1,5 @@
+# B124 — Tide Stacks active application accessibility (AERO-DEV-028 partial)
+
+The existing physical black TEXT key now redraws an active Tide Stacks game in true high contrast and larger high-contrast text. Each Sun, Leaf and Wave tide has a named suit and numeric progress; every exposed reserve shows its actual card rank/suit, reserve count and explicit READY, LOWER FIRST or NO CARDS. A double focus outline and selected reserve label distinguish the cursor without depending on color. Standard art, legal moves, hidden cards, undo, rewards and life saves remain intact.
+
+All 162 smoke files passed; full actual desktop E and 390×844 portrait touch private-terminal regressions passed, including Tide Stacks display modes, distinct canvases and exact restoration, identical reserves, foundation, cursor and undo, and stable life save; screenshots inspected. Both included actual cold reload and foreign-owner rejection. Candidate source verified; publication tracked separately. My Files, other device families and gamepad remain open.
