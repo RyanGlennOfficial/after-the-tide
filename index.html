@@ -41,7 +41,7 @@ import {GADGET_REPAIR_ID,newRepair,repairPress,repairFrame} from './aero-gadget-
 import {cameraSkin,nextCameraSkin} from './aero-camera-skin.js?v=ratlaw-b111';
 import {AVATAR_SYMBOL_ID,AVATAR_SYMBOLS,createAvatarSymbols} from './aero-avatar-symbols.js?v=ratlaw-b112';
 import {TANK_JOB_ID,TANK_SHIFT,TANK_CHANNELS,TANK_LEVELS,tankClaimId,newTankJob,tankPress,tankFrame} from './aero-tank-job.js?v=ratlaw-b113';
-import {deviceDisplay,nextDeviceDisplay,tankReadingText,signalDisplay,handheldDisplay,handheldStateText,readDeviceDisplayPreference,writeDeviceDisplayPreference,prismDisplay,prismChannelText} from './aero-device-display.js?v=ratlaw-b118';
+import {deviceDisplay,nextDeviceDisplay,tankReadingText,signalDisplay,handheldDisplay,handheldStateText,readDeviceDisplayPreference,writeDeviceDisplayPreference,prismDisplay,prismChannelText,livingDesktopDisplay} from './aero-device-display.js?v=ratlaw-b119';
 import {SIGNAL_PHONE_ID,newSignalPhone,pressSignalPhone,signalPhoneScreen} from './aero-signal-phone.js?v=ratlaw-b102';
 import {MEDIA_EDITIONS,MEDIA_IDS,newMediaCollection,readMediaCollection,insertEdition,MEDIA_DISPLAY_SLOTS,SUITE_MEDIA_SLOTS,placeMediaEdition,mediaDisplayLocation} from './media-collection-state.js?v=3.16.60-b101';
 import {readCompanion,adoptCompanion,updateCompanion,companionStep} from './companion-state.js?v=3.16.56';
@@ -72,7 +72,7 @@ import {isLivingEarthCourt,createLivingEarth} from './aero-living-earth.js?v=rat
 import {createGravityFountain,GRAVITY_MARKER,GRAVITY_PATTERN_MARKER} from './aero-gravity-fountain.js?v=ratlaw-aero1-b84';
 import {createWaterScreen,WATER_SCREEN_MARKER,WATER_SCREEN_FLOW_MARKER,SCREENBREAK_PORTAL_MARKER} from './aero-water-screen.js?v=ratlaw-b106';
 import {musicIconFrame,createMusicIcons} from './aero-music-icons.js?v=ratlaw-b109';
-import {LIVING_DESKTOP_ID,livingDesktopReady,livingDesktopCanReturn,createLivingDesktopPocket} from './aero-living-desktop.js?v=ratlaw-b108';
+import {LIVING_DESKTOP_ID,livingDesktopReady,livingDesktopCanReturn,createLivingDesktopPocket} from './aero-living-desktop.js?v=ratlaw-b119';
 import {SCREENBREAK_ID,screenbreakReady,createScreenbreakPocket} from './aero-screenbreak-portal.js?v=ratlaw-b106';
 import {isWaterTubesCourt,createWaterTubes,WATER_TUBES_MARKER,WATER_TUBES_DIRECTION_MARKER} from './aero-water-tubes.js?v=ratlaw-aero1-b85';
 import {createUndergrass,UNDERGRASS_ID} from './aero-undergrass.js?v=ratlaw-aero1';
@@ -4406,7 +4406,7 @@ function enterAeroSwim(){
  const target=interactionTarget(),screenbreak=target?.kind==='aeroScreenbreakPortal',living=target?.kind==='aeroLivingDesktop';if((target?.kind!=='aeroSwimPocket'&&!screenbreak&&!living)||!playerWalkable(x,z))return false;
  if(living&&!livingDesktopReady(target.station)){notice('Return AquaOS to its desktop before entering the wallpaper.');return false;}
  if(screenbreak&&!screenbreakReady(target.station)){notice('Start the water screen to open its glowing portal.');return false}
- const pocketId=living?LIVING_DESKTOP_ID+'.'+target.station.wallpaper:screenbreak?SCREENBREAK_ID:SWIM_POCKET_ID;if(!aeroSwimCache.has(pocketId))aeroSwimCache.set(pocketId,living?createLivingDesktopPocket(THREE,target.station.wallpaper):screenbreak?createScreenbreakPocket(THREE):createSwimPocket(THREE));aeroSwim=aeroSwimCache.get(pocketId);aeroSwim.setHighDetail(highDetail);
+ const pocketId=living?LIVING_DESKTOP_ID+'.'+target.station.wallpaper:screenbreak?SCREENBREAK_ID:SWIM_POCKET_ID;if(!aeroSwimCache.has(pocketId))aeroSwimCache.set(pocketId,living?createLivingDesktopPocket(THREE,target.station.wallpaper):screenbreak?createScreenbreakPocket(THREE):createSwimPocket(THREE));aeroSwim=aeroSwimCache.get(pocketId);aeroSwim.setHighDetail(highDetail);if(living)aeroSwim.setDisplay(museumDisplayMode);
  if(!aeroSwim.movement.enter({x,z,yaw,pitch,zone}))return false;
  clearInput();lockAttempt++;if(document.pointerLockElement===stage)document.exitPointerLock?.();swimCss=$('css').style.display;$('css').style.display='none';$('resume').hidden=true;
  swimStyle=document.createElement('style');swimStyle.textContent='body.aero-swim #hud{visibility:hidden!important;pointer-events:none!important} body.aero-swim #hud *{visibility:hidden!important;pointer-events:none!important}';document.head.append(swimStyle);document.body.classList.add('aero-swim');
@@ -4416,7 +4416,7 @@ function enterAeroSwim(){
  function button(label,fn,key){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='min-width:55px;min-height:44px;padding:8px;background:#14576d;color:white;border:1px solid #96efe8;border-radius:9px;touch-action:none';if(key){b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}keys.add(key)});for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,()=>keys.delete(key));}else b.onclick=fn;controls.append(b);return b}
  if(coarseTouchLook()){for(const [label,key] of (living?[['↑','w'],['←','a'],['↓','s'],['→','d']]:[['↑','w'],['←','a'],['↓','s'],['→','d'],['Rise',' '],['Sink','c']]))button(label,null,key)}
  else {const help=document.createElement('small');help.style.cssText='position:absolute;bottom:72px;left:12px;padding:8px;background:#14576de8;border-radius:8px';help.textContent=living?'WASD walk · drag to look · E at portal · Esc emergency return':'WASD swim · drag to look · Space rise · C sink · E at portal · Esc emergency return';swimHud.append(help)}
- button('Return at portal',()=>leaveAeroSwim(false));button('Emergency return',()=>leaveAeroSwim(true));document.body.append(swimHud);
+ button('Return at portal',()=>leaveAeroSwim(false));button('Emergency return',()=>leaveAeroSwim(true));if(living){const style=livingDesktopDisplay(museumDisplayMode);swimHud.dataset.displayMode=style.id;swimHud.style.color=style.hudText;swimHud.style.fontSize=style.hudSize+'px';if(style.id!=='standard')swimHud.style.textShadow='none';info.style.background=style.hudBackground;info.style.border='1px solid '+style.border;for(const b of controls.querySelectorAll('button')){b.style.background=style.hudBackground;b.style.color=style.hudText;b.style.borderColor=style.border;b.style.fontSize=style.hudSize+'px';}for(const h of swimHud.querySelectorAll('small')){h.style.fontSize=style.hudSize+'px';h.style.background=style.hudBackground;h.style.color=style.hudText;}}document.body.append(swimHud);
  aeroSwim.tick(0,{aspect:innerWidth/innerHeight,reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches});updateSwimStatus();
  return true;
 }

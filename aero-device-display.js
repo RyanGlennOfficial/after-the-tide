@@ -37,3 +37,9 @@ export function prismDisplay(mode){
  return {background:d.id==='standard'?'#112f35':d.background,border:d.id==='standard'?'#96c4c3':d.border,text:d.id==='standard'?'#e5f9f1':d.text,title:large?68:55,channel:large?42:35,detail:large?37:31};
 }
 export function prismChannelText(levels){return levels.map((on,i)=>['R','G','B'][i]+(on?' ON':' OFF')).join(' · ')}
+
+// Wallpaper pocket return signage and utility HUD use the same device preference.
+export function livingDesktopDisplay(mode){
+ const d=deviceDisplay(mode),large=d.id==='large',standard=d.id==='standard';
+ return {id:d.id,background:standard?'#e9fff7':d.background,text:standard?'#175867':d.text,border:standard?'#175867':d.border,font:large?62:48,signWidth:large?1.95:1.56,hudBackground:standard?'#14576de8':d.background,hudText:standard?'#eaffff':d.text,hudSize:large?19:15};
+}
