@@ -21,3 +21,6 @@ assert.equal(handheldDisplay('contrast',true).text,'#ffffff');assert.ok(handheld
 const {DEVICE_DISPLAY_PREF_KEY,readDeviceDisplayPreference,writeDeviceDisplayPreference}=await import('../aero-device-display.js');
 const fake=new Map(),storage={getItem:k=>fake.get(k),setItem:(k,v)=>fake.set(k,v)};
 assert.equal(readDeviceDisplayPreference(storage),'standard');assert.equal(writeDeviceDisplayPreference(storage,'large'),true);assert.equal(fake.get(DEVICE_DISPLAY_PREF_KEY),'large');assert.equal(readDeviceDisplayPreference(storage),'large');assert.equal(writeDeviceDisplayPreference(storage,'invalid'),false);assert.equal(readDeviceDisplayPreference(storage),'large');assert.equal(readDeviceDisplayPreference({getItem(){throw Error('blocked')}}),'standard');assert.equal(writeDeviceDisplayPreference({setItem(){throw Error('blocked')}},'contrast'),false);assert.equal(fake.size,1);
+
+const {prismDisplay,prismChannelText}=await import('../aero-device-display.js');
+assert.equal(prismDisplay('contrast').background,'#080c12');assert.equal(prismDisplay('contrast').text,'#ffffff');assert.ok(prismDisplay('large').channel>prismDisplay('contrast').channel);assert.equal(prismChannelText([true,false,true]),'R ON · G OFF · B ON');

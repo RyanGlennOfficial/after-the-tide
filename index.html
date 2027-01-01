@@ -41,7 +41,7 @@ import {GADGET_REPAIR_ID,newRepair,repairPress,repairFrame} from './aero-gadget-
 import {cameraSkin,nextCameraSkin} from './aero-camera-skin.js?v=ratlaw-b111';
 import {AVATAR_SYMBOL_ID,AVATAR_SYMBOLS,createAvatarSymbols} from './aero-avatar-symbols.js?v=ratlaw-b112';
 import {TANK_JOB_ID,TANK_SHIFT,TANK_CHANNELS,TANK_LEVELS,tankClaimId,newTankJob,tankPress,tankFrame} from './aero-tank-job.js?v=ratlaw-b113';
-import {deviceDisplay,nextDeviceDisplay,tankReadingText,signalDisplay,handheldDisplay,handheldStateText,readDeviceDisplayPreference,writeDeviceDisplayPreference} from './aero-device-display.js?v=ratlaw-b117';
+import {deviceDisplay,nextDeviceDisplay,tankReadingText,signalDisplay,handheldDisplay,handheldStateText,readDeviceDisplayPreference,writeDeviceDisplayPreference,prismDisplay,prismChannelText} from './aero-device-display.js?v=ratlaw-b118';
 import {SIGNAL_PHONE_ID,newSignalPhone,pressSignalPhone,signalPhoneScreen} from './aero-signal-phone.js?v=ratlaw-b102';
 import {MEDIA_EDITIONS,MEDIA_IDS,newMediaCollection,readMediaCollection,insertEdition,MEDIA_DISPLAY_SLOTS,SUITE_MEDIA_SLOTS,placeMediaEdition,mediaDisplayLocation} from './media-collection-state.js?v=3.16.60-b101';
 import {readCompanion,adoptCompanion,updateCompanion,companionStep} from './companion-state.js?v=3.16.56';
@@ -1031,7 +1031,8 @@ function cycleMuseumDisplay(){
  if(signalPhoneDemo){signalPhoneDemo.display=museumDisplayMode;if(signalPhoneDemo.state.powered)updateSignalPhone();else paintSignalPhone({})}
  if(handheldDemo){handheldDemo.displayMode=museumDisplayMode;paintHandheld()}
  if(tankJobDesk){tankJobDesk.displayMode=museumDisplayMode;paintTankJob(true)}
- return deviceDisplay(museumDisplayMode).label+' · All three museum displays'+(stored?' · Saved':' · This visit only');
+ if(prismRelayDemo){prismRelayDemo.displayMode=museumDisplayMode;paintPrismRelay()}
+ return deviceDisplay(museumDisplayMode).label+' · Museum displays'+(stored?' · Saved':' · This visit only');
 }
 let signalPhoneDemo=null;
 function buildSignalPhoneDemo(){
@@ -1142,26 +1143,27 @@ function buildPrismRelay(){
  const lights=[];for(let i=0;i<3;i++){const x=(i-1)*.34,m=new THREE.MeshBasicMaterial({color:0x333b3e});const lens=mesh(new THREE.CircleGeometry(.085,32),m,device,x,.32,.165);lights.push(lens);box(device,clear,x,.32,.18,.20,.19,.04)}
  const display=document.createElement('canvas');display.width=768;display.height=330;const texture=new THREE.CanvasTexture(display);texture.colorSpace=THREE.SRGBColorSpace;
  box(device,mats.dark,0,.065,.16,1.14,.37,.06);mesh(new THREE.PlaneGeometry(1.07,.32),new THREE.MeshBasicMaterial({map:texture}),device,0,.065,.197);
- const buttons=[];for(const [x,key,label,col] of [[-.45,'red','R',0xf5a6a4],[-.15,'green','G',0xa6e6a9],[.15,'blue','B',0xafccff],[.45,'reset','0',0xdbe9e8]]){
-  box(device,chrome,x,-.30,.185,.25,.16,.05);box(device,material(col,.22),x,-.30,.218,.22,.13,.034);
-  const c=document.createElement('canvas');c.width=128;c.height=128;const ink=c.getContext('2d');ink.fillStyle='#edf9f1';ink.fillRect(0,0,128,128);ink.fillStyle='#1c4144';ink.font='bold 80px sans-serif';ink.textAlign='center';ink.textBaseline='middle';ink.fillText(label,64,64);
+ const buttons=[];for(const [x,key,label,col] of [[-.48,'red','R',0xf5a6a4],[-.24,'green','G',0xa6e6a9],[0,'blue','B',0xafccff],[.24,'reset','0',0xdbe9e8],[.48,'display','TEXT',0xdbe9e8]]){
+  box(device,chrome,x,-.30,.185,.22,.16,.05);box(device,material(col,.22),x,-.30,.218,.19,.13,.034);
+  const c=document.createElement('canvas');c.width=128;c.height=128;const ink=c.getContext('2d');ink.fillStyle='#edf9f1';ink.fillRect(0,0,128,128);ink.fillStyle='#1c4144';ink.font=(label==='TEXT'?'bold 43px':'bold 80px')+' sans-serif';ink.textAlign='center';ink.textBaseline='middle';ink.fillText(label,64,64,120);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;mesh(new THREE.PlaneGeometry(.15,.085),new THREE.MeshBasicMaterial({map:t}),device,x,-.30,.24);
-  device.updateWorldMatrix(true,false);const p=device.localToWorld(new THREE.Vector3(x,-.30,.25));const o={kind:'aeroPrismRelay',key,zone:0,x:p.x,y:p.y,z:p.z,name:key==='reset'?'Reset Prism Relay':'Toggle '+key+' light'};buttons.push(o);amenities.push(o)
+  device.updateWorldMatrix(true,false);const p=device.localToWorld(new THREE.Vector3(x,-.30,.25));const o={kind:'aeroPrismRelay',key,zone:0,x:p.x,y:p.y,z:p.z,name:key==='display'?'Change Prism Relay text':key==='reset'?'Reset Prism Relay':'Toggle '+key+' light'};buttons.push(o);amenities.push(o)
  }
  sign(root,0,2.19,.13,0,'Prism Relay','Additive RGB light · original museum instrument',1.55,.43);
- const placard=mesh(new THREE.PlaneGeometry(1.48,.43),new THREE.MeshBasicMaterial({map:labelTexture('How screens make color','LIGHT, NOT PAINT','Press R, G and B to add light. All three make white. Press 0 to reset.')}),root,0,.69,.49);
+ const placard=mesh(new THREE.PlaneGeometry(1.48,.43),new THREE.MeshBasicMaterial({map:labelTexture('How screens make color','LIGHT, NOT PAINT','Press R, G and B to add light. All three make white. Press 0 to reset. TEXT changes display.')}),root,0,.69,.49);
  collide(0,root.position.x,root.position.z,1.60,.95,root.rotation.y);
- prismRelayDemo={root,device,display,texture,lights,buttons,placard,state:newPrismRelay(),frame:null};paintPrismRelay()
+ prismRelayDemo={root,device,display,texture,lights,buttons,placard,state:newPrismRelay(),frame:null,displayMode:museumDisplayMode};paintPrismRelay()
 }
 function paintPrismRelay(){
  const d=prismRelayDemo;if(!d)return;const f=prismRelayFrame(d.state);d.frame=f;
  const ctx=d.display.getContext('2d'),w=d.display.width,h=d.display.height;
- ctx.fillStyle='#112f35';ctx.fillRect(0,0,w,h);ctx.fillStyle=f.color;ctx.fillRect(30,30,290,h-60);ctx.lineWidth=8;ctx.strokeStyle='#96c4c3';ctx.strokeRect(30,30,290,h-60);
- ctx.fillStyle='#e5f9f1';ctx.textAlign='center';ctx.font='bold 55px sans-serif';ctx.fillText(f.label,530,111,410);ctx.font='35px sans-serif';ctx.fillText(f.levels.map((v,i)=>v?['R','G','B'][i]:'·').join('  '),530,185,410);ctx.font='31px sans-serif';ctx.fillText(f.detail,530,270,410);
+ const style=prismDisplay(d.displayMode);ctx.fillStyle=style.background;ctx.fillRect(0,0,w,h);ctx.fillStyle=f.color;ctx.fillRect(30,30,255,h-60);ctx.lineWidth=8;ctx.strokeStyle=style.border;ctx.strokeRect(30,30,255,h-60);
+ ctx.fillStyle=style.text;ctx.textAlign='center';ctx.font='bold '+style.title+'px sans-serif';ctx.fillText(f.label,530,102,440);ctx.font='bold '+style.channel+'px sans-serif';ctx.fillText(prismChannelText(f.levels),530,184,440);ctx.font=style.detail+'px sans-serif';ctx.fillText(f.detail,530,270,440);
  d.lights.forEach((lens,i)=>lens.material.color.set(f.levels[i]?[0xff2525,0x26ff26,0x296eff][i]:0x333b3e));d.texture.needsUpdate=true
 }
 function interactPrismRelay(o){
  if(!prismRelayDemo||!admission||lanternRoomReturn||zone!==0||!prismRelayDemo.buttons.includes(o)||interactionTarget()!==o)return false;
+ if(o.key==='display'){const mode=cycleMuseumDisplay();const f=prismRelayDemo.frame;notice('Prism Relay · '+mode+' · '+f.label+' · '+prismChannelText(f.levels));return true}
  const next=pressPrismRelay(prismRelayDemo.state,o.key);if(!next)return false;
  prismRelayDemo.state=next;paintPrismRelay();return true
 }

@@ -30,3 +30,10 @@ export function handheldStateText(frame){
  if(frame.screen==='bubble')return frame.cells.map(v=>v?'ON':'OFF');
  return frame.screen==='off'?'OFF':frame.screen==='menu'?'ON':'';
 }
+
+// Prism Relay keeps the true additive color swatch, while labels work without color perception.
+export function prismDisplay(mode){
+ const d=deviceDisplay(mode),large=d.id==='large';
+ return {background:d.id==='standard'?'#112f35':d.background,border:d.id==='standard'?'#96c4c3':d.border,text:d.id==='standard'?'#e5f9f1':d.text,title:large?68:55,channel:large?42:35,detail:large?37:31};
+}
+export function prismChannelText(levels){return levels.map((on,i)=>['R','G','B'][i]+(on?' ON':' OFF')).join(' · ')}
