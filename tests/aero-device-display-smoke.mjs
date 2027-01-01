@@ -11,3 +11,6 @@ assert.equal(tankReadingText('flow','HIGH','HIGH',true),'FLOW   HIGH / HIGH   OK
 const ctx={day:0,minute:540,claimed:false},s=tankPress(newTankJob(0),'start',ctx),before=tankFrame(s,ctx);
 assert.equal(tankPress(s,'display',ctx),null);let mode='standard';for(let i=0;i<3;i++){mode=nextDeviceDisplay(mode);assert.deepEqual(tankFrame(s,ctx),before)}
 console.log('PASS display skin cycle, genuinely larger type, text-only status semantics and calibration state isolation');
+
+const {signalDisplay}=await import('../aero-device-display.js');
+assert.equal(signalDisplay('contrast',true).text,'#ffffff');assert.equal(signalDisplay('large',false).top,'#080c12');assert.ok(signalDisplay('large',true).main>signalDisplay('contrast',true).main);assert.notEqual(signalDisplay('standard',true).top,signalDisplay('standard',false).top);

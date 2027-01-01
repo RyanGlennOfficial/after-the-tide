@@ -7,3 +7,10 @@ export const DEVICE_DISPLAY_MODES=Object.freeze([
 export function deviceDisplay(mode){return DEVICE_DISPLAY_MODES.find(m=>m.id===mode)||DEVICE_DISPLAY_MODES[0]}
 export function nextDeviceDisplay(mode){const i=DEVICE_DISPLAY_MODES.findIndex(m=>m.id===mode);return DEVICE_DISPLAY_MODES[(i+1)%DEVICE_DISPLAY_MODES.length].id}
 export function tankReadingText(channel,level,target,matched){return channel.toUpperCase()+'   '+level+' / '+target+'   '+(matched?'OK':'SET')}
+
+// Smaller handset display: shared identity with sizes fitted to the original LCD.
+export function signalDisplay(mode,powered){
+ const selected=deviceDisplay(mode),large=selected.id==='large';
+ if(selected.id==='standard')return {top:powered?'#d4f8ec':'#48665e',bottom:powered?'#72b9af':'#243e3f',border:'#265f63',text:powered?'#194742':'#bdd8cd',title:37,main:54,detail:29,footer:25};
+ return {top:selected.background,bottom:selected.background,border:selected.border,text:selected.text,title:large?46:37,main:large?66:54,detail:large?36:29,footer:large?33:25};
+}

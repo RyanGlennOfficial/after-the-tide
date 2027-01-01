@@ -41,7 +41,7 @@ import {GADGET_REPAIR_ID,newRepair,repairPress,repairFrame} from './aero-gadget-
 import {cameraSkin,nextCameraSkin} from './aero-camera-skin.js?v=ratlaw-b111';
 import {AVATAR_SYMBOL_ID,AVATAR_SYMBOLS,createAvatarSymbols} from './aero-avatar-symbols.js?v=ratlaw-b112';
 import {TANK_JOB_ID,TANK_SHIFT,TANK_CHANNELS,TANK_LEVELS,tankClaimId,newTankJob,tankPress,tankFrame} from './aero-tank-job.js?v=ratlaw-b113';
-import {deviceDisplay,nextDeviceDisplay,tankReadingText} from './aero-device-display.js?v=ratlaw-b114';
+import {deviceDisplay,nextDeviceDisplay,tankReadingText,signalDisplay} from './aero-device-display.js?v=ratlaw-b115';
 import {SIGNAL_PHONE_ID,newSignalPhone,pressSignalPhone,signalPhoneScreen} from './aero-signal-phone.js?v=ratlaw-b102';
 import {MEDIA_EDITIONS,MEDIA_IDS,newMediaCollection,readMediaCollection,insertEdition,MEDIA_DISPLAY_SLOTS,SUITE_MEDIA_SLOTS,placeMediaEdition,mediaDisplayLocation} from './media-collection-state.js?v=3.16.60-b101';
 import {readCompanion,adoptCompanion,updateCompanion,companionStep} from './companion-state.js?v=3.16.56';
@@ -1042,21 +1042,21 @@ function buildSignalPhoneDemo(){
  box(phone,mats.dark,0,.15,.154,.53,.37,.04);
  const screen=mesh(new THREE.PlaneGeometry(.49,.315),new THREE.MeshBasicMaterial({map:texture}),phone,0,.15,.18);screen.name='Aqua Signal original LCD';
  const buttons=[];
- for(const [x,key,label] of [[-.15,'power','Power Aqua Signal'],[.15,'next','Next information screen']]){
-  box(phone,rim,x,-.235,.20,.20,.13,.055);const cap=box(phone,button,x,-.235,.233,.155,.096,.035);cap.name='Aqua Signal '+key;
-  const labelCanvas=document.createElement('canvas');labelCanvas.width=256;labelCanvas.height=128;const ink=labelCanvas.getContext('2d');ink.fillStyle='#d9fcf3';ink.fillRect(0,0,256,128);ink.fillStyle='#153f48';ink.font='bold 68px sans-serif';ink.textAlign='center';ink.textBaseline='middle';ink.fillText(key==='power'?'PWR':'NEXT',128,64,238);const labelMap=new THREE.CanvasTexture(labelCanvas);labelMap.colorSpace=THREE.SRGBColorSpace;const t=mesh(new THREE.PlaneGeometry(.132,.080),new THREE.MeshBasicMaterial({map:labelMap}),phone,x,-.235,.254);t.name='button label';
+ for(const [x,key,label] of [[-.18,'power','Power Aqua Signal'],[0,'display','Display accessibility'],[.18,'next','Next information screen']]){
+  box(phone,rim,x,-.235,.20,.17,.13,.055);const cap=box(phone,button,x,-.235,.233,.145,.096,.035);cap.name='Aqua Signal '+key;
+  const labelCanvas=document.createElement('canvas');labelCanvas.width=256;labelCanvas.height=128;const ink=labelCanvas.getContext('2d');ink.fillStyle='#d9fcf3';ink.fillRect(0,0,256,128);ink.fillStyle='#153f48';ink.font='bold 68px sans-serif';ink.textAlign='center';ink.textBaseline='middle';ink.fillText(key==='power'?'PWR':key==='display'?'TEXT':'NEXT',128,64,238);const labelMap=new THREE.CanvasTexture(labelCanvas);labelMap.colorSpace=THREE.SRGBColorSpace;const t=mesh(new THREE.PlaneGeometry(.132,.080),new THREE.MeshBasicMaterial({map:labelMap}),phone,x,-.235,.254);t.name='button label';
   phone.updateWorldMatrix(true,false);const point=phone.localToWorld(new THREE.Vector3(x,-.235,.258));const o={kind:'aeroSignalPhone',key,zone:0,x:point.x,y:point.y,z:point.z,name:label};buttons.push(o);amenities.push(o)
  }
  sign(root,0,2.18,.14,0,'Aqua Signal','Original retro information phone',1.30,.32);
  collide(0,root.position.x,root.position.z,1.24,.94,root.rotation.y);
- signalPhoneDemo={root,phone,canvas,texture,screen,buttons,state:newSignalPhone(),last:null};
+ signalPhoneDemo={root,phone,canvas,texture,screen,buttons,state:newSignalPhone(),display:'standard',last:null,displayPaint:null};
  paintSignalPhone({}); // off screen has no dependency on the calendar boot stage
 }
 function paintSignalPhone(info){
  const demo=signalPhoneDemo;if(!demo)return;
- const f=signalPhoneScreen(demo.state,info),sig=JSON.stringify(f);if(demo.last===sig)return;demo.last=sig;
- const c=demo.canvas,ctx=c.getContext('2d'),gradient=ctx.createLinearGradient(0,0,0,c.height);gradient.addColorStop(0,demo.state.powered?'#d4f8ec':'#48665e');gradient.addColorStop(1,demo.state.powered?'#72b9af':'#243e3f');
- ctx.fillStyle=gradient;ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle='#265f63';ctx.lineWidth=9;ctx.strokeRect(9,9,c.width-18,c.height-18);ctx.fillStyle=demo.state.powered?'#194742':'#bdd8cd';ctx.font='bold 37px sans-serif';ctx.textAlign='center';ctx.fillText(f.title,256,64,464);ctx.font='bold 54px sans-serif';ctx.fillText(f.main,256,177,466);ctx.font='29px sans-serif';ctx.fillText(f.detail,256,258,464);ctx.font='bold 25px sans-serif';ctx.fillText(demo.state.powered?'●  INFO   '+(demo.state.page+1)+'/4':'○  OFF',256,303,464);demo.texture.needsUpdate=true;
+ const f=signalPhoneScreen(demo.state,info),sig=JSON.stringify(f);if(demo.last===sig&&demo.displayPaint===demo.display)return;demo.last=sig;demo.displayPaint=demo.display;
+ const c=demo.canvas,ctx=c.getContext('2d'),style=signalDisplay(demo.display,demo.state.powered),gradient=ctx.createLinearGradient(0,0,0,c.height);gradient.addColorStop(0,style.top);gradient.addColorStop(1,style.bottom);
+ ctx.fillStyle=gradient;ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle=style.border;ctx.lineWidth=9;ctx.strokeRect(9,9,c.width-18,c.height-18);ctx.fillStyle=style.text;ctx.font='bold '+style.title+'px sans-serif';ctx.textAlign='center';ctx.fillText(f.title,256,64,464);ctx.font='bold '+style.main+'px sans-serif';ctx.fillText(f.main,256,177,466);ctx.font=style.detail+'px sans-serif';ctx.fillText(f.detail,256,258,464);ctx.font='bold '+style.footer+'px sans-serif';ctx.fillText(demo.state.powered?'ON · INFO '+(demo.state.page+1)+'/4':'OFF',256,303,464);demo.texture.needsUpdate=true;
 }
 function updateSignalPhone(){
  if(!signalPhoneDemo||!signalPhoneDemo.state.powered||zone!==0||Math.hypot(x-signalPhoneDemo.root.position.x,z-signalPhoneDemo.root.position.z)>8)return;
@@ -1065,6 +1065,7 @@ function updateSignalPhone(){
 }
 function interactSignalPhone(o){
  if(!signalPhoneDemo||!admission||lanternRoomReturn||zone!==0||!signalPhoneDemo.buttons.includes(o)||interactionTarget()!==o)return false;
+ if(o.key==='display'){signalPhoneDemo.display=nextDeviceDisplay(signalPhoneDemo.display);if(signalPhoneDemo.state.powered)updateSignalPhone();else paintSignalPhone({});const f=JSON.parse(signalPhoneDemo.last);notice('Aqua Signal · '+deviceDisplay(signalPhoneDemo.display).label+' · '+f.title+': '+f.main+' · '+f.detail);return true}
  const next=pressSignalPhone(signalPhoneDemo.state,o.key);if(!next){notice('Press the physical power button before changing the information screen.');return false}
  signalPhoneDemo.state=next;if(next.powered)updateSignalPhone();else paintSignalPhone({});
  notice(next.powered?(o.key==='power'?'Aqua Signal is on. Use its Next key to change screens.':'Aqua Signal · '+signalPhoneScreen(next).title):'Aqua Signal is off.');return true
