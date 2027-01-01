@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {DEVICE_DISPLAY_MODES,deviceDisplay,nextDeviceDisplay,tankReadingText} from '../aero-device-display.js';
+import {newTankJob,tankFrame,tankPress} from '../aero-tank-job.js';
+assert.deepEqual(DEVICE_DISPLAY_MODES.map(s=>s.id),['standard','contrast','large']);
+assert.equal(nextDeviceDisplay('standard'),'contrast');assert.equal(nextDeviceDisplay('contrast'),'large');assert.equal(nextDeviceDisplay('large'),'standard');
+assert.equal(deviceDisplay('garbage').id,'standard');assert.equal(deviceDisplay('contrast').background,'#080c12');
+assert.equal(deviceDisplay('contrast').match,deviceDisplay('contrast').adjust);
+assert(deviceDisplay('large').row>deviceDisplay('standard').row);
+assert.equal(tankReadingText('flow','LOW','HIGH',false),'FLOW   LOW / HIGH   SET');
+assert.equal(tankReadingText('flow','HIGH','HIGH',true),'FLOW   HIGH / HIGH   OK');
+const ctx={day:0,minute:540,claimed:false},s=tankPress(newTankJob(0),'start',ctx),before=tankFrame(s,ctx);
+assert.equal(tankPress(s,'display',ctx),null);let mode='standard';for(let i=0;i<3;i++){mode=nextDeviceDisplay(mode);assert.deepEqual(tankFrame(s,ctx),before)}
+console.log('PASS display skin cycle, genuinely larger type, text-only status semantics and calibration state isolation');

@@ -41,6 +41,7 @@ import {GADGET_REPAIR_ID,newRepair,repairPress,repairFrame} from './aero-gadget-
 import {cameraSkin,nextCameraSkin} from './aero-camera-skin.js?v=ratlaw-b111';
 import {AVATAR_SYMBOL_ID,AVATAR_SYMBOLS,createAvatarSymbols} from './aero-avatar-symbols.js?v=ratlaw-b112';
 import {TANK_JOB_ID,TANK_SHIFT,TANK_CHANNELS,TANK_LEVELS,tankClaimId,newTankJob,tankPress,tankFrame} from './aero-tank-job.js?v=ratlaw-b113';
+import {deviceDisplay,nextDeviceDisplay,tankReadingText} from './aero-device-display.js?v=ratlaw-b114';
 import {SIGNAL_PHONE_ID,newSignalPhone,pressSignalPhone,signalPhoneScreen} from './aero-signal-phone.js?v=ratlaw-b102';
 import {MEDIA_EDITIONS,MEDIA_IDS,newMediaCollection,readMediaCollection,insertEdition,MEDIA_DISPLAY_SLOTS,SUITE_MEDIA_SLOTS,placeMediaEdition,mediaDisplayLocation} from './media-collection-state.js?v=3.16.60-b101';
 import {readCompanion,adoptCompanion,updateCompanion,companionStep} from './companion-state.js?v=3.16.56';
@@ -1227,28 +1228,29 @@ function buildTankJobDesk(){
  const lamp=new THREE.MeshBasicMaterial({color:0x82e4ff});mesh(new THREE.PlaneGeometry(.45,.055),lamp,tank,0,.20,.175);
  const filterMat=new THREE.MeshBasicMaterial({color:0x91eab2}),filter=box(tank,filterMat,.20,-.115,.19,.06,.12,.03);
  const bubbles=[];for(let i=0;i<6;i++){const b=mesh(new THREE.SphereGeometry(.022,8,6),new THREE.MeshBasicMaterial({color:0xc7fff9,transparent:true,opacity:.78}),tank,-.16+i%2*.07,-.15+i*.055,.17);bubbles.push(b)}
- const buttons=[];for(const [x,y,key,label] of [[-.65,-.17,'flow','FLOW'],[0,-.17,'light','LIGHT'],[.65,-.17,'filter','FILTER'],[-.38,-.365,'start','START'],[.38,-.365,'submit','LOG SHIFT']]){
-  const wide=y===-.17?.52:.69;box(panel,pearl,x,y,.102,wide+.025,.148,.033);box(panel,deep,x,y,.132,wide,.126,.035);
+ const buttons=[];for(const [x,y,key,label] of [[-.65,-.17,'flow','FLOW'],[0,-.17,'light','LIGHT'],[.65,-.17,'filter','FILTER'],[-.65,-.365,'start','START'],[0,-.365,'display','DISPLAY'],[.65,-.365,'submit','LOG SHIFT']]){
+  const wide=y===-.17?.52:.57;box(panel,pearl,x,y,.102,wide+.025,.148,.033);box(panel,deep,x,y,.132,wide,.126,.035);
   const cc=document.createElement('canvas');cc.width=320;cc.height=80;const gg=cc.getContext('2d');gg.fillStyle='#e3faf4';gg.fillRect(0,0,320,80);gg.fillStyle='#143d44';gg.textAlign='center';gg.textBaseline='middle';gg.font='bold 47px sans-serif';gg.fillText(label,160,40,298);const lt=new THREE.CanvasTexture(cc);lt.colorSpace=THREE.SRGBColorSpace;
   mesh(new THREE.PlaneGeometry(wide-.035,.106),new THREE.MeshBasicMaterial({map:lt}),panel,x,y,.156);
-  root.updateWorldMatrix(true,false);const p=panel.localToWorld(new THREE.Vector3(x,y,.16));const o={kind:'aeroTankJob',key,zone:0,x:p.x,y:p.y,z:p.z,name:({start:'Start aquarium calibration shift',submit:'Log calibration readings',flow:'Adjust training tank flow',light:'Adjust training tank light',filter:'Adjust training tank filter'})[key]};buttons.push(o);amenities.push(o)
+  root.updateWorldMatrix(true,false);const p=panel.localToWorld(new THREE.Vector3(x,y,.16));const o={kind:'aeroTankJob',key,zone:0,x:p.x,y:p.y,z:p.z,name:({start:'Start aquarium calibration shift',display:'Change display contrast and text size',submit:'Log calibration readings',flow:'Adjust training tank flow',light:'Adjust training tank light',filter:'Adjust training tank filter'})[key]};buttons.push(o);amenities.push(o)
  }
  sign(root,0,2.13,.1,0,'Aqua Control','Training tank · 08:00–17:00 · $3 / day',2.12,.34);
  collide(0,root.position.x,root.position.z,2.15,.95,root.rotation.y);
- tankJobDesk={root,panel,c,tx,lamp,filterMat,bubbles,buttons,state:newTankJob(parkCalendar.day),frame:null,cache:''};paintTankJob(true)
+ tankJobDesk={root,panel,c,tx,lamp,filterMat,bubbles,buttons,state:newTankJob(parkCalendar.day),displayMode:'standard',frame:null,cache:''};paintTankJob(true)
 }
 function tankJobContext(){const day=parkCalendar.day,minute=parkCalendar.minute;return {day,minute,claimed:Object.hasOwn(rewardClaims??{},tankClaimId(day))}}
 function paintTankJob(force=false){
- const d=tankJobDesk;if(!d)return;const ctx=tankJobContext(),f=tankFrame(d.state,ctx);if(!f)return;const key=JSON.stringify(f);if(!force&&d.cache===key)return;d.cache=key;d.frame=f;
- const g=d.c.getContext('2d'),w=d.c.width,h=d.c.height;g.fillStyle='#12353e';g.fillRect(0,0,w,h);g.strokeStyle='#93dfe3';g.lineWidth=10;g.strokeRect(8,8,w-16,h-16);g.fillStyle='#e9fff7';g.font='bold 60px sans-serif';g.textAlign='center';g.fillText(f.phase==='complete'?'SHIFT LOGGED':f.phase==='idle'?'AQUA CONTROL':'CALIBRATION',w/2,78,w-50);
- g.font='46px sans-serif';g.fillText('CHANNEL      NOW / TARGET',w/2,150,w-55);
- for(let i=0;i<3;i++){g.fillStyle=f.matches[i]?'#c5ffbc':'#f5ead2';g.font='bold 48px sans-serif';g.fillText(TANK_CHANNELS[i].toUpperCase()+'     '+TANK_LEVELS[f.levels[i]]+' / '+TANK_LEVELS[f.targets[i]],w/2,220+i*70,w-72)}
- g.fillStyle='#def4ff';g.font='43px sans-serif';g.fillText(f.message,w/2,472,w-60);d.tx.needsUpdate=true;
+ const d=tankJobDesk;if(!d)return;const ctx=tankJobContext(),f=tankFrame(d.state,ctx);if(!f)return;const style=deviceDisplay(d.displayMode),key=JSON.stringify([f,style.id]);if(!force&&d.cache===key)return;d.cache=key;d.frame=f;
+ const g=d.c.getContext('2d'),w=d.c.width,h=d.c.height;g.fillStyle=style.background;g.fillRect(0,0,w,h);g.strokeStyle=style.border;g.lineWidth=10;g.strokeRect(8,8,w-16,h-16);g.fillStyle=style.text;g.font='bold '+style.title+'px sans-serif';g.textAlign='center';g.fillText(f.phase==='complete'?'SHIFT LOGGED':f.phase==='idle'?'AQUA CONTROL':'CALIBRATION',w/2,79,w-50);
+ g.font=style.header+'px sans-serif';g.fillText('NOW / TARGET · OK or SET',w/2,147,w-55);
+ for(let i=0;i<3;i++){g.fillStyle=f.matches[i]?style.match:style.adjust;g.font='bold '+style.row+'px sans-serif';g.fillText(tankReadingText(TANK_CHANNELS[i],TANK_LEVELS[f.levels[i]],TANK_LEVELS[f.targets[i]],f.matches[i]),w/2,221+i*70,w-72)}
+ g.fillStyle=style.text;g.font=style.footer+'px sans-serif';g.fillText(f.message,w/2,455,w-60);g.font='bold 28px sans-serif';g.fillText('DISPLAY: '+style.label.toUpperCase(),w/2,492,w-60);d.tx.needsUpdate=true;
  d.lamp.color.set([0x45616b,0x95d9df,0xe3fff7][f.levels[1]]);d.filterMat.color.set([0x58777a,0x81e1bb,0xc1fff0][f.levels[2]]);
  d.bubbles.forEach((b,i)=>b.visible=i<2+f.levels[0]*2)
 }
 function interactTankJob(o){
  const d=tankJobDesk;if(!d||!admission||lanternRoomReturn||zone!==0||!d.buttons.includes(o)||interactionTarget()!==o)return false;
+ if(o.key==='display'){d.displayMode=nextDeviceDisplay(d.displayMode);paintTankJob(true);const readable=d.frame?TANK_CHANNELS.map((k,i)=>tankReadingText(k,TANK_LEVELS[d.frame.levels[i]],TANK_LEVELS[d.frame.targets[i]],d.frame.matches[i])).join(' · '):'';notice('Display: '+deviceDisplay(d.displayMode).label+'. '+readable+' (OK: matched; SET: adjust.)');return true}
  if(netRole||devIsActive()||saveWriteBlocked){notice('Paid training shifts require a personal offline visit with saving enabled.');return false}
  const ctx=tankJobContext(),next=tankPress(d.state,o.key,ctx);if(!next)return false;d.state=next;
  if(o.key==='submit'&&tankFrame(next,ctx)?.canClaim){
