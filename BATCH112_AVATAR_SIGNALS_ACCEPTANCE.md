@@ -1,0 +1,7 @@
+# B112 — Avatar Signals physical museum exhibit (AERO-DEV-026 partial)
+
+Three original friendly transparent person-like figures now occupy a physical Wildlands museum case. Aim at their individual Welcome, Explore or Care buttons and press E or center-tap. The actual selected figure lifts a different pose and its glass opacity and base glow change; the other two return to their neutral poses. This is an exhibit-local interaction, not a player identity selection, separate social avatar, paid purchase or navigation system. It does not change the player's save, bag, wallet, rewards or existing camera. Pose changes are immediate and remain compatible with reduced motion.
+
+- 160/160 exact smoke files pass. Actual desktop keyboard and 390×844 touch runs reached all three physical controls via valid approach positions, verified all three mutually exclusive pose/light outcomes, rejected far interaction and left player identity, wallet, bag and rewards unchanged. No overlapping menu, map or control replacement.
+- Desktop framing of the three translucent models and labeled buttons verified through actual render from a walkable position; portrait validates separately aimed individual controls. Wider visual icon integration in other areas and multiplayer presentation remain open.
+- Previous B111 public root and module matched exact tested source; actual public Enter and Escape returned Wildlands HUD with Welcome Center prompt. B112 publication and public entry are separate checks.

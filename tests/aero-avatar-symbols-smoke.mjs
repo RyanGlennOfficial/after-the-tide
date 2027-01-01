@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {createAvatarSymbols,AVATAR_SYMBOLS,AVATAR_SYMBOL_ID} from '../aero-avatar-symbols.js';
+const require=createRequire(import.meta.url),THREE=require('three');
+const m=createAvatarSymbols(THREE);assert.equal(m.root.name,AVATAR_SYMBOL_ID);assert.equal(m.choice,null);assert.equal(m.figures.length,3);assert.equal(new Set(m.figures.map(f=>f.glass)).size,3);assert.ok(m.figures.every(f=>f.glass.transparent));
+for(const s of AVATAR_SYMBOLS){assert.equal(m.select(s.id),true);assert.equal(m.choice,s.id);for(const f of m.figures){assert.equal(f.arm.rotation.z,f.id===s.id?f.s.pose:0);assert.equal(f.baseMat.emissiveIntensity,f.id===s.id?.53:0);assert.equal(f.glass.opacity,f.id===s.id?.84:.65)}}
+assert.equal(m.select('wrong'),false);assert.equal(m.choice,'care');m.root.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(m.root);assert.ok(b.min.y>=0&&b.max.y<.8);assert.ok(b.max.x-b.min.x<1.8);console.log('PASS original local three transparent avatar symbols, mutually exclusive pose/light selection and physical bounds');
